@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Wrong functions, random volume, or odd steering-key behaviour",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "SWC wrong buttons, steering volume jumps, key map, troubleshooting, wrong button mapping, SWC double press, random volume SWC, firmware SWC module, clear mapping steering, steering controls mixed up, wrong steering wheel functions, steering buttons wrong, volume up skips track, swc mixed up, random steering volume, buttons do wrong thing, remap steering keys, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "steering controls mixed up, wrong steering wheel functions, steering buttons wrong, volume up skips track, swc mixed up, random steering volume, buttons do wrong thing, remap steering keys",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note whether OEM wheel, PVS wheel, or mixed adapters are in the chain.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=SWC%20wrong%20keys",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Volume up swaps to track skip.</li><li>Single press registers as double.</li><li>Behavior changes with engine running vs off.</li></ul>",
+            "cause": "<ul><li><strong>Double learning</strong> or overlapping profiles.</li><li><strong>Resistor ladder tolerance</strong> out of spec when cold.</li><li><strong>CAN translator</strong> on wrong vehicle firmware.</li></ul>",
+            "fix": "<ol><li>Clear SWC map completely; power-cycle; learn keys in supplier order only.</li><li>Verify no second device (old dongle) still paired to the same input.</li><li>Update module firmware if the vendor provides a changelog matching your chassis.</li></ol>",
+            "notes": "<p>Guides: <a href=\"/pages/support-steering-wheels-swc-pairing\">Pairing and learning a SWC module</a> · <a href=\"/pages/support-steering-wheels-resistor-vs-electronic\">Resistor vs electronic controls</a>.</p>",
+            "problem": "<ul><li>Steering buttons trigger the wrong function or act randomly.</li></ul>",
+            "quick_answer": "Wrong or “mixed up” buttons almost always mean the steering control map is wrong. Clear the SWC map completely, power-cycle, and learn keys again only in the supplier’s documented order.",
+            "use_this_if": "<ul><li>Buttons trigger the <strong>wrong feature</strong> or jumpy volume - map/learning issues (general).</li><li><strong>MK4</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-steering-not-responding\">MK4 steering not responding</a>. Re-learn cleanly → <a href=\"/pages/support-steering-wheels-swc-pairing\">SWC pairing</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Controls not working",
+            "url": "/pages/support-steering-wheels-troubleshoot-controls-dead"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

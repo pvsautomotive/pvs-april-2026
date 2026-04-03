@@ -1,0 +1,2311 @@
+{% comment %}
+  PVS MK4 paid-traffic funnel landing (mobile-first).
+  Content and CDN assets aligned with sections/pvs-9-mk4-product.liquid.
+{% endcomment %}
+
+{%- liquid
+  assign funnel_product = section.settings.mk4_product
+  if funnel_product == blank and all_products['lc70-mk4-9-inch-headunit'] != blank
+    assign funnel_product = all_products['lc70-mk4-9-inch-headunit']
+  endif
+  if funnel_product != blank
+    assign funnel_url = funnel_product.url
+    assign funnel_title = funnel_product.title
+  else
+    assign funnel_url = section.settings.cta_fallback_url | default: '/products/lc70-mk4-9-inch-headunit'
+    assign funnel_title = section.settings.product_title_fallback | default: 'PVS 9" MK4 Multimedia Headunit'
+  endif
+  assign hero_image = section.settings.hero_image
+  assign hero_image_desktop = section.settings.hero_image_desktop
+  assign nav_title = section.settings.nav_short_title | strip
+  if nav_title == blank and funnel_product != blank
+    assign nav_title = funnel_product.title | truncate: 26, ''
+  endif
+  if nav_title == blank
+    assign nav_title = '9" MK4'
+  endif
+-%}
+
+<section class="pvs-mk4-funnel" id="mk4-funnel" data-mk4-funnel aria-label="{{ funnel_title | escape }}">
+  <style>
+    .pvs-mk4-funnel {
+      --mk4-black: #000000;
+      --mk4-card: #1d1d1f;
+      --mk4-card-elevated: #2b2b2d;
+      --mk4-orange: #f56300;
+      --mk4-blue: #2997ff;
+      --mk4-waze-blue: #62c8ff;
+      --mk4-text: #f5f5f7;
+      /* px-based type below; dim greys bumped for contrast on black */
+      --mk4-text-dim: #d2d2d7;
+      --mk4-text-mid: #aeaeb2;
+      --mk4-line-dark: rgba(255,255,255,0.12);
+      --mk4-max: 980px;
+      --mk4-radius-card: 28px;
+      --mk4-topnav-h: 48px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: var(--mk4-text);
+      background: var(--mk4-black);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      padding-top: 0;
+      /* clip avoids horizontal bleed without breaking position:sticky (hidden creates a scrollport and kills sticky site-wide) */
+      overflow-x: clip;
+      /* Theme html { font-size: 62.5% } makes rem tiny - funnel uses px for Apple-like scale */
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .pvs-mk4-funnel * { box-sizing: border-box; }
+    .pvs-mk4-funnel img { max-width: 100%; height: auto; display: block; }
+    /* Per-block scroll reveals: each [data-mk4-reveal] animates when it enters a band low in the viewport (~3/4 down; JS IntersectionObserver); fires once */
+    .pvs-mk4-funnel [data-mk4-reveal] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(24px);
+      transition:
+        opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pvs-mk4-funnel [data-mk4-reveal].is-mk4-revealed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pvs-mk4-funnel [data-mk4-reveal] {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: none;
+      }
+    }
+    .pvs-mk4-funnel a { color: inherit; }
+    .pvs-mk4-funnel .mk4-wrap { max-width: var(--mk4-max); margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+    .pvs-mk4-funnel .mk4-kicker-orange {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--mk4-orange); margin: 0 0 12px;
+    }
+    .pvs-mk4-funnel .mk4-title-xl {
+      margin: 0 0 16px; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; font-weight: 700;
+      letter-spacing: -0.03em; color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-title-lg { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 36px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: var(--mk4-text); }
+    .pvs-mk4-funnel h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; color: var(--mk4-text); }
+    .pvs-mk4-funnel .mk4-body { font-size: 17px; line-height: 1.47; color: var(--mk4-text-dim); margin: 0; max-width: 42rem; }
+    .pvs-mk4-funnel .mk4-body--center { margin-left: auto; margin-right: auto; text-align: center; }
+    .pvs-mk4-funnel .mk4-link-blue { color: var(--mk4-blue); text-decoration: none; font-size: 17px; }
+    .pvs-mk4-funnel .mk4-link-blue:hover { text-decoration: underline; }
+    .pvs-mk4-funnel a.mk4-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+      border-radius: 980px; font-size: 17px; font-weight: 500; text-decoration: none; border: none; cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .pvs-mk4-funnel a.mk4-btn--primary { background: var(--mk4-blue); color: #fff !important; }
+    .pvs-mk4-funnel a.mk4-btn--primary:hover { opacity: 0.92; transform: scale(1.02); }
+    .pvs-mk4-funnel a.mk4-btn--ghost {
+      background: transparent; color: var(--mk4-text) !important; border: 1px solid var(--mk4-line-dark);
+    }
+    .pvs-mk4-funnel .mk4-pill-ghost {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 14px;
+      border-radius: 980px; font-size: 14px; font-weight: 500; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.35); color: var(--mk4-text) !important;
+    }
+    .pvs-mk4-funnel .mk4-pill-buy {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 14px;
+      border-radius: 980px; font-size: 14px; font-weight: 500; text-decoration: none;
+      background: var(--mk4-blue); color: #fff !important;
+    }
+    .pvs-mk4-funnel .mk4-topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      height: calc(var(--mk4-topnav-h) + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      background: rgba(0,0,0,0.82); backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--mk4-line-dark);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transform: translateY(-100%);
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    .pvs-mk4-funnel .mk4-topnav.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .pvs-mk4-funnel .mk4-topnav-inner {
+      width: 100%; max-width: var(--mk4-max); padding: 0 16px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .pvs-mk4-funnel .mk4-topnav-title { font-size: 15px; font-weight: 600; color: var(--mk4-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pvs-mk4-funnel .mk4-topnav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .pvs-mk4-funnel .mk4-topnav-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mk4-text-dim);
+      white-space: nowrap;
+    }
+    .pvs-mk4-funnel section[id],
+    .pvs-mk4-funnel header[id] {
+      scroll-margin-top: calc(var(--mk4-topnav-h) + env(safe-area-inset-top, 0px) + 12px);
+    }
+    /* Hero refactor: mobile-first, image-dominant, tighter conversion-focused stack */
+    .pvs-mk4-funnel .mk4-hero { background: var(--mk4-black); color: var(--mk4-text); text-align: center; }
+    .pvs-mk4-funnel .mk4-hero-lockup { padding: 8px 22px 18px; max-width: 680px; margin: 0 auto; }
+    .pvs-mk4-funnel .mk4-hero-product-line { font-size: 15px; color: var(--mk4-text-mid); margin: 0 0 6px; }
+    .pvs-mk4-funnel .mk4-hero-headline {
+      margin: 0;
+      font-size: clamp(30px, 8.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--mk4-text);
+      text-wrap: balance;
+    }
+    .pvs-mk4-funnel .mk4-hero-sub { margin: 4px auto 0; font-size: clamp(17px, 4.7vw, 24px); line-height: 1.35; color: var(--mk4-text-dim); max-width: 30rem; }
+    .pvs-mk4-funnel .mk4-hero-media {
+      position: relative;
+      width: 100vw;
+      max-width: 100vw;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 0;
+      height: clamp(56vh, 68vh, 76vh);
+      min-height: 420px;
+      overflow: hidden;
+      background: #000;
+    }
+    .pvs-mk4-funnel .mk4-hero-image-title {
+      position: absolute;
+      top: clamp(16px, 3.6vh, 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      width: min(92vw, 640px);
+      max-width: calc(100% - 24px);
+      text-align: center;
+      line-height: 0.88;
+      pointer-events: none;
+      text-shadow: none;
+    }
+    .pvs-mk4-funnel .mk4-hero-image-title-small {
+      display: block;
+      margin: 0;
+      font-size: clamp(18px, 4.8vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--mk4-waze-blue);
+    }
+    .pvs-mk4-funnel .mk4-hero-image-title-big {
+      display: block;
+      margin: -4px 0 0;
+      font-size: clamp(92px, 24vw, 220px);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      background: linear-gradient(90deg, #ffffff 0%, #f2fbff 10%, #9bddff 28%, #62c8ff 56%, #62c8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pvs-mk4-funnel .mk4-hero-media img {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center 22px;
+      margin: 0;
+    }
+    /* Intentional staggered lazy-reveal sequence: image first, then hero copy */
+    .pvs-mk4-funnel .mk4-hero.is-lazy-sequence .mk4-hero-media img {
+      opacity: 0;
+      filter: blur(4px);
+      transform: scale(1.02);
+      transition: opacity 1.2s ease, filter 1.4s ease, transform 1.4s ease;
+    }
+    .pvs-mk4-funnel .mk4-hero.is-lazy-sequence .mk4-hero-image-title {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .pvs-mk4-funnel .mk4-hero.is-lazy-sequence .mk4-hero-lockup {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .pvs-mk4-funnel .mk4-hero.is-lazy-sequence.is-image-visible .mk4-hero-media img {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+    .pvs-mk4-funnel .mk4-hero.is-lazy-sequence.is-title-visible .mk4-hero-image-title {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .pvs-mk4-funnel .mk4-hero.is-lazy-sequence.is-copy-visible .mk4-hero-lockup {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pvs-mk4-funnel .mk4-hero-cta-block { padding: 10px 0 0; }
+    .pvs-mk4-funnel .mk4-hero-cta-block a.mk4-btn--primary {
+      min-height: 54px;
+      width: min(100%, 320px);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .pvs-mk4-funnel .mk4-hero-price { margin: 8px 0 0; font-size: 17px; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-hero-below {
+      padding: 16px 22px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pvs-mk4-funnel .mk4-hero-below .mk4-jump { margin-top: 14px; }
+    @media (min-width: 900px) {
+      /* Tablet/Desktop: full-width Apple-style hero */
+      .pvs-mk4-funnel .mk4-hero-media {
+        width: 100vw;
+        max-width: 100vw;
+        left: 50%;
+        transform: translateX(-50%);
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+      .pvs-mk4-funnel .mk4-hero-media img {
+        object-fit: cover;
+        object-position: center center;
+      }
+      .pvs-mk4-funnel .mk4-hero-lockup { padding-top: 20px; padding-bottom: 24px; }
+    }
+    /* Mobile lock: fixed hero composition and text sizes (no scaling shifts) */
+    @media (max-width: 899px) {
+      .pvs-mk4-funnel .mk4-hero-media {
+        height: 560px;
+        min-height: 560px;
+      }
+      .pvs-mk4-funnel .mk4-hero-image-title {
+        top: 18px;
+        width: 340px;
+        max-width: calc(100% - 24px);
+      }
+      .pvs-mk4-funnel .mk4-hero-image-title-small {
+        font-size: 20px;
+        line-height: 1;
+      }
+      .pvs-mk4-funnel .mk4-hero-image-title-big {
+        font-size: 156px;
+        line-height: 0.86;
+      }
+      .pvs-mk4-funnel .mk4-hero-lockup {
+        padding-top: 10px;
+        padding-bottom: 18px;
+      }
+      .pvs-mk4-funnel .mk4-hero-sub {
+        font-size: 17px;
+        line-height: 1.28;
+        max-width: 320px;
+      }
+      .pvs-mk4-funnel .mk4-hero-cta-block a.mk4-btn--primary {
+        min-height: 56px;
+        width: 330px;
+        max-width: 100%;
+        font-size: 18px;
+      }
+      .pvs-mk4-funnel .mk4-hero-price {
+        font-size: 17px;
+      }
+    }
+    .pvs-mk4-funnel .mk4-chip-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 0; padding: 0; list-style: none; }
+    .pvs-mk4-funnel .mk4-chip {
+      font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--mk4-line-dark);
+      background: rgba(255,255,255,0.06); color: var(--mk4-text-dim);
+    }
+    .pvs-mk4-funnel .mk4-alloc-note {
+      margin: 16px auto 0; max-width: 32rem; padding: 12px 14px; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--mk4-line-dark); font-size: 13px; line-height: 1.45; color: var(--mk4-text-dim); text-align: left;
+    }
+    .pvs-mk4-funnel .mk4-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+    .pvs-mk4-funnel .mk4-jump { display: flex; flex-wrap: wrap; gap: 12px 18px; justify-content: center; margin-top: 18px; font-size: 14px; }
+    .pvs-mk4-funnel .mk4-jump a { color: var(--mk4-blue); text-decoration: none; }
+    .pvs-mk4-funnel .mk4-jump a:hover { text-decoration: underline; }
+    .pvs-mk4-funnel .mk4-micro { margin-top: 14px; font-size: 13px; color: var(--mk4-text-mid); }
+    .pvs-mk4-funnel p.mk4-lead { margin: 14px 0 0; font-size: 19px; line-height: 1.47; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-band { padding: 56px 0; background: var(--mk4-black); }
+    .pvs-mk4-funnel .mk4-band--tight-top { padding-top: 32px; }
+    .pvs-mk4-funnel .mk4-band--tint { background: var(--mk4-black); }
+    .pvs-mk4-funnel .mk4-band--dark { background: var(--mk4-black); }
+    .pvs-mk4-funnel .mk4-section-kicker {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mk4-orange); margin: 0 0 12px;
+    }
+    .pvs-mk4-funnel .mk4-prose { font-size: 17px; line-height: 1.47; color: var(--mk4-text-dim); margin: 0; }
+    .pvs-mk4-funnel .mk4-problem-lead {
+      max-width: 42rem;
+      margin-top: 10px;
+    }
+    .pvs-mk4-funnel .mk4-problem-list {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+      max-width: 34rem;
+    }
+    .pvs-mk4-funnel .mk4-problem-item {
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: var(--mk4-text);
+      padding-left: 18px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .pvs-mk4-funnel .mk4-problem-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--mk4-text-mid);
+    }
+    .pvs-mk4-funnel .mk4-problem-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 899px) {
+      .pvs-mk4-funnel .mk4-problem-list { gap: 12px; }
+      .pvs-mk4-funnel .mk4-problem-item { font-size: 21px; }
+    }
+    .pvs-mk4-funnel .mk4-cards { display: grid; gap: 12px; margin-top: 24px; }
+    @media (min-width: 700px) { .pvs-mk4-funnel .mk4-cards--2 { grid-template-columns: 1fr 1fr; } }
+    .pvs-mk4-funnel .mk4-card {
+      border-radius: var(--mk4-radius-card); padding: 20px; background: var(--mk4-card); border: 1px solid var(--mk4-line-dark);
+    }
+    .pvs-mk4-funnel .mk4-card p { margin: 0; font-size: 15px; line-height: 1.47; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-split { display: grid; gap: 16px; margin-top: 28px; }
+    @media (min-width: 768px) { .pvs-mk4-funnel .mk4-split { grid-template-columns: 1fr 1fr; } }
+    .pvs-mk4-funnel .mk4-split-cell { position: relative; border-radius: var(--mk4-radius-card); overflow: hidden; background: var(--mk4-card); aspect-ratio: 4/3; }
+    .pvs-mk4-funnel .mk4-split-cell img { width: 100%; height: 100%; object-fit: cover; }
+    .pvs-mk4-funnel .mk4-split-label {
+      position: absolute; left: 12px; top: 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,0.65); color: #fff;
+    }
+    .pvs-mk4-funnel .mk4-split-caption { font-size: 14px; line-height: 1.45; color: var(--mk4-text-mid); margin: 8px 0 0; }
+    .pvs-mk4-funnel .mk4-story-stack {
+      margin-top: 30px;
+      display: grid;
+      gap: 34px;
+    }
+    .pvs-mk4-funnel .mk4-story-block {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .pvs-mk4-funnel .mk4-story-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pvs-mk4-funnel .mk4-story-label {
+      margin: 0 0 10px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--mk4-text-mid);
+    }
+    .pvs-mk4-funnel .mk4-story-media {
+      width: 100%;
+      max-width: 100%;
+      position: relative;
+      left: 0;
+      transform: none;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .pvs-mk4-funnel .mk4-story-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .pvs-mk4-funnel .mk4-story-caption {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.42;
+      color: var(--mk4-text-mid);
+      max-width: 36rem;
+    }
+    /* Apple-style scroll story panels (stable alternative to sticky crossfade) */
+    .pvs-mk4-funnel .mk4-upgrade-panels {
+      margin-top: 28px;
+      display: grid;
+      gap: 56px;
+    }
+    .pvs-mk4-funnel .mk4-upgrade-panel {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .pvs-mk4-funnel .mk4-upgrade-panel.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pvs-mk4-funnel .mk4-upgrade-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #070707;
+    }
+    .pvs-mk4-funnel .mk4-upgrade-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .pvs-mk4-funnel .mk4-upgrade-big {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      margin: 0;
+      font-size: clamp(30px, 9vw, 78px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 10px 32px rgba(0,0,0,0.55);
+    }
+    .pvs-mk4-funnel .mk4-upgrade-caption {
+      margin: 14px 0 0;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--mk4-text-dim);
+      max-width: 38rem;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel .mk4-story-stack { gap: 46px; }
+      .pvs-mk4-funnel .mk4-story-label { margin-bottom: 12px; font-size: 14px; }
+      .pvs-mk4-funnel .mk4-story-caption { margin-top: 14px; font-size: 16px; }
+      .pvs-mk4-funnel .mk4-upgrade-panels {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .pvs-mk4-funnel .mk4-upgrade-media { aspect-ratio: 3 / 4; }
+      .pvs-mk4-funnel .mk4-upgrade-big { left: 28px; bottom: 24px; }
+    }
+    @media (max-width: 899px) {
+      /* Keep immersive full-bleed story blocks on mobile only */
+      .pvs-mk4-funnel .mk4-story-media {
+        width: 100vw;
+        max-width: 100vw;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .pvs-mk4-funnel .mk4-upgrade-media {
+        width: 100vw;
+        max-width: 100vw;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        aspect-ratio: 4/5;
+      }
+      .pvs-mk4-funnel .mk4-upgrade-panels { gap: 44px; }
+      .pvs-mk4-funnel .mk4-upgrade-caption { font-size: 16px; }
+      /* Factory “before” image lives in #mk4-problem on mobile; hide duplicate first panel below “After the upgrade” */
+      .pvs-mk4-funnel .mk4-upgrade-panels > .mk4-upgrade-panel:first-child {
+        display: none;
+      }
+    }
+    /* Mobile-only: factory setup visual inside problem section (desktop keeps split panels in transform section) */
+    .pvs-mk4-funnel .mk4-problem-factory--mobile {
+      display: none;
+      margin-top: 28px;
+    }
+    @media (max-width: 899px) {
+      .pvs-mk4-funnel .mk4-problem-factory--mobile {
+        display: block;
+      }
+    }
+    .pvs-mk4-funnel .mk4-fit-grid { display: grid; gap: 14px; margin-top: 24px; }
+    @media (min-width: 900px) { .pvs-mk4-funnel .mk4-fit-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pvs-mk4-funnel .mk4-fit-card { border-radius: var(--mk4-radius-card); overflow: hidden; background: var(--mk4-card); border: 1px solid var(--mk4-line-dark); }
+    .pvs-mk4-funnel .mk4-fit-tag { display: inline-block; margin: 14px 14px 0; padding: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; }
+    .pvs-mk4-funnel .mk4-fit-tag--no { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .pvs-mk4-funnel .mk4-fit-tag--yes { background: rgba(34,197,94,0.2); color: #86efac; }
+    .pvs-mk4-funnel .mk4-fit-img { aspect-ratio: 4/3; overflow: hidden; background: #111; }
+    .pvs-mk4-funnel .mk4-fit-img img { width: 100%; height: 100%; object-fit: cover; }
+    .pvs-mk4-funnel .mk4-fit-caption { padding: 14px; font-size: 14px; line-height: 1.45; color: var(--mk4-text-dim); margin: 0; }
+    .pvs-mk4-funnel .mk4-fit-lead { max-width: 44rem; margin-top: 10px; }
+    .pvs-mk4-funnel .mk4-fit-story {
+      margin-top: 26px;
+      display: grid;
+      gap: 28px;
+    }
+    .pvs-mk4-funnel .mk4-fit-block {
+      display: grid;
+      gap: 10px;
+    }
+    .pvs-mk4-funnel .mk4-fit-flag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mk4-text-mid);
+    }
+    .pvs-mk4-funnel .mk4-fit-media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #111;
+    }
+    .pvs-mk4-funnel .mk4-fit-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pvs-mk4-funnel .mk4-fit-note {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.42;
+      color: var(--mk4-text-dim);
+      max-width: 42rem;
+    }
+    .pvs-mk4-funnel .mk4-fit-know {
+      margin-top: 30px;
+      display: grid;
+      gap: 12px;
+      max-width: 46rem;
+    }
+    .pvs-mk4-funnel .mk4-fit-know-title {
+      margin: 0 0 2px;
+      font-size: clamp(22px, 4.5vw, 30px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-fit-know-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--mk4-line-dark);
+    }
+    .pvs-mk4-funnel .mk4-fit-know-item h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-fit-know-item p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--mk4-text-dim);
+    }
+    .pvs-mk4-funnel .mk4-benefits-wrap {
+      position: relative;
+      margin-top: 24px;
+      padding-bottom: 56px;
+    }
+    .pvs-mk4-funnel .mk4-benefits-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: max(22px, env(safe-area-inset-left));
+      scroll-padding-right: max(22px, env(safe-area-inset-right));
+      padding: 4px max(22px, env(safe-area-inset-right)) 8px max(22px, env(safe-area-inset-left));
+      margin-left: calc(-1 * max(22px, env(safe-area-inset-left)));
+      margin-right: calc(-1 * max(22px, env(safe-area-inset-right)));
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      list-style: none;
+    }
+    .pvs-mk4-funnel .mk4-benefits-track::-webkit-scrollbar {
+      display: none;
+    }
+    .pvs-mk4-funnel .mk4-benefits-track:focus {
+      outline: none;
+    }
+    .pvs-mk4-funnel .mk4-benefits-track:focus-visible {
+      outline: 2px solid var(--mk4-blue);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+    .pvs-mk4-funnel .mk4-benefit {
+      flex: 0 0 min(90vw, 520px);
+      max-width: 520px;
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      border-radius: var(--mk4-radius-card);
+      background: var(--mk4-card);
+      border: 1px solid var(--mk4-line-dark);
+    }
+    .pvs-mk4-funnel .mk4-benefit-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0a0a0a;
+      overflow: hidden;
+    }
+    .pvs-mk4-funnel .mk4-benefit-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.02);
+      transform-origin: center center;
+    }
+    .pvs-mk4-funnel .mk4-benefit-copy {
+      padding: 20px 22px 24px;
+      text-align: left;
+    }
+    .pvs-mk4-funnel .mk4-benefit-copy h3 {
+      margin: 0 0 8px;
+      font-size: clamp(19px, 2.2vw, 22px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-benefit-copy p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--mk4-text-dim);
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrows {
+      position: absolute;
+      bottom: 0;
+      right: max(22px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrow {
+      position: static;
+      transform: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(55, 55, 58, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--mk4-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrow svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrow:hover:not(:disabled) {
+      background: rgba(72, 72, 76, 0.65);
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrow:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrow:focus {
+      outline: none;
+    }
+    .pvs-mk4-funnel .mk4-benefits-arrow:focus-visible {
+      outline: 2px solid var(--mk4-blue);
+      outline-offset: 3px;
+    }
+    @media (min-width: 990px) {
+      .pvs-mk4-funnel .mk4-benefit {
+        flex: 0 0 clamp(380px, 42vw, 520px);
+        max-width: 520px;
+      }
+      .pvs-mk4-funnel .mk4-benefit-media {
+        aspect-ratio: 1 / 1;
+      }
+    }
+    .pvs-mk4-funnel .mk4-story {
+      margin-top: 12px;
+    }
+    /* Real use: sticky image stack + scroll steps + IO (same idea as lc70-headunits; overflow-x on .pvs-mk4-funnel must not be hidden) */
+    .pvs-mk4-funnel .mk4-use-story {
+      transition: background-color 0.85s ease;
+      padding-left: clamp(12px, 3vw, 28px);
+      padding-right: clamp(12px, 3vw, 28px);
+      box-sizing: border-box;
+    }
+    .pvs-mk4-funnel .mk4-use-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .pvs-mk4-funnel .mk4-use-left {
+      width: 100%;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .pvs-mk4-funnel .mk4-use-right {
+      order: -1;
+      width: 100%;
+      position: sticky;
+      /* Below product bars; min-height lets the stage sit nearer vertical center */
+      top: calc(env(safe-area-inset-top, 0px) + max(52px, 11vw));
+      z-index: 4;
+      align-self: flex-start;
+      height: auto;
+      max-height: none;
+      min-height: min(52vh, 520px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 8px 0 32px;
+    }
+    .pvs-mk4-funnel .mk4-use-step {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: clamp(24px, 5vh, 48px) 0;
+    }
+    /* Mobile: natural scroll only (no snap / pause - avoids scroll fighting the sticky image) */
+    @media (min-width: 990px) {
+      .pvs-mk4-funnel .mk4-use-step {
+        min-height: 100vh;
+      }
+    }
+    .pvs-mk4-funnel .mk4-use-step-inner {
+      border-radius: var(--mk4-radius-card);
+      border: 1px solid var(--mk4-line-dark);
+      background: var(--mk4-card);
+      padding: clamp(22px, 3vw, 32px);
+      max-width: 100%;
+    }
+    .pvs-mk4-funnel .mk4-use-layout .mk4-use-label {
+      margin: 0 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mk4-text-mid);
+    }
+    .pvs-mk4-funnel .mk4-use-layout .mk4-use-step-inner h3 {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-use-layout .mk4-use-tagline {
+      margin: 12px 0 0;
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.4;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--mk4-text-dim);
+      max-width: 36ch;
+    }
+    .pvs-mk4-funnel .mk4-use-stage {
+      position: relative;
+      width: 100%;
+      max-width: min(100%, 560px);
+      max-height: min(56vh, 460px);
+      aspect-ratio: 4 / 3;
+      border-radius: var(--mk4-radius-card);
+      background: #0a0a0a;
+      border: 1px solid var(--mk4-line-dark);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .pvs-mk4-funnel .mk4-use-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .pvs-mk4-funnel .mk4-use-img.is-active {
+      opacity: 1;
+    }
+    .pvs-mk4-funnel .mk4-use-img img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.04);
+      transform-origin: center center;
+    }
+    @media (min-width: 990px) {
+      .pvs-mk4-funnel .mk4-use-layout {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: clamp(12px, 2vw, 24px);
+      }
+      .pvs-mk4-funnel .mk4-use-left {
+        flex: 0 1 380px;
+        width: auto;
+        max-width: 380px;
+        margin-left: 0;
+      }
+      .pvs-mk4-funnel .mk4-use-right {
+        order: 0;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: 600px;
+        z-index: auto;
+        top: max(20px, env(safe-area-inset-top));
+        min-height: 0;
+        height: 100vh;
+        max-height: 100vh;
+        padding: calc(48px + env(safe-area-inset-top, 0px)) 0 24px;
+        align-items: center;
+      }
+      .pvs-mk4-funnel .mk4-use-stage {
+        max-height: none;
+        max-width: min(100%, 760px);
+        width: 100%;
+      }
+    }
+    @media (min-width: 990px) {
+      .pvs-mk4-funnel .mk4-use-step-inner {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pvs-mk4-funnel .mk4-use-img {
+        transition: none;
+      }
+    }
+    .pvs-mk4-funnel .mk4-details-wrap { margin-top: 12px; display: grid; gap: 10px; }
+    .pvs-mk4-funnel .mk4-details-wrap details { border-radius: 16px; border: 1px solid var(--mk4-line-dark); background: var(--mk4-card); overflow: hidden; }
+    .pvs-mk4-funnel .mk4-details-wrap summary {
+      list-style: none; cursor: pointer; padding: 16px 18px; font-size: 16px; font-weight: 500; display: flex; justify-content: space-between; gap: 12px; color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-details-wrap summary::-webkit-details-marker { display: none; }
+    .pvs-mk4-funnel .mk4-details-wrap .mk4-d-body { padding: 0 18px 16px; font-size: 15px; line-height: 1.47; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-details-wrap ul { margin: 8px 0 0; padding-left: 18px; }
+    /* Performance / Hardware: scoped layout only (#mk4-performance) */
+    .pvs-mk4-funnel #mk4-performance.mk4-band {
+      padding-top: 60px;
+      padding-bottom: 64px;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-performance.mk4-band {
+        padding-top: 72px;
+        padding-bottom: 76px;
+      }
+    }
+    .pvs-mk4-funnel #mk4-performance .mk4-section-kicker { margin: 0 0 14px; }
+    .pvs-mk4-funnel #mk4-performance .mk4-title-xl {
+      margin: 0 0 18px;
+      max-width: 16ch;
+    }
+    @media (min-width: 640px) {
+      .pvs-mk4-funnel #mk4-performance .mk4-title-xl { max-width: none; }
+    }
+    .pvs-mk4-funnel #mk4-performance .mk4-perf-intro {
+      margin: 0;
+      max-width: none;
+      font-size: clamp(18px, 4.5vw, 22px);
+      line-height: 1.4;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--mk4-text-dim);
+      text-wrap: pretty;
+      hyphens: manual;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-performance .mk4-perf-intro {
+        max-width: 22rem;
+      }
+    }
+    .pvs-mk4-funnel #mk4-performance .mk4-details-wrap {
+      margin-top: 40px;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-performance .mk4-details-wrap {
+        margin-top: 48px;
+        gap: 16px;
+      }
+    }
+    .pvs-mk4-funnel #mk4-performance .mk4-details-wrap summary {
+      padding: 18px 20px;
+      font-size: 16px;
+    }
+    .pvs-mk4-funnel #mk4-performance .mk4-details-wrap .mk4-d-body {
+      padding: 0 20px 18px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    /* Value / price justification (#mk4-value only) */
+    .pvs-mk4-funnel #mk4-value.mk4-band {
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-value.mk4-band {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-section-kicker { margin: 0 0 14px; }
+    .pvs-mk4-funnel #mk4-value .mk4-title-xl {
+      margin: 0 0 20px;
+      max-width: 22ch;
+    }
+    @media (min-width: 640px) {
+      .pvs-mk4-funnel #mk4-value .mk4-title-xl { max-width: none; }
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-value-lead {
+      margin: 0 0 22px;
+      font-size: clamp(17px, 4.2vw, 20px);
+      line-height: 1.45;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--mk4-text-dim);
+      max-width: none;
+      text-wrap: pretty;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-value .mk4-value-lead {
+        max-width: 36rem;
+      }
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-value-points {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-value .mk4-value-points { margin-bottom: 36px; gap: 16px; }
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-value-points li {
+      margin: 0;
+      padding: 0 0 0 22px;
+      position: relative;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-value-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--mk4-orange);
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-cards {
+      margin-top: 0;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .pvs-mk4-funnel #mk4-value .mk4-cards { gap: 16px; }
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-value-card {
+      padding: 22px 20px;
+    }
+    .pvs-mk4-funnel #mk4-value .mk4-value-card-copy {
+      margin: 0;
+      font-size: clamp(16px, 3.9vw, 18px);
+      line-height: 1.45;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--mk4-text);
+    }
+    .pvs-mk4-funnel .mk4-compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 24px; border-radius: var(--mk4-radius-card); border: 1px solid var(--mk4-line-dark); background: var(--mk4-card); }
+    .pvs-mk4-funnel .mk4-compare-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-compare-table th, .pvs-mk4-funnel .mk4-compare-table td { padding: 12px 14px; border-bottom: 1px solid var(--mk4-line-dark); vertical-align: top; text-align: left; }
+    .pvs-mk4-funnel .mk4-compare-table thead th { background: rgba(0,0,0,0.4); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mk4-text-mid); }
+    .pvs-mk4-funnel .mk4-compare-mk4 { background: rgba(41,151,255,0.08); color: var(--mk4-text); }
+    .pvs-mk4-funnel .mk4-compare-desktop { margin-top: 8px; }
+    .pvs-mk4-funnel .mk4-compare-mobile { display: none; margin-top: 20px; }
+    @media (max-width: 899px) { .pvs-mk4-funnel .mk4-compare-desktop { display: none; } .pvs-mk4-funnel .mk4-compare-mobile { display: block; } }
+    .pvs-mk4-funnel .mk4-m-compare-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 10px;
+      border: 1px solid var(--mk4-line-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.28);
+    }
+    .pvs-mk4-funnel .mk4-m-compare-col {
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mk4-text-mid);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .pvs-mk4-funnel .mk4-m-compare-col--mk4 {
+      color: var(--mk4-text);
+      background: rgba(41,151,255,0.12);
+      border-right: 1px solid var(--mk4-line-dark);
+    }
+    .pvs-mk4-funnel .mk4-m-row { border-radius: 16px; border: 1px solid var(--mk4-line-dark); overflow: hidden; margin-bottom: 10px; background: var(--mk4-card); }
+    .pvs-mk4-funnel .mk4-m-label { padding: 10px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(0,0,0,0.35); color: var(--mk4-text-mid); border-bottom: 1px solid var(--mk4-line-dark); }
+    .pvs-mk4-funnel .mk4-m-vals { display: grid; grid-template-columns: 1fr 1fr; }
+    .pvs-mk4-funnel .mk4-m-val { padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--mk4-text-dim); min-width: 0; word-break: break-word; }
+    .pvs-mk4-funnel .mk4-m-val--mk4 { background: rgba(41,151,255,0.1); border-right: 1px solid var(--mk4-line-dark); color: var(--mk4-text); }
+    .pvs-mk4-funnel .mk4-faq { display: grid; gap: 10px; margin-top: 20px; }
+    .pvs-mk4-funnel .mk4-faq details { border-radius: 16px; border: 1px solid var(--mk4-line-dark); background: var(--mk4-card); overflow: hidden; }
+    .pvs-mk4-funnel .mk4-faq summary { list-style: none; padding: 16px 18px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; color: var(--mk4-text); }
+    .pvs-mk4-funnel .mk4-faq summary::-webkit-details-marker { display: none; }
+    .pvs-mk4-funnel .mk4-faq .mk4-faq-a { padding: 0 18px 16px; font-size: 15px; line-height: 1.47; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-faq .mk4-faq-a p { margin: 0 0 8px; }
+    .pvs-mk4-funnel .mk4-close { text-align: center; padding: 56px 22px 40px; }
+    .pvs-mk4-funnel .mk4-fullbleed { width: 100vw; position: relative; left: 50%; margin-left: -50vw; }
+    .pvs-mk4-funnel .visually-hidden {
+      position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+      overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+    }
+    .pvs-mk4-funnel .mk4-hl-section { padding: 48px 0 40px; background: var(--mk4-black); }
+    .pvs-mk4-funnel .mk4-hl-head { text-align: center; padding: 0 22px; }
+    .pvs-mk4-funnel .mk4-hl-title { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 700; letter-spacing: -0.02em; color: var(--mk4-text); }
+    .pvs-mk4-funnel .mk4-hl-film { margin-top: 10px; }
+    .pvs-mk4-funnel .mk4-hl-viewport { margin-top: 24px; position: relative; }
+    .pvs-mk4-funnel .mk4-hl-track {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 22px;
+      padding: 0 22px 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .pvs-mk4-funnel .mk4-hl-track::-webkit-scrollbar { display: none; }
+    .pvs-mk4-funnel .mk4-hl-card {
+      flex: 0 0 min(88vw, 420px); scroll-snap-align: center; border-radius: var(--mk4-radius-card);
+      background: #1c1c1e; border: 1px solid var(--mk4-line-dark); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .pvs-mk4-funnel .mk4-hl-card-media {
+      flex: 1; display: flex; flex-direction: column; min-height: 280px; background: #0a0a0a;
+    }
+    .pvs-mk4-funnel .mk4-hl-card-caption {
+      margin: 0; padding: 18px 18px 10px; text-align: left; font-size: 15px; line-height: 1.4; font-weight: 400;
+      letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92);
+    }
+    .pvs-mk4-funnel .mk4-hl-card-media img {
+      width: 100%; flex: 1; min-height: 200px; object-fit: cover; object-position: center;
+      display: block;
+    }
+    .pvs-mk4-funnel .mk4-hl-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; padding: 0 22px; }
+    .pvs-mk4-funnel .mk4-hl-dots { display: flex; gap: 6px; align-items: center; }
+    .pvs-mk4-funnel .mk4-hl-dot {
+      width: 7px; height: 7px; border-radius: 999px; border: none; padding: 0; background: rgba(255,255,255,0.25); cursor: pointer;
+    }
+    .pvs-mk4-funnel .mk4-hl-dot.is-active { background: rgba(255,255,255,0.9); width: 22px; }
+    .pvs-mk4-funnel .mk4-hl-pause {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--mk4-line-dark); background: var(--mk4-card);
+      color: var(--mk4-text); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .pvs-mk4-funnel .mk4-apple-compare { margin-top: 28px; }
+    .pvs-mk4-funnel .mk4-apple-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; text-align: center;
+    }
+    .pvs-mk4-funnel .mk4-stat-big { display: block; font-size: clamp(40px, 8vw, 56px); font-weight: 700; color: var(--mk4-orange); letter-spacing: -0.03em; line-height: 1; }
+    .pvs-mk4-funnel .mk4-stat-small { display: block; font-size: 14px; color: var(--mk4-text-dim); margin-top: 6px; line-height: 1.35; }
+    .pvs-mk4-funnel .mk4-apple-compare-card {
+      border-radius: var(--mk4-radius-card); background: var(--mk4-card); border: 1px solid var(--mk4-line-dark);
+      padding: 22px 20px 20px; max-width: 520px; margin: 0 auto;
+    }
+    .pvs-mk4-funnel .mk4-apple-compare-with { margin: 0 0 10px; font-size: 15px; color: var(--mk4-text); }
+    .pvs-mk4-funnel .mk4-apple-select {
+      width: 100%; appearance: none; -webkit-appearance: none;
+      padding: 12px 40px 12px 16px; border-radius: 980px; border: 1px solid rgba(255,255,255,0.35);
+      background: var(--mk4-black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a1a1a6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;
+      color: var(--mk4-text); font-size: 16px; margin-bottom: 20px; cursor: pointer;
+    }
+    .pvs-mk4-funnel .mk4-apple-wins { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    .pvs-mk4-funnel .mk4-apple-wins li { font-size: 15px; line-height: 1.45; color: var(--mk4-text-dim); }
+    .pvs-mk4-funnel .mk4-win-line { display: block; font-weight: 600; color: var(--mk4-text); font-size: 17px; margin-bottom: 4px; }
+    .pvs-mk4-funnel .mk4-win-sub { display: block; color: var(--mk4-text-mid); font-size: 15px; margin-top: 2px; }
+    .pvs-mk4-funnel .mk4-apple-compare-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px;
+      padding: 14px 16px 14px 20px; border-radius: 980px; background: var(--mk4-card-elevated); border: 1px solid var(--mk4-line-dark);
+      text-decoration: none; color: var(--mk4-text) !important; font-size: 15px; font-weight: 500;
+    }
+    .pvs-mk4-funnel .mk4-plus-btn {
+      flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--mk4-blue); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 400; line-height: 1;
+    }
+    .pvs-mk4-funnel .mk4-floating-compare-wrap { margin-top: 28px; display: flex; justify-content: center; }
+    .pvs-mk4-funnel .text-center { text-align: center; }
+  </style>
+
+  {%- comment -%} Sticky sub-nav (Apple-style: title + Explore + Buy) {%- endcomment -%}
+  <div class="mk4-topnav" id="mk4-topnav" aria-hidden="true">
+    <div class="mk4-topnav-inner">
+      <span class="mk4-topnav-title">{{ nav_title | escape }}</span>
+      <div class="mk4-topnav-actions">
+        {% if funnel_product != blank %}
+          <span class="mk4-topnav-price">From {{ funnel_product.price | money }}</span>
+        {% endif %}
+        <a class="mk4-pill-buy" href="{{ funnel_url }}">{{ section.settings.cta_label | default: 'Buy Now' }}</a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ========== SECTION 1: Hero / hook ========== {%- endcomment -%}
+  <header class="mk4-hero" id="mk4-funnel-top">
+    {%- comment -%} Hero image first on mobile for dominant above-the-fold visual impact {%- endcomment -%}
+    <div class="mk4-hero-media">
+      {%- comment -%} Apple-style image lockup: small "9 inch", dominant "MK4" in light Waze blue {%- endcomment -%}
+      <h1 class="mk4-hero-image-title">
+        <span class="mk4-hero-image-title-small">9 inch</span>
+        <span class="mk4-hero-image-title-big">MK4</span>
+      </h1>
+      <picture>
+        {% if hero_image_desktop != blank %}
+          <source media="(min-width: 900px)" srcset="{{ hero_image_desktop | image_url: width: 2400 }}">
+        {% else %}
+          <source media="(min-width: 900px)" srcset="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/9MK4_Hero_Eco_System_16-9.png">
+        {% endif %}
+        {% if hero_image != blank %}
+          <img
+            src="{{ hero_image | image_url: width: 1800 }}"
+            alt="{{ hero_image.alt | default: funnel_title | escape }}"
+            width="{{ hero_image.width }}"
+            height="{{ hero_image.height }}"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+        {% else %}
+          <img
+            src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Flat_Hero_Image_MK4.png"
+            alt="9 inch MK4 headunit hero image"
+            width="1920"
+            height="1080"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+        {% endif %}
+      </picture>
+    </div>
+    {%- comment -%} Simplified conversion-first copy: headline, subheading, single primary CTA {%- endcomment -%}
+    <div class="mk4-hero-lockup">
+      <p class="mk4-hero-sub">Wireless CarPlay. Fast performance. OEM-style fit.</p>
+      <div class="mk4-hero-cta-block">
+        <a class="mk4-btn mk4-btn--primary" href="{{ funnel_url }}">Buy Now</a>
+        {% if funnel_product != blank %}
+          <p class="mk4-hero-price">From {{ funnel_product.price | money }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {%- comment -%} ========== Highlights carousel (Apple-style) ========== {%- endcomment -%}
+  <section class="mk4-hl-section" id="mk4-highlights" aria-labelledby="mk4-hl-h">
+    <div class="mk4-hl-head" data-mk4-reveal>
+      <h2 class="mk4-hl-title" id="mk4-hl-h">Get the highlights.</h2>
+      <p class="mk4-hl-film"><a class="mk4-link-blue" href="#mk4-compare">Compare LC70 headunits</a></p>
+    </div>
+    <div class="mk4-hl-viewport" data-mk4-reveal>
+      <div class="mk4-hl-track" id="mk4-hl-track" tabindex="0" aria-label="Feature highlights">
+        <article class="mk4-hl-card" data-mk4-hl-slide>
+          <div class="mk4-hl-card-media">
+            <p class="mk4-hl-card-caption">Wireless Apple CarPlay and Android Auto. Jump in, connect, and keep maps and music on the dash.</p>
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+        </article>
+        <article class="mk4-hl-card" data-mk4-hl-slide>
+          <div class="mk4-hl-card-media">
+            <p class="mk4-hl-card-caption">Snapdragon Octa-Core, 8GB RAM and 256GB storage for smooth maps, apps and offline touring data.</p>
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Snapdragon_Octacore_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+        </article>
+        <article class="mk4-hl-card" data-mk4-hl-slide>
+          <div class="mk4-hl-card-media">
+            <p class="mk4-hl-card-caption">LC70-specific fascia and harness. A clean OEM-style finish, not a universal floating screen.</p>
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/WEBSITE_SLIDE_3_RUGGED_USE_CONTEXT_NO_VEHICLE_2.png" alt="" width="1200" height="675" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+        </article>
+        <article class="mk4-hl-card" data-mk4-hl-slide>
+          <div class="mk4-hl-card-media">
+            <p class="mk4-hl-card-caption">4G SIM, Starlink-ready Wi-Fi, and apps running on the unit for remote travel and camp setups.</p>
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Starlink_Hero_16-9_Image_9MK4.png" alt="" width="1200" height="675" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="mk4-hl-controls" data-mk4-reveal>
+      <div class="mk4-hl-dots" id="mk4-hl-dots" role="tablist" aria-label="Highlight slides"></div>
+      <button type="button" class="mk4-hl-pause" id="mk4-hl-pause" aria-pressed="false" aria-label="Pause highlight autoplay">||</button>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 2: Problem ========== {%- endcomment -%}
+  <section class="mk4-band mk4-band--tint" id="mk4-problem" aria-labelledby="mk4-problem-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>The factory experience</p>
+      <h2 class="mk4-title-xl" id="mk4-problem-h" data-mk4-reveal>Your factory headunit is outdated</h2>
+      <p class="mk4-prose mk4-problem-lead" data-mk4-reveal>Slow performance, limited connectivity, and not built for how 70 Series owners use their vehicles today.</p>
+      <ul class="mk4-problem-list" aria-label="Common factory headunit problems">
+        <li class="mk4-problem-item" data-mk4-problem-reveal>No proper app platform</li>
+        <li class="mk4-problem-item" data-mk4-problem-reveal>Slow, clunky interface</li>
+        <li class="mk4-problem-item" data-mk4-problem-reveal>Poor navigation for touring</li>
+        <li class="mk4-problem-item" data-mk4-problem-reveal>Limited connectivity</li>
+      </ul>
+      {%- comment -%} Mobile: factory setup image belongs with problem story (desktop shows it in transform section) {%- endcomment -%}
+      <div class="mk4-problem-factory--mobile" data-mk4-reveal>
+        <div class="mk4-upgrade-media">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LC70_Factory_Headunit_Before.png" alt="Factory LC70 dash and headunit" width="1600" height="900" loading="lazy" fetchpriority="low" decoding="async">
+          <p class="mk4-upgrade-big">Factory setup</p>
+        </div>
+        <p class="mk4-upgrade-caption">Outdated radio, limited functionality</p>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 3: Transformation ========== {%- endcomment -%}
+  <section class="mk4-band" aria-labelledby="mk4-transform-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>After the upgrade</p>
+      <h2 class="mk4-title-xl" id="mk4-transform-h" data-mk4-reveal>A clean dash. A fast screen. Real apps in the right place.</h2>
+      <p class="mk4-prose" data-mk4-reveal>Built specifically for the 70 Series. No lag. No workarounds.</p>
+      <div class="mk4-upgrade-panels" role="group" aria-label="Before and after story">
+        <article class="mk4-upgrade-panel" data-mk4-upgrade-reveal>
+          <div class="mk4-upgrade-media">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LC70_Factory_Headunit_Before.png" alt="Factory LC70 dash and headunit" width="1600" height="900" loading="lazy" fetchpriority="low" decoding="async">
+            <p class="mk4-upgrade-big">Factory setup</p>
+          </div>
+          <p class="mk4-upgrade-caption">Outdated radio, limited functionality</p>
+        </article>
+        <article class="mk4-upgrade-panel" data-mk4-upgrade-reveal>
+          <div class="mk4-upgrade-media">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LC70_MK4_Headunit_After.png" alt="LC70 dash upgraded with MK4 headunit" width="1600" height="900" loading="lazy" fetchpriority="low" decoding="async">
+            <p class="mk4-upgrade-big">With MK4</p>
+          </div>
+          <p class="mk4-upgrade-caption">Modern apps, fast response, clean factory-style finish</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 4: Built for 70 Series ========== {%- endcomment -%}
+  <section class="mk4-band mk4-band--tint" id="mk4-compatibility" aria-labelledby="mk4-compat-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>Fitment</p>
+      <h2 class="mk4-title-xl" id="mk4-compat-h" data-mk4-reveal>Built specifically for the 70 Series</h2>
+      <p class="mk4-prose mk4-fit-lead" data-mk4-reveal>Designed to suit 2008+ models with the standard 200mm radio slot. Not sure? We'll confirm fitment for you.</p>
+      <div class="mk4-fit-story" role="group" aria-label="Fitment by dash type">
+        <article class="mk4-fit-block" data-mk4-reveal>
+          <span class="mk4-fit-flag">Does not suit</span>
+          <div class="mk4-fit-media">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Steel_Dash_Image.jpg" alt="Early LC70 steel dash with narrow radio slot" width="1600" height="900" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+          <p class="mk4-fit-note">Early steel dash with the narrow radio slot.</p>
+        </article>
+        <article class="mk4-fit-block" data-mk4-reveal>
+          <span class="mk4-fit-flag">Suits this dash</span>
+          <div class="mk4-fit-media">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Pre-Facelift_Dash_Image.jpg" alt="LC70 pre-facelift dash 2008 to 2023" width="1600" height="900" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+          <p class="mk4-fit-note">2008 to 2023 dash with the standard 200mm radio slot.</p>
+        </article>
+        <article class="mk4-fit-block" data-mk4-reveal>
+          <span class="mk4-fit-flag">Suits this dash</span>
+          <div class="mk4-fit-media">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Facelift_Dash_Image.jpg" alt="LC70 facelift dash 2023+" width="1600" height="900" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+          <p class="mk4-fit-note">2023+ facelift dash (auto and manual models).</p>
+        </article>
+      </div>
+
+      <div class="mk4-fit-know" aria-labelledby="mk4-fit-know-h">
+        <h3 class="mk4-fit-know-title" id="mk4-fit-know-h" data-mk4-reveal>What you need to know</h3>
+        <article class="mk4-fit-know-item" data-mk4-reveal>
+          <h3>Steering Wheel Controls</h3>
+          <p>Works with factory steering wheel controls where fitted. No extra module required.</p>
+        </article>
+        <article class="mk4-fit-know-item" data-mk4-reveal>
+          <h3>Reverse Camera</h3>
+          <p>Compatible with factory cameras on facelift models. Some setups may require a simple adapter.</p>
+        </article>
+        <article class="mk4-fit-know-item" data-mk4-reveal>
+          <h3>Installation</h3>
+          <p>Plug and play for most vehicles. Modified setups may need minor adjustments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 5: Why people buy ========== {%- endcomment -%}
+  <section class="mk4-band" id="mk4-why-mk4" aria-labelledby="mk4-why-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>What you actually get</p>
+      <h2 class="mk4-title-xl" id="mk4-why-h" data-mk4-reveal>Why owners upgrade to MK4</h2>
+      <p class="mk4-prose" data-mk4-reveal>Built for the 70 Series. Designed for how it's actually used.</p>
+      <div class="mk4-benefits-wrap" id="mk4-benefits-{{ section.id }}" data-mk4-reveal>
+        <div
+          class="mk4-benefits-track"
+          id="mk4-benefits-track-{{ section.id }}"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="What you get with MK4"
+        >
+          <article class="mk4-benefit">
+            <div class="mk4-benefit-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+            </div>
+            <div class="mk4-benefit-copy">
+              <h3>Wireless CarPlay and Android Auto</h3>
+              <p>Connect instantly. Maps, calls and music where they belong. No cables.</p>
+            </div>
+          </article>
+          <article class="mk4-benefit">
+            <div class="mk4-benefit-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Maps_Off-Road_Apps_Side_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+            </div>
+            <div class="mk4-benefit-copy">
+              <h3>Touring and offline maps</h3>
+              <p>Run maps and touring apps directly on the unit, with offline access when you're out of range.</p>
+            </div>
+          </article>
+          <article class="mk4-benefit">
+            <div class="mk4-benefit-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/4G_Sim_Card_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+            </div>
+            <div class="mk4-benefit-copy">
+              <h3>4G SIM slot</h3>
+              <p>Built-in 4G SIM for always-on data. No phone hotspot required.</p>
+            </div>
+          </article>
+          <article class="mk4-benefit">
+            <div class="mk4-benefit-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Starlink_Key_Feature_1-1_Image_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+            </div>
+            <div class="mk4-benefit-copy">
+              <h3>Starlink-ready Wi-Fi</h3>
+              <p>Connect to Starlink or any Wi-Fi network when you're set up at camp or on the road.</p>
+            </div>
+          </article>
+          <article class="mk4-benefit">
+            <div class="mk4-benefit-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Physical_Button_Row_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+            </div>
+            <div class="mk4-benefit-copy">
+              <h3>Physical button row</h3>
+              <p>Physical buttons you can use with gloves on, even on rough tracks.</p>
+            </div>
+          </article>
+          <article class="mk4-benefit">
+            <div class="mk4-benefit-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Reverse_Camera_9MK4.png" alt="" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
+            </div>
+            <div class="mk4-benefit-copy">
+              <h3>Multi-camera support</h3>
+              <p>Up to three camera inputs with automatic reverse switching when set up correctly.</p>
+            </div>
+          </article>
+        </div>
+        <div class="mk4-benefits-arrows">
+          <button
+            type="button"
+            class="mk4-benefits-arrow mk4-benefits-arrow--prev"
+            aria-controls="mk4-benefits-track-{{ section.id }}"
+            aria-label="Previous features"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="mk4-benefits-arrow mk4-benefits-arrow--next"
+            aria-controls="mk4-benefits-track-{{ section.id }}"
+            aria-label="Next features"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M10 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 6: Real use cases ========== {%- endcomment -%}
+  <section class="mk4-band mk4-band--dark mk4-fullbleed" aria-labelledby="mk4-use-h">
+    <div class="mk4-wrap" style="padding-top: 40px; padding-bottom: 8px;">
+      <p class="mk4-section-kicker" data-mk4-reveal>Real use</p>
+      <h2 class="mk4-title-xl text-center" style="max-width: 22em; margin-left: auto; margin-right: auto;" id="mk4-use-h" data-mk4-reveal>Built for how 70s actually get used</h2>
+    </div>
+    <div class="mk4-story">
+      <div class="mk4-use-story" id="mk4-use-story-{{ section.id }}">
+        <div class="mk4-use-layout">
+          <div class="mk4-use-left">
+            <div class="mk4-use-step" data-step="0" data-bg="#000000">
+              <div class="mk4-use-step-inner">
+                <p class="mk4-use-label">REAL USE</p>
+                <h3>Daily driving</h3>
+                <p class="mk4-use-tagline">Maps and music. Always in view.</p>
+              </div>
+            </div>
+            <div class="mk4-use-step" data-step="1" data-bg="#060606">
+              <div class="mk4-use-step-inner">
+                <p class="mk4-use-label">REAL USE</p>
+                <h3>Touring and remote travel</h3>
+                <p class="mk4-use-tagline">Offline maps. Real navigation.</p>
+              </div>
+            </div>
+            <div class="mk4-use-step" data-step="2" data-bg="#0a0a0a">
+              <div class="mk4-use-step-inner">
+                <p class="mk4-use-label">REAL USE</p>
+                <h3>Off-grid connectivity</h3>
+                <p class="mk4-use-tagline">Stay connected. Anywhere.</p>
+              </div>
+            </div>
+            <div class="mk4-use-step" data-step="3" data-bg="#050508">
+              <div class="mk4-use-step-inner">
+                <p class="mk4-use-label">REAL USE</p>
+                <h3>Better audio experience</h3>
+                <p class="mk4-use-tagline">Proper sound. No compromise.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mk4-use-right" aria-hidden="true">
+            <div class="mk4-use-stage">
+              <div class="mk4-use-img is-active" data-img="0">
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Daily_Commute_City_Driving_9MK4.png" alt="" width="1200" height="800" loading="lazy" fetchpriority="low" decoding="async">
+              </div>
+              <div class="mk4-use-img" data-img="1">
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Offline_Touring_Maps_9MK4.png" alt="" width="1200" height="800" loading="lazy" fetchpriority="low" decoding="async">
+              </div>
+              <div class="mk4-use-img" data-img="2">
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Off-Grid_Touring_Setups_9MK4.png" alt="" width="1200" height="800" loading="lazy" fetchpriority="low" decoding="async">
+              </div>
+              <div class="mk4-use-img" data-img="3">
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Big_Audio_Music_9MK4.png" alt="" width="1200" height="800" loading="lazy" fetchpriority="low" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 7: Performance story ========== {%- endcomment -%}
+  <section class="mk4-band mk4-band--tint" id="mk4-performance" aria-labelledby="mk4-perf-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>Hardware</p>
+      <h2 class="mk4-title-xl" id="mk4-perf-h" data-mk4-reveal>Performance you feel on the first drive</h2>
+      <p class="mk4-perf-intro" data-mk4-reveal>Fast&nbsp;response. Smooth&nbsp;maps. No&nbsp;waiting.</p>
+      <div class="mk4-details-wrap">
+        <details data-mk4-reveal>
+          <summary>Display and performance <span aria-hidden="true">+</span></summary>
+          <div class="mk4-d-body">
+            <ul>
+              <li>9" QLED / IPS WXGA display with 1280x720p native resolution.</li>
+              <li>Capacitive multi-touch panel with 60Hz refresh rate.</li>
+              <li>Qualcomm Snapdragon QCM6125 Octa-Core processor.</li>
+              <li>8GB LPDDR4 RAM for high-speed multitasking.</li>
+              <li>256GB internal flash storage for maps, media and apps.</li>
+            </ul>
+          </div>
+        </details>
+        <details data-mk4-reveal>
+          <summary>Audio and outputs <span aria-hidden="true">+</span></summary>
+          <div class="mk4-d-body">
+            <ul>
+              <li>Built-in Class-D amplifier (4x50W max).</li>
+              <li>Dolby DTS audio processing with DSP sound tuning.</li>
+              <li>RCA pre-outs (front, rear, subwoofer) and SPDIF optical output.</li>
+              <li>High-resolution formats including FLAC and WAV.</li>
+            </ul>
+          </div>
+        </details>
+        <details data-mk4-reveal>
+          <summary>Connectivity <span aria-hidden="true">+</span></summary>
+          <div class="mk4-d-body">
+            <ul>
+              <li>Wireless Apple CarPlay and Android Auto.</li>
+              <li>Dual-band Wi-Fi (2.4GHz / 5GHz).</li>
+              <li>Connect directly to Starlink or any Wi-Fi network.</li>
+              <li>Built-in 4G SIM card slot (SIM required).</li>
+              <li>Android 13 (or later) with full Google Play Store access.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 8: Why it costs more ========== {%- endcomment -%}
+  <section class="mk4-band" id="mk4-value" aria-labelledby="mk4-value-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>Value</p>
+      <h2 class="mk4-title-xl" id="mk4-value-h" data-mk4-reveal>Why MK4 is not a cheap generic screen</h2>
+      <p class="mk4-value-lead" data-mk4-reveal>Built specifically for the 70 Series. Not a universal unit. Not a compromise.</p>
+      <ul class="mk4-value-points" aria-label="Why MK4 is worth it" data-mk4-reveal>
+        <li>Vehicle-specific fit and integration</li>
+        <li>Proven compatibility across LC70 models</li>
+        <li>Built to last, backed locally</li>
+      </ul>
+      <div class="mk4-cards">
+        <article class="mk4-card mk4-value-card" data-mk4-reveal>
+          <p class="mk4-value-card-copy">Designed to fit your 70 properly. Not adapted to fit everything.</p>
+        </article>
+        <article class="mk4-card mk4-value-card" data-mk4-reveal>
+          <p class="mk4-value-card-copy">Backed locally with a 36-month warranty and real support when you need it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 9: Comparison ========== {%- endcomment -%}
+  <section class="mk4-band mk4-band--tint" id="mk4-compare" aria-labelledby="mk4-compare-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>Compare</p>
+      <h2 class="mk4-title-xl text-center" style="max-width: 20em; margin-left: auto; margin-right: auto;" id="mk4-compare-h" data-mk4-reveal>70 Series headunit comparison</h2>
+      <p class="mk4-prose mk4-body--center" data-mk4-reveal>See how MK4 compares to common options.</p>
+
+      <div class="mk4-apple-compare" data-mk4-reveal>
+          <div class="mk4-apple-compare-card">
+          <p class="mk4-apple-compare-with">Compare with</p>
+          <label class="visually-hidden" for="mk4-compare-select">Select competitor to compare</label>
+          <select class="mk4-apple-select" id="mk4-compare-select" aria-label="Compare MK4 with">
+            <option value="alpine">Alpine i905i-LC70</option>
+            <option value="kenwood">Kenwood DMX9724XS</option>
+          </select>
+          <ul class="mk4-apple-wins" id="mk4-apple-wins"></ul>
+          <a class="mk4-apple-compare-pill" href="#mk4-compare-spec">
+            <span>Full spec comparison</span>
+            <span class="mk4-plus-btn" aria-hidden="true">+</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="mk4-prose mk4-body--center" data-mk4-reveal>Built on the unit. Not dependent on your phone.</p>
+
+      <div class="mk4-compare-desktop" id="mk4-compare-spec" data-mk4-reveal>
+        <div class="mk4-compare-scroll">
+          <table class="mk4-compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>PVS 9" MK4</th>
+                <th>Alpine i905i-LC70</th>
+                <th>Kenwood DMX9724XS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Display</strong></td><td class="mk4-compare-mk4">9" Ultra HD 1280x720, wide viewing angles, 60Hz</td><td>9" WXGA 1280x720</td><td>10.1" 1280x720</td></tr>
+              <tr><td><strong>Apple CarPlay and Android Auto</strong></td><td class="mk4-compare-mk4">Wireless CarPlay and Android Auto, no cables needed.</td><td>Wireless Apple CarPlay / Wired Android Auto</td><td>Wireless Apple CarPlay / Wired Android Auto</td></tr>
+              <tr><td><strong>Android on the unit</strong></td><td class="mk4-compare-mk4">Runs apps directly on the unit. Not tied to your phone.</td><td>Receiver (phone-based apps)</td><td>Receiver (phone-based apps)</td></tr>
+              <tr><td><strong>8GB RAM and storage</strong></td><td class="mk4-compare-mk4">Plenty of power for maps, apps and multitasking.</td><td>Not specified</td><td>Not specified</td></tr>
+              <tr><td><strong>Offline touring</strong></td><td class="mk4-compare-mk4">Offline maps and apps stored on unit</td><td>Phone-based navigation</td><td>Phone-based navigation</td></tr>
+              <tr><td><strong>4G SIM slot</strong></td><td class="mk4-compare-mk4">Optional onboard data. No phone required.</td><td>No SIM slot (uses phone data)</td><td>No SIM slot (uses phone data)</td></tr>
+              <tr><td><strong>Direct Wi-Fi (Starlink-ready)</strong></td><td class="mk4-compare-mk4">Yes (connects directly via Wi-Fi)</td><td>Not applicable (receiver)</td><td>Not applicable (receiver)</td></tr>
+              <tr><td><strong>OBD2</strong></td><td class="mk4-compare-mk4">Live vehicle data directly on the screen.</td><td>No native support (phone apps only)</td><td>No native support (phone apps only)</td></tr>
+              <tr><td><strong>Outputs</strong></td><td class="mk4-compare-mk4">HDMI out + SPDIF digital out</td><td>HDMI in + HDMI out</td><td>Optical digital out + HDMI in</td></tr>
+              <tr><td><strong>Camera inputs</strong></td><td class="mk4-compare-mk4">3 camera inputs</td><td>2 camera connections</td><td>4 camera inputs</td></tr>
+              <tr><td><strong>Fitment style</strong></td><td class="mk4-compare-mk4">LC70-specific kit (2008 to 2025)</td><td>LC70-specific (listed 2009 to 2023)</td><td>Floating universal fitment</td></tr>
+              <tr><td><strong>Warranty</strong></td><td class="mk4-compare-mk4">3-year (PVS)</td><td>3-year (dealer installed)</td><td>Varies by retailer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mk4-compare-mobile" data-mk4-reveal>
+        <div class="mk4-m-compare-head" aria-hidden="true">
+          <div class="mk4-m-compare-col mk4-m-compare-col--mk4">PVS 9&quot; MK4</div>
+          <div class="mk4-m-compare-col" id="mk4-m-compare-name">Alpine i905i-LC70</div>
+        </div>
+        <div id="mk4-m-rows">
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Display</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">9" Ultra HD 1280x720, 60Hz</div>
+              <div class="mk4-m-val" data-mk4-m-val="display">9" WXGA 1280x720</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Apple CarPlay and Android Auto</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">Wireless CarPlay and Android Auto, no cables needed.</div>
+              <div class="mk4-m-val" data-mk4-m-val="carplay">Wireless CarPlay / Wired Android Auto</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Android on the unit</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">Runs apps directly on the unit. Not tied to your phone.</div>
+              <div class="mk4-m-val" data-mk4-m-val="platform">Receiver (phone-based apps)</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">8GB RAM and storage</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">Plenty of power for maps, apps and multitasking.</div>
+              <div class="mk4-m-val" data-mk4-m-val="storage">Not specified</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">4G SIM slot</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">Optional onboard data. No phone required.</div>
+              <div class="mk4-m-val" data-mk4-m-val="sim">No SIM slot (uses phone data)</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Direct Wi-Fi</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">Yes (Starlink-ready)</div>
+              <div class="mk4-m-val" data-mk4-m-val="wifi">Not applicable (receiver)</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">OBD2</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">Live vehicle data directly on the screen.</div>
+              <div class="mk4-m-val" data-mk4-m-val="obd2">No native support (phone apps only)</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Camera inputs</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">3 camera inputs</div>
+              <div class="mk4-m-val" data-mk4-m-val="cameras">2 camera connections</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Outputs</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">HDMI out + SPDIF out</div>
+              <div class="mk4-m-val" data-mk4-m-val="outputs">HDMI in + HDMI out</div>
+            </div>
+          </div>
+          <div class="mk4-m-row">
+            <div class="mk4-m-label">Fitment style</div>
+            <div class="mk4-m-vals">
+              <div class="mk4-m-val mk4-m-val--mk4">LC70-specific kit (2008 to 2025)</div>
+              <div class="mk4-m-val" data-mk4-m-val="fitment">LC70-specific (listed 2009 to 2023)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 10: FAQ ========== {%- endcomment -%}
+  <section class="mk4-band" id="mk4-faq" aria-labelledby="mk4-faq-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>Questions</p>
+      <h2 class="mk4-title-xl" id="mk4-faq-h" data-mk4-reveal>FAQ</h2>
+      <p class="mk4-prose" data-mk4-reveal>Straight answers on fitment, steering, cameras, pre-orders and support.</p>
+      <div class="mk4-faq" id="mk4-faq-list">
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>Will the MK4 fit my 70 Series dash? <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p><strong>Yes</strong>, if your Toyota 70 Series has the <strong>standard 200mm factory radio aperture</strong> (2008 onward, where that dash applies).</p>
+            <p><strong>Important:</strong> The MK4 <strong>does not suit early steel dash models</strong> with the narrow radio slot.</p>
+            <p>If you are unsure which dash you have, <strong>send us a photo</strong> and we will confirm fitment before you purchase.</p>
+          </div>
+        </details>
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>Is the MK4 plug and play? <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p>The MK4 is supplied as a <strong>vehicle-specific kit</strong> when the correct option is selected, including the headunit, fascia, harness and supporting hardware.</p>
+            <p>Designed to be plug and play, though some vehicles with previous modifications or non-factory accessories may require additional setup.</p>
+          </div>
+        </details>
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>How do factory steering wheel controls work? <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p>The MK4 <strong>works with factory steering wheel controls on LC70</strong> where they are already fitted from the factory.</p>
+            <p>A <strong>wireless control module is not required</strong> when those factory controls are present.</p>
+          </div>
+        </details>
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>What about aftermarket or custom steering wheels? <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p>Aftermarket or custom steering wheels <strong>may require additional setup</strong>. We <strong>cannot guarantee</strong> non-PVS aftermarket wheels.</p>
+            <p><strong>PVS steering wheel upgrade kits</strong> are the recommended path. The wireless module is <strong>included with those kits</strong>, not supplied with the MK4 headunit on its own.</p>
+          </div>
+        </details>
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>What reverse camera setups are supported? <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p>Factory reverse cameras on <strong>2023+ facelift LC76</strong> are compatible in the supported configuration.</p>
+            <p>The MK4 also works with <strong>AutoChimp 28-pin</strong> camera systems. Some dealer-fitted cameras may need a <strong>4-pin to 28-pin interface harness</strong>.</p>
+          </div>
+        </details>
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>Pre-order, dispatch and allocation <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p>Stock, allocation and dispatch timing are always confirmed on the MK4 product page for the current production run.</p>
+            <p>Your MK4 ships on the stated dispatch schedule for that allocation once purchased.</p>
+          </div>
+        </details>
+        <details class="mk4-faq-item" data-mk4-reveal>
+          <summary>Warranty and support <span aria-hidden="true">+</span></summary>
+          <div class="mk4-faq-a">
+            <p>The MK4 is covered by a <strong>36-month warranty from PVS Automotive Pty Ltd</strong>, with platform support managed in-house.</p>
+            <p>Email support, documentation and update files are available through PVS support when released.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== SECTION 11: Final CTA ========== {%- endcomment -%}
+  <section class="mk4-close mk4-band--tint" id="mk4-final-cta" aria-labelledby="mk4-final-h">
+    <div class="mk4-wrap">
+      <p class="mk4-section-kicker" data-mk4-reveal>Next step</p>
+      <h2 class="mk4-title-xl" id="mk4-final-h" data-mk4-reveal>Upgrade your 70 Series now</h2>
+      <p class="mk4-lead" data-mk4-reveal>Lock in your build and secure your spot in the next production run.</p>
+      <div class="mk4-hero-actions" style="justify-content: center; margin-top: 20px;" data-mk4-reveal>
+        <a class="mk4-btn mk4-btn--primary" href="{{ funnel_url }}">{{ section.settings.cta_label | default: 'Buy Now' }}</a>
+        <a class="mk4-btn mk4-btn--ghost" href="#mk4-compatibility">Check compatibility</a>
+      </div>
+      <p class="mk4-micro" style="margin-top: 16px;" data-mk4-reveal>Backed locally with support and a 36-month warranty.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.getElementById('mk4-funnel');
+      if (!root) return;
+
+      var hero = document.getElementById('mk4-funnel-top');
+      var heroImage = hero ? hero.querySelector('.mk4-hero-media img') : null;
+      var topnav = document.getElementById('mk4-topnav');
+      if (hero && heroImage) {
+        hero.classList.add('is-lazy-sequence');
+        var revealHeroSequence = function () {
+          window.setTimeout(function () {
+            hero.classList.add('is-image-visible');
+          }, 280);
+          window.setTimeout(function () {
+            hero.classList.add('is-title-visible');
+          }, 1350);
+          window.setTimeout(function () {
+            hero.classList.add('is-copy-visible');
+          }, 2250);
+        };
+        if (heroImage.complete && heroImage.naturalWidth > 0) {
+          revealHeroSequence();
+        } else {
+          heroImage.addEventListener('load', revealHeroSequence, { once: true });
+          heroImage.addEventListener('error', revealHeroSequence, { once: true });
+        }
+      }
+      if (hero && topnav && 'IntersectionObserver' in window) {
+        var ioNav = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              var show = !e.isIntersecting;
+              topnav.classList.toggle('is-visible', show);
+              topnav.setAttribute('aria-hidden', show ? 'false' : 'true');
+            });
+          },
+          { root: null, threshold: 0, rootMargin: '0px' }
+        );
+        ioNav.observe(hero);
+      }
+
+      {%- comment -%} Real use: sticky image + scroll steps (same IO pattern as sections/lc70-headunits.liquid Headunit Options) {%- endcomment -%}
+      var useStory = root.querySelector('#mk4-use-story-{{ section.id }}');
+      if (useStory) {
+        var useSteps = useStory.querySelectorAll('.mk4-use-step');
+        var useImages = useStory.querySelectorAll('.mk4-use-img');
+        if (useSteps.length && useImages.length) {
+          function mk4UseActivate(index, bg) {
+            var i = parseInt(index, 10);
+            if (isNaN(i)) return;
+            useImages.forEach(function (img, idx) {
+              img.classList.toggle('is-active', idx === i);
+            });
+            useStory.style.backgroundColor = bg || '';
+          }
+          mk4UseActivate(0, useSteps[0].getAttribute('data-bg') || '');
+          var useObs = null;
+          function mk4UseSetupObserver() {
+            if (useObs) {
+              useObs.disconnect();
+              useObs = null;
+            }
+            useObs = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (e) {
+                  if (!e.isIntersecting) return;
+                  var el = e.target;
+                  mk4UseActivate(el.getAttribute('data-step'), el.getAttribute('data-bg'));
+                });
+              },
+              { threshold: 0.5, rootMargin: '-8% 0px -8% 0px' }
+            );
+            useSteps.forEach(function (s) {
+              useObs.observe(s);
+            });
+          }
+          mk4UseSetupObserver();
+          var useResizeT;
+          window.addEventListener('resize', function () {
+            clearTimeout(useResizeT);
+            useResizeT = setTimeout(function () {
+              mk4UseSetupObserver();
+              var active = useStory.querySelector('.mk4-use-img.is-active');
+              var ai = active ? active.getAttribute('data-img') : '0';
+              var stepEl = useStory.querySelector('.mk4-use-step[data-step="' + ai + '"]');
+              mk4UseActivate(ai, stepEl ? stepEl.getAttribute('data-bg') : '');
+            }, 150);
+          });
+        }
+      }
+
+      {%- comment -%} What you get: horizontal scroll-snap + circular arrows {%- endcomment -%}
+      var benefitsWrap = root.querySelector('#mk4-benefits-{{ section.id }}');
+      if (benefitsWrap) {
+        var bTrack = benefitsWrap.querySelector('.mk4-benefits-track');
+        var bPrev = benefitsWrap.querySelector('.mk4-benefits-arrow--prev');
+        var bNext = benefitsWrap.querySelector('.mk4-benefits-arrow--next');
+        if (bTrack && bPrev && bNext) {
+          var bCards = bTrack.querySelectorAll('.mk4-benefit');
+          var bReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+          function bGapPx() {
+            var g = window.getComputedStyle(bTrack).gap;
+            var n = parseFloat(g, 10);
+            return isNaN(n) ? 12 : n;
+          }
+          function bUpdateArrows() {
+            var maxS = Math.max(0, bTrack.scrollWidth - bTrack.clientWidth);
+            var x = bTrack.scrollLeft;
+            bPrev.disabled = x <= 1;
+            bNext.disabled = x >= maxS - 1;
+          }
+          function bScrollByDir(dir) {
+            var card = bCards[0];
+            if (!card) return;
+            var step = card.getBoundingClientRect().width + bGapPx();
+            bTrack.scrollBy({ left: dir * step, behavior: bReduce.matches ? 'auto' : 'smooth' });
+            window.setTimeout(bUpdateArrows, bReduce.matches ? 0 : 320);
+          }
+          bPrev.addEventListener('click', function () {
+            bScrollByDir(-1);
+          });
+          bNext.addEventListener('click', function () {
+            bScrollByDir(1);
+          });
+          bTrack.addEventListener('scroll', bUpdateArrows, { passive: true });
+          var bResizeT;
+          window.addEventListener('resize', function () {
+            clearTimeout(bResizeT);
+            bResizeT = setTimeout(bUpdateArrows, 120);
+          });
+          bTrack.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              bScrollByDir(-1);
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              bScrollByDir(1);
+            }
+          });
+          bUpdateArrows();
+        }
+      }
+
+      var problemLines = root.querySelectorAll('[data-mk4-problem-reveal]');
+      if (problemLines.length) {
+        if ('IntersectionObserver' in window) {
+          var ioProblem = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  ioProblem.unobserve(entry.target);
+                }
+              });
+            },
+            { root: null, threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+          );
+          problemLines.forEach(function (line) {
+            ioProblem.observe(line);
+          });
+        } else {
+          problemLines.forEach(function (line) {
+            line.classList.add('is-visible');
+          });
+        }
+      }
+
+      var upgradePanels = root.querySelectorAll('[data-mk4-upgrade-reveal]');
+      if (upgradePanels.length) {
+        if ('IntersectionObserver' in window) {
+          var ioUpgrade = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  ioUpgrade.unobserve(entry.target);
+                }
+              });
+            },
+            { root: null, threshold: 0.22, rootMargin: '0px 0px -8% 0px' }
+          );
+          upgradePanels.forEach(function (panel) {
+            ioUpgrade.observe(panel);
+          });
+        } else {
+          upgradePanels.forEach(function (panel) {
+            panel.classList.add('is-visible');
+          });
+        }
+      }
+
+      {%- comment -%} Per-block scroll reveals: each [data-mk4-reveal] fires once when it enters the mid-viewport band {%- endcomment -%}
+      var revealBlocks = root.querySelectorAll('[data-mk4-reveal]');
+      if (revealBlocks.length) {
+        if ('IntersectionObserver' in window) {
+          var ioReveal = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-mk4-revealed');
+                  ioReveal.unobserve(entry.target);
+                }
+              });
+            },
+            { root: null, threshold: 0, rootMargin: '-72% 0px -10% 0px' }
+          );
+          revealBlocks.forEach(function (el) {
+            ioReveal.observe(el);
+          });
+        } else {
+          revealBlocks.forEach(function (el) {
+            el.classList.add('is-mk4-revealed');
+          });
+        }
+      }
+
+      if (window.matchMedia('(min-width: 900px)').matches) {
+        var faqItems = root.querySelectorAll('#mk4-faq-list details');
+        if (faqItems[0]) faqItems[0].open = true;
+        if (faqItems[1]) faqItems[1].open = true;
+      }
+
+      var track = document.getElementById('mk4-hl-track');
+      var dotsWrap = document.getElementById('mk4-hl-dots');
+      var pauseBtn = document.getElementById('mk4-hl-pause');
+      if (track && dotsWrap) {
+        var slides = track.querySelectorAll('[data-mk4-hl-slide]');
+        function scrollSlideInTrack(slide, behavior) {
+          var max = Math.max(0, track.scrollWidth - track.clientWidth);
+          var slideLeft = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+          var left = slideLeft - (track.clientWidth - slide.offsetWidth) / 2;
+          left = Math.max(0, Math.min(left, max));
+          track.scrollTo({ left: left, behavior: behavior === false ? 'auto' : 'smooth' });
+        }
+        var dots = [];
+        slides.forEach(function (_, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mk4-hl-dot' + (i === 0 ? ' is-active' : '');
+          b.setAttribute('aria-label', 'Slide ' + (i + 1));
+          b.addEventListener('click', function () {
+            scrollSlideInTrack(slides[i]);
+          });
+          dotsWrap.appendChild(b);
+          dots.push(b);
+        });
+        function setActiveDot() {
+          var w = track.clientWidth;
+          var mid = track.scrollLeft + w / 2;
+          var best = 0;
+          slides.forEach(function (el, i) {
+            var c = el.offsetLeft + el.offsetWidth / 2;
+            if (Math.abs(c - mid) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - mid)) best = i;
+          });
+          dots.forEach(function (d, i) {
+            d.classList.toggle('is-active', i === best);
+          });
+        }
+        var scrollT;
+        track.addEventListener(
+          'scroll',
+          function () {
+            clearTimeout(scrollT);
+            scrollT = setTimeout(setActiveDot, 60);
+          },
+          { passive: true }
+        );
+        var auto = true;
+        var autoIv;
+        var hlInView = false;
+        function startAuto() {
+          clearInterval(autoIv);
+          if (!auto || !hlInView || slides.length < 2) return;
+          autoIv = setInterval(function () {
+            var next = 0;
+            slides.forEach(function (el, i) {
+              if (el.offsetLeft <= track.scrollLeft + 40) next = i;
+            });
+            next = (next + 1) % slides.length;
+            scrollSlideInTrack(slides[next]);
+          }, 5500);
+        }
+        if (pauseBtn) {
+          pauseBtn.addEventListener('click', function () {
+            auto = !auto;
+            pauseBtn.setAttribute('aria-pressed', auto ? 'false' : 'true');
+            pauseBtn.textContent = auto ? '||' : '▶';
+            pauseBtn.setAttribute('aria-label', auto ? 'Pause highlight autoplay' : 'Play highlight autoplay');
+            if (auto) startAuto();
+            else clearInterval(autoIv);
+          });
+        }
+        var hlSection = document.getElementById('mk4-highlights');
+        if (hlSection && 'IntersectionObserver' in window) {
+          var hlIo = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                hlInView = entry.isIntersecting;
+                if (hlInView) startAuto();
+                else clearInterval(autoIv);
+              });
+            },
+            { root: null, threshold: 0.2, rootMargin: '0px' }
+          );
+          hlIo.observe(hlSection);
+        } else {
+          hlInView = true;
+          startAuto();
+        }
+      }
+
+      var sel = document.getElementById('mk4-compare-select');
+      var winsEl = document.getElementById('mk4-apple-wins');
+      var mCompareName = document.getElementById('mk4-m-compare-name');
+      var rowData = {
+        alpine: {
+          display: '9" WXGA 1280x720',
+          carplay: 'Wireless CarPlay / Wired Android Auto',
+          platform: 'Receiver (phone-based apps)',
+          storage: 'Not specified',
+          sim: 'No SIM slot (uses phone data)',
+          wifi: 'Not applicable (receiver)',
+          obd2: 'No native support (phone apps only)',
+          cameras: '2 camera connections',
+          outputs: 'HDMI in + HDMI out',
+          fitment: 'LC70-specific (listed 2009 to 2023)'
+        },
+        kenwood: {
+          display: '10.1" 1280x720',
+          carplay: 'Wireless CarPlay / Wired Android Auto',
+          platform: 'Receiver (phone-based apps)',
+          storage: 'Not specified',
+          sim: 'No SIM slot (uses phone data)',
+          wifi: 'Not applicable (receiver)',
+          obd2: 'No native support (phone apps only)',
+          cameras: '4 camera inputs',
+          outputs: 'Optical digital out + HDMI in',
+          fitment: 'Floating universal fitment'
+        }
+      };
+      var winsCopy = {
+        alpine: [
+          { line: 'Android on the unit', sub: 'Runs apps directly on the unit. Not tied to your phone.' },
+          { line: 'Wireless Android Auto', sub: 'Wireless CarPlay and Android Auto, no cables needed.' },
+          { line: '8GB RAM and storage', sub: 'Plenty of power for maps, apps and multitasking.' },
+          { line: '4G SIM slot', sub: 'Optional onboard data. No phone required.' },
+          { line: 'OBD2', sub: 'Live vehicle data directly on the screen.' },
+          { line: 'Direct Wi-Fi internet', sub: 'Connect straight to Wi-Fi networks like Starlink.' }
+        ],
+        kenwood: [
+          { line: 'Integrated LC70 fascia kit', sub: 'Factory-style integrated fit for LC70, not floating universal fitment.' },
+          { line: 'Android on the unit', sub: 'Runs apps directly on the unit. Not tied to your phone.' },
+          { line: '4G SIM slot', sub: 'Optional onboard data. No phone required.' },
+          { line: '8GB RAM and storage', sub: 'Plenty of power for maps, apps and multitasking.' },
+          { line: 'Direct Wi-Fi internet', sub: 'Connect straight to Wi-Fi networks like Starlink.' },
+          { line: 'OBD2', sub: 'Live vehicle data directly on the screen.' }
+        ]
+      };
+      function renderWins(key) {
+        if (!winsEl) return;
+        var items = winsCopy[key] || [];
+        winsEl.innerHTML = items
+          .map(function (w) {
+            return (
+              '<li><span class="mk4-win-line">' +
+              w.line +
+              '</span><span class="mk4-win-sub">' +
+              w.sub +
+              '</span></li>'
+            );
+          })
+          .join('');
+      }
+      function applyCompare(key) {
+        var row = rowData[key];
+        if (!row) return;
+        Object.keys(row).forEach(function (k) {
+          var el = root.querySelector('[data-mk4-m-val="' + k + '"]');
+          if (el) el.textContent = row[k];
+        });
+        if (mCompareName && sel) {
+          var selectedOption = sel.options[sel.selectedIndex];
+          mCompareName.textContent = selectedOption ? selectedOption.textContent : 'Compare';
+        }
+        renderWins(key);
+      }
+      if (sel) {
+        sel.addEventListener('change', function () {
+          applyCompare(sel.value);
+        });
+        applyCompare(sel.value);
+      }
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "MK4 funnel landing",
+  "tag": "section",
+  "class": "pvs-mk4-funnel-section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "mk4_product",
+      "label": "MK4 product",
+      "info": "Links Buy Now and stock notes to this product. Falls back to lc70-mk4-9-inch-headunit if set in the catalogue."
+    },
+    {
+      "type": "url",
+      "id": "cta_fallback_url",
+      "label": "Fallback product URL",
+      "info": "Used only if no product is selected and the handle is missing."
+    },
+    {
+      "type": "text",
+      "id": "product_title_fallback",
+      "label": "Short product label (sticky bar)",
+      "default": "PVS 9\" MK4"
+    },
+    {
+      "type": "text",
+      "id": "nav_short_title",
+      "label": "Sticky top nav title",
+      "info": "Short label next to Explore / Buy. If empty, uses product title (truncated) or 9\" MK4."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image (mobile)",
+      "info": "Mobile hero image. If empty, uses the default MK4 CDN hero."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_desktop",
+      "label": "Hero image (desktop)",
+      "info": "Desktop-only hero image shown from 900px and up. If empty, mobile hero image/default is used."
+    },
+    {
+      "type": "text",
+      "id": "hero_kicker",
+      "label": "Hero kicker",
+      "default": "PVS Automotive"
+    },
+    {
+      "type": "text",
+      "id": "hero_headline",
+      "label": "Hero headline",
+      "default": "The 70 Series headunit upgrade that finally feels factory."
+    },
+    {
+      "type": "text",
+      "id": "hero_accent_word",
+      "label": "Hero accent word (large gradient)",
+      "default": "MK4"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subhead",
+      "label": "Hero subhead",
+      "default": "Built for Toyota LandCruiser 70 Series owners who want modern connectivity, fast performance and a clean OEM-style finish."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_allocation_note",
+      "label": "Show allocation note in hero",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "note_in_stock",
+      "label": "Allocation note (in stock)",
+      "default": "Orders placed now are estimated to dispatch late March early April 2026."
+    },
+    {
+      "type": "text",
+      "id": "note_sold_out",
+      "label": "Allocation note (sold out)",
+      "default": "February/March 2026 run sold out. Full allocation and waitlist details are on the product page."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA label",
+      "default": "Buy Now"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta",
+      "label": "Secondary CTA label",
+      "default": "Check compatibility"
+    },
+    {
+      "type": "text",
+      "id": "sticky_note_in_stock",
+      "label": "Sticky bar note (in stock)"
+    },
+    {
+      "type": "text",
+      "id": "sticky_note_sold_out",
+      "label": "Sticky bar note (sold out)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "MK4 funnel landing"
+    }
+  ]
+}
+{% endschema %}

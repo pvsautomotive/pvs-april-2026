@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "build-lmct",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

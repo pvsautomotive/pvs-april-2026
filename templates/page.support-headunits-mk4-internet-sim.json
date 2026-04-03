@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "No internet on the MK4 (Wi‑Fi, SIM, or hotspot)",
+        "category_label": "Internet & SIM",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "no internet, Wi-Fi, 4G SIM, APN, hotspot, Starlink, offline maps, MK4, LC70, data SIM, guide, Wi-Fi troubleshooting, SIM card, APN settings, Starlink MK4, captive portal, 4G data, mobile data headunit, sim card not working headunit, apn settings mk4, no wifi starlink, mobile data toyota radio, offline maps android, no wifi, sim not working, apn wrong, no mobile data, camp wifi login, internet wont work, starlink connected no data, sim card headunit, cant get online, no wifi in car, internet not working headunit, sim wont work, wifi, wifi troubleshooting, mobile data head unit, sim card not working head unit, sim card head unit, internet not working head unit",
+        "search_index_extra": "sim card not working headunit, apn settings mk4, no wifi starlink, mobile data toyota radio, offline maps android, no wifi, sim not working, apn wrong, no mobile data, camp wifi login, internet wont work, starlink connected no data, sim card headunit, cant get online",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "List carrier name, prepaid/post-paid, whether the SIM works in a phone, and any captive portal (camping Wi‑Fi) you’re fighting.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20internet%20%2F%20SIM",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>The MK4 has no usable internet over Wi-Fi, SIM, or hotspot.</li></ul>",
+            "symptoms": "<ul><li>Wi-Fi shows connected but there is no usable data.</li><li>SIM does not register or drops when moving.</li><li>Camp or venue Wi-Fi never reaches the internet (captive portal stuck).</li></ul>",
+            "cause": "<ul><li>APN or carrier settings on the SIM path can be wrong for your MVNO.</li><li>Inline fuses, SIM tray contact, or local router/security policies block traffic.</li></ul>",
+            "fix": "<ol><li>Try Wi-Fi, built-in SIM, or phone hotspot - know which path you use.</li><li>Power off before re-seating SIM.</li><li>Enter MVNO APN exactly as the carrier publishes.</li><li>Open browser on MK4; complete captive portal if shown.</li><li>Download offline map regions when you do have a link.</li></ol>",
+            "notes": "<ul><li>First boot Wi-Fi: <a href=\"/pages/support-headunits-mk4-first-boot\">First-time setup</a></li><li>Phone: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Pairing</a></li><li>Wireless CP/AA: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless guide</a></li><li>Maps stall in CarPlay: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">iPhone Wi‑Fi routing</a></li><li>Unit reboots: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power troubleshooting</a></li></ul>",
+            "quick_answer": "Wi‑Fi that shows connected but loads nothing is frequently a captive portal, wrong MVNO APN, or a SIM tray that is not making contact - open the MK4 browser to finish camp logins, re-seat the SIM power-off, and paste APN details exactly as the carrier publishes.",
+            "use_this_if": "<ul><li>MK4 is <strong>“connected” but has no usable internet</strong>, APN, SIM tray, captive portal - not Bluetooth pairing.</li><li>Projection won’t start → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. iPhone network hopping during CarPlay → <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay vs Wi‑Fi</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,77 @@
+{%- comment -%}
+  PVS Full-Width Mega Menu
+  Accepts: link (nav link with children), featured_collection (optional)
+  Left: category links from link.links
+  Right: product cards from collections in link or featured_collection
+{%- endcomment -%}
+
+{%- liquid
+  assign products_to_show = 12
+  assign mega_products = null
+
+  if featured_collection and featured_collection.products.size > 0
+    assign mega_products = featured_collection.products | limit: products_to_show
+  else
+    for child_link in link.links
+      if child_link.type == 'collection_link' and child_link.object.products.size > 0
+        assign mega_products = child_link.object.products | limit: products_to_show
+        break
+      endif
+    endfor
+  endif
+-%}
+
+<div class="pvs-mega-menu" data-mega-menu>
+  <div class="pvs-mega-menu__panel">
+    <div class="container">
+      <div class="pvs-mega-menu__grid">
+        <nav class="pvs-mega-menu__nav" aria-label="{{ link.title }} subnavigation">
+          <ul class="pvs-mega-menu__nav-list">
+            {%- for child_link in link.links -%}
+              <li>
+                <a href="{{ child_link.url }}" class="pvs-mega-menu__nav-link">
+                  {{ child_link.title | escape }}
+                </a>
+                {%- if child_link.links != blank -%}
+                  <ul class="pvs-mega-menu__sub-list">
+                    {%- for grandchild_link in child_link.links -%}
+                      <li>
+                        <a href="{{ grandchild_link.url }}" class="pvs-mega-menu__sub-link">
+                          {{ grandchild_link.title | escape }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+
+        <div class="pvs-mega-menu__products">
+          {%- if mega_products and mega_products.size > 0 -%}
+            <div class="pvs-mega-menu__product-grid">
+              {%- for product in mega_products -%}
+                <a href="{{ product.url }}" class="pvs-mega-menu__product-card">
+                  <div class="pvs-mega-menu__product-image">
+                    {%- if product.featured_media -%}
+                      {% render 'image',
+                        image: product.featured_media.preview_image,
+                        src_width: 300,
+                        srcset_2x: true,
+                        class: 'img-fit pvs-mega-menu__product-img'
+                      %}
+                    {%- else -%}
+                      {{ 'image' | placeholder_svg_tag: 'pvs-mega-menu__placeholder' }}
+                    {%- endif -%}
+                  </div>
+                  <span class="pvs-mega-menu__product-title">{{ product.title | escape }}</span>
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

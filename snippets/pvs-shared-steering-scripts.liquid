@@ -1,0 +1,591 @@
+<script type="application/json" id="pvsVariantData-{{ section.id }}">
+  [
+    {% for variant in product.variants %}
+      {
+        "id": {{ variant.id | json }},
+        "title": {{ variant.title | json }},
+        "available": {{ variant.available | json }},
+        "inventory_quantity": {{ variant.inventory_quantity | default: 0 | json }},
+        "price": {{ variant.price | money | json }},
+        "option1": {{ variant.option1 | json }},
+        "option2": {{ variant.option2 | json }},
+        "image": {{ variant.featured_media | image_url: width: 1600 | json }},
+        "alt": {{ variant.featured_media.alt | default: variant.title | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+</script>
+
+<script type="application/json" id="pvsProductMedia-{{ section.id }}">
+  [
+    {% assign media_first = true %}
+    {% for media in product.media %}
+      {% if media.media_type == 'image' %}
+        {% assign media_url = media | image_url: width: 1600 %}
+        {% assign media_url_lower = media_url | downcase %}
+        {% assign media_alt = media.alt | default: '' %}
+        {% assign media_alt_lower = media_alt | downcase %}
+        {% assign media_o1 = '' %}
+        {% assign media_o2 = '' %}
+        {% for v in product.variants %}
+          {% if v.featured_media.id == media.id %}
+            {% assign media_o1 = v.option1 %}
+            {% assign media_o2 = v.option2 %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% if media_o1 == blank %}
+          {% for opt1 in product.options_with_values[0].values %}
+            {% assign o1l = opt1 | downcase %}
+            {% assign o1slug = opt1 | downcase | replace: ' ', '-' %}
+            {% for opt2 in product.options_with_values[1].values %}
+              {% assign o2l = opt2 | downcase %}
+              {% if media_alt_lower contains o1l and media_alt_lower contains o2l %}
+                {% assign media_o1 = opt1 %}
+                {% assign media_o2 = opt2 %}
+                {% break %}
+              {% endif %}
+              {% if media_url_lower contains o1slug and media_url_lower contains o2l %}
+                {% assign media_o1 = opt1 %}
+                {% assign media_o2 = opt2 %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {% if media_o1 != blank %}{% break %}{% endif %}
+          {% endfor %}
+        {% endif %}
+        {% assign media_installed = false %}
+        {% if media_url_lower contains 'installed' or media_alt_lower contains 'installed' %}
+          {% assign media_installed = true %}
+        {% endif %}
+        {% if media_o1 != blank and media_o2 != blank %}
+          {% unless media_first %},{% endunless %}
+          {% assign media_first = false %}
+          {
+            "src": {{ media_url | json }},
+            "alt": {{ media_alt | json }},
+            "option1": {{ media_o1 | json }},
+            "option2": {{ media_o2 | json }},
+            "isInstalled": {{ media_installed | json }}
+          }
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  ]
+</script>
+
+<script>
+  (function() {
+    const sectionId = "{{ section.id }}";
+    const variantDataEl = document.getElementById(`pvsVariantData-${sectionId}`);
+    if (!variantDataEl) return;
+
+    const variants = JSON.parse(variantDataEl.textContent);
+    const productMediaEl = document.getElementById(`pvsProductMedia-${sectionId}`);
+    const productMedia = productMediaEl ? JSON.parse(productMediaEl.textContent || '[]') : [];
+    const mainImage = document.getElementById(`pvsMainImage-${sectionId}`);
+    const boxWheelImage = document.getElementById(`pvsBoxWheelImage-${sectionId}`);
+    const currentPrice = document.getElementById(`pvsCurrentPrice-${sectionId}`);
+    const addToCart = document.getElementById(`pvsAddToCart-${sectionId}`);
+    const variantInput = document.getElementById(`pvsVariantIdInput-${sectionId}`);
+    const configTitle = document.getElementById(`pvsConfigTitle-${sectionId}`);
+    const deliveryText = document.getElementById(`pvsDeliveryText-${sectionId}`);
+    const heroPrice = document.getElementById(`pvsHeroPrice-${sectionId}`);
+    const summaryBarPrice = document.getElementById(`pvsSummaryBarPrice-${sectionId}`);
+    const desktopHeroImageSrc = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/SteeringWheelUpgradeKitHeroImage2.png';
+    const desktopHeroImageAlt = 'Steering wheel upgrade kit';
+
+    const designCards = Array.from(document.querySelectorAll(`#pvsWheelTrack-${sectionId} .pvs-design-card`));
+    const leatherPills = Array.from(document.querySelectorAll(`#pvsLeatherPills-${sectionId} .pvs-leather-chip`));
+    const thumbRail = document.getElementById(`pvsThumbRail-${sectionId}`);
+    let thumbButtons = [];
+
+    function getGalleryForVariant(design, leather) {
+      const matched = variants.find(v => v.option1 === design && v.option2 === leather);
+      const variantImage = matched && matched.image ? { src: matched.image, alt: matched.alt || matched.title } : null;
+      const fromMedia = productMedia
+        .filter(m => m.option1 === design && m.option2 === leather)
+        .sort((a, b) => (a.isInstalled ? 1 : 0) - (b.isInstalled ? 1 : 0));
+      let gallery;
+      if (variantImage) {
+        gallery = fromMedia.length > 0 ? [variantImage].concat(fromMedia.filter(m => m.src !== variantImage.src)) : [variantImage];
+      } else if (fromMedia.length > 0) {
+        gallery = fromMedia;
+      } else {
+        gallery = [];
+      }
+      return gallery;
+    }
+
+    function renderThumbRail(gallery) {
+      if (!thumbRail) return;
+      thumbRail.innerHTML = '';
+      gallery.forEach((img, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pvs-thumb' + (index === 0 ? ' is-active' : '');
+        btn.setAttribute('data-image', img.src);
+        btn.setAttribute('data-alt', img.alt || '');
+        btn.setAttribute('aria-label', 'View image ' + (index + 1));
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+        const im = document.createElement('img');
+        im.src = img.src;
+        im.alt = img.alt || '';
+        im.width = 64;
+        im.height = 64;
+        im.loading = 'lazy';
+        btn.appendChild(im);
+        thumbRail.appendChild(btn);
+      });
+      thumbButtons = Array.from(thumbRail.querySelectorAll('.pvs-thumb'));
+    }
+
+    function isMobileViewport() {
+      return typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(max-width: 768px)').matches;
+    }
+
+    function restoreGalleryImage() {
+      if (isMobileViewport()) return;
+      if (!hasUserSelectedModel && desktopHeroImageSrc && mainImage) {
+        setMainImage(desktopHeroImageSrc, desktopHeroImageAlt);
+        return;
+      }
+      if (selectedDesign && selectedLeather) {
+        const gallery = getGalleryForVariant(selectedDesign, selectedLeather);
+        if (gallery.length > 0) { setMainImage(gallery[0].src, gallery[0].alt); return; }
+      }
+      const vid = variantInput && variantInput.value ? variantInput.value : null;
+      const v = vid ? variants.find(x => String(x.id) === String(vid)) : variants[0];
+      if (v && v.image) setMainImage(v.image, v.alt || v.title || '');
+    }
+
+    function updateGalleryForVariant() {
+      if (!selectedDesign || !selectedLeather) { restoreGalleryImage(); return; }
+      const gallery = getGalleryForVariant(selectedDesign, selectedLeather);
+      if (gallery.length === 0) { restoreGalleryImage(); return; }
+      const first = gallery[0];
+      if (!isMobileViewport()) {
+        setMainImage(first.src, first.alt);
+      }
+      const activeCard = designCards.find(card => card.classList.contains('is-active'));
+      if (activeCard) {
+        const cardImg = activeCard.querySelector('.pvs-wheel-image img, .pvs-design-image img');
+        if (cardImg) {
+          cardImg.src = first.src;
+          cardImg.alt = first.alt || '';
+        }
+        activeCard.dataset.image = first.src;
+        activeCard.dataset.alt = first.alt || '';
+      }
+      renderThumbRail(gallery);
+      thumbButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const src = this.dataset.image;
+          const alt = this.dataset.alt || '';
+          setMainImage(src, alt);
+          thumbButtons.forEach(b => b.classList.remove('is-active'));
+          this.classList.add('is-active');
+          thumbButtons.forEach((b, i) => b.setAttribute('aria-selected', b === this ? 'true' : 'false'));
+        });
+      });
+    }
+
+    const configEl = document.getElementById('pvsConfig-' + sectionId);
+    const buyboxEl = document.getElementById('pvsBuyboxSection-' + sectionId);
+    const minPrice = buyboxEl && buyboxEl.getAttribute('data-min-price');
+    const stepDots = Array.from(document.querySelectorAll(`#pvsStepRail-${sectionId} .pvs-step-dot`));
+
+    let selectedDesign = null;
+    let selectedLeather = null;
+    let hasUserSelectedModel = false;
+
+    function updateStepProgress() {
+      if (!stepDots.length) return;
+      let stepIndex = 0;
+      if (selectedDesign && selectedLeather && addToCart && !addToCart.disabled) stepIndex = 2;
+      else if (selectedDesign && selectedLeather) stepIndex = 2;
+      else if (selectedDesign) stepIndex = 1;
+      stepDots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === stepIndex);
+      });
+    }
+
+    let imageTransitionTimer = null;
+    function setMainImage(src, alt) {
+      if (isMobileViewport()) return;
+      if (mainImage && src) {
+        if (imageTransitionTimer) clearTimeout(imageTransitionTimer);
+        const currentBase = mainImage.src ? mainImage.src.split('?')[0] : '';
+        const newBase = src.split('?')[0];
+        if (currentBase === newBase) {
+          mainImage.removeAttribute('src');
+          mainImage.alt = alt || '';
+          requestAnimationFrame(function() {
+            mainImage.src = src;
+          });
+        } else {
+          mainImage.style.opacity = '0';
+          imageTransitionTimer = setTimeout(function() {
+            mainImage.src = src;
+            mainImage.alt = alt || '';
+            mainImage.style.opacity = '1';
+            imageTransitionTimer = null;
+          }, 400);
+        }
+      }
+      if (boxWheelImage && src) {
+        boxWheelImage.src = src;
+        boxWheelImage.alt = alt || '';
+      }
+    }
+
+    function updateLeatherAvailability() {
+      if (!selectedDesign) {
+        leatherPills.forEach(pill => {
+          pill.classList.remove('is-disabled');
+          pill.disabled = false;
+          pill.classList.remove('is-active');
+        });
+        return;
+      }
+      const validLeathers = variants
+        .filter(v => v.option1 === selectedDesign)
+        .map(v => v.option2);
+
+      leatherPills.forEach(pill => {
+        const isValid = validLeathers.includes(pill.dataset.leather);
+        pill.classList.toggle('is-disabled', !isValid);
+        pill.disabled = !isValid;
+      });
+
+      if (!validLeathers.includes(selectedLeather)) {
+        selectedLeather = validLeathers[0] || null;
+      }
+
+      leatherPills.forEach(pill => {
+        pill.classList.toggle('is-active', pill.dataset.leather === selectedLeather);
+      });
+    }
+
+    function clearNoSelectionState() {
+      if (configEl) configEl.classList.remove('pvs-config-no-selection');
+    }
+
+    function applyNoSelectionState() {
+      if (configEl) configEl.classList.add('pvs-config-no-selection');
+      if (configTitle) configTitle.textContent = 'Choose your options';
+      if (currentPrice && minPrice) currentPrice.textContent = 'From ' + minPrice;
+      if (heroPrice && minPrice) heroPrice.textContent = 'From ' + minPrice;
+      if (summaryBarPrice && minPrice) summaryBarPrice.textContent = 'From ' + minPrice;
+      if (deliveryText) deliveryText.textContent = '-';
+      if (addToCart) {
+        addToCart.disabled = true;
+        addToCart.textContent = 'Make a Selection';
+      }
+      if (variantInput && variants[0]) variantInput.value = variants[0].id;
+      updateStepProgress();
+    }
+
+    function syncVariant() {
+      if (!selectedDesign || !selectedLeather) return;
+      clearNoSelectionState();
+      hasUserSelectedModel = true;
+
+      const matchedVariant = variants.find(v =>
+        v.option1 === selectedDesign &&
+        v.option2 === selectedLeather
+      );
+
+      if (!matchedVariant) return;
+
+      variantInput.value = matchedVariant.id;
+      currentPrice.textContent = matchedVariant.price;
+      if (heroPrice) heroPrice.textContent = 'From ' + matchedVariant.price;
+      if (summaryBarPrice) summaryBarPrice.textContent = 'From ' + matchedVariant.price;
+      if (configTitle) configTitle.textContent = `${selectedDesign} - ${selectedLeather}`;
+      const buybox = document.getElementById(`pvsBuyboxSection-${sectionId}`);
+      const isPreorder = buybox && buybox.getAttribute('data-preorder') === 'true';
+      if (deliveryText) {
+        if (matchedVariant.available) {
+          deliveryText.textContent = 'Pre-order. Shipping world-wide.';
+        } else {
+          deliveryText.textContent = 'Sold out.';
+        }
+      }
+      const deliveryLink = document.getElementById('pvsDeliveryLink-' + sectionId);
+      if (deliveryLink) deliveryLink.style.display = '';
+
+      if (matchedVariant.available) {
+        addToCart.disabled = false;
+        addToCart.textContent = isPreorder ? 'Pre-order' : 'Add to Cart';
+      } else {
+        addToCart.disabled = true;
+        addToCart.textContent = 'Sold Out';
+      }
+
+      updateGalleryForVariant();
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('variant', matchedVariant.id);
+      window.history.replaceState({}, '', url.toString());
+      updateStepProgress();
+    }
+
+    function setActiveDesign(design) {
+      clearNoSelectionState();
+      selectedDesign = design;
+
+      designCards.forEach(card => {
+        card.classList.toggle('is-active', card.dataset.design === design);
+      });
+
+      const track = document.getElementById('pvsWheelTrack-' + sectionId);
+      if (track) {
+        const idx = designCards.findIndex(card => card.dataset.design === design);
+        if (idx >= 0) track.scrollLeft = idx * track.offsetWidth;
+      }
+
+      updateLeatherAvailability();
+      syncVariant();
+      updateStepProgress();
+    }
+
+    function setActiveLeather(leather) {
+      clearNoSelectionState();
+      selectedLeather = leather;
+
+      leatherPills.forEach(pill => {
+        pill.classList.toggle('is-active', pill.dataset.leather === leather);
+      });
+
+      syncVariant();
+      updateGalleryForVariant();
+      updateStepProgress();
+    }
+
+    designCards.forEach(card => {
+      card.addEventListener('click', function() {
+        const design = this.dataset.design;
+        setActiveDesign(design);
+      });
+    });
+
+    leatherPills.forEach(pill => {
+      pill.addEventListener('click', function() {
+        const leather = this.dataset.leather;
+        setActiveLeather(leather);
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const variantId = params.get('variant');
+    if (variantId) {
+      const preselected = variants.find(v => String(v.id) === String(variantId));
+      if (preselected) {
+        hasUserSelectedModel = true;
+        selectedDesign = preselected.option1;
+        selectedLeather = preselected.option2;
+        designCards.forEach(card => {
+          card.classList.toggle('is-active', card.dataset.design === selectedDesign);
+        });
+        leatherPills.forEach(pill => {
+          pill.classList.toggle('is-active', pill.dataset.leather === selectedLeather);
+        });
+        updateLeatherAvailability();
+        syncVariant();
+        updateGalleryForVariant();
+      }
+    } else {
+      applyNoSelectionState();
+      restoreGalleryImage();
+    }
+
+    const wheelTrack = document.getElementById('pvsWheelTrack-' + sectionId);
+    const wheelDots = document.getElementById('pvsWheelDots-' + sectionId);
+    const wheelPrev = document.getElementById('pvsWheelPrev-' + sectionId);
+    const wheelNext = document.getElementById('pvsWheelNext-' + sectionId);
+    if (wheelTrack) {
+      function scrollWheelToIndex(index) {
+        const cardWidth = wheelTrack.offsetWidth;
+        wheelTrack.scrollLeft = index * cardWidth;
+      }
+      function getWheelScrollIndex() {
+        const cardWidth = wheelTrack.offsetWidth;
+        if (!cardWidth) return 0;
+        return Math.min(designCards.length - 1, Math.max(0, Math.round(wheelTrack.scrollLeft / cardWidth)));
+      }
+      function updateWheelDotsFromScroll() {
+        if (!wheelDots) return;
+        const idx = getWheelScrollIndex();
+        wheelDots.querySelectorAll('.pvs-wheel-dot').forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === idx);
+        });
+      }
+      if (wheelDots && designCards.length > 0) {
+        const initialDotIndex = selectedDesign ? designCards.findIndex(c => c.dataset.design === selectedDesign) : -1;
+        designCards.forEach((card, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'pvs-wheel-dot' + (i === (initialDotIndex >= 0 ? initialDotIndex : 0) ? ' is-active' : '');
+          dot.setAttribute('aria-label', 'Go to ' + (card.dataset.design || 'model') + ' option');
+          dot.addEventListener('click', function() {
+            const index = designCards.indexOf(card);
+            if (index >= 0 && !card.disabled) {
+              scrollWheelToIndex(index);
+              setActiveDesign(card.dataset.design);
+              updateWheelDotsFromScroll();
+            }
+          });
+          wheelDots.appendChild(dot);
+        });
+      }
+      if (wheelPrev) {
+        wheelPrev.addEventListener('click', function() {
+          const cardWidth = wheelTrack.offsetWidth;
+          let index = cardWidth ? Math.round(wheelTrack.scrollLeft / cardWidth) : 0;
+          index = Math.max(0, index - 1);
+          scrollWheelToIndex(index);
+          const card = designCards[index];
+          if (card && !card.disabled) setActiveDesign(card.dataset.design);
+          updateWheelDotsFromScroll();
+        });
+      }
+      if (wheelNext) {
+        wheelNext.addEventListener('click', function() {
+          const cardWidth = wheelTrack.offsetWidth;
+          let index = cardWidth ? Math.round(wheelTrack.scrollLeft / cardWidth) : 0;
+          index = Math.min(designCards.length - 1, index + 1);
+          scrollWheelToIndex(index);
+          const card = designCards[index];
+          if (card && !card.disabled) setActiveDesign(card.dataset.design);
+          updateWheelDotsFromScroll();
+        });
+      }
+      let touchStartX = 0, touchStartY = 0, touchLastX = 0, touchLastY = 0, touchDirection = null;
+      wheelTrack.addEventListener('touchstart', function(e) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchLastX = touchStartX;
+        touchLastY = touchStartY;
+        touchDirection = null;
+      }, { passive: true });
+      wheelTrack.addEventListener('touchmove', function(e) {
+        const x = e.touches[0].clientX;
+        const y = e.touches[0].clientY;
+        const deltaX = x - touchLastX;
+        const deltaY = y - touchLastY;
+        if (touchDirection === null) {
+          const totalDeltaX = Math.abs(x - touchStartX);
+          const totalDeltaY = Math.abs(y - touchStartY);
+          touchDirection = totalDeltaX > totalDeltaY ? 'h' : 'v';
+        }
+        if (touchDirection === 'v') return;
+        e.preventDefault();
+        wheelTrack.scrollLeft -= deltaX;
+        touchLastX = x;
+        touchLastY = y;
+      }, { passive: false });
+      wheelTrack.addEventListener('touchend', function() {
+        const swipeThreshold = 50;
+        const deltaX = touchLastX - touchStartX;
+        if (touchDirection === 'h' && Math.abs(deltaX) > swipeThreshold && designCards.length > 0) {
+          const cardWidth = wheelTrack.offsetWidth;
+          let currentIndex = cardWidth ? Math.round(wheelTrack.scrollLeft / cardWidth) : 0;
+          currentIndex = Math.max(0, Math.min(designCards.length - 1, currentIndex));
+          if (deltaX > 0) {
+            currentIndex = Math.max(0, currentIndex - 1);
+          } else {
+            currentIndex = Math.min(designCards.length - 1, currentIndex + 1);
+          }
+          const card = designCards[currentIndex];
+          if (card && !card.disabled) {
+            scrollWheelToIndex(currentIndex);
+            setActiveDesign(card.dataset.design);
+            updateWheelDotsFromScroll();
+          }
+        }
+        touchDirection = null;
+      }, { passive: true });
+      function onWheelScrollEnd() {
+        const index = getWheelScrollIndex();
+        const card = designCards[index];
+        if (card && !card.disabled && card.dataset.design !== selectedDesign) {
+          setActiveDesign(card.dataset.design);
+        }
+        updateWheelDotsFromScroll();
+      }
+      let scrollEndTimer;
+      wheelTrack.addEventListener('scroll', function() {
+        clearTimeout(scrollEndTimer);
+        scrollEndTimer = setTimeout(onWheelScrollEnd, 120);
+      });
+    }
+
+    const boxInner = document.getElementById('pvsBoxInner-' + sectionId);
+    const boxDots = document.getElementById('pvsBoxDots-' + sectionId);
+    const boxLabel = document.getElementById('pvsBoxLabel-' + sectionId);
+    if (boxInner && boxDots) {
+      const dots = boxDots.querySelectorAll('.pvs-box-dot');
+      const cards = boxInner.querySelectorAll('.pvs-box-card');
+      function updateBoxDots() {
+        const scrollLeft = boxInner.scrollLeft;
+        const cardWidth = boxInner.offsetWidth;
+        let index = cardWidth ? Math.round(scrollLeft / cardWidth) : 0;
+        index = Math.min(index, dots.length - 1);
+        index = Math.max(index, 0);
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === index);
+          dot.setAttribute('aria-current', i === index ? 'true' : null);
+        });
+        if (boxLabel && cards[index]) {
+          const h3 = cards[index].querySelector('h3');
+          if (h3) boxLabel.textContent = h3.textContent;
+        }
+      }
+      boxInner.addEventListener('scroll', updateBoxDots);
+      if (typeof boxInner.addEventListener === 'function' && 'scrollend' in window) {
+        boxInner.addEventListener('scrollend', updateBoxDots);
+      }
+      updateBoxDots();
+    }
+
+    (function initProductSummaryBar() {
+      const summaryBar = document.getElementById(`pvsProductSummaryBar-${sectionId}`);
+      if (!summaryBar) return;
+
+      const headerEl = document.querySelector('header, .site-header, #shopify-section-header, [data-section-type="header"], .header, #header');
+      if (headerEl) headerEl.classList.add('pvs-site-header-target');
+
+      /* On product pages with sticky bar: header hidden and bar visible from top (no scroll required) */
+      var scrollThreshold = -1;
+
+      let ticking = false;
+      let summaryActive = false;
+
+      function updateSummaryBar() {
+        var scrolledPastHeader = window.scrollY > scrollThreshold;
+        if (scrolledPastHeader !== summaryActive) {
+          summaryActive = scrolledPastHeader;
+          summaryBar.classList.toggle('is-visible', summaryActive);
+          summaryBar.setAttribute('aria-hidden', !summaryActive);
+          document.body.classList.toggle('pvs-product-summary-active', summaryActive);
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(updateSummaryBar);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      updateSummaryBar();
+    })();
+  })();
+</script>
+

@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Subwoofer RCA, remote turn-on, and grounds in real vehicles",
+        "category_label": "Subwoofers & line output",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "subwoofer RCA remote wire amp car, subwoofer RCA, remote turn on wire, sub amp hum, ground sub amp, bass level control, shielded RCA sub, sub amp remote turn on, sub rca wiring, remote wire amp, humming subwoofer, sub amp ground noise, rca sub cable, subwoffer install",
+        "search_index_extra": "sub amp remote turn on, sub rca wiring, remote wire amp, humming subwoofer, sub amp ground noise, rca sub cable, subwoffer install",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Sub%20RCA%20remote",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are wiring sub RCA and remote turn-on from the headunit.</li></ul>",
+            "symptoms": "<ul><li>Sub stays off; amp in protect.</li><li>Hum when engine running.</li></ul>",
+            "cause": "<ul><li>Grounding topology lets alternator charging current modulate the RCA reference.</li><li>Remote turn-on sequencing couples with headunit mute or delay behaviours.</li></ul>",
+            "fix": "<ol><li><strong>Establish the amp ground first</strong> - Short lead to bare metal; sand paint; torque to spec. <strong>Common mistake:</strong> pretty factory bolt through painted sheet - high resistance ground.</li><li><strong>RCA routing</strong> - Down the rocker opposite big power; cross existing bundles at 90°. Ute with amp under rear seat: avoid parallel runs with alternator charge lead through the cab tunnel.</li><li><strong>Remote (+12 V turn-on)</strong> - Meter 0 V key off, +12-ish ACC on. Weak headunit output → fused relay coil from remote, contact from battery+.</li><li><strong>Long canopy / tray runs</strong> - Use proper shielded RCA or balanced DSP feed - cheap RCA on a 4 m run on a diesel often hums.</li><li><strong>Smoke-test gains</strong> - Headunit sub level −6 to flat; amp gain minimum; verify no protect LED engine off, then idling.</li><li><strong>Hum only with engine running</strong> - Reroute RCAs first; if it stays, treat as charging/ground topology (see whine article).</li></ol><p><strong>Typical install mistakes</strong></p><ul><li>RCA shield brushing seat rails or custom plate steel.</li><li>Remote tapped to power-antenna lead - sub wakes with radio only and pops oddly.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-audio-amp-gain-setting\">Gain setting</a></li><li><a href=\"/pages/support-audio-troubleshoot-whine\">Whine</a></li><li><a href=\"/pages/support-audio\">Audio hub</a></li></ul>",
+            "quick_answer": "Sub hum or protect with the engine running is commonly RCA run tight against alternator charge leads or a weak amp ground. Reroute shielded RCAs away from power bundles, ground the amp to bare metal close to the amp, and confirm remote turns on only with ACC."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Alternator whine",
+            "url": "/pages/support-audio-troubleshoot-whine"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

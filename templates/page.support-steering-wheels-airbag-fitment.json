@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Airbag hub, spline, and fitment checks before ordering",
+        "category_label": "Compatibility & safety",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "steering wheel fitment, airbag hub, spline, Toyota, PVS, spline fitment, SRS wheel, clock spring height, hub adapter steering, wheel center fit, safety steering install, will steering wheel fit my car, airbag wheel swap, air bag fitment, steering wheel hub wrong, spline doesnt fit, airbag light after wheel, srs warning wheel, hub adapter toyota, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "will steering wheel fit my car, airbag wheel swap, air bag fitment, steering wheel hub wrong, spline doesnt fit, airbag light after wheel, srs warning wheel, hub adapter toyota",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "We can confirm compatibility from VIN/year and clear photos of your current hub.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Steering%20fitment",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Airbag and SRS parts must be handled only by qualified workshops.</li></ul>",
+            "symptoms": "<ul><li>Airbag warning lamp on after wheel or hub work.</li></ul>",
+            "cause": "<ul><li>Clock spring over-rotation, connector damage, or incorrect hub stack height can disturb SRS circuits.</li></ul>",
+            "fix": "<ol><li><strong>Collect identity before you order</strong> - VIN, build month, clear photos of the current hub and airbag clip style (no powered probing). Kits are matched to SRS generation, spline, and stack height - not PCD alone.</li><li><strong>Stack-height budget</strong> - Measure OEM hub + approved adapter + wheel: total must respect clock-spring and airbag clearance in the supplier note. <strong>Common mistake:</strong> stacking spacers from mixed kits to “make it fit.”</li><li><strong>Dry-fit splines</strong> - Wheel should slide onto the hub by hand; if it needs hammering, spline count or centre bore is wrong - stop.</li><li><strong>Plan SRS-safe service</strong> - Battery disconnect and airbag handling steps are in the OEM manual - follow them before the wheel lifts off.</li><li><strong>Photograph alignment references</strong> - Straight-ahead hub marks and clock-spring timing dots/tabs <em>before</em> the wheel clears the column.</li><li><strong>If the airbag lamp is on</strong> - Do not drive for “one more test”; use a licensed SRS workshop. Never back-probe airbag connectors with a meter.</li></ol><p><strong>Ordering mistakes we see often</strong></p><ul><li>Wrong-generation hub because the wheel looked the same online.</li><li>Aftermarket cruise stalk or horn pad depth changed without re-checking clock-spring compression.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-steering-wheels-clock-spring-care\">Clock spring care</a></li><li><a href=\"/pages/support-steering-wheels-install-torque-alignment\">Torque and alignment</a></li><li><a href=\"/pages/support-steering-wheels\">Steering hub</a></li></ul>",
+            "quick_answer": "If the airbag warning lamp is on after hub or wheel work, stop driving and use a licensed SRS workshop - do not probe airbag connectors, and refit only with factory alignment marks and published torque."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Install torque and alignment",
+            "url": "/pages/support-steering-wheels-install-torque-alignment"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

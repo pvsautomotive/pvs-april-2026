@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "No reverse image or camera input never switches",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse trigger, backup camera switch, no reverse picture, MK4, headunit, troubleshooting, no reverse image, camera input not switching, trigger fault, headunit camera port, PWM reverse, fuse rear camera, camera wont turn on reverse, no switch to cam, gear reverse no video, reverse camera not showing, no switch to backup cam, camera never comes on, reverse lights work no camera, no reverese picture, reversing camera, backup cam not working, rear camera black, camera no signal, head unit, head unit camera port",
+        "search_index_extra": "camera wont turn on reverse, no switch to cam, gear reverse no video, reverse camera not showing, no switch to backup cam, camera never comes on, reverse lights work no camera, no reverese picture",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "List vehicle year/model, how trigger is tapped (wire colour if known), and headunit model.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=No%20reverse%20camera%20switch",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Reverse lights work but screen stays on radio/map.</li><li>Diagnostics show “no signal” or timeout.</li><li>Worked until trim went back on - now intermittent.</li></ul>",
+            "cause": "<ul><li><strong>No trigger to headunit</strong>, missing or incorrect reverse-on wire.</li><li><strong>PWM or filtered tail circuit</strong>, meter shows odd voltage; headunit never sees solid +12.</li><li><strong>Wrong input selected</strong> in headunit (camera 2 vs camera 1).</li><li><strong>Fuse or join failure</strong> at the rear harness.</li></ul>",
+            "fix": "<ol><li>Confirm reverse lamps illuminate; then measure trigger wire at the headunit end in reverse with parking brake set and safe conditions.</li><li>If trigger is unreliable, re-run per your integration sheet - often a dedicated body pin or relay output is cleaner than a splice guesses.</li><li>In headunit settings, assign the correct physical port to “reverse camera”.</li><li>Boot-cycle and test in Park vs Drive where applicable.</li></ol>",
+            "notes": "<p>See also: <a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger wiring that actually works</a> · <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse camera showing (MK4)</a>.</p>",
+            "problem": "<ul><li>Reverse gear does not switch the display to the camera input.</li></ul>",
+            "quick_answer": "If reverse never switches, the headunit is not seeing a reverse trigger. Confirm reverse lamps work, then measure the trigger wire at the radio end while an assistant selects reverse.",
+            "use_this_if": "<ul><li>The headunit <strong>never switches</strong> to camera in reverse (any aftermarket unit), not “camera page opens but stays black.”</li><li>Black image after switch → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a> or <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">MK4 reverse black screen</a>.</li><li><strong>MK4 - no switch at all</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">MK4 no reverse display</a>. Sense wiring → <a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger wiring</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse trigger wiring that actually works",
+            "url": "/pages/support-cameras-reverse-trigger-wiring"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

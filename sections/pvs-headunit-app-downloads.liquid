@@ -1,0 +1,766 @@
+{% comment %}
+  PVS Automotive: App Downloads (Android headunits)
+  Self-contained: styles + vanilla JS modal. Icons via Simple Icons CDN (lazy-loaded).
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+-%}
+
+<div class="pvs-app-dl" id="pvs-app-dl-{{ sid }}" data-section-id="{{ sid }}">
+  <div class="pvs-app-dl__bg">
+    <div class="pvs-app-dl__container">
+      <header class="pvs-app-dl__header">
+        <h2 class="pvs-app-dl__title">{{ section.settings.heading | default: 'Apps for Your PVS Headunit' | escape }}</h2>
+        <p class="pvs-app-dl__subtext">
+          {{ section.settings.subtext | default: 'Download commonly used apps for your Android headunit. Compatibility may vary depending on device and Android version.' | escape }}
+        </p>
+      </header>
+
+      <div class="pvs-app-dl__grid" role="list">
+        {%- comment -%} Netflix {%- endcomment -%}
+        <button
+          type="button"
+          class="pvs-app-dl__card"
+          role="listitem"
+          data-pvs-app-open
+          data-app-name="{{ 'Netflix' | escape }}"
+          data-app-desc="{{ 'Stream movies and TV on your headunit when you have a data connection. Sign in with your Netflix account to pick up where you left off.' | escape }}"
+          data-app-notes="{{ 'Netflix may restrict playback on uncertified Android devices. Vertical layouts can require workarounds; touch targets and DRM behaviour vary by Android version.' | escape }}"
+          data-app-badge="{{ 'Limited Support' | escape }}"
+          data-app-badge-type="limited"
+          data-app-apk="https://apkpure.com/netflix/com.netflix.mediaclient"
+          data-app-icon="https://cdn.simpleicons.org/netflix/E50914"
+          aria-haspopup="dialog"
+        >
+          <span class="pvs-app-dl__icon-wrap">
+            <img
+              class="pvs-app-dl__icon"
+              src="https://cdn.simpleicons.org/netflix/E50914"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+          <span class="pvs-app-dl__name">Netflix</span>
+          <span class="pvs-app-dl__badge pvs-app-dl__badge--limited">Limited Support</span>
+        </button>
+
+        {%- comment -%} YouTube {%- endcomment -%}
+        <button
+          type="button"
+          class="pvs-app-dl__card"
+          role="listitem"
+          data-pvs-app-open
+          data-app-name="{{ 'YouTube' | escape }}"
+          data-app-desc="{{ 'Watch videos, music, and live streams. Ideal for passengers or when parked with a stable connection.' | escape }}"
+          data-app-notes="{{ 'Regularly verified on PVS Android headunits. Sign in with Google for Premium and history. Some OEM builds may need updated WebView or Play services.' | escape }}"
+          data-app-badge="{{ 'PVS Tested' | escape }}"
+          data-app-badge-type="tested"
+          data-app-apk="https://apkpure.com/youtube/com.google.android.youtube"
+          data-app-icon="https://cdn.simpleicons.org/youtube/FF0000"
+          aria-haspopup="dialog"
+        >
+          <span class="pvs-app-dl__icon-wrap">
+            <img
+              class="pvs-app-dl__icon"
+              src="https://cdn.simpleicons.org/youtube/FF0000"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+          <span class="pvs-app-dl__name">YouTube</span>
+          <span class="pvs-app-dl__badge pvs-app-dl__badge--tested">PVS Tested</span>
+        </button>
+
+        {%- comment -%} Spotify {%- endcomment -%}
+        <button
+          type="button"
+          class="pvs-app-dl__card"
+          role="listitem"
+          data-pvs-app-open
+          data-app-name="{{ 'Spotify' | escape }}"
+          data-app-desc="{{ 'Stream music and podcasts. Premium supports offline downloads where the app allows it on your device.' | escape }}"
+          data-app-notes="{{ 'PVS Tested on common headunit builds. Confirm your Android version meets Spotify’s minimum requirements. Bluetooth audio routing depends on your vehicle setup.' | escape }}"
+          data-app-badge="{{ 'PVS Tested' | escape }}"
+          data-app-badge-type="tested"
+          data-app-apk="https://apkpure.com/spotify-music/com.spotify.music"
+          data-app-icon="https://cdn.simpleicons.org/spotify/1DB954"
+          aria-haspopup="dialog"
+        >
+          <span class="pvs-app-dl__icon-wrap">
+            <img
+              class="pvs-app-dl__icon"
+              src="https://cdn.simpleicons.org/spotify/1DB954"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+          <span class="pvs-app-dl__name">Spotify</span>
+          <span class="pvs-app-dl__badge pvs-app-dl__badge--tested">PVS Tested</span>
+        </button>
+
+        {%- comment -%} Google Maps {%- endcomment -%}
+        <button
+          type="button"
+          class="pvs-app-dl__card"
+          role="listitem"
+          data-pvs-app-open
+          data-app-name="{{ 'Google Maps' | escape }}"
+          data-app-desc="{{ 'Turn-by-turn navigation, traffic, and place search. Best with GPS and mobile data or offline maps where supported.' | escape }}"
+          data-app-notes="{{ 'PVS Tested. Grant location permissions when prompted. Some vertical layouts show more map chrome; rotate or adjust zoom as needed for your screen.' | escape }}"
+          data-app-badge="{{ 'PVS Tested' | escape }}"
+          data-app-badge-type="tested"
+          data-app-apk="https://apkpure.com/maps/com.google.android.apps.maps"
+          data-app-icon="https://cdn.simpleicons.org/googlemaps/4285F4"
+          aria-haspopup="dialog"
+        >
+          <span class="pvs-app-dl__icon-wrap">
+            <img
+              class="pvs-app-dl__icon"
+              src="https://cdn.simpleicons.org/googlemaps/4285F4"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+          <span class="pvs-app-dl__name">Google Maps</span>
+          <span class="pvs-app-dl__badge pvs-app-dl__badge--tested">PVS Tested</span>
+        </button>
+
+        {%- comment -%} Waze {%- endcomment -%}
+        <button
+          type="button"
+          class="pvs-app-dl__card"
+          role="listitem"
+          data-pvs-app-open
+          data-app-name="{{ 'Waze' | escape }}"
+          data-app-desc="{{ 'Community-powered navigation with hazards, police alerts, and rerouting based on live reports.' | escape }}"
+          data-app-notes="{{ 'Often friendly on taller / vertical displays. Performance depends on Android version and whether background location is allowed for your build.' | escape }}"
+          data-app-badge="{{ 'Vertical Friendly' | escape }}"
+          data-app-badge-type="vertical"
+          data-app-apk="https://apkpure.com/waze/com.waze"
+          data-app-icon="https://cdn.simpleicons.org/waze/33CCFF"
+          aria-haspopup="dialog"
+        >
+          <span class="pvs-app-dl__icon-wrap">
+            <img
+              class="pvs-app-dl__icon"
+              src="https://cdn.simpleicons.org/waze/33CCFF"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+          <span class="pvs-app-dl__name">Waze</span>
+          <span class="pvs-app-dl__badge pvs-app-dl__badge--vertical">Vertical Friendly</span>
+        </button>
+      </div>
+
+      <p class="pvs-app-dl__disclaimer">
+        {{ section.settings.disclaimer | default: 'Some apps may not be fully compatible with all headunits or vertical screens. Installation and performance may vary depending on Android version and device certification.' | escape }}
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="pvs-app-dl__modal-root"
+    id="pvs-app-dl-modal-{{ sid }}"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pvs-app-dl-modal-title-{{ sid }}"
+  >
+    <div class="pvs-app-dl__modal-backdrop" data-pvs-app-close tabindex="-1"></div>
+    <div class="pvs-app-dl__modal-panel" role="document">
+      <button type="button" class="pvs-app-dl__modal-close" data-pvs-app-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="pvs-app-dl__modal-head">
+        <span class="pvs-app-dl__modal-icon-wrap">
+          <img class="pvs-app-dl__modal-icon" id="pvs-app-dl-modal-icon-{{ sid }}" src="" alt="" width="64" height="64" loading="lazy" decoding="async">
+        </span>
+        <div>
+          <h3 class="pvs-app-dl__modal-title" id="pvs-app-dl-modal-title-{{ sid }}"></h3>
+          <span class="pvs-app-dl__modal-badge" id="pvs-app-dl-modal-badge-{{ sid }}"></span>
+        </div>
+      </div>
+      <p class="pvs-app-dl__modal-desc" id="pvs-app-dl-modal-desc-{{ sid }}"></p>
+      <div class="pvs-app-dl__modal-notes">
+        <span class="pvs-app-dl__modal-notes-label">Compatibility notes</span>
+        <p class="pvs-app-dl__modal-notes-body" id="pvs-app-dl-modal-notes-{{ sid }}"></p>
+      </div>
+      <div class="pvs-app-dl__modal-actions">
+        <a class="pvs-app-dl__btn pvs-app-dl__btn--primary" id="pvs-app-dl-modal-apk-{{ sid }}" href="#" target="_blank" rel="noopener noreferrer">Download via APKPure</a>
+        <a class="pvs-app-dl__btn pvs-app-dl__btn--secondary" href="#">Install Guide</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #pvs-app-dl-{{ sid }} {
+    --pvs-app-dl-radius: 14px;
+    --pvs-app-dl-radius-sm: 12px;
+    --pvs-app-dl-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --pvs-app-dl-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+    --pvs-app-dl-text: #1d1d1f;
+    --pvs-app-dl-muted: #6e6e73;
+    --pvs-app-dl-bg: #fbfbfd;
+    --pvs-app-dl-card: #ffffff;
+    --pvs-app-dl-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--pvs-app-dl-font);
+    font-size: 16px;
+    color: var(--pvs-app-dl-text);
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__bg {
+    width: 100%;
+    background: var(--pvs-app-dl-bg);
+    padding: clamp(2.5rem, 5vw, 4rem) 1.25rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__header {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto 2.5rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+    color: var(--pvs-app-dl-text);
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__subtext {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pvs-app-dl-muted);
+    margin: 0;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 600px) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1.25rem;
+    background: var(--pvs-app-dl-card);
+    border: none;
+    border-radius: var(--pvs-app-dl-radius);
+    box-shadow: var(--pvs-app-dl-shadow);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    animation: pvs-app-dl-fade-{{ sid }} 0.55s ease forwards;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:nth-child(1) { animation-delay: 0.05s; }
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:nth-child(2) { animation-delay: 0.1s; }
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:nth-child(3) { animation-delay: 0.15s; }
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:nth-child(4) { animation-delay: 0.2s; }
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes pvs-app-dl-fade-{{ sid }} {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__card {
+      animation: none;
+      opacity: 1;
+      transition: none;
+    }
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:hover {
+    transform: scale(1.03);
+    box-shadow: var(--pvs-app-dl-shadow-hover);
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__card:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__card:hover {
+      transform: none;
+    }
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--pvs-app-dl-radius-sm);
+    overflow: hidden;
+    background: #f5f5f7;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__icon {
+    width: 56px;
+    height: 56px;
+    display: block;
+    object-fit: contain;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__badge {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__badge--tested {
+    background: rgba(52, 199, 89, 0.12);
+    color: #1b5e20;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__badge--vertical {
+    background: rgba(0, 122, 255, 0.12);
+    color: #0050b3;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__badge--limited {
+    background: rgba(255, 149, 0, 0.14);
+    color: #a65f00;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__disclaimer {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--pvs-app-dl-muted);
+    text-align: center;
+    max-width: 48rem;
+    margin: 2.5rem auto 0;
+  }
+
+  /* Modal */
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-root[hidden] {
+    display: none !important;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-root:not([hidden]) {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  @media (min-width: 600px) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-root:not([hidden]) {
+      align-items: center;
+      padding: 1.5rem;
+    }
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: min(90vh, 640px);
+    overflow-y: auto;
+    background: #fff;
+    border-radius: var(--pvs-app-dl-radius) var(--pvs-app-dl-radius) 0 0;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.15);
+    padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    animation: pvs-app-dl-sheet-{{ sid }} 0.35s ease;
+  }
+
+  @media (min-width: 600px) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-panel {
+      border-radius: var(--pvs-app-dl-radius);
+      animation: pvs-app-dl-pop-{{ sid }} 0.3s ease;
+    }
+  }
+
+  @keyframes pvs-app-dl-sheet-{{ sid }} {
+    from {
+      transform: translateY(100%);
+      opacity: 0.9;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pvs-app-dl-pop-{{ sid }} {
+    from {
+      transform: scale(0.96) translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-panel {
+      animation: none;
+    }
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background: #f5f5f7;
+    color: var(--pvs-app-dl-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-close:hover {
+    background: #e8e8ed;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-close:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-head {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-right: 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-icon-wrap {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: var(--pvs-app-dl-radius-sm);
+    overflow: hidden;
+    background: #f5f5f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-badge {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-badge[data-badge-type='tested'] {
+    background: rgba(52, 199, 89, 0.12);
+    color: #1b5e20;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-badge[data-badge-type='vertical'] {
+    background: rgba(0, 122, 255, 0.12);
+    color: #0050b3;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-badge[data-badge-type='limited'] {
+    background: rgba(255, 149, 0, 0.14);
+    color: #a65f00;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-desc {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pvs-app-dl-text);
+    margin: 0 0 1.25rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-notes {
+    background: #f5f5f7;
+    border-radius: var(--pvs-app-dl-radius-sm);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-notes-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pvs-app-dl-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-notes-body {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--pvs-app-dl-text);
+    margin: 0;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: opacity 0.2s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__btn--primary {
+    background: #0071e3;
+    color: #fff;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__btn--primary:hover {
+    opacity: 0.92;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__btn--secondary {
+    background: #f5f5f7;
+    color: var(--pvs-app-dl-text);
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__btn--secondary:hover {
+    background: #e8e8ed;
+  }
+
+  #pvs-app-dl-{{ sid }} .pvs-app-dl__btn:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('pvs-app-dl-{{ sid }}');
+    if (!root) return;
+
+    var modal = document.getElementById('pvs-app-dl-modal-{{ sid }}');
+    var titleEl = document.getElementById('pvs-app-dl-modal-title-{{ sid }}');
+    var badgeEl = document.getElementById('pvs-app-dl-modal-badge-{{ sid }}');
+    var descEl = document.getElementById('pvs-app-dl-modal-desc-{{ sid }}');
+    var notesEl = document.getElementById('pvs-app-dl-modal-notes-{{ sid }}');
+    var iconEl = document.getElementById('pvs-app-dl-modal-icon-{{ sid }}');
+    var apkEl = document.getElementById('pvs-app-dl-modal-apk-{{ sid }}');
+    var lastFocus = null;
+
+    function openModal(btn) {
+      lastFocus = document.activeElement;
+      var name = btn.getAttribute('data-app-name') || '';
+      var desc = btn.getAttribute('data-app-desc') || '';
+      var notes = btn.getAttribute('data-app-notes') || '';
+      var badge = btn.getAttribute('data-app-badge') || '';
+      var badgeType = btn.getAttribute('data-app-badge-type') || 'tested';
+      var apk = btn.getAttribute('data-app-apk') || '#';
+      var icon = btn.getAttribute('data-app-icon') || '';
+
+      titleEl.textContent = name;
+      descEl.textContent = desc;
+      notesEl.textContent = notes;
+      badgeEl.textContent = badge;
+      badgeEl.setAttribute('data-badge-type', badgeType);
+      apkEl.href = apk;
+      iconEl.src = icon;
+      iconEl.alt = '';
+
+      modal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+
+      var closeBtn = modal.querySelector('.pvs-app-dl__modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus();
+      }
+    }
+
+    root.querySelectorAll('[data-pvs-app-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openModal(btn);
+      });
+    });
+
+    modal.querySelectorAll('[data-pvs-app-close]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        closeModal();
+      });
+    });
+
+    var installGuide = modal.querySelector('.pvs-app-dl__btn--secondary');
+    if (installGuide) {
+      installGuide.addEventListener('click', function (e) {
+        if (installGuide.getAttribute('href') === '#') e.preventDefault();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
+
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || modal.hasAttribute('hidden')) return;
+      var focusables = modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      var list = Array.prototype.filter.call(focusables, function (n) {
+        return !n.hasAttribute('disabled') && n.offsetParent !== null;
+      });
+      if (list.length === 0) return;
+      var first = list[0];
+      var last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PVS App Downloads",
+  "tag": "section",
+  "class": "cc-pvs-headunit-app-downloads section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Apps for Your PVS Headunit"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Download commonly used apps for your Android headunit. Compatibility may vary depending on device and Android version."
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "Some apps may not be fully compatible with all headunits or vertical screens. Installation and performance may vary depending on Android version and device certification."
+    }
+  ],
+  "presets": [
+    {
+      "name": "PVS App Downloads"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Horn, cruise, and trim retention on upgraded wheels",
+        "category_label": "Aftermarket & retention",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "horn retention, cruise stalk, steering wheel upgrade, adapters, cruise control stalk, indicator cancel, wheel swap features, stalk vs wheel controls, lost cruise control new steering wheel, horn not working new wheel, cruise lost after wheel, indicators weird after upgrade, retain horn cruise, sterring wheel upgrade horn, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering, cruise control not working after wheel, horn doesnt work new wheel",
+        "search_index_extra": "lost cruise control new steering wheel, horn not working new wheel, cruise lost after wheel, indicators weird after upgrade, retain horn cruise, sterring wheel upgrade horn",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "List which features you must retain (cruise on stalk vs wheel, etc.).",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Horn%20cruise%20retention",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You need horn, cruise, and indicators to behave normally after an upgrade.</li></ul>",
+            "symptoms": "<ul><li>Cruise drops out; horn only at one angle.</li><li>Indicators self-cancel wrong.</li></ul>",
+            "cause": "<ul><li>Cruise and horn paths vary with stalk routing, adapter stack height, and clock-spring alignment - mixed aftermarket parts can drop features.</li></ul>",
+            "fix": "<ol><li><strong>List non-negotiable features</strong> - Cruise on stalk vs wheel, phone, horn pad height - order adapters against that list, not “close enough.”</li><li><strong>Stack-height audit</strong> - Hub + quick release + wheel dish must fit within clock-spring travel. <strong>Common mistake:</strong> horn contact arcs only at one angle because the pad sits too tall.</li><li><strong>Clock spring neutral</strong> - Follow the clock spring care article: neutral marks, no free-spin with the wheel off.</li><li><strong>Connectors and grounds</strong> - SRS plugs click fully home; column/dash earth straps refitted - not “we’ll do bolts later.”</li><li><strong>Horn-first proof</strong> - Stationary, multiple steering angles before road speed.</li><li><strong>Cruise road check</strong> - Legal test stretch: set/resume/cancel; if stalk absent, confirm wheel buttons map correctly.</li></ol><p><strong>Typical upgrade mistakes</strong></p><ul><li>Wrong-year stalk internals - plug fits, index tab does not, cancel cam misses.</li><li>Horn ground through cosmetic horn ring hardware - works until corrosion.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-steering-wheels-clock-spring-care\">Clock spring care</a></li><li><a href=\"/pages/support-steering-wheels-troubleshoot-horn-cruise\">Troubleshoot horn / cruise</a></li><li><a href=\"/pages/support-steering-wheels\">Steering hub</a></li></ul>",
+            "quick_answer": "Horn only at certain angles or cruise that will not latch after an upgrade typically comes from clock spring alignment or stack-height mismatch between adapters - re-centre per supplier marks and confirm connectors before ordering new stalk parts."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Airbag hub fitment",
+            "url": "/pages/support-steering-wheels-airbag-fitment"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

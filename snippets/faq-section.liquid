@@ -1,0 +1,152 @@
+<style>
+  .pvs-sw-apple .pvs-faq-wrap {
+    border-top: 1px solid var(--pvs-border);
+  }
+
+  .pvs-sw-apple .pvs-faq-item {
+    border-bottom: 1px solid var(--pvs-border);
+  }
+
+  .pvs-sw-apple .pvs-faq-question {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: var(--pvs-space-section) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pvs-space-section);
+    text-align: left;
+    cursor: pointer;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-faq-icon {
+    font-size: var(--text-section-heading);
+    line-height: 1;
+    color: var(--pvs-muted);
+    transition: transform 0.2s ease;
+    flex: 0 0 auto;
+  }
+
+  .pvs-sw-apple .pvs-faq-item.is-open .pvs-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .pvs-sw-apple .pvs-faq-answer {
+    display: none;
+    max-width: 780px;
+    padding: 0 0 var(--pvs-space-section);
+    font-size: 19px;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    color: var(--pvs-muted);
+  }
+
+  .pvs-sw-apple .pvs-faq-item.is-open .pvs-faq-answer {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-faq-question {
+      font-size: var(--text-body);
+      padding: var(--pvs-space-section) 0;
+    }
+
+    .pvs-sw-apple .pvs-faq-answer {
+      font-size: var(--text-body);
+    }
+  }
+</style>
+<div class="pvs-section" id="pvs-faq-{{ section.id }}">
+  <div class="pvs-section-head">
+    <h2 class="pvs-section-title">Frequently Asked Questions</h2>
+  </div>
+
+  <div class="pvs-faq-wrap" id="pvsFaqWrap-{{ section.id }}">
+    <div class="pvs-faq-item is-open">
+      <button type="button" class="pvs-faq-question">
+        <span>What vehicles is this for?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        This steering wheel upgrade is designed for pre-facelift Toyota 70 Series LandCruisers that did not come with steering wheel controls from factory. This commonly includes 76 Series, 78 Series, and 79 Series models with the older style wheel and no factory audio buttons.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Does this only change the look of the wheel?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        No. The upgrade does more than improve the appearance of the wheel. It adds steering wheel controls to vehicles that never had them from factory, while also giving the interior a more modern finish.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>What happens to factory cruise control?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        <p>For vehicles that came with factory cruise control, commonly DPF models, the original stalk is removed and the cruise control buttons are relocated to the right-hand side of the steering wheel controls, just like on the 300 Series.</p>
+        <p>If an aftermarket cruise control kit is installed, you will need to contact Autostrada to arrange a compatible module replacement that supports the 300 Series style steering wheel buttons.</p>
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Why do I need to choose my headunit?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        Different headunits communicate with steering wheel controls in different ways. Selecting your headunit allows us to supply the correct wireless control module kit for your setup so the buttons work correctly once installed.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Why does ADR compliance matter?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        <p>ADR safety is too important to ignore. A steering wheel that isn't ADR certified can put your insurance, warranty, and, most importantly, your safety at risk. Non-compliant wheels from eBay or other sources may not meet Australian design rules for airbag compatibility and crash performance.</p>
+        <p>Our steering wheels are ADR certified by ADR Compliance Services, so you're buying a wheel built to Australian safety standards. We know cheaper options exist, but when it comes to something as critical as your steering wheel, choosing a certified, compliant option is the responsible choice.</p>
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>What support do I get if I buy direct from PVS?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        Buying direct from PVS means you get support from our Australian team, including compatibility guidance, installation advice, and after-sales assistance if required.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const sectionId = "{{ section.id }}";
+    const faqWrap = document.getElementById('pvsFaqWrap-' + sectionId);
+    if (!faqWrap) return;
+
+    const faqItems = Array.from(faqWrap.querySelectorAll('.pvs-faq-item'));
+    faqItems.forEach(item => {
+      const button = item.querySelector('.pvs-faq-question');
+      if (!button) return;
+
+      button.addEventListener('click', function() {
+        const isOpen = item.classList.contains('is-open');
+        faqItems.forEach(faq => faq.classList.remove('is-open'));
+        if (!isOpen) item.classList.add('is-open');
+      });
+    });
+  })();
+</script>

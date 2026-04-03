@@ -1,0 +1,337 @@
+{% layout none %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.title }} | {{ shop.name }}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0.8; } to { opacity: 1; } }
+        
+        /* Sticky Header Logic */
+        #sticky-header { transition: transform 0.3s ease-in-out; }
+        .sticky-visible { transform: translateY(0); }
+        .sticky-hidden { transform: translateY(-100%); }
+        
+        /* Variant Selector Logic */
+        .combo-card.selected { border-color: #000; background-color: #f9fafb; }
+        .combo-check { display: none; }
+        .combo-card.selected .combo-check { display: block; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+    <!-- Global Nav -->
+    <nav class="bg-black text-white text-sm py-3 px-6 flex justify-between items-center">
+        <div class="font-bold text-lg tracking-tighter"><a href="/">{{ shop.name | upcase }}</a></div>
+        <div class="hidden md:flex space-x-6 text-gray-300">
+            <!-- You can link these to your collections -->
+            <a href="/collections/all" class="hover:text-white">All Products</a>
+            <a href="/collections/new" class="hover:text-white">New Arrivals</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="/search"><i class="ph ph-magnifying-glass text-xl"></i></a>
+            <a href="/cart"><i class="ph ph-shopping-cart text-xl"></i></a>
+        </div>
+    </nav>
+
+    <!-- Sticky Product Sub-Nav -->
+    <div id="sticky-header" class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-sm z-50 sticky-hidden border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="font-bold text-lg truncate max-w-[200px]">{{ product.title }}</div>
+            <div class="flex items-center space-x-6">
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-black">Overview</a>
+                    <a href="#features" class="hover:text-black">Features</a>
+                    <a href="#specs" class="hover:text-black">Specs</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="font-bold text-lg sticky-price-display">{{ product.price | money }}</span>
+                    <button onclick="addToCart()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium text-sm transition-colors">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Product Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12" id="overview">
+        <div class="lg:grid lg:grid-cols-12 lg:gap-12">
+            
+            <!-- Left Column: Gallery -->
+            <div class="lg:col-span-7 space-y-4">
+                <!-- Main Image -->
+                <div class="aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden relative group">
+                    <img id="main-image" src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.title }}" class="w-full h-full object-cover object-center fade-in">
+                    <button class="absolute bottom-4 right-4 bg-white/80 p-2 rounded-full hover:bg-white transition shadow-sm">
+                        <i class="ph ph-magnifying-glass-plus text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Thumbnails Loop -->
+                <div class="flex space-x-3 overflow-x-auto hide-scroll pb-2">
+                    {% for media in product.media %}
+                    <button onclick="changeImage(this, '{{ media | image_url: width: 1000 }}')" class="thumb-btn flex-none w-20 h-20 rounded-lg overflow-hidden border-2 {% if forloop.first %}border-black opacity-100{% else %}border-transparent opacity-70{% endif %} hover:border-gray-300 transition">
+                        <img src="{{ media | image_url: width: 200, height: 200, crop: 'center' }}" class="w-full h-full object-cover">
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Right Column: Details & Purchase -->
+            <div class="lg:col-span-5 mt-8 lg:mt-0">
+                <div class="sticky top-24">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-2">{{ product.title }}</h1>
+                    <p class="text-gray-500 text-sm mb-6">{{ product.metafields.descriptors.subtitle | default: "Professional Grade Indicator Series" }}</p>
+
+                    <!-- Indicator Specific Selling Points (Static or Metafields) -->
+                    <div class="grid grid-cols-2 gap-4 mb-8 text-xs font-medium text-gray-600">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-lightning text-lg text-black"></i> High Visibility
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-drop text-lg text-black"></i> IP67 Waterproof
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-plugs text-lg text-black"></i> Plug & Play
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-shield-check text-lg text-black"></i> 2 Year Warranty
+                        </div>
+                    </div>
+
+                    <div class="h-px bg-gray-200 my-6"></div>
+
+                    <!-- Dynamic Variant Selection -->
+                    <div class="space-y-4 mb-8">
+                        <h3 class="font-semibold text-gray-900">Select Option</h3>
+                        
+                        <!-- Hidden Input for Form Submission -->
+                        <input type="hidden" id="selected-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+                        
+                        {% for variant in product.variants %}
+                        <div onclick="selectVariant('{{ variant.id }}', '{{ variant.price | money }}', this)" 
+                             data-variant-id="{{ variant.id }}"
+                             class="combo-card relative border-2 {% if product.selected_or_first_available_variant.id == variant.id %}border-black bg-gray-50 selected{% else %}border-gray-200 border-transparent hover:border-gray-300{% endif %} rounded-xl p-4 cursor-pointer transition-colors">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="font-bold text-gray-900 block">{{ variant.title }}</span>
+                                    <span class="text-xs text-gray-500">
+                                        {% if variant.available %}In Stock{% else %}Out of Stock{% endif %}
+                                    </span>
+                                </div>
+                                <span class="font-bold text-lg">{{ variant.price | money }}</span>
+                            </div>
+                            <div class="combo-check absolute -top-2 -right-2 bg-black text-white rounded-full p-1">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Price & CTA -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <div class="flex justify-between items-end mb-4">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">Total Price</p>
+                                <p class="text-3xl font-bold text-gray-900 main-price-display">{{ product.price | money }}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-green-600 font-medium mb-1"><i class="ph-fill ph-package"></i> Ready to Ship</p>
+                                <p class="text-xs text-gray-400">Free Shipping over $50</p>
+                            </div>
+                        </div>
+                        <button onclick="addToCart()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-600/20 transition-all transform active:scale-[0.98]">
+                            Buy Now
+                        </button>
+                        <p class="text-center text-xs text-gray-400 mt-3">30-Day Returns • Official Warranty</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="bg-black text-white py-20" id="features">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Precision Engineering</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Designed for clarity, durability, and immediate response.</p>
+            </div>
+
+            <!-- Description / Content -->
+             <div class="prose prose-invert mx-auto max-w-3xl text-gray-400 mb-16 text-center">
+                {{ product.description }}
+            </div>
+
+            <!-- Feature 1 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
+                <div class="order-2 md:order-1 bg-gray-900 rounded-2xl h-80 flex items-center justify-center border border-gray-800">
+                    <i class="ph ph-lightbulb-filament text-6xl text-gray-700"></i>
+                </div>
+                <div class="order-1 md:order-2 space-y-6">
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-blue-400">
+                        <i class="ph-fill ph-eye text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Ultra-Bright Output</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Whether in direct sunlight or pitch black darkness, our indicators ensure your signals are seen. Using high-lumen LEDs with optimized diffusion lenses.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-orange-400">
+                        <i class="ph-fill ph-shield-warning text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Impact Resistant</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Built to withstand road debris, vibration, and harsh weather conditions. The sealed housing prevents moisture ingress and fogging.
+                    </p>
+                </div>
+                <div class="bg-gray-900 rounded-2xl h-80 flex items-center justify-center border border-gray-800">
+                     <i class="ph ph-shield text-6xl text-gray-700"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- In The Box Section (Optional - Useful for "Pair" vs "Single") -->
+    <section class="py-16 max-w-7xl mx-auto px-4" id="specs">
+        <h2 class="text-3xl font-bold text-center mb-12">Specifications</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            
+            <div class="p-6 bg-gray-50 rounded-xl">
+                <p class="text-gray-500 text-xs uppercase tracking-wide mb-2">Voltage</p>
+                <p class="font-bold text-gray-900">12V - 24V</p>
+            </div>
+            
+            <div class="p-6 bg-gray-50 rounded-xl">
+                <p class="text-gray-500 text-xs uppercase tracking-wide mb-2">Mount Type</p>
+                <p class="font-bold text-gray-900">Universal M10</p>
+            </div>
+            
+            <div class="p-6 bg-gray-50 rounded-xl">
+                <p class="text-gray-500 text-xs uppercase tracking-wide mb-2">Material</p>
+                <p class="font-bold text-gray-900">ABS / Alloy</p>
+            </div>
+            
+            <div class="p-6 bg-gray-50 rounded-xl">
+                <p class="text-gray-500 text-xs uppercase tracking-wide mb-2">Certification</p>
+                <p class="font-bold text-gray-900">E-Mark Approved</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 text-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-xs">&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // --- Image Gallery Logic ---
+        function changeImage(thumb, src) {
+            const mainImg = document.getElementById('main-image');
+            mainImg.style.opacity = '0.8';
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1';
+                mainImg.classList.remove('fade-in');
+                void mainImg.offsetWidth;
+                mainImg.classList.add('fade-in');
+            }, 150);
+
+            document.querySelectorAll('.thumb-btn').forEach(btn => {
+                btn.classList.remove('border-black', 'opacity-100');
+                btn.classList.add('border-transparent', 'opacity-70');
+            });
+            thumb.classList.remove('border-transparent', 'opacity-70');
+            thumb.classList.add('border-black', 'opacity-100');
+        }
+
+        // --- Sticky Header Logic ---
+        const stickyHeader = document.getElementById('sticky-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                stickyHeader.classList.remove('sticky-hidden');
+                stickyHeader.classList.add('sticky-visible');
+            } else {
+                stickyHeader.classList.add('sticky-hidden');
+                stickyHeader.classList.remove('sticky-visible');
+            }
+        });
+
+        // --- Variant Selection Logic ---
+        function selectVariant(id, price, cardElement) {
+            // Update hidden input
+            document.getElementById('selected-variant-id').value = id;
+
+            // Update UI Styles
+            document.querySelectorAll('.combo-card').forEach(card => {
+                card.classList.remove('selected', 'border-black', 'bg-gray-50');
+                card.classList.add('border-transparent', 'border-gray-200');
+            });
+            cardElement.classList.add('selected', 'border-black', 'bg-gray-50');
+            cardElement.classList.remove('border-transparent', 'border-gray-200');
+
+            // Update Prices
+            document.querySelectorAll('.main-price-display').forEach(el => el.innerText = price);
+            document.querySelectorAll('.sticky-price-display').forEach(el => el.innerText = price);
+        }
+
+        // --- Add to Cart Logic ---
+        function addToCart() {
+            const id = document.getElementById('selected-variant-id').value;
+            
+            const formData = {
+                'items': [{
+                    'id': id,
+                    'quantity': 1
+                }]
+            };
+
+            // Visual Feedback
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "Adding...";
+            btn.disabled = true;
+
+            fetch(window.Shopify.routes.root + 'cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                // Redirect to checkout or open cart drawer
+                window.location.href = '/checkout'; 
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                btn.innerText = "Error - Try Again";
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

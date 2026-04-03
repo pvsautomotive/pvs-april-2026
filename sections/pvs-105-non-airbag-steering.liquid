@@ -1,0 +1,888 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<section class="pvs-sw-apple pvs-gallery-fullbleed-mobile" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+  {% render 'pvs-shared-steering-css' %}
+
+  <div class="pvs-product-summary-bar" id="pvsProductSummaryBar-{{ section.id }}" aria-hidden="true">
+    <div class="pvs-product-summary-bar-inner">
+      <span class="pvs-product-summary-bar-title">{{ product.title }}</span>
+      <span class="pvs-product-summary-bar-price" id="pvsSummaryBarPrice-{{ section.id }}">From {{ current_variant.price | money }}</span>
+    </div>
+  </div>
+
+  <div class="pvs-wrap" id="top-{{ section.id }}">
+    <div class="pvs-mobile-info-box">
+      <div class="pvs-hero-intro">
+        <span class="pvs-hero-new">New</span>
+        <h1><span class="pvs-hero-title-line">105 Series Steering Wheel Upgrade</span><br><span class="pvs-hero-title-accent">Non Airbag (1998–2007)</span></h1>
+        <p class="pvs-hero-from-price" id="pvsHeroPrice-{{ section.id }}">From {{ current_variant.price | money }}</p>
+        <p class="pvs-hero-available">Shipping May</p>
+      </div>
+    </div>
+
+    <div class="pvs-hero">
+      {% render 'sticky-gallery', section: section, product: product, current_variant: current_variant, use_hero_initial: true %}
+      {% render 'variant-selector-105', section: section, product: product, current_variant: current_variant %}
+    </div>
+
+    {% render 'feature-blocks-105', section: section %}
+
+    {% assign featured_media = current_variant.featured_media | default: product.featured_media %}
+    <div class="pvs-section pvs-box-section" id="pvs-box-{{ section.id }}">
+      <div class="pvs-section-head is-centre">
+        <h2 class="pvs-section-title">In the box.</h2>
+      </div>
+
+      <div class="pvs-box-inner" id="pvsBoxInner-{{ section.id }}">
+      <div class="pvs-box-grid">
+        <div class="pvs-box-card">
+          <div class="pvs-box-image">
+            <img
+              id="pvsBoxWheelImage-{{ section.id }}"
+              src="{{ featured_media | image_url: width: 1200 }}"
+              alt="{{ featured_media.alt | escape | default: product.title | escape }}"
+              width="1200"
+              height="1200"
+            >
+          </div>
+          <h3>Steering Wheel</h3>
+        </div>
+
+        <div class="pvs-box-card">
+          <div class="pvs-box-image">
+            {% if section.settings.module_kit_image != blank %}
+              <img
+                src="{{ section.settings.module_kit_image | image_url: width: 1200 }}"
+                alt="Control module kit"
+                width="1200"
+                height="1200"
+              >
+            {% else %}
+              <img
+                src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Modules.png"
+                alt="Control module kit"
+                width="1200"
+                height="1200"
+              >
+            {% endif %}
+          </div>
+          <h3>Control Module Kit</h3>
+        </div>
+
+        <div class="pvs-box-card">
+          <div class="pvs-box-image">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/ADR_Compliance_PNG.png"
+              alt="Certificate of Compliance"
+              width="1200"
+              height="1200"
+            >
+          </div>
+          <h3>Certificate of Compliance</h3>
+        </div>
+
+        <div class="pvs-box-card pvs-box-card-air-freshener">
+          <div class="pvs-box-image">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/ADR_Air_Freshener.png"
+              alt="Air Freshener"
+              width="1200"
+              height="1200"
+            >
+          </div>
+          <h3>Air Freshener</h3>
+        </div>
+      </div>
+      </div>
+      <p class="pvs-box-current-label" id="pvsBoxLabel-{{ section.id }}" aria-live="polite">Steering Wheel</p>
+      <div class="pvs-box-dots" id="pvsBoxDots-{{ section.id }}" aria-hidden="true">
+        <span class="pvs-box-dot is-active" data-index="0" aria-current="true"></span>
+        <span class="pvs-box-dot" data-index="1"></span>
+        <span class="pvs-box-dot" data-index="2"></span>
+        <span class="pvs-box-dot" data-index="3"></span>
+      </div>
+    </div>
+
+    {% render 'faq-section-105-non-airbag', section: section %}
+
+    <div class="pvs-section pvs-cta-section">
+      <div class="pvs-cta">
+        <div>
+          <h3>Ready to upgrade your 105 Series?</h3>
+          <p>
+            Select your headunit, wheel design, and leather colour above. Every order includes the wireless control module for steering wheel controls.
+          </p>
+        </div>
+        <a href="#top-{{ section.id }}">Build your own</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="pvsVariantData-{{ section.id }}">
+    [
+      {% for variant in product.variants %}
+        {
+          "id": {{ variant.id | json }},
+          "title": {{ variant.title | json }},
+          "available": {{ variant.available | json }},
+          "inventory_quantity": {{ variant.inventory_quantity | default: 0 | json }},
+          "price": {{ variant.price | money | json }},
+          "option1": {{ variant.option1 | json }},
+          "option2": {{ variant.option2 | json }},
+          "option3": {{ variant.option3 | json }},
+          "image": {{ variant.featured_media | image_url: width: 1600 | json }},
+          "alt": {{ variant.featured_media.alt | default: variant.title | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  </script>
+
+  <script type="application/json" id="pvsProductMedia-{{ section.id }}">
+    [
+      {% assign media_first = true %}
+      {% for media in product.media %}
+        {% if media.media_type == 'image' %}
+          {% assign media_url = media | image_url: width: 1600 %}
+          {% assign media_url_lower = media_url | downcase %}
+          {% assign media_alt = media.alt | default: '' %}
+          {% assign media_alt_lower = media_alt | downcase %}
+          {% assign media_o2 = '' %}
+          {% assign media_o3 = '' %}
+          {% for v in product.variants %}
+            {% if v.featured_media.id == media.id %}
+              {% assign media_o2 = v.option2 %}
+              {% assign media_o3 = v.option3 %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+          {% if media_o2 == blank %}
+            {% for opt2 in product.options_with_values[1].values %}
+              {% assign o2l = opt2 | downcase %}
+              {% assign o2slug = opt2 | downcase | replace: ' ', '-' %}
+              {% for opt3 in product.options_with_values[2].values %}
+                {% assign o3l = opt3 | downcase %}
+                {% if media_alt_lower contains o2l and media_alt_lower contains o3l %}
+                  {% assign media_o2 = opt2 %}
+                  {% assign media_o3 = opt3 %}
+                  {% break %}
+                {% endif %}
+                {% if media_url_lower contains o2slug and media_url_lower contains o3l %}
+                  {% assign media_o2 = opt2 %}
+                  {% assign media_o3 = opt3 %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+              {% if media_o2 != blank %}{% break %}{% endif %}
+            {% endfor %}
+          {% endif %}
+          {% assign media_installed = false %}
+          {% if media_url_lower contains 'installed' or media_alt_lower contains 'installed' %}
+            {% assign media_installed = true %}
+          {% endif %}
+          {% if media_o2 != blank and media_o3 != blank %}
+            {% unless media_first %},{% endunless %}
+            {% assign media_first = false %}
+            {
+              "src": {{ media_url | json }},
+              "alt": {{ media_alt | json }},
+              "option2": {{ media_o2 | json }},
+              "option3": {{ media_o3 | json }},
+              "isInstalled": {{ media_installed | json }}
+            }
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    ]
+  </script>
+
+  {% comment %} Only send initial variant when user has one in URL (e.g. shared link). Otherwise no variant selected on first load, same as other steering wheel pages. {% endcomment %}
+  {% if product.selected_variant %}
+  <script type="application/json" id="pvsInitialVariant-{{ section.id }}">
+    {
+      "id": {{ current_variant.id | json }},
+      "option1": {{ current_variant.option1 | json }},
+      "option2": {{ current_variant.option2 | json }},
+      "option3": {{ current_variant.option3 | json }},
+      "price": {{ current_variant.price | money | json }},
+      "available": {{ current_variant.available | json }}
+    }
+  </script>
+  {% endif %}
+
+  <script>
+    (function() {
+      const sectionId = "{{ section.id }}";
+      function runConfig() {
+        const variantDataEl = document.getElementById('pvsVariantData-' + sectionId);
+        if (!variantDataEl) return;
+
+        const variants = JSON.parse(variantDataEl.textContent);
+        const productMediaEl = document.getElementById('pvsProductMedia-' + sectionId);
+        const productMedia = productMediaEl ? JSON.parse(productMediaEl.textContent || '[]') : [];
+        const mainImage = document.getElementById('pvsMainImage-' + sectionId);
+        const boxWheelImage = document.getElementById('pvsBoxWheelImage-' + sectionId);
+        const currentPrice = document.getElementById('pvsCurrentPrice-' + sectionId);
+        const addToCart = document.getElementById('pvsAddToCart-' + sectionId);
+        const variantInput = document.getElementById('pvsVariantIdInput-' + sectionId);
+        const configTitle = document.getElementById('pvsConfigTitle-' + sectionId);
+        const deliveryText = document.getElementById('pvsDeliveryText-' + sectionId);
+        const heroPrice = document.getElementById('pvsHeroPrice-' + sectionId);
+        const summaryBarPrice = document.getElementById('pvsSummaryBarPrice-' + sectionId);
+        const desktopHeroImageSrc = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/SteeringWheelUpgradeKitHeroImage2.png';
+        const desktopHeroImageAlt = 'Steering wheel upgrade kit';
+
+        var configEl = document.getElementById('pvsConfig-' + sectionId);
+        if (!configEl) return;
+
+        const designCards = Array.from(configEl.querySelectorAll('.pvs-design-card'));
+        const leatherPills = Array.from(configEl.querySelectorAll('.pvs-leather-chip'));
+        const headunitPillsContainer = document.getElementById('pvsHeadunitPills-' + sectionId);
+        const headunitPills = headunitPillsContainer ? Array.from(headunitPillsContainer.querySelectorAll('.pvs-pill')) : [];
+        const thumbRail = document.getElementById('pvsThumbRail-' + sectionId);
+        let thumbButtons = [];
+
+      function getGalleryForVariant(design, leather) {
+        var matched = selectedHeadunit
+          ? variants.find(v => v.option1 === selectedHeadunit && v.option2 === design && v.option3 === leather)
+          : variants.find(v => v.option2 === design && v.option3 === leather);
+        const variantImage = matched && matched.image ? { src: matched.image, alt: matched.alt || matched.title } : null;
+        const fromMedia = productMedia
+          .filter(m => m.option2 === design && m.option3 === leather)
+          .sort((a, b) => (a.isInstalled ? 1 : 0) - (b.isInstalled ? 1 : 0));
+        var gallery;
+        if (variantImage) {
+          gallery = fromMedia.length > 0 ? [variantImage].concat(fromMedia.filter(m => m.src !== variantImage.src)) : [variantImage];
+        } else if (fromMedia.length > 0) {
+          gallery = fromMedia;
+        } else {
+          gallery = [];
+        }
+        return gallery;
+      }
+
+      function renderThumbRail(gallery) {
+        if (!thumbRail) return;
+        thumbRail.innerHTML = '';
+        gallery.forEach((img, index) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pvs-thumb' + (index === 0 ? ' is-active' : '');
+          btn.setAttribute('data-image', img.src);
+          btn.setAttribute('data-alt', img.alt || '');
+          btn.setAttribute('aria-label', 'View image ' + (index + 1));
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+          const im = document.createElement('img');
+          im.src = img.src;
+          im.alt = img.alt || '';
+          im.width = 64;
+          im.height = 64;
+          im.loading = 'lazy';
+          btn.appendChild(im);
+          thumbRail.appendChild(btn);
+        });
+        thumbButtons = Array.from(thumbRail.querySelectorAll('.pvs-thumb'));
+      }
+
+      function isMobileViewport() {
+        return typeof window !== 'undefined' &&
+          window.matchMedia &&
+          window.matchMedia('(max-width: 768px)').matches;
+      }
+
+      function restoreGalleryImage() {
+        // On mobile, keep the hero image fixed on the initial featured image
+        if (isMobileViewport()) return;
+        if (!hasUserSelectedModel && desktopHeroImageSrc && mainImage) {
+          setMainImage(desktopHeroImageSrc, desktopHeroImageAlt);
+          return;
+        }
+        if (selectedDesign && selectedLeather) {
+          var gallery = getGalleryForVariant(selectedDesign, selectedLeather);
+          if (gallery.length > 0) { setMainImage(gallery[0].src, gallery[0].alt); return; }
+        }
+        var vid = variantInput && variantInput.value ? variantInput.value : null;
+        var v = vid ? variants.find(function(x) { return String(x.id) === String(vid); }) : variants[0];
+        if (v && v.image) setMainImage(v.image, v.alt || v.title || '');
+      }
+
+      function updateGalleryForVariant() {
+        if (!selectedDesign || !selectedLeather) { restoreGalleryImage(); return; }
+        const gallery = getGalleryForVariant(selectedDesign, selectedLeather);
+        if (gallery.length === 0) { restoreGalleryImage(); return; }
+        const first = gallery[0];
+        // Keep the main hero image in sync with the current design + leather on desktop only
+        if (!isMobileViewport()) {
+          setMainImage(first.src, first.alt);
+        }
+        // Also update the active model card image so it reflects the current design + leather (no extra transition)
+        const activeCard = designCards.find(card => card.classList.contains('is-active'));
+        if (activeCard) {
+          const cardImg = activeCard.querySelector('.pvs-wheel-image img');
+          if (cardImg) {
+            cardImg.src = first.src;
+            cardImg.alt = first.alt || '';
+          }
+          activeCard.dataset.image = first.src;
+          activeCard.dataset.alt = first.alt || '';
+        }
+        renderThumbRail(gallery);
+        thumbButtons.forEach(btn => {
+          btn.addEventListener('click', function() {
+            const src = this.dataset.image;
+            const alt = this.dataset.alt || '';
+            setMainImage(src, alt);
+            thumbButtons.forEach(b => b.classList.remove('is-active'));
+            this.classList.add('is-active');
+            thumbButtons.forEach((b, i) => b.setAttribute('aria-selected', b === this ? 'true' : 'false'));
+          });
+        });
+      }
+
+      const buyboxEl = document.getElementById('pvsBuyboxSection-' + sectionId);
+      const minPrice = buyboxEl && buyboxEl.getAttribute('data-min-price');
+      const stepDots = Array.from(document.querySelectorAll('#pvsStepRail-' + sectionId + ' .pvs-step-dot'));
+
+      let selectedDesign = null;
+      let selectedLeather = null;
+      let selectedHeadunit = null;
+      let hasUserSelectedModel = false;
+
+      function updateStepProgress() {
+        if (!stepDots.length) return;
+        var stepIndex = 0;
+        if (selectedDesign) stepIndex = 0;
+        if (selectedDesign && selectedLeather) stepIndex = 1;
+        if (selectedDesign && selectedLeather && selectedHeadunit) stepIndex = 2;
+        if (selectedDesign && selectedLeather && selectedHeadunit && addToCart && !addToCart.disabled) stepIndex = 3;
+        stepDots.forEach(function(dot, i) {
+          dot.classList.toggle('is-active', i === stepIndex);
+        });
+      }
+
+      var imageTransitionTimer = null;
+      function setMainImage(src, alt) {
+        // On mobile, keep the hero image fixed on the initial featured image
+        if (isMobileViewport()) return;
+        if (mainImage && src) {
+          if (imageTransitionTimer) clearTimeout(imageTransitionTimer);
+          var currentBase = mainImage.src ? mainImage.src.split('?')[0] : '';
+          var newBase = src.split('?')[0];
+          if (currentBase === newBase) {
+            mainImage.removeAttribute('src');
+            mainImage.alt = alt || '';
+            requestAnimationFrame(function() {
+              mainImage.src = src;
+            });
+          } else {
+            mainImage.style.opacity = '0';
+            imageTransitionTimer = setTimeout(function() {
+              mainImage.src = src;
+              mainImage.alt = alt || '';
+              mainImage.style.opacity = '1';
+              imageTransitionTimer = null;
+            }, 400);
+          }
+        }
+        if (boxWheelImage && src) {
+          boxWheelImage.src = src;
+          boxWheelImage.alt = alt || '';
+        }
+      }
+
+      function updateDesignAvailability() {
+        if (!selectedHeadunit) {
+          designCards.forEach(function(card) {
+            card.classList.remove('is-disabled', 'is-active');
+            card.disabled = false;
+          });
+          return;
+        }
+        const validDesigns = [...new Set(variants.filter(v => v.option1 === selectedHeadunit).map(v => v.option2))];
+        designCards.forEach(card => {
+          const isValid = validDesigns.includes(card.dataset.design);
+          card.classList.toggle('is-disabled', !isValid);
+          card.disabled = !isValid;
+        });
+        if (!validDesigns.includes(selectedDesign)) {
+          selectedDesign = validDesigns[0] || null;
+        }
+        const validLeathersForDesign = [...new Set(variants.filter(v => v.option1 === selectedHeadunit && v.option2 === selectedDesign).map(v => v.option3))];
+        if (!validLeathersForDesign.includes(selectedLeather)) {
+          selectedLeather = validLeathersForDesign[0] || null;
+        }
+      }
+
+      function updateLeatherAvailability() {
+        if (!selectedDesign) {
+          leatherPills.forEach(function(pill) {
+            pill.classList.remove('is-disabled');
+            pill.disabled = false;
+            pill.classList.remove('is-active');
+          });
+          return;
+        }
+        const validLeathers = variants
+          .filter(v => v.option2 === selectedDesign && (!selectedHeadunit || v.option1 === selectedHeadunit))
+          .map(v => v.option3);
+
+        leatherPills.forEach(pill => {
+          const isValid = validLeathers.includes(pill.dataset.leather);
+          pill.classList.toggle('is-disabled', !isValid);
+          pill.disabled = !isValid;
+        });
+
+        if (!validLeathers.includes(selectedLeather)) {
+          selectedLeather = validLeathers[0] || null;
+        }
+
+        leatherPills.forEach(pill => {
+          pill.classList.toggle('is-active', pill.dataset.leather === selectedLeather);
+        });
+      }
+
+      function updateHeadunitAvailability() {
+        if (!selectedDesign || !selectedLeather) {
+          headunitPills.forEach(function(pill) {
+            pill.classList.remove('is-disabled');
+            pill.disabled = false;
+            pill.classList.remove('is-active');
+          });
+          return;
+        }
+        const validHeadunits = variants
+          .filter(v => v.option2 === selectedDesign && v.option3 === selectedLeather)
+          .map(v => v.option1);
+        if (!selectedHeadunit || !validHeadunits.includes(selectedHeadunit)) {
+          selectedHeadunit = validHeadunits[0] || null;
+        }
+
+        headunitPills.forEach(pill => {
+          const isValid = validHeadunits.includes(pill.dataset.headunit);
+          pill.classList.toggle('is-disabled', !isValid);
+          pill.disabled = !isValid;
+        });
+
+        headunitPills.forEach(pill => {
+          pill.classList.toggle('is-active', pill.dataset.headunit === selectedHeadunit);
+        });
+      }
+
+      function clearNoSelectionState() {
+        if (configEl) configEl.classList.remove('pvs-config-no-selection');
+      }
+
+      function applyNoSelectionState() {
+        if (configEl) configEl.classList.add('pvs-config-no-selection');
+        if (configTitle) configTitle.textContent = 'Choose your options';
+        if (currentPrice && minPrice) currentPrice.textContent = 'From ' + minPrice;
+        if (heroPrice && minPrice) heroPrice.textContent = 'From ' + minPrice;
+        if (summaryBarPrice && minPrice) summaryBarPrice.textContent = 'From ' + minPrice;
+        if (deliveryText) deliveryText.textContent = '-';
+        if (addToCart) {
+          addToCart.disabled = true;
+          addToCart.textContent = 'Make a Selection';
+        }
+        if (variantInput && variants[0]) variantInput.value = variants[0].id;
+        updateStepProgress();
+      }
+
+      function syncVariant() {
+        if (!selectedDesign || !selectedLeather || !selectedHeadunit) return;
+        clearNoSelectionState();
+        hasUserSelectedModel = true;
+
+        const matchedVariant = variants.find(v =>
+          v.option1 === selectedHeadunit &&
+          v.option2 === selectedDesign &&
+          v.option3 === selectedLeather
+        );
+
+        if (!matchedVariant) return;
+
+        variantInput.value = matchedVariant.id;
+        currentPrice.textContent = matchedVariant.price;
+        if (heroPrice) heroPrice.textContent = 'From ' + matchedVariant.price;
+        if (summaryBarPrice) summaryBarPrice.textContent = 'From ' + matchedVariant.price;
+        if (configTitle) configTitle.textContent = selectedDesign + ' - ' + selectedLeather + ' - ' + selectedHeadunit;
+        const buybox = document.getElementById('pvsBuyboxSection-' + sectionId);
+        const isPreorder = buybox && buybox.getAttribute('data-preorder') === 'true';
+        if (deliveryText) {
+          if (matchedVariant.available) {
+            deliveryText.textContent = 'Pre-order. Shipping world-wide.';
+          } else {
+            deliveryText.textContent = 'Sold out.';
+          }
+        }
+        var deliveryLink = document.getElementById('pvsDeliveryLink-' + sectionId);
+        if (deliveryLink) deliveryLink.style.display = '';
+
+        if (matchedVariant.available) {
+          addToCart.disabled = false;
+          addToCart.textContent = isPreorder ? 'Pre-order' : 'Add to Cart';
+        } else {
+          addToCart.disabled = true;
+          addToCart.textContent = 'Sold Out';
+        }
+
+        updateGalleryForVariant();
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', matchedVariant.id);
+        window.history.replaceState({}, '', url.toString());
+        updateStepProgress();
+      }
+
+      function setActiveDesign(design) {
+        clearNoSelectionState();
+        selectedDesign = design;
+
+        designCards.forEach(card => {
+          card.classList.toggle('is-active', card.dataset.design === design);
+        });
+
+        var track = document.getElementById('pvsWheelTrack-' + sectionId);
+        if (track) {
+          var idx = designCards.findIndex(card => card.dataset.design === design);
+          if (idx >= 0) track.scrollLeft = idx * track.offsetWidth;
+        }
+
+        updateLeatherAvailability();
+        updateHeadunitAvailability();
+        syncVariant();
+        updateStepProgress();
+      }
+
+      function setActiveLeather(leather) {
+        clearNoSelectionState();
+        selectedLeather = leather;
+        leatherPills.forEach(pill => {
+          pill.classList.toggle('is-active', pill.dataset.leather === leather);
+        });
+        updateHeadunitAvailability();
+        syncVariant();
+        updateGalleryForVariant();
+        updateStepProgress();
+      }
+
+      function setActiveHeadunit(headunit) {
+        clearNoSelectionState();
+        selectedHeadunit = headunit;
+        headunitPills.forEach(pill => {
+          pill.classList.toggle('is-active', pill.dataset.headunit === headunit);
+        });
+        updateDesignAvailability();
+        updateLeatherAvailability();
+        updateHeadunitAvailability();
+        syncVariant();
+        updateStepProgress();
+      }
+
+      updateDesignAvailability();
+      updateLeatherAvailability();
+      updateHeadunitAvailability();
+
+      var initialVariantEl = document.getElementById('pvsInitialVariant-' + sectionId);
+      var initialVariant = initialVariantEl ? (function() { try { return JSON.parse(initialVariantEl.textContent); } catch (err) { return null; } })() : null;
+      if (initialVariant && initialVariant.option1 && initialVariant.option2 && initialVariant.option3) {
+        selectedHeadunit = initialVariant.option1;
+        selectedDesign = initialVariant.option2;
+        selectedLeather = initialVariant.option3;
+        designCards.forEach(function(card) {
+          card.classList.toggle('is-active', card.dataset.design === selectedDesign);
+        });
+        leatherPills.forEach(function(pill) {
+          pill.classList.toggle('is-active', pill.dataset.leather === selectedLeather);
+        });
+        headunitPills.forEach(function(pill) {
+          pill.classList.toggle('is-active', pill.dataset.headunit === selectedHeadunit);
+        });
+        updateDesignAvailability();
+        updateLeatherAvailability();
+        updateHeadunitAvailability();
+        syncVariant();
+        hasUserSelectedModel = true;
+      }
+
+      designCards.forEach(function(card) {
+        card.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (this.disabled) return;
+          setActiveDesign(this.dataset.design);
+        });
+      });
+
+      document.addEventListener('click', function pvs105ConfigClick(e) {
+        if (!configEl || !configEl.contains(e.target)) return;
+        var card = e.target.closest('.pvs-design-card');
+        if (card && !card.disabled) {
+          e.preventDefault();
+          setActiveDesign(card.dataset.design);
+          return;
+        }
+        var chip = e.target.closest('.pvs-leather-chip');
+        if (chip && !chip.disabled) {
+          e.preventDefault();
+          setActiveLeather(chip.dataset.leather);
+          return;
+        }
+        var pill = e.target.closest('.pvs-pill');
+        if (pill && headunitPillsContainer && headunitPillsContainer.contains(pill) && !pill.disabled) {
+          e.preventDefault();
+          setActiveHeadunit(pill.dataset.headunit);
+        }
+      });
+
+      var wheelTrack = document.getElementById('pvsWheelTrack-' + sectionId);
+      var wheelDots = document.getElementById('pvsWheelDots-' + sectionId);
+      var wheelPrev = document.getElementById('pvsWheelPrev-' + sectionId);
+      var wheelNext = document.getElementById('pvsWheelNext-' + sectionId);
+      if (wheelTrack) {
+        function scrollWheelToIndex(index) {
+          var cardWidth = wheelTrack.offsetWidth;
+          wheelTrack.scrollLeft = index * cardWidth;
+        }
+        function getWheelScrollIndex() {
+          var cardWidth = wheelTrack.offsetWidth;
+          if (!cardWidth) return 0;
+          return Math.min(designCards.length - 1, Math.max(0, Math.round(wheelTrack.scrollLeft / cardWidth)));
+        }
+        function updateWheelDotsFromScroll() {
+          if (!wheelDots) return;
+          var idx = getWheelScrollIndex();
+          wheelDots.querySelectorAll('.pvs-wheel-dot').forEach(function(dot, i) {
+            dot.classList.toggle('is-active', i === idx);
+          });
+        }
+        if (wheelDots && designCards.length > 0) {
+          var initialDotIndex = selectedDesign ? designCards.findIndex(function(c) { return c.dataset.design === selectedDesign; }) : -1;
+          if (initialDotIndex < 0) initialDotIndex = -1;
+          designCards.forEach(function(card, i) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'pvs-wheel-dot' + (i === initialDotIndex ? ' is-active' : '');
+            dot.setAttribute('aria-label', 'Go to ' + (card.dataset.design || 'model') + ' option');
+            dot.addEventListener('click', function() {
+              var index = designCards.indexOf(card);
+              if (index >= 0 && !card.disabled) {
+                scrollWheelToIndex(index);
+                setActiveDesign(card.dataset.design);
+                updateWheelDotsFromScroll();
+              }
+            });
+            wheelDots.appendChild(dot);
+          });
+        }
+        if (wheelPrev) {
+          wheelPrev.addEventListener('click', function() {
+            var cardWidth = wheelTrack.offsetWidth;
+            var index = cardWidth ? Math.round(wheelTrack.scrollLeft / cardWidth) : 0;
+            index = Math.max(0, index - 1);
+            scrollWheelToIndex(index);
+            var card = designCards[index];
+            if (card && !card.disabled) setActiveDesign(card.dataset.design);
+            updateWheelDotsFromScroll();
+          });
+        }
+        if (wheelNext) {
+          wheelNext.addEventListener('click', function() {
+            var cardWidth = wheelTrack.offsetWidth;
+            var index = cardWidth ? Math.round(wheelTrack.scrollLeft / cardWidth) : 0;
+            index = Math.min(designCards.length - 1, index + 1);
+            scrollWheelToIndex(index);
+            var card = designCards[index];
+            if (card && !card.disabled) setActiveDesign(card.dataset.design);
+            updateWheelDotsFromScroll();
+          });
+        }
+        var touchStartX = 0, touchStartY = 0, touchLastX = 0, touchLastY = 0, touchDirection = null;
+        wheelTrack.addEventListener('touchstart', function(e) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          touchLastX = touchStartX;
+          touchLastY = touchStartY;
+          touchDirection = null;
+        }, { passive: true });
+        wheelTrack.addEventListener('touchmove', function(e) {
+          var x = e.touches[0].clientX;
+          var y = e.touches[0].clientY;
+          var deltaX = x - touchLastX;
+          var deltaY = y - touchLastY;
+          if (touchDirection === null) {
+            var totalDeltaX = Math.abs(x - touchStartX);
+            var totalDeltaY = Math.abs(y - touchStartY);
+            touchDirection = totalDeltaX > totalDeltaY ? 'h' : 'v';
+          }
+          if (touchDirection === 'v') {
+            return;
+          }
+          e.preventDefault();
+          wheelTrack.scrollLeft -= deltaX;
+          touchLastX = x;
+          touchLastY = y;
+        }, { passive: false });
+        wheelTrack.addEventListener('touchend', function(e) {
+          var swipeThreshold = 50;
+          var deltaX = touchLastX - touchStartX;
+          if (touchDirection === 'h' && Math.abs(deltaX) > swipeThreshold && designCards.length > 0) {
+            var cardWidth = wheelTrack.offsetWidth;
+            var currentIndex = cardWidth ? Math.round(wheelTrack.scrollLeft / cardWidth) : 0;
+            currentIndex = Math.max(0, Math.min(designCards.length - 1, currentIndex));
+            if (deltaX > 0) {
+              currentIndex = Math.max(0, currentIndex - 1);
+            } else {
+              currentIndex = Math.min(designCards.length - 1, currentIndex + 1);
+            }
+            var card = designCards[currentIndex];
+            if (card && !card.disabled) {
+              scrollWheelToIndex(currentIndex);
+              setActiveDesign(card.dataset.design);
+              updateWheelDotsFromScroll();
+            }
+          }
+          touchDirection = null;
+        }, { passive: true });
+        function onWheelScrollEnd() {
+          var index = getWheelScrollIndex();
+          var card = designCards[index];
+          if (card && !card.disabled && card.dataset.design !== selectedDesign) {
+            setActiveDesign(card.dataset.design);
+          }
+          updateWheelDotsFromScroll();
+        }
+        wheelTrack.addEventListener('scrollend', onWheelScrollEnd);
+        var scrollEndTimer;
+        wheelTrack.addEventListener('scroll', function() {
+          clearTimeout(scrollEndTimer);
+          scrollEndTimer = setTimeout(onWheelScrollEnd, 120);
+        });
+      }
+
+      leatherPills.forEach(function(pill) {
+        pill.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (this.disabled) return;
+          setActiveLeather(this.dataset.leather);
+        });
+      });
+
+      headunitPills.forEach(function(pill) {
+        pill.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (this.disabled) return;
+          setActiveHeadunit(this.dataset.headunit);
+        });
+      });
+
+      updateDesignAvailability();
+      updateLeatherAvailability();
+      updateHeadunitAvailability();
+
+      if (!(initialVariant && initialVariant.option1 && initialVariant.option2 && initialVariant.option3)) {
+        applyNoSelectionState();
+      }
+      restoreGalleryImage();
+
+      var track = document.getElementById('pvsWheelTrack-' + sectionId);
+      if (track && selectedDesign) {
+        var idx = designCards.findIndex(function(c) { return c.dataset.design === selectedDesign; });
+        if (idx >= 0) track.scrollLeft = idx * track.offsetWidth;
+      }
+
+      var boxInner = document.getElementById('pvsBoxInner-' + sectionId);
+      var boxDots = document.getElementById('pvsBoxDots-' + sectionId);
+      var boxLabel = document.getElementById('pvsBoxLabel-' + sectionId);
+      if (boxInner && boxDots) {
+        var dots = boxDots.querySelectorAll('.pvs-box-dot');
+        var cards = boxInner.querySelectorAll('.pvs-box-card');
+        function updateBoxDots() {
+          var scrollLeft = boxInner.scrollLeft;
+          var cardWidth = boxInner.offsetWidth;
+          var index = cardWidth ? Math.round(scrollLeft / cardWidth) : 0;
+          index = Math.min(index, dots.length - 1);
+          index = Math.max(index, 0);
+          dots.forEach(function(dot, i) {
+            dot.classList.toggle('is-active', i === index);
+            dot.setAttribute('aria-current', i === index ? 'true' : null);
+          });
+          if (boxLabel && cards[index]) {
+            var h3 = cards[index].querySelector('h3');
+            if (h3) boxLabel.textContent = h3.textContent;
+          }
+        }
+        boxInner.addEventListener('scroll', updateBoxDots);
+        boxInner.addEventListener('scrollend', updateBoxDots);
+        updateBoxDots();
+      }
+
+      (function initProductSummaryBar() {
+        var summaryBar = document.getElementById('pvsProductSummaryBar-' + sectionId);
+        if (!summaryBar) return;
+
+        var headerEl = document.querySelector('header, .site-header, #shopify-section-header, [data-section-type="header"], .header, #header');
+        if (headerEl) headerEl.classList.add('pvs-site-header-target');
+
+        /* On product pages with sticky bar: header hidden and bar visible from top (no scroll required) */
+        var scrollThreshold = -1;
+
+        var ticking = false;
+        var summaryActive = false;
+
+        function updateSummaryBar() {
+          var scrolledPastHeader = window.scrollY > scrollThreshold;
+          if (scrolledPastHeader !== summaryActive) {
+            summaryActive = scrolledPastHeader;
+            summaryBar.classList.toggle('is-visible', summaryActive);
+            summaryBar.setAttribute('aria-hidden', !summaryActive);
+            document.body.classList.toggle('pvs-product-summary-active', summaryActive);
+          }
+          ticking = false;
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            requestAnimationFrame(updateSummaryBar);
+            ticking = true;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateSummaryBar();
+      })();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runConfig);
+      } else {
+        runConfig();
+      }
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "105 SW Non Airbag",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "module_kit_image",
+      "label": "Control module kit image"
+    },
+    {
+      "type": "image_picker",
+      "id": "support_image",
+      "label": "Support section image"
+    },
+    {
+      "type": "image_picker",
+      "id": "installed_wheel_image",
+      "label": "Installed steering wheel image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "105 SW Non Airbag"
+    }
+  ]
+}
+{% endschema %}

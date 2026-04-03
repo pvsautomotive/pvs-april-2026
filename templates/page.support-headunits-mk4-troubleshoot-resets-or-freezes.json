@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Unit resets or freezes",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4 freezes, reboots, random restart, crash, voltage, USB device, overheating, LC70, troubleshooting, freezes, random reboot, USB hub crash, voltage dip restart, screen lock up, overheating headunit, app crash MK4, headunit keeps restarting, screen freezes, random reboot radio, unit crashes, mk4 reset loop, unstable boot, headunit freezes, radio restarts itself, random reboot mk4, keeps restarting while driving, screen stuck, reboot loop not power, stereo keeps restarting, radio rebooting, overheating head unit, head unit keeps restarting, head unit freezes",
+        "search_index_extra": "headunit keeps restarting, screen freezes, random reboot radio, unit crashes, mk4 reset loop, unstable boot, headunit freezes, radio restarts itself, random reboot mk4, keeps restarting while driving, screen stuck, reboot loop not power",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note if it happens on startup only, after 20 minutes driving, or when plugging USB - include any dashcam or hub on the USB port.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20resets%20freezes",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this if the MK4 usually boots to the home screen but then freezes, needs a key cycle, or reboots while you use it - often USB load, apps, or supply dips. Cold start that never leaves a black screen or logo is not this guide: use <a href=\"/pages/support-headunits-mk4-troubleshoot-has-power-wont-start\">has power but won’t start</a>, or <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">won’t turn on</a> if there is no sign of life at all.</p>",
+            "symptoms": "<ul><li>Screen locks up until you key cycle.</li><li>Full reboot while driving or parked - returns to logo.</li><li>Happens after opening one specific app or device.</li></ul>",
+            "cause": "<ul><li>Brief battery or supply voltage dip resets the SoC on rough roads or heavy electrical load.</li><li>A USB device or hub draws too much current or crashes USB stack enumeration.</li><li>A buggy third‑party app or background service destabilises the system.</li><li>Thermal protection or blocked cooling around the install causes throttling or shutdown.</li></ul>",
+            "fix": "<ol><li>Remove <strong>all</strong> USB accessories - including hubs - and run the vehicle a day; reintroduce one at a time.</li><li>Watch battery voltage during the behaviour (rough road, high load) per <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">power troubleshooting</a>.</li><li>Uninstall or disable the last app installed before freezes began; boot to a simple home screen test.</li><li>Ensure vents around the install aren’t fully blocked by gear.</li><li>If tied to a specific official update file, stop and email PVS before re‑flashing.</li></ol>",
+            "notes": "<ul><li>Never boots past logo: <a href=\"/pages/support-headunits-mk4-troubleshoot-has-power-wont-start\">Has power, won’t start</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power / boot loop</a></li><li>Harness: <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 wiring</a></li><li>USB load: unplug hubs before blaming software</li><li>Stable boot: <a href=\"/pages/support-headunits-mk4-first-boot\">First-time setup</a></li><li>Firmware: <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates (PVS)</a></li></ul><p><strong>Firmware &amp; updates (quick)</strong></p><ul><li><strong>Check build:</strong> <strong>About device</strong> screenshot <em>before</em> any flash - attach to support mail if freezes continue.</li><li><strong>When it’s relevant:</strong> Crashes persist with <strong>no USB devices</strong> and clean power - PVS may provide a fix build; follow <a href=\"/pages/support-headunits-mk4-firmware-updates\">USB update guide</a>.</li><li><strong>Safe rules:</strong> PVS-only images; engine charging; one update, full completion.</li><li><strong>Stop - contact PVS:</strong> Freeze started right after unofficial copy or pull USB during update; escalating boot loop.</li></ul>",
+            "problem": "<ul><li>MK4 freezes, reboots randomly, or locks up until a key cycle.</li></ul>",
+            "quick_answer": "Random reboots or freezes are often unstable supply voltage or a bad USB device. Unplug every USB accessory from the MK4 and check battery voltage under real load before looking for software causes."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Headunit has power but won’t turn on",
+            "url": "/pages/support-headunits-mk4-troubleshoot-has-power-wont-start"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "First time turning on the MK4: Wi‑Fi, updates, and mic",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r5": {
+          "type": "related",
+          "settings": {
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r5",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

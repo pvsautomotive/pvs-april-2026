@@ -1,0 +1,354 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign installed_media = nil
+  assign ad_ids_csv = ','
+  assign installed_ids_csv = ','
+  assign hero_media = nil
+
+  for m in product.media
+    if m.media_type != 'image'
+      continue
+    endif
+    if hero_media == nil
+      assign hero_media = m
+    endif
+
+    assign media_url = m | image_url: width: 1600 | downcase
+    assign media_alt = m.alt | default: '' | downcase
+    if media_url contains 'installed' or media_alt contains 'installed'
+      assign installed_media = m
+      assign installed_ids_csv = installed_ids_csv | append: m.id | append: ','
+    endif
+  endfor
+
+  for ad_num in (1..20)
+    assign ad_media = nil
+    assign ad_period = 'ad ' | append: ad_num | append: '.'
+    assign ad_us = 'ad_' | append: ad_num | append: '.'
+    assign ad_dash = 'ad-' | append: ad_num | append: '.'
+    assign ad_alt = 'ad ' | append: ad_num
+    for m in product.media
+      if m.media_type != 'image'
+        continue
+      endif
+      assign src_fn = m.preview_image.src | split: '/' | last | split: '?' | first | downcase
+      assign alt_s = m.alt | default: '' | strip | downcase
+      if src_fn contains ad_period or src_fn contains ad_us or src_fn contains ad_dash or alt_s == ad_alt
+        assign ad_media = m
+        break
+      endif
+    endfor
+    if ad_media != blank
+      assign ad_ids_csv = ad_ids_csv | append: ad_media.id | append: ','
+    endif
+  endfor
+-%}
+
+<style>
+  .pvs-lq-apple {
+    background: #fff;
+    color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .pvs-lq-apple * { box-sizing: border-box; }
+  .pvs-lq-wrap { max-width: 1440px; margin: 0 auto; }
+  .pvs-lq-text-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .pvs-lq-hero {
+    padding: clamp(42px, 8vh, 88px) 0 28px;
+    text-align: center;
+  }
+  .pvs-lq-eyebrow {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #6e6e73;
+  }
+  .pvs-lq-title {
+    margin: 0;
+    font-size: clamp(34px, 7vw, 86px);
+    line-height: 1.02;
+    letter-spacing: -.03em;
+  }
+  .pvs-lq-sub {
+    margin: 12px auto 0;
+    max-width: 840px;
+    font-size: clamp(19px, 2.8vw, 34px);
+    line-height: 1.14;
+    color: #424245;
+    letter-spacing: -.02em;
+  }
+  .pvs-lq-price {
+    margin: 16px 0 0;
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 600;
+  }
+  .pvs-lq-cta {
+    margin-top: 22px;
+  }
+  .pvs-lq-button {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 980px;
+    background: #0071e3;
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .pvs-lq-fullbleed {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+  }
+  .pvs-lq-fullbleed img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .pvs-lq-section {
+    padding: clamp(40px, 8vw, 110px) 0;
+  }
+  .pvs-lq-section--tint {
+    background: #f5f5f7;
+  }
+  .pvs-lq-headline {
+    margin: 0 0 22px;
+    text-align: center;
+    font-size: clamp(30px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+  }
+  .pvs-lq-copy {
+    max-width: 850px;
+    margin: 0 auto 28px;
+    text-align: center;
+    color: #424245;
+    font-size: clamp(17px, 2.1vw, 24px);
+    line-height: 1.3;
+  }
+  .pvs-lq-gallery-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+  @media (min-width: 780px) {
+    .pvs-lq-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1200px) {
+    .pvs-lq-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .pvs-lq-card {
+    margin: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0,0,0,.04);
+  }
+  .pvs-lq-card img {
+    width: 100%;
+    display: block;
+  }
+  .pvs-lq-ad-row {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+  @media (min-width: 920px) {
+    .pvs-lq-ad-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .pvs-lq-dark {
+    background: #000;
+    color: #f5f5f7;
+  }
+  .pvs-lq-dark .pvs-lq-copy { color: #d2d2d7; }
+  .lazy-media {
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .lazy-media.is-loaded {
+    opacity: 1;
+  }
+</style>
+
+<section class="pvs-lq-apple" data-section-id="{{ section.id }}">
+  <div class="pvs-lq-wrap">
+    <header class="pvs-lq-hero pvs-lq-text-wrap">
+      <p class="pvs-lq-eyebrow">PVS Automotive | Liquidation</p>
+      <h1 class="pvs-lq-title">{{ product.title | escape }}</h1>
+      <p class="pvs-lq-sub">Massive full-bleed visuals. Premium steering wheel builds. Limited units available.</p>
+      <p class="pvs-lq-price">{% render 'price', product: product, current_variant: current_variant, use_variant: true %}</p>
+      <div class="pvs-lq-cta">
+        <a class="pvs-lq-button" href="{{ product.url }}">Buy now</a>
+      </div>
+    </header>
+
+    {%- if hero_media != blank -%}
+      <figure class="pvs-lq-fullbleed">
+        <picture>
+          <source data-srcset="{{ hero_media.preview_image | image_url: width: 900 }}" media="(max-width: 734px)">
+          <source data-srcset="{{ hero_media.preview_image | image_url: width: 1800 }}" media="(max-width: 1280px)">
+          <img
+            class="lazy-media"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+            data-src="{{ hero_media.preview_image | image_url: width: 2600 }}"
+            alt="{{ hero_media.alt | default: product.title | escape }}"
+            width="{{ hero_media.preview_image.width }}"
+            height="{{ hero_media.preview_image.height }}"
+            decoding="async"
+          >
+        </picture>
+      </figure>
+    {%- endif -%}
+
+    <section class="pvs-lq-section pvs-lq-section--tint">
+      <div class="pvs-lq-text-wrap">
+        <h2 class="pvs-lq-headline">Gallery</h2>
+        <p class="pvs-lq-copy">Primary product media shown in an Apple-like large-card layout. Ad and installed images are intentionally separated.</p>
+      </div>
+      <div class="pvs-lq-gallery-grid">
+        {%- for m in product.media -%}
+          {%- if m.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+          {%- assign needle = ',' | append: m.id | append: ',' -%}
+          {%- if ad_ids_csv contains needle or installed_ids_csv contains needle -%}{%- continue -%}{%- endif -%}
+          <figure class="pvs-lq-card">
+            <picture>
+              <source data-srcset="{{ m.preview_image | image_url: width: 800 }}" media="(max-width: 734px)">
+              <source data-srcset="{{ m.preview_image | image_url: width: 1200 }}" media="(max-width: 1280px)">
+              <img
+                class="lazy-media"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+                data-src="{{ m.preview_image | image_url: width: 1600 }}"
+                alt="{{ m.alt | default: product.title | escape }}"
+                width="{{ m.preview_image.width }}"
+                height="{{ m.preview_image.height }}"
+                decoding="async"
+              >
+            </picture>
+          </figure>
+        {%- endfor -%}
+      </div>
+    </section>
+
+    <section class="pvs-lq-section pvs-lq-dark">
+      <div class="pvs-lq-text-wrap">
+        <h2 class="pvs-lq-headline">Ad Images</h2>
+        <p class="pvs-lq-copy">Campaign creative media (`ad 1..20`, `ad_1..20`, or `ad-1..20`) in full-width visual cards.</p>
+      </div>
+      <div class="pvs-lq-ad-row">
+        {%- for ad_num in (1..20) -%}
+          {%- assign ad_media = nil -%}
+          {%- assign ad_period = 'ad ' | append: ad_num | append: '.' -%}
+          {%- assign ad_us = 'ad_' | append: ad_num | append: '.' -%}
+          {%- assign ad_dash = 'ad-' | append: ad_num | append: '.' -%}
+          {%- assign ad_alt = 'ad ' | append: ad_num -%}
+          {%- for m in product.media -%}
+            {%- if m.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+            {%- assign src_fn = m.preview_image.src | split: '/' | last | split: '?' | first | downcase -%}
+            {%- assign alt_s = m.alt | default: '' | strip | downcase -%}
+            {%- if src_fn contains ad_period or src_fn contains ad_us or src_fn contains ad_dash or alt_s == ad_alt -%}
+              {%- assign ad_media = m -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if ad_media != blank -%}
+            <figure class="pvs-lq-card">
+              <picture>
+                <source data-srcset="{{ ad_media.preview_image | image_url: width: 800 }}" media="(max-width: 734px)">
+                <source data-srcset="{{ ad_media.preview_image | image_url: width: 1200 }}" media="(max-width: 1280px)">
+                <img
+                  class="lazy-media"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+                  data-src="{{ ad_media.preview_image | image_url: width: 1800 }}"
+                  alt="{{ ad_media.alt | default: product.title | escape }}"
+                  width="{{ ad_media.preview_image.width }}"
+                  height="{{ ad_media.preview_image.height }}"
+                  decoding="async"
+                >
+              </picture>
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+
+    {%- if installed_media != blank -%}
+      <section class="pvs-lq-section">
+        <div class="pvs-lq-text-wrap">
+          <h2 class="pvs-lq-headline">Installed</h2>
+          <p class="pvs-lq-copy">Installed fitment visual shown as a true full-bleed section.</p>
+        </div>
+        <figure class="pvs-lq-fullbleed">
+          <picture>
+            <source data-srcset="{{ installed_media.preview_image | image_url: width: 900 }}" media="(max-width: 734px)">
+            <source data-srcset="{{ installed_media.preview_image | image_url: width: 1800 }}" media="(max-width: 1280px)">
+            <img
+              class="lazy-media"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+              data-src="{{ installed_media.preview_image | image_url: width: 2600 }}"
+              alt="{{ installed_media.alt | default: product.title | escape }}"
+              width="{{ installed_media.preview_image.width }}"
+              height="{{ installed_media.preview_image.height }}"
+              decoding="async"
+            >
+          </picture>
+        </figure>
+      </section>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-section-id="{{ section.id }}"]');
+    if (!root) return;
+    var lazyMedia = root.querySelectorAll('.lazy-media');
+    if (!lazyMedia.length) return;
+
+    function hydrate(el) {
+      if (!el || el.dataset.loaded === 'true') return;
+      var picture = el.closest('picture');
+      if (picture) {
+        var sources = picture.querySelectorAll('source[data-srcset]');
+        for (var i = 0; i < sources.length; i++) {
+          sources[i].setAttribute('srcset', sources[i].getAttribute('data-srcset'));
+          sources[i].removeAttribute('data-srcset');
+        }
+      }
+      var src = el.getAttribute('data-src');
+      if (src) el.setAttribute('src', src);
+      el.dataset.loaded = 'true';
+      el.addEventListener('load', function () { el.classList.add('is-loaded'); }, { once: true });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries, observer) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            hydrate(entries[i].target);
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '200px 0px' });
+
+      for (var j = 0; j < lazyMedia.length; j++) io.observe(lazyMedia[j]);
+    } else {
+      for (var k = 0; k < lazyMedia.length; k++) hydrate(lazyMedia[k]);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Liquidation SW landing",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Liquidation SW landing"
+    }
+  ]
+}
+{% endschema %}

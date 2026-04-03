@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "MK4 firmware & software updates (PVS)",
+        "category_label": "Software & updates",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4 firmware, software update, USB update, headunit update, PVS, LC70, Android build, flash MK4, official firmware, system update, OTA, USB stick update",
+        "search_index_extra": "how to update mk4, firmware file pvs, headunit software version, check android version car stereo, usb flash radio, bricked headunit after update",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Attach a photo of Settings → About (build number), your order or unit serial if known, and whether the unit completes boot after the update attempt.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20firmware%20%2F%20update",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li>You need <strong>PVS-approved steps</strong> for checking MK4 software version and applying USB updates safely - not the full first-time wizard alone.</li><li>Brand-new unit out of the box → start with <a href=\"/pages/support-headunits-mk4-first-boot\">First time on the MK4</a> before flashing anything.</li></ul>",
+            "problem": "<ul><li>You want to know your MK4’s current build, whether an update is appropriate, and how to apply PVS-supplied firmware without bricking the unit.</li></ul>",
+            "symptoms": "<ul><li>PVS or support asked you to confirm a build number before sending a file.</li><li>Chronic CarPlay/Android Auto or stability issues remain after cables, pairing resets, and power checks.</li><li>You were emailed a specific update package for your symptom.</li></ul>",
+            "cause": "<ul><li>Consumer headunits don’t have a public app-store update stream - <strong>PVS-provided packages</strong> are tied to known fixes and hardware revisions.</li><li>Random forum images or “generic Android” zips can mismatch partition maps and cause boot loops.</li></ul>",
+            "fix": "<ol><li><strong>Check current build:</strong> On the MK4 open <strong>Settings</strong> → <strong>System</strong> (or <strong>Device</strong>) → <strong>About device</strong> / <strong>About tablet</strong>, menus vary slightly by build. Note <strong>Android version</strong>, <strong>build number</strong>, and any <strong>kernel</strong> or <strong>MCU/firmware</strong> line if shown. Screenshot for your records and for email to PVS.</li><li><strong>When an update is relevant:</strong> Use it when PVS publishes or emails a package for your issue, or when support asks you to move to a known-good release <em>after</em> you’ve done basic troubleshooting (pairing reset, data cable, stable power). Do <strong>not</strong> flash as the first step for every “CarPlay won’t connect” report.</li><li><strong>Safe update rules:</strong> Only copy files PVS supplies for <strong>your</strong> model. Use a small, known-good USB stick (FAT32 or exFAT per PVS instructions - see <a href=\"/pages/support-headunits-mk4-troubleshoot-usb-not-recognised\">USB not recognised</a> if the port won’t read sticks). Run the vehicle with a <strong>healthy battery</strong> (engine running is ideal). Insert USB only when the procedure says to - often from the home screen or a documented recovery path. <strong>Do not remove power or unplug USB</strong> while a progress bar or “updating” message is on screen. Complete one update fully before trying another file.</li><li><strong>After a successful update:</strong> Key cycle once, complete or re-check <a href=\"/pages/support-headunits-mk4-first-boot\">first-boot</a> items if prompted, then re-test phone projection from <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">phone pairing</a>.</li></ol>",
+            "notes": "<ul><li>First-time wizard &amp; mic: <a href=\"/pages/support-headunits-mk4-first-boot\">First time on the MK4</a></li><li>Power &amp; boot: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Won’t turn on</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-has-power-wont-start\">Has power but won’t start</a></li><li>Freezes / reboots: <a href=\"/pages/support-headunits-mk4-troubleshoot-resets-or-freezes\">Resets or freezes</a></li><li>Phone: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a></li></ul><p><strong>Stop and contact PVS before re-flashing if:</strong></p><ul><li>You used an <strong>unofficial or downloaded-from-the-web</strong> image.</li><li>The unit <strong>boot-loops</strong>, stays black after the progress bar finishes, or behaves worse than before.</li><li>You smell <strong>burning</strong>, see damaged pins, or interrupted a flash by pulling USB or killing power.</li><li>You have already <strong>tried the same file twice</strong> without guidance - send build screenshots and a short video instead.</li></ul>",
+            "quick_answer": "Check build under Settings → About, only flash USB packages PVS gives you for your MK4, keep the engine running and the stick in until the unit reboots itself, then key-cycle - never flash random Android images or pull USB mid-update."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "USB drive or device not recognised",
+            "url": "/pages/support-headunits-mk4-troubleshoot-usb-not-recognised"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

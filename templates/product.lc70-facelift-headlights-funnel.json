@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "pvs-lc70-facelift-headlights-funnel",
+      "settings": {
+        "preorder_heading": "Pre-order",
+        "preorder_dispatch_line": "May dispatch"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

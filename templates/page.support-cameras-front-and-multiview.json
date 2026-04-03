@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Front dash camera with an aftermarket headunit",
+        "category_label": "Front & multi-camera",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "front camera, headunit input, auxiliary camera, 4WD, multi camera, side camera, camera inputs, assign cameras, multiview setup, front cam on radio, add front camera, second camera wiring, multi cam headunit, front and reverse, extra camera input, multi view switching, aux camera, head unit input, multi cam head unit",
+        "search_index_extra": "front cam on radio, add front camera, second camera wiring, multi cam headunit, front and reverse, extra camera input, multi view switching, aux camera",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Mention your vehicle and headunit model so we can point to the right diagram.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Front%20camera%20headunit",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are adding a front or second camera alongside reverse on the headunit.</li></ul>",
+            "symptoms": "<ul><li>Wrong input selected after install.</li><li>Trigger conflicts between cameras.</li></ul>",
+            "cause": "<ul><li>Input priority, reverse override, or “last source” rules on the headunit conflict with how front/aux inputs were assigned.</li></ul>",
+            "fix": "<ol><li><strong>Write the camera map first</strong> - Which physical port is reverse, front, side? What must win when reverse engages (usually reverse overrides everything).</li><li><strong>Tag coax before it disappears</strong> - REV / FRONT / AUX labels at both ends <em>before</em> firewall, bull bar, or headliner routing. <strong>Common mistake:</strong> four identical black RCAs and guesswork at the radio.</li><li><strong>Power deliberately</strong> - Front may be ACC + manual button; reverse uses +12 sense - do not strap two different triggers to one lead “because it worked once.”</li><li><strong>Headunit menu pass</strong> - Assign each input; set reverse source; enable front from icon or steering if supported - screenshot settings for later.</li><li><strong>Park test sequence</strong> - Chocks, brake on: open front view, shift to reverse - reverse must take over; roll forward, confirm front times out per manual.</li><li><strong>Route for heat and steer</strong> - Service loop at grille for bar-mounted front cams; keep coax off exhaust and steering columns.</li></ol><p><strong>Real-world conflicts</strong></p><ul><li>Front camera left powered live while reversing, so software never hands off to reverse.</li><li>Side camera sharing the reverse input with a Y-adapter - headunit sees one confused stream.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-cameras-multiview-switching\">Multiview switching</a></li><li><a href=\"/pages/support-headunits-mk4-cameras\">MK4 camera wiring</a></li><li><a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "Front plus reverse setups fail most when coax runs are unlabeled or reverse priority is unset - assign each physical input in the headunit menu, label plugs before routing, and cycle Park → Reverse with the vehicle stationary to prove switching.",
+            "use_this_if": "<ul><li>You are adding a <strong>front or extra camera</strong> and assigning inputs - not reverse-only diagnosis.</li><li>Reverse vs front priority wrong → <a href=\"/pages/support-cameras-multiview-switching\">Multiview switching</a>. <strong>MK4</strong> → <a href=\"/pages/support-headunits-mk4-cameras\">MK4 cameras</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Multiple cameras and switching",
+            "url": "/pages/support-cameras-multiview-switching"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,486 @@
+<section class="build-lmct" id="build-lmct-{{ section.id }}">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --lmct-blue:#0080ff;
+    --lmct-green:#14c347;
+    --pvs-text:#111111;
+    --max-width:1200px;
+  }
+
+  .lmct-build-page {
+    font-family:'Poppins',sans-serif;
+    color:var(--pvs-text);
+    padding:40px 16px 80px;
+  }
+
+  .lmct-build-inner {
+    max-width:var(--max-width);
+    margin:0 auto;
+  }
+
+  .lmct-wallpaper {
+    background-image:url('https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LMCT-OVERLAY.png');
+    background-repeat:repeat;
+    background-color:#ffffff;
+  }
+
+  .lmct-panel {
+    background:rgba(255,255,255,0.96);
+    border-radius:20px;
+    box-shadow:0 14px 40px rgba(0,0,0,0.18);
+    padding:24px 22px;
+    margin-bottom:36px;
+  }
+
+  /* HERO SECTION */
+  .lmct-hero-wrap { margin-bottom:40px; }
+  .lmct-hero { position:relative; overflow:hidden; border-radius:20px; }
+  .lmct-hero-img { width:100%; display:block; }
+
+  .lmct-hero-overlay {
+    position:absolute;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%);
+    text-align:center;
+    color:#ffffff;
+    text-shadow:0 4px 16px rgba(0,0,0,0.85);
+    padding:0 16px;
+    width:100%;
+    max-width:90%;
+  }
+
+  .lmct-hero-tag {
+    display:inline-block;
+    background:var(--lmct-green);
+    color:#04270a;
+    padding:4px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+
+  .lmct-hero-title {
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+
+  .lmct-hero-sub {
+    font-size:15px;
+    opacity:0.95;
+    margin-bottom:14px;
+  }
+
+  /* CTA BUTTON */
+  .lmct-btn-main {
+    display:inline-block;
+    background:var(--lmct-blue);
+    color:#ffffff;
+    padding:14px 28px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    text-transform:uppercase;
+    border:2px solid #ffffff;
+    box-shadow:0 6px 16px rgba(0,0,0,0.35);
+    white-space:nowrap;
+  }
+
+  .lmct-btn-main:hover { filter:brightness(1.06); }
+
+  /* LMCT BADGE */
+  .lmct-seen-on {
+    padding:18px 22px;
+    display:flex;
+    gap:18px;
+    margin-bottom:40px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+
+  .lmct-seen-logo img { height:40px; }
+
+  .lmct-seen-pill {
+    display:inline-block;
+    background:#111111;
+    color:#ffffff;
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:11px;
+    text-transform:uppercase;
+    font-weight:700;
+  }
+
+  /* SECTION TITLES / CONTENT */
+  .lmct-section-title {
+    font-size:22px;
+    font-weight:800;
+    text-transform:uppercase;
+    text-align:center;
+    margin-bottom:22px;
+  }
+
+  .lmct-overview p {
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:10px;
+  }
+
+  .lmct-tag-row {
+    margin-top:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .lmct-tag {
+    background:#111111;
+    color:#ffffff;
+    border-radius:999px;
+    padding:5px 11px;
+    font-size:11px;
+    text-transform:uppercase;
+    font-weight:700;
+  }
+
+  /* DETAIL GRID */
+  .lmct-detail-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    gap:24px;
+    margin-bottom:36px;
+  }
+
+  .lmct-detail-text {
+    padding:20px 22px;
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  .lmct-detail-text h3 {
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  .lmct-detail-text ul {
+    margin:10px 0 0 18px;
+    list-style:disc;
+  }
+
+  .lmct-detail-img-box img {
+    width:100%;
+    display:block;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  }
+
+  /* GALLERY */
+  .lmct-tile-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+  }
+
+  .lmct-tile-grid img {
+    width:100%;
+    display:block;
+    border-radius:18px;
+    box-shadow:0 10px 26px rgba(0,0,0,0.25);
+  }
+
+  /* FINAL CTA */
+  .lmct-final-cta { text-align:center; margin-top:40px; }
+  .lmct-final-inner {
+    background:var(--lmct-blue);
+    color:#ffffff;
+    padding:20px 26px 24px;
+    border-radius:20px;
+    box-shadow:0 14px 34px rgba(0,0,0,0.4);
+    display:inline-block;
+  }
+
+  .lmct-final-inner h3 {
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+
+  .lmct-final-inner p { font-size:14px; margin-bottom:10px; }
+
+  .lmct-final-inner a {
+    background:#111111;
+    color:#ffffff;
+    padding:10px 24px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    display:inline-block;
+  }
+
+  /* DISCLAIMER */
+  .lmct-disclaimer {
+    margin-top:40px;
+    font-size:12px;
+    color:#777777;
+    text-align:center;
+    line-height:1.6;
+    max-width:800px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* TABLET FIXES */
+  @media (max-width:900px) {
+    .lmct-detail-grid { grid-template-columns:1fr; }
+  }
+
+  /* MOBILE FIXES */
+  @media (max-width:600px) {
+
+    .lmct-build-page { padding:24px 10px 60px; }
+
+    .lmct-hero-title {
+      font-size:20px !important;
+      line-height:1.25 !important;
+    }
+
+    .lmct-hero-sub {
+      font-size:13px !important;
+      line-height:1.35 !important;
+    }
+
+    .lmct-hero-overlay {
+      bottom:30px !important;
+      max-width:90%;
+    }
+
+    .lmct-hero-tag {
+      font-size:11px !important;
+      padding:4px 10px !important;
+    }
+
+    /* FIXED BUTTON: SINGLE LINE + FULL WIDTH */
+    .lmct-btn-main {
+      font-size:14px !important;
+      padding:12px 24px !important;
+      border-radius:12px !important;
+      width:95% !important;
+      max-width:95% !important;
+      white-space:nowrap !important;
+      display:block !important;
+      margin:14px auto 0 auto !important;
+    }
+
+  }
+</style>
+
+
+<div class="lmct-build-page lmct-wallpaper">
+  <div class="lmct-build-inner">
+
+    <!-- HERO -->
+    <section class="lmct-hero-wrap lmct-panel">
+      <div class="lmct-hero">
+        <img src="{{ 'LMCT_250_001.jpg' | file_url }}" class="lmct-hero-img">
+        <div class="lmct-hero-overlay">
+          <div class="lmct-hero-tag">Featured on LMCT+ Giveaways</div>
+          <div class="lmct-hero-title">Toyota Prado 250 LMCT+ Feature Build</div>
+          <div class="lmct-hero-sub">Custom VX based Prado 250 built in partnership with Urnieta and PVS Automotive.</div>
+          <a class="lmct-btn-main" href="https://www.pvsautomotive.com.au/blogs/builds/lc250-prado-urnieta-build">
+            Build Your Own Prado 250
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LMCT+ BADGE -->
+    <section class="lmct-panel lmct-seen-on">
+      <div class="lmct-seen-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LMCT_Logo.png">
+        <span class="lmct-seen-pill">As seen on LMCT+ Giveaways</span>
+      </div>
+      <div class="lmct-seen-text">
+        This Prado 250 was styled and built by PVS Automotive using Urnieta components for an LMCT+ feature vehicle. All exterior upgrades and installation were carried out in Australia.
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="lmct-panel lmct-overview">
+      <div class="lmct-section-title">Build Overview</div>
+      <p>
+        Starting with a VX spec Prado 250, PVS Automotive used the Urnieta styling range to create a tougher, more modern version of Toyota's latest platform. The build focuses on clean exterior lines, premium lighting, forged wheel fitment and a practical interior that still suits everyday use.
+      </p>
+      <p>
+        The result is a Prado 250 that looks at home in a feature giveaway and on the road. Every part is selected to work with the factory chassis, suspension and engine while lifting the overall presence of the vehicle.
+      </p>
+
+      <div class="lmct-tag-row">
+        <span class="lmct-tag">VX Prado 250</span>
+        <span class="lmct-tag">Urnieta Exterior Styling</span>
+        <span class="lmct-tag">GX550 Inspired Rear LEDs</span>
+        <span class="lmct-tag">Urnieta Forged Wheels</span>
+      </div>
+    </section>
+
+    <!-- CONCEPT SKETCH -->
+    <section class="lmct-panel" style="padding:24px; margin-bottom:36px; text-align:center;">
+      <img 
+        src="{{ 'Urnieta_LC250_x_PVS_x_Urnieta_x_LMCT_Concept_Drawing.png' | file_url }}" 
+        alt="LC250 Prado Concept Drawing"
+        style="width:100%; max-width:900px; border-radius:16px; box-shadow:0 12px 32px rgba(0,0,0,0.25); margin-bottom:14px;">
+      <p style="font-size:14px; color:#555555;">
+        LC250 Prado concept art showing the Urnieta front bumper, Urnieta roof rack and Urnieta forged wheel package used by PVS Automotive.
+      </p>
+    </section>
+
+    <!-- FRONT STYLING -->
+    <section class="lmct-detail-grid">
+      <div class="lmct-panel lmct-detail-text">
+        <h3>Front Styling And Lighting</h3>
+        <p>
+          The front end is upgraded with the Urnieta front bumper which gives the Prado a wider profile and a stronger road presence. Combined with the Urnieta roof rack and the Japanese and United States influenced headlight package, the front of the vehicle looks sharper and more modern while still clearly recognisable as a Toyota Prado.
+        </p>
+        <ul>
+          <li>Urnieta front bumper for a wider and more aggressive front profile</li>
+          <li>Urnieta roof rack for added practicality and a tougher roof line</li>
+          <li>LED headlight design influenced by Japanese and United States market models</li>
+          <li>Clean daytime running light signature that suits the matte and blacked out theme</li>
+        </ul>
+      </div>
+      <div class="lmct-detail-img-box">
+        <img src="{{ 'LMCT_250_006.jpg' | file_url }}">
+      </div>
+    </section>
+
+    <!-- ENGINE BAY AND POWERTRAIN -->
+    <section class="lmct-detail-grid">
+      <div class="lmct-detail-img-box">
+        <img src="{{ 'LMCT_250_008.png' | file_url }}">
+      </div>
+      <div class="lmct-panel lmct-detail-text">
+        <h3>Engine Bay And Powertrain</h3>
+        <p>
+          Under the bonnet the Prado 250 keeps Toyota's proven 2.8 litre turbo diesel four cylinder. In this generation it produces around 150 kilowatts and 500 newton metres of torque which is more than enough for towing, touring and daily driving. The eight speed automatic transmission spreads the torque smoothly and keeps revs down on the highway.
+        </p>
+        <ul>
+          <li>2.8 litre turbo diesel four cylinder powertrain</li>
+          <li>Approximately 150 kW and 500 Nm on tap</li>
+          <li>Eight speed automatic transmission for smooth delivery</li>
+          <li>Factory layout retained for reliability and easy servicing</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GX550 REAR LED CONVERSION -->
+    <section class="lmct-detail-grid">
+      <div class="lmct-detail-img-box">
+        <img src="{{ 'LMCT_250_OUTBACK_004.png' | file_url }}">
+      </div>
+      <div class="lmct-panel lmct-detail-text">
+        <h3>GX550 Inspired Rear LED Tail Lights</h3>
+        <p>
+          At the rear the Prado runs the Urnieta GX550 inspired LED tail light package. The horizontal light bar stretches across the rear of the vehicle and gives it a wider, more premium appearance. The LED signature is clean and highly visible which improves both style and safety.
+        </p>
+        <ul>
+          <li>Urnieta GX550 inspired full width LED tail light bar</li>
+          <li>Wider looking rear profile with a premium light signature</li>
+          <li>Bright LED output for improved visibility at night</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERIOR AND DRIVER POSITION -->
+    <section class="lmct-detail-grid">
+      <div class="lmct-panel lmct-detail-text">
+        <h3>Interior And Driver Position</h3>
+        <p>
+          Inside the VX cabin the focus stays on comfort and ease of use. The driver has a clear view of the digital cluster and central screen, and the seating position is set up for long distance trips rather than short city hops. Controls are simple and the interior feels familiar to anyone who has owned a late model Toyota.
+        </p>
+        <ul>
+          <li>VX spec interior with supportive seating</li>
+          <li>Digital cluster and large central display</li>
+          <li>Simple and practical control layout for everyday use</li>
+        </ul>
+      </div>
+      <div class="lmct-detail-img-box">
+        <img src="{{ 'LMCT_250_009.png' | file_url }}">
+      </div>
+    </section>
+
+    <!-- URNIETA FORGED WHEELS AND STANCE -->
+    <section class="lmct-detail-grid">
+      <div class="lmct-detail-img-box">
+        <img src="{{ 'LMCT_250_OUTBACK_007.png' | file_url }}">
+      </div>
+      <div class="lmct-panel lmct-detail-text">
+        <h3>Urnieta Forged Wheels And Stance</h3>
+        <p>
+          The wheel and tyre package uses Urnieta forged wheels fitted with all terrain tyres that suit both touring and daily use. The fitment is chosen so the wheels sit nicely within the guards with no unnecessary poke which keeps the vehicle legal and usable on Australian roads.
+        </p>
+        <ul>
+          <li>Urnieta forged wheels with a strong and clean design</li>
+          <li>All terrain tyre package suited for highway and light off road use</li>
+          <li>Fitment selected to sit correctly within the factory guards</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section style="margin-top:32px;">
+      <div class="lmct-section-title">Gallery</div>
+      <div class="lmct-tile-grid">
+
+        <img src="{{ 'LMCT_250_001.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_002.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_004.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_005.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_006.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_007.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_008.png' | file_url }}">
+        <img src="{{ 'LMCT_250_009.png' | file_url }}">
+        <img src="{{ 'LMCT_250_010.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_011.jpg' | file_url }}">
+        <img src="{{ 'LMCT_250_012.png' | file_url }}">
+        <img src="{{ 'LMCT_250_OUTBACK_004.png' | file_url }}">
+        <img src="{{ 'LMCT_250_OUTBACK_007.png' | file_url }}">
+
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="lmct-final-cta">
+      <div class="lmct-final-inner">
+        <h3>Build A Prado Like This</h3>
+        <p>PVS Automotive can supply and install a similar Urnieta styling and wheel package for your own Prado 250 in Australia.</p>
+        <a href="https://www.pvsautomotive.com.au/blogs/builds/lc250-prado-urnieta-build">
+          Build Your Own Prado 250
+        </a>
+      </div>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <div class="lmct-disclaimer">
+      <p>
+        Disclaimer:  
+        PVS Automotive is not affiliated with LMCT Plus Pty Ltd. LMCT+ is a separate entity and all references to LMCT+ are for the purpose of describing where this Prado 250 build was previously featured.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "LMCT Build",
+  "settings": []
+}
+{% endschema %}

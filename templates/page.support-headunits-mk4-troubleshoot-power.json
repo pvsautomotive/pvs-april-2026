@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "My MK4 won’t turn on, or it keeps restarting",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "won’t turn on, no power, black screen, boot loop, fuse, battery, ground, harness, 12V, LC70, MK4, troubleshooting, wont turn on, black screen dead, fuse radio, battery voltage, ground earth, MK4 restart, 12V ACC constant, power troubleshooting, headunit dead, no power radio, mk4 blank screen power, check fuse harness, earth toyota wiring, acc no boot, not turning on, keeps rebooting, radio blank, no boot logo, mk4 wont start, power issue landcruiser, chekc fuse, earth not good, intermitent power, stereo wont turn on, stereo won't turn on, radio wont turn on, radio won't turn on, head unit dead, deck wont power on, screen totally dead",
+        "search_index_extra": "headunit dead, no power radio, mk4 blank screen power, check fuse harness, earth toyota wiring, acc no boot, not turning on, keeps rebooting, radio blank, no boot logo, mk4 wont start, power issue landcruiser, chekc fuse, earth not good, intermitent power",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send a short clip of the behaviour plus meter readings on constant, ACC, and earth at the radio plug. Mention any USB update attempted just before it failed.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20power%20%2F%20boot",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this if the unit is completely dead - no screen, no backlight, no boot logo, no sign the MK4 is waking at all. If it shows partial life or voltage is good but boot never finishes, use <a href=\"/pages/support-headunits-mk4-troubleshoot-has-power-wont-start\">has power but won’t start</a> instead.</p>",
+            "symptoms": "<ul><li>Totally dead: no backlight or boot logo.</li><li>Boot logo loops, then black.</li><li>Dies when key cycles or heavy loads hit.</li><li>Freezes soon after cold start.</li></ul>",
+            "cause": "<ul><li>Weak battery or low idle voltage.</li><li>Loose or corroded plugs; missing ACC or constant.</li><li>Bad earth (paint-only, trailer splice).</li><li>Blown fuse or overloaded radio circuit.</li><li>USB-powered accessories browning out the unit.</li><li>Bad firmware image after an unofficial flash.</li></ul>",
+            "fix": "<ol><li>Test battery and charging with headlights and fan on - voltage should hold at idle.</li><li>Re-seat every PVS harness plug; check bent pins.</li><li>Meter constant, ACC, and earth at the radio plug vs PVS diagram.</li><li>Check vehicle and inline fuses on the radio feed.</li><li>Unplug USB hubs and dashcams from the headunit; retest.</li></ol><ul><li><strong>Stop - contact PVS</strong> if you smell hot plastic, see melted pins, or the screen stays dark with correct volts. Say if you flashed from USB.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-headunits-mk4-install-harness\">MK4 power and speaker wires</a></li><li>Volts OK, no wake: <a href=\"/pages/support-headunits-mk4-troubleshoot-has-power-wont-start\">Has power, will not start</a></li><li>Random reboots: <a href=\"/pages/support-headunits-mk4-troubleshoot-resets-or-freezes\">Resets or freezes</a></li></ul><p><strong>No multimeter?</strong></p><ul><li><strong>Safe checks without a meter:</strong> Key off, re-seat every PVS harness plug until latches click; confirm the radio fuse isn’t blown (swap in a same-rating spare if you have one); unplug all USB hubs/dashcams from the MK4; try a jump-start after a full charge - a weak starter battery mimics a dead headunit.</li><li><strong>A multimeter (or auto electrician)</strong> is required to verify constant, ACC, and earth at the radio plug against <a href=\"/pages/support-headunits-mk4-install-harness\">the diagram</a> - that’s the definitive wiring test.</li><li><strong>If you can’t meter:</strong> Book a short auto-electrical check, or email PVS with photos of the harness side, fuse tap, and whether the screen is completely dark vs logo-loop.</li></ul>",
+            "problem": "<ul><li>MK4 will not start, loops on the logo, or dies when electrical load changes.</li></ul>",
+            "quick_answer": "A unit that will not power up is most often low battery under load, a blown fuse, or ACC/constant/earth not correct at the harness. Meter the radio plug against the PVS wiring diagram before opening the radio.",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Short video (10–20 s):</strong> key off → key on - show whether the screen stays totally black, shows only a logo loop, or any backlight at all.</li><li><strong>Photos:</strong> radio / MK4 fuse in the vehicle fuse box (rating legible); main PVS harness plugs at the headunit fully latched; any discoloured, melted, or backed-out pins.</li><li><strong>Numbers (if you have them):</strong> starter-battery voltage at idle with a normal load (e.g. headlights or fan), type the exact reading in your email.</li><li><strong>USB / firmware:</strong> state whether a USB update was attempted just before failure and use only files PVS provided - no third-party firmware.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Headunit has power but won’t turn on",
+            "url": "/pages/support-headunits-mk4-troubleshoot-has-power-wont-start"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "First time turning on the MK4: Wi‑Fi, updates, and mic",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

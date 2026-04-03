@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "kb_cameras_hub": {
+      "type": "pvs-support-kb-hub",
+      "settings": {
+        "show_logo": true,
+        "heading": "",
+        "intro": "PVS camera knowledge base: reverse and auxiliary cameras, wiring, formats (AHD/CVBS), and multi-camera setups - with troubleshooting first so you can fix issues fast. For headunit-specific MK4 paths, see Headunits → Cameras.",
+        "hub_group_order": "Troubleshooting|Choosing & specs|Wiring & signals|Front & multi-camera|Care & maintenance",
+        "show_jump_nav": true,
+        "jump_nav_label": "Browse Cameras",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "hub_tags_heading": "Search tags",
+        "hub_tags": "PVS camera, reverse camera, backup camera, AHD, CVBS, NTSC, front camera, 4WD, Toyota, wiring, reverse trigger, coax, multi-camera, troubleshooting, rear camera, parking camera, 360 camera, licence plate camera, video signal loss, camera adapter, reverse cam black screen, backup camera not working, camera fuzzy lines, no reverse picture, camera format wrong, lc70 camera, landcruiser reverse, reverse camera blue screen, camera upside down, image mirrored, snowy picture, camera wont switch in reverse, no signal reversing, back up cam, number plate camera, reverse cam help, backup camera not showing, camera fuzzy",
+        "hub_search_index_extra": "reverse cam black screen, backup camera not working, camera fuzzy lines, no reverse picture, camera format wrong, lc70 camera, landcruiser reverse, reverse camera blue screen, camera upside down, image mirrored, snowy picture, camera wont switch in reverse, no signal reversing, back up cam, number plate camera"
+      },
+      "blocks": {
+        "t1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Black screen, rolling lines, or wrong picture on reversing",
+            "url": "/pages/support-cameras-troubleshoot-black-or-wrong-picture",
+            "summary": "Format mismatch, cable faults, and adapter checks before swapping the camera."
+          }
+        },
+        "t2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "No reverse image or camera never switches",
+            "url": "/pages/support-cameras-troubleshoot-no-reverse-display",
+            "summary": "Trigger wiring, headunit input priority, and relay paths."
+          }
+        },
+        "t3": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Flicker, interference, or image cuts in and out",
+            "url": "/pages/support-cameras-troubleshoot-flicker-interference",
+            "summary": "Ground loops, alternator noise, and long-run coax shielding."
+          }
+        },
+        "t4": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Camera dead - no LED / no power at the camera",
+            "url": "/pages/support-cameras-troubleshoot-no-power",
+            "summary": "Tap points, fuses, and verifying 12 V under load at the tailgate."
+          }
+        },
+        "c1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Choosing & specs",
+            "title": "AHD vs CVBS vs NTSC - what your headunit expects",
+            "url": "/pages/support-cameras-ahd-vs-cvbs-ntsc",
+            "summary": "Pick a camera the display can decode; avoid “wrong but bright” mismatches."
+          }
+        },
+        "c2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Choosing & specs",
+            "title": "Choosing a reverse camera for 4WD and utility builds",
+            "url": "/pages/support-cameras-choose-reverse-camera",
+            "summary": "Mount height, field of view, night IR, and IP rating basics."
+          }
+        },
+        "w1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Wiring & signals",
+            "title": "Reverse trigger wiring that actually works",
+            "url": "/pages/support-cameras-reverse-trigger-wiring",
+            "summary": "Gear signal vs tail-lamp taps, filtered outputs, and common Toyota paths."
+          }
+        },
+        "w2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Wiring & signals",
+            "title": "Coax extensions, shielding, and connector care",
+            "url": "/pages/support-cameras-cable-extension-shielding",
+            "summary": "Keep runs neat, grounded properly, and sealed in dust and mud."
+          }
+        },
+        "f1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Front & multi-camera",
+            "title": "Front dash camera with an aftermarket headunit",
+            "url": "/pages/support-cameras-front-and-multiview",
+            "summary": "Switching sources, parking overlays, and when to add a dedicated front input."
+          }
+        },
+        "f2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Front & multi-camera",
+            "title": "Multiple cameras and manual vs automatic switching",
+            "url": "/pages/support-cameras-multiview-switching",
+            "summary": "Priority rules: reverse wins; aux and front on demand."
+          }
+        },
+        "m1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Care & maintenance",
+            "title": "Cleaning, condensation, and lens protection",
+            "url": "/pages/support-cameras-cleaning-condensation",
+            "summary": "Keep a clear picture in rain, mud, and temperature swings."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "c1",
+        "c2",
+        "w1",
+        "w2",
+        "f1",
+        "f2",
+        "m1"
+      ]
+    }
+  },
+  "order": [
+    "kb_cameras_hub"
+  ]
+}

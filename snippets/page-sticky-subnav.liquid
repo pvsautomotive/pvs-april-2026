@@ -1,0 +1,31 @@
+{% comment %}
+  Page-wide sticky subnav – same style across ADR, LC76, LC250, etc.
+  Usage:
+    {% capture sticky_links %}
+      <a class="page-sticky-subnav__link" data-scroll="#overview">Overview</a>
+      ...
+    {% endcapture %}
+    {% render 'page-sticky-subnav', badge: 'PVS Automotive x Urnieta', title: 'Page Title', link_content: sticky_links %}
+
+  Or with buttons (e.g. ADR):
+    {% capture sticky_links %}
+      <button type="button" class="page-sticky-subnav__link is-active" data-scroll="#overview">Overview</button>
+      ...
+    {% endcapture %}
+    {% render 'page-sticky-subnav', title: 'ADR Steering Wheels', link_content: sticky_links %}
+
+  Parameters: badge (optional), title (required), link_content (required – links with class page-sticky-subnav__link)
+{% endcomment %}
+<header class="sticky-subnav page-sticky-subnav" role="navigation" aria-label="Page sections">
+  <div class="page-sticky-subnav__inner">
+    <div class="page-sticky-subnav__left">
+      {% if badge != blank %}
+        <div class="page-sticky-subnav__badge">{{ badge }}</div>
+      {% endif %}
+      <div class="page-sticky-subnav__title">{{ title }}</div>
+    </div>
+    <nav class="page-sticky-subnav__links">
+      {{ link_content }}
+    </nav>
+  </div>
+</header>

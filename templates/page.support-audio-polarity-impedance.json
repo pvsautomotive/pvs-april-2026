@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Speaker polarity, phase, and impedance basics",
+        "category_label": "Speakers & wiring",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "speaker polarity phase, ohm load, car audio, speaker polarity, phase wiring, voice coil DCR, speaker impedance amp, thin bass phase, out of phase speakers car, speakers out of phase, swapped polarity, wrong ohms subs, impedance mismatch, bass sounds thin phase, speeker polarity",
+        "search_index_extra": "out of phase speakers car, speakers out of phase, swapped polarity, wrong ohms subs, impedance mismatch, bass sounds thin phase, speeker polarity",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Polarity%20impedance",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Speaker polarity or impedance is wrong after a swap or rewire.</li></ul>",
+            "symptoms": "<ul><li>Thin bass; stage sounds “inside the dash.”</li><li>Amp protect trips on certain tracks.</li></ul>",
+            "cause": "<ul><li>Opposite polarity between drivers or against crossover reference collapses low-end summing in mono blends.</li><li>Net impedance per channel is below the minimum the amplifier or factory mini-amp is rated for.</li></ul>",
+            "fix": "<ol><li><strong>Open your reference diagram</strong> - Factory, aftermarket, or amp manual: mark which terminal is + at the speaker, at the crossover (component sets), and at the amp output.</li><li><strong>Pick one convention for the whole car</strong> - e.g. stripe = + end-to-end. <strong>Common mistake:</strong> assuming jacket colours match between old and new cable reels.</li><li><strong>Quick phase check (coax / full-range)</strong> - Play mono content; swap +/− on <em>one</em> door only. If bass fills in and the stage moves forward, that side was opposite the other.</li><li><strong>Component sets</strong> - Woofer and tweeter must follow the crossover’s polarity marks. <strong>Common mistake:</strong> flipping only the tweeter to “soften highs” - that breaks intended phase through the crossover.</li><li><strong>Do the impedance maths before power-on</strong> - Two 4 Ω voice coils in parallel = 2 Ω on that channel. Confirm the amp (or retained factory mini-amp) allows that <em>net</em> load.</li><li><strong>DCR with a meter</strong> - Voice-coil resistance is a rough sanity check only; plan from manufacturer nominal. Weird readings often mean a hidden parallel at the box terminal.</li></ol><p><strong>Typical 4WD / ute scenarios</strong></p><ul><li>One door inverted after a beach-trip speaker swap: thin bass only shows up when the other channel is drowned by road noise.</li><li>Dual voice coil sub wired for the wrong Ω - the amp hits protect only on heavy bass tracks.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-audio-speaker-wire-runs\">Speaker wire runs</a></li><li><a href=\"/pages/support-audio-troubleshoot-distortion\">Distortion</a></li><li><a href=\"/pages/support-audio\">Audio hub</a></li></ul>",
+            "quick_answer": "Thin bass and a collapsed centre image after a rewire usually mean one driver is polarity-swapped or the amp sees too low a net load. Check +/− against the diagram at every speaker and confirm channel impedance stays within the amp’s rated minimum."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "No sound",
+            "url": "/pages/support-audio-troubleshoot-no-sound"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

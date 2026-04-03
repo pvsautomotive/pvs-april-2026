@@ -1,0 +1,86 @@
+/**
+ * Shared sticky subnav system – single source of truth for page-level sticky bars.
+ * Use with class="sticky-subnav" on the bar wrapper and "sticky-subnav__inner" on the inner container.
+ * Z-index hierarchy: dropdown (--z-dropdown) > header (--z-header) > subnav (--z-subnav).
+ * Never override z-index above var(--z-subnav) so dropdowns always render on top.
+ */
+
+.sticky-subnav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: var(--z-subnav);
+  min-height: var(--subnav-min-height);
+  padding: var(--subnav-padding-y) 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: top 0.2s ease, background 0.2s ease;
+}
+
+.sticky-subnav__inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding-left: var(--subnav-padding-x);
+  padding-right: var(--subnav-padding-x);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Typography: caption for badge/kicker, support for title and links */
+.sticky-subnav__badge,
+.sticky-subnav [class*="badge"],
+.sticky-subnav [class*="kicker"] {
+  font-size: var(--text-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+}
+
+.sticky-subnav__title,
+.sticky-subnav [class*="nav-title"] {
+  font-size: var(--text-support);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+.sticky-subnav__links,
+.sticky-subnav [class*="nav-links"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-left: auto;
+}
+
+.sticky-subnav__link,
+.sticky-subnav a[class*="nav-link"],
+.sticky-subnav [class*="nav-link"] {
+  font-size: var(--text-support);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+  padding: 6px 0;
+  position: relative;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .sticky-subnav__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .sticky-subnav__links,
+  .sticky-subnav [class*="nav-links"] {
+    margin-left: 0;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sticky-subnav__links::-webkit-scrollbar,
+  .sticky-subnav [class*="nav-links"]::-webkit-scrollbar {
+    display: none;
+  }
+}

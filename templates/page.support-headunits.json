@@ -1,0 +1,356 @@
+{
+  "sections": {
+    "kb_headunits_hub": {
+      "type": "pvs-support-kb-hub",
+      "settings": {
+        "show_logo": true,
+        "heading": "",
+        "intro": "Headunits knowledge base for PVS systems (including 9\" MK4 on LC70). Installation, phone, internet, cameras, audio, steering, and power fixes - organized as subcategories below.\n\nGeneral hubs (troubleshooting-first): <a href=\"/pages/support-cameras\">Cameras</a>, <a href=\"/pages/support-steering-wheels\">Steering wheels</a>, <a href=\"/pages/support-audio\">Audio</a>.\n\n<strong>Reverse camera - pick the right guide:</strong> <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Black or “no signal”</a> when reverse opens the camera page · <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No switch from radio / maps</a> in reverse · <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Wrong / rolling picture</a> (overview).",
+        "show_top_issues": true,
+        "top_issues_heading": "Top issues",
+        "top_issues_intro": "Match your symptom to the line, then tap - each row opens the main guide (related links are in-page).",
+        "show_jump_nav": true,
+        "jump_nav_label": "Browse within Headunits",
+        "hub_group_order": "Installation|Phone Connectivity|Internet & SIM|Cameras|Audio|Steering Controls|Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "hub_tags_heading": "Search tags",
+        "hub_tags": "PVS headunit, 9 inch MK4, LC70, 70 Series, LandCruiser, installation, phone connectivity, CarPlay, Android Auto, Starlink, Wi-Fi, 4G SIM, reverse camera, backup camera, audio, speakers, steering controls, troubleshooting, help, how to fix, head unit, infotainment, touchscreen radio, aftermarket stereo LC70, 200 series style, factory radio replacement, no sound, no soumd, silent stereo, carplay not working, car play, apple carplay, reverse camera black screen, backup camera black, rear cam blank, android auto problems, bluetooth no audio, headunit wont boot, 70 series radio, landcruiser stereo, LC76 camera, andriod auto, headunit frozen, screen glitch, radio rebooting, google maps offline, sim card data, hotspot not working, wifi adapter, star link car, toyota head unit upgrade, landcruiser stereo help, 70 series head unit, flat battery after radio, stereo wont turn on, help with mk4, PVS head unit, wifi, car play not working, apple car play, head unit wont boot, head unit frozen",
+        "hub_search_index_extra": "no sound, no soumd, silent stereo, carplay not working, car play, apple carplay, reverse camera black screen, backup camera black, rear cam blank, android auto problems, bluetooth no audio, headunit wont boot, 70 series radio, landcruiser stereo, LC76 camera, andriod auto, headunit frozen, screen glitch, radio rebooting, google maps offline, sim card data, hotspot not working, wifi adapter, star link car, toyota head unit upgrade"
+      },
+      "blocks": {
+        "ti_1": {
+          "type": "top_issue",
+          "settings": {
+            "title": "Won’t turn on - totally dead or stuck booting?",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power",
+            "summary": "No backlight or logo at all: this guide. Backlight/logo but black screen or boot never finishes: open “Headunit has power but won’t start” under Troubleshooting below."
+          }
+        },
+        "ti_2": {
+          "type": "top_issue",
+          "settings": {
+            "title": "No sound from speakers",
+            "url": "/pages/support-headunits-mk4-troubleshoot-no-audio-speakers",
+            "summary": "FM/USB/Bluetooth all quiet, or only one source - mute, harness, factory amp retention; Bluetooth-only silence → Bluetooth connects but no audio (Audio)."
+          }
+        },
+        "ti_3": {
+          "type": "top_issue",
+          "settings": {
+            "title": "CarPlay or phone - won’t connect vs drops while driving?",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone",
+            "summary": "Never pairs or stuck “connecting”: this guide. Worked then disconnects on the road: “CarPlay keeps disconnecting” under Phone Connectivity below."
+          }
+        },
+        "ti_4": {
+          "type": "top_issue",
+          "settings": {
+            "title": "Reverse camera - black screen or “no signal”?",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-black-screen",
+            "summary": "Opens the dedicated black-screen guide (AHD/CVBS, cable). If reverse never leaves radio/maps, use No reverse camera showing when in reverse under Cameras. Rolling or wrong-colour picture (video present): camera troubleshooting overview."
+          }
+        },
+        "ti_5": {
+          "type": "top_issue",
+          "settings": {
+            "title": "Steering wheel buttons not working",
+            "url": "/pages/support-headunits-mk4-troubleshoot-steering-not-responding",
+            "summary": "Keys dead after install - learn/pairing and re-seat SWC plugs; never set up the wheel? Start with Steering wheel buttons with MK4 under Steering Controls."
+          }
+        },
+        "gl_i1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Installation",
+            "title": "Will the MK4 fit my 70 Series? What’s in the box?",
+            "url": "/pages/support-headunits-mk4-install-before",
+            "summary": "Dash compatibility, kit checklist, and prep - before you pull trim."
+          }
+        },
+        "gl_i2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Installation",
+            "title": "How do I remove the factory radio and fit the MK4 fascia?",
+            "url": "/pages/support-headunits-mk4-install-fascia",
+            "summary": "Swap the factory stack for the PVS panel without pinching wiring."
+          }
+        },
+        "gl_i3": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Installation",
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness",
+            "summary": "Toyota harness: constant, ACC, earth, and speakers - follow the PVS diagram."
+          }
+        },
+        "gl_i4": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Installation",
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot",
+            "summary": "Wizard, network, official USB firmware, and mic placement."
+          }
+        },
+        "gl_c1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa",
+            "summary": "Pairing, good cables when needed, and fixing unstable wireless."
+          }
+        },
+        "gl_t3": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone",
+            "summary": "Forget/re-pair, cables, and phone settings."
+          }
+        },
+        "gl_t4": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "CarPlay keeps disconnecting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-disconnects",
+            "summary": "Mid-drive drops, iPhone sleep, and wireless stability."
+          }
+        },
+        "gl_t5": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "CarPlay keeps taking over Wi‑Fi (Starlink issue)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi",
+            "summary": "iPhone auto-join vs Starlink or camp Wi‑Fi on the MK4."
+          }
+        },
+        "gl_t12": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "Android Auto not connecting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-android-auto-wont-connect",
+            "summary": "USB cable, AA app, permissions, and wireless quirks."
+          }
+        },
+        "gl_n1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Internet & SIM",
+            "title": "No internet on the MK4 (Wi‑Fi, SIM, or hotspot)",
+            "url": "/pages/support-headunits-mk4-internet-sim",
+            "summary": "Getting online, SIM/APN basics, offline maps."
+          }
+        },
+        "gl_cam1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Cameras",
+            "title": "How do I wire reverse and extra cameras to the MK4?",
+            "url": "/pages/support-headunits-mk4-cameras",
+            "summary": "Inputs, factory LC76 paths, AutoChimp 28‑pin, reverse trigger."
+          }
+        },
+        "gl_t2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Cameras",
+            "title": "Reverse camera won’t come on, or the picture is wrong",
+            "url": "/pages/support-headunits-mk4-troubleshoot-cameras",
+            "summary": "Overview when video is wrong (rolling, tinted) or you need the full checklist - not pure black (use Reverse camera shows black screen first)."
+          }
+        },
+        "gl_t6": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Cameras",
+            "title": "No reverse camera showing when in reverse",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-no-display",
+            "summary": "Stays on radio/maps in reverse - trigger, input assignment, adapters. Black image after switch → Reverse camera shows black screen."
+          }
+        },
+        "gl_t7": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Cameras",
+            "title": "Reverse camera shows black screen",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-black-screen",
+            "summary": "Camera page opens but no picture or “no signal” - open this before the overview when the symptom matches."
+          }
+        },
+        "gl_t9": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Audio",
+            "title": "No sound from speakers",
+            "url": "/pages/support-headunits-mk4-troubleshoot-no-audio-speakers",
+            "summary": "Harness, mute, factory amp retention, and outputs."
+          }
+        },
+        "gl_t11": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Audio",
+            "title": "Bluetooth connects but no audio",
+            "url": "/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound",
+            "summary": "Media profile, volume, routing - not full speaker failure."
+          }
+        },
+        "gl_sw1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Steering Controls",
+            "title": "Steering wheel buttons don’t work with my MK4",
+            "url": "/pages/support-headunits-mk4-steering",
+            "summary": "Factory LC70 controls vs aftermarket wheels and PVS kits."
+          }
+        },
+        "gl_t8": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Steering Controls",
+            "title": "Steering wheel controls not responding",
+            "url": "/pages/support-headunits-mk4-troubleshoot-steering-not-responding",
+            "summary": "Learn, pairing, and supported wheel paths."
+          }
+        },
+        "gl_t1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power",
+            "summary": "Battery, fuses, earth, and harness voltage - full power pass."
+          }
+        },
+        "gl_t10": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Headunit has power but won’t turn on",
+            "url": "/pages/support-headunits-mk4-troubleshoot-has-power-wont-start",
+            "summary": "Volts present but black screen or stuck boot."
+          }
+        },
+        "gl_t13": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Unit resets or freezes",
+            "url": "/pages/support-headunits-mk4-troubleshoot-resets-or-freezes",
+            "summary": "USB load, voltage dips, rogue apps, and heat."
+          }
+        },
+        "gl_phone_cp_first": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "CarPlay won’t connect the first time",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-first-connect",
+            "summary": "Initial wired CarPlay setup: cable, iPhone CarPlay list, permissions."
+          }
+        },
+        "gl_phone_mic": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Phone Connectivity",
+            "title": "External microphone issues (calls / voice)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-external-microphone",
+            "summary": "Placement, jack seating, wind noise, and projection mic permissions."
+          }
+        },
+        "gl_inet_gps": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Internet & SIM",
+            "title": "GPS inaccurate, slow lock, or weak signal",
+            "url": "/pages/support-headunits-mk4-troubleshoot-gps-weak-or-wrong",
+            "summary": "High-accuracy location, time zone, permissions, and canopy interference."
+          }
+        },
+        "gl_cam_lines": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Cameras",
+            "title": "Reverse parking guidelines missing",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-parking-lines-missing",
+            "summary": "When video works but overlay lines don’t - camera capability vs MK4 settings."
+          }
+        },
+        "gl_firmware": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates",
+            "summary": "Check build, when an update makes sense, safe USB rules, when to contact PVS."
+          }
+        },
+        "gl_tr_usb": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "USB drive or device not recognised",
+            "url": "/pages/support-headunits-mk4-troubleshoot-usb-not-recognised",
+            "summary": "FAT32/exFAT, hubs, charge-only leads, and port cleaning."
+          }
+        },
+        "gl_tr_batt": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Battery drain after MK4 install",
+            "url": "/pages/support-headunits-mk4-troubleshoot-battery-drain-after-install",
+            "summary": "ACC vs constant, parasitic draw, and USB accessories on the radio feed."
+          }
+        }
+      },
+      "block_order": [
+        "ti_1",
+        "ti_2",
+        "ti_3",
+        "ti_4",
+        "ti_5",
+        "gl_i1",
+        "gl_i2",
+        "gl_i3",
+        "gl_i4",
+        "gl_c1",
+        "gl_phone_cp_first",
+        "gl_t3",
+        "gl_t4",
+        "gl_t5",
+        "gl_t12",
+        "gl_phone_mic",
+        "gl_n1",
+        "gl_inet_gps",
+        "gl_cam1",
+        "gl_t7",
+        "gl_t6",
+        "gl_t2",
+        "gl_cam_lines",
+        "gl_t9",
+        "gl_t11",
+        "gl_sw1",
+        "gl_t8",
+        "gl_t1",
+        "gl_firmware",
+        "gl_tr_usb",
+        "gl_tr_batt",
+        "gl_t10",
+        "gl_t13"
+      ]
+    }
+  },
+  "order": [
+    "kb_headunits_hub"
+  ]
+}

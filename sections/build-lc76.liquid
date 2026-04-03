@@ -1,0 +1,1469 @@
+<section class="build-lc76" id="build-lc76-{{ section.id }}">
+  <style>
+    /* --header-height: from theme.liquid + main.js only; do not override here */
+    :root {
+      --pvs-red: #C11B1B;
+      --pvs-dark: #111111;
+      --pvs-grey: #f4f4f4;
+      --pvs-mid: #777777;
+      --content-max-width: 1200px;
+      --subnav-height: 48px;
+      --sticky-stack-height: calc(var(--header-height) + var(--subnav-height));
+      --z-subnav: 25;
+      --text-caption: 12px;
+      --text-support: 14px;
+      --font-weight-semibold: 600;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #ffffff;
+      color: #111111;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Sticky nav uses shared page-sticky-subnav.css (same as ADR/Urnieta) */
+
+    /* Hero */
+    .urnieta-hero {
+      position: relative;
+      height: min(80vh, 720px);
+      background: #101010;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .urnieta-hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .urnieta-hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease, transform 8s ease;
+      transform: scale(1.05);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .urnieta-hero-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .urnieta-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 55%),
+        linear-gradient(to bottom, rgba(0,0,0,0.30), rgba(0,0,0,0.85));
+    }
+
+    .urnieta-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 70px 18px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 40px;
+      align-items: flex-end;
+      height: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .urnieta-hero-inner {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+      }
+    }
+
+    .urnieta-hero-kicker {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      opacity: .85;
+      margin-bottom: 10px;
+    }
+
+    .urnieta-hero-title {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .urnieta-hero-subtitle {
+      font-size: 14px;
+      max-width: 520px;
+      opacity: .95;
+      margin-bottom: 22px;
+    }
+
+    .urnieta-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .urnieta-hero-tag {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.20);
+    }
+
+    .urnieta-hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .urnieta-btn-primary {
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      border: none;
+      background: #ffffff;
+      color: #111111;
+      cursor: pointer;
+      transition: background .2s ease, transform .15s ease;
+    }
+
+    .urnieta-btn-primary:hover {
+      background: #f0f0f0;
+      transform: translateY(-1px);
+    }
+
+    .urnieta-btn-ghost {
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .urnieta-hero-meta {
+      font-size: 11px;
+      opacity: .75;
+      margin-top: 12px;
+    }
+
+    .urnieta-hero-right-card {
+      background: rgba(0,0,0,0.55);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 18px 18px 20px;
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+    }
+
+    .urnieta-hero-right-card h6 {
+      font-size: 13px;
+      margin-bottom: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .urnieta-spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .urnieta-spec-row span:first-child {
+      opacity: .78;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+
+    .urnieta-spec-row span:last-child {
+      font-weight: 500;
+    }
+
+    .urnieta-price {
+      margin-top: 14px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .urnieta-price small {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: .78;
+      display: block;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .urnieta-hero-inner {
+        padding-top: 80px;
+      }
+      .urnieta-hero-right-card {
+        margin-top: 10px;
+      }
+    }
+
+    /* Mobile hero fix */
+    @media (max-width: 768px) {
+      .urnieta-hero {
+        height: auto;
+        padding-bottom: 40px;
+      }
+      .urnieta-hero-inner {
+        height: auto;
+      }
+    }
+
+    /* Sections */
+    .urnieta-section {
+      padding: 60px 18px;
+      scroll-margin-top: var(--sticky-stack-height);
+    }
+
+    .urnieta-section-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+    }
+
+    .urnieta-section-header {
+      margin-bottom: 26px;
+      max-width: 720px;
+    }
+
+    .urnieta-section-header h6 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .urnieta-section-header h6 {
+        white-space: normal;
+        line-height: 1.4;
+      }
+    }
+
+    .urnieta-section-header p {
+      font-size: 14px;
+      color: var(--pvs-mid);
+    }
+
+    .urnieta-section.light {
+      background: #ffffff;
+    }
+
+    .urnieta-section.grey {
+      background: var(--pvs-grey);
+    }
+
+    .urnieta-section.dark {
+      background: #0d0d0d;
+      color: #ffffff;
+    }
+
+    .urnieta-section.dark .urnieta-section-header h6,
+    .urnieta-section.dark .urnieta-section-header p,
+    .urnieta-section.dark .urnieta-cta p,
+    .urnieta-section.dark .urnieta-cta-note {
+      color: rgba(255,255,255,0.92);
+    }
+
+    .urnieta-two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .urnieta-two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .urnieta-body-text p {
+      font-size: 14px;
+      opacity: .9;
+      margin-bottom: 14px;
+    }
+
+    .urnieta-list {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .urnieta-list li {
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .urnieta-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--pvs-red);
+    }
+
+    /* Feature pills / cards */
+    .urnieta-feature-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .urnieta-feature-pill {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e6e6e6;
+      padding: 16px 16px 14px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.03);
+      font-size: 13px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .urnieta-feature-pill h6 {
+      font-size: 13px;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 4px;
+      color: #111111;
+      font-weight: 600;
+    }
+
+    .urnieta-feature-pill p {
+      font-size: 12px;
+      color: #777777;
+    }
+
+    .urnieta-feature-link:hover .urnieta-feature-pill {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+    }
+
+    /* Gallery */
+    .urnieta-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .urnieta-gallery-item {
+      overflow: hidden;
+      border-radius: 14px;
+      background: #000;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .urnieta-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform .6s ease, opacity .4s ease;
+      opacity: 0.96;
+
+      /* stop dragging / selecting / direct interaction */
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      pointer-events: none;
+    }
+
+    .urnieta-gallery-item:hover img {
+      transform: scale(1.07);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .urnieta-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .urnieta-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .urnieta-gallery-block {
+      margin-bottom: 28px;
+    }
+
+    .urnieta-gallery-block h6 {
+      font-size: 14px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #111111;
+    }
+
+    /* Specs + pricing */
+    .urnieta-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .urnieta-spec-card {
+      border-radius: 14px;
+      border: 1px solid #e2e2e2;
+      background: #ffffff;
+      padding: 16px 16px 14px;
+      font-size: 13px;
+    }
+
+    .urnieta-spec-card h6 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #111111;
+    }
+
+    .urnieta-spec-card p {
+      font-size: 12px;
+      color: var(--pvs-mid);
+      margin-bottom: 4px;
+    }
+
+    /* CTA */
+    .urnieta-cta {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .urnieta-cta p {
+      font-size: 14px;
+      opacity: .9;
+      margin-bottom: 14px;
+    }
+
+    .urnieta-cta-note {
+      font-size: 11px;
+      opacity: .75;
+      margin-top: 8px;
+    }
+
+    /* Scroll animations – effectively disabled */
+    .fade-up {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Specs layout extras */
+    .specs-flex {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .specs-flex {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .urnieta-specs-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .urnieta-price-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      border: 1px solid #e2e2e2;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+
+    .urnieta-price-box h6 {
+      font-size: 16px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: #111111;
+    }
+
+    .urnieta-price-box .bigprice {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+
+    .urnieta-price-box small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.75;
+      margin-bottom: 14px;
+    }
+
+    .urnieta-price-box p {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    /* Mid page CTA */
+    .urnieta-mid-cta {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+      text-align: center;
+      margin: 0 auto;
+      max-width: 900px;
+    }
+
+    .urnieta-mid-cta h6 {
+      font-size: 18px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: #111;
+    }
+
+    .urnieta-mid-cta p {
+      font-size: 14px;
+      opacity: .88;
+      margin-bottom: 22px;
+    }
+
+    .urnieta-finance-pill {
+      background: #f3f3f3;
+      border: 1px solid #dddddd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    /* Lightbox (migrated from urnieta-lc76-wagon) */
+    #urnieta-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    #urnieta-lightbox.active {
+      display: flex;
+    }
+    #urnieta-lightbox-img {
+      max-width: 92%;
+      max-height: 92%;
+      border-radius: 8px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+    #urnieta-lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      font-size: 32px;
+      color: #fff;
+      cursor: pointer;
+    }
+    .urnieta-lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 42px;
+      color: rgba(255,255,255,0.85);
+      cursor: pointer;
+      padding: 10px;
+      user-select: none;
+    }
+    #urnieta-lightbox-prev { left: 20px; }
+    #urnieta-lightbox-next { right: 20px; }
+    @media (max-width: 768px) {
+      #urnieta-lightbox-img {
+        max-width: 100%;
+        max-height: 80%;
+      }
+      .urnieta-lightbox-arrow { font-size: 32px; }
+    }
+
+    /* PVS watermark only on gallery */
+    .urnieta-gallery-item::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 55px;
+      height: 16px;
+      background-image: url('https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PVS_Logo_R_-_White.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      .urnieta-gallery-item::after {
+        width: 40px;
+        height: 12px;
+        bottom: 6px;
+        right: 6px;
+      }
+    }
+
+    /* Hide sold-out badges inside this build page */
+    .urnieta-section .badge,
+    .urnieta-section .badge--bottom-left,
+    .urnieta-section .badge--sold-out,
+    .urnieta-section .card__badge {
+      display: none !important;
+    }
+
+    /* Bottom closing hero using Hero Image 1 */
+    .urnieta-bottom-hero {
+      position: relative;
+      color: #ffffff;
+      padding: 80px 18px;
+      background-image:
+        linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.35)),
+        url('https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Hero_Images_1.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .urnieta-bottom-hero-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .urnieta-bottom-hero-kicker {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      opacity: .8;
+      margin-bottom: 10px;
+    }
+
+    .urnieta-bottom-hero-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .urnieta-bottom-hero-subtitle {
+      font-size: 14px;
+      max-width: 640px;
+      margin: 0 auto 22px;
+      opacity: .92;
+    }
+
+    @media (max-width: 768px) {
+      .urnieta-bottom-hero {
+        padding: 60px 18px;
+      }
+      .urnieta-bottom-hero-title {
+        letter-spacing: .12em;
+      }
+    }
+  </style>
+  <!-- Sticky nav – shared page-sticky-subnav (same style as ADR/Urnieta) -->
+  {% capture lc76_sticky_links %}
+    <a class="page-sticky-subnav__link" data-scroll="#overview">Overview</a>
+    <a class="page-sticky-subnav__link" data-scroll="#features">Upgrades</a>
+    <a class="page-sticky-subnav__link" data-scroll="#interior">Interior</a>
+    <a class="page-sticky-subnav__link" data-scroll="#lifestyle">Lifestyle</a>
+    <a class="page-sticky-subnav__link" data-scroll="#gallery">Exterior</a>
+    <a class="page-sticky-subnav__link" data-scroll="#components">Components</a>
+    <a class="page-sticky-subnav__link" data-scroll="#specs">Specs</a>
+    <a class="page-sticky-subnav__link" data-scroll="#enquire">Enquire</a>
+  {% endcapture %}
+  {% render 'page-sticky-subnav', badge: 'PVS Automotive x Urnieta', title: 'Toyota LandCruiser 76 Series – Bespoke Wagon', link_content: lc76_sticky_links %}
+
+  <!-- Hero -->
+  <section class="urnieta-hero" id="top">
+    <div class="urnieta-hero-slides" id="urnietaHeroSlides"></div>
+    <div class="urnieta-hero-overlay"></div>
+
+    <div class="urnieta-hero-inner">
+      <div>
+        <div class="urnieta-hero-kicker">Turnkey Vehicle For Sale</div>
+        <div class="urnieta-hero-title">LC76 Urnieta Ultimate Wagon Build</div>
+        <div class="urnieta-hero-subtitle">
+          Built from a 2025 Toyota LandCruiser 76 Series GXL automatic, this wagon is one of the last pre-AdBlue 70 Series models delivered before production paused. Finished in the full Urnieta exterior suite, PVS bespoke interior and XPEL self-healing PPF, it is offered as a complete, finished build.
+        </div>
+
+        <div class="urnieta-hero-tags">
+          <span class="urnieta-hero-tag">Official Urnieta AU and NZ Distributor</span>
+          <span class="urnieta-hero-tag">Bespoke Build No. 001</span>
+          <span class="urnieta-hero-tag">2025 LC76 GXL Automatic</span>
+          <span class="urnieta-hero-tag">Pre-AdBlue 70 Series</span>
+          <span class="urnieta-hero-tag">Full XPEL Self-Healing PPF</span>
+        </div>
+
+        <div class="urnieta-hero-ctas">
+          <button class="urnieta-btn-primary" data-scroll="#enquire">Enquire to Purchase</button>
+          <button class="urnieta-btn-ghost" data-scroll="#interior">
+            View gallery
+            <span>↓</span>
+          </button>
+        </div>
+
+        <div class="urnieta-hero-meta">
+          Built and photographed at PVS Automotive, Sydney NSW. Approx. 128 km from new. Transport can be arranged Australia wide.
+        </div>
+      </div>
+
+      <aside class="urnieta-hero-right-card">
+        <h6>Build Snapshot</h6>
+        <div class="urnieta-spec-row">
+          <span>Base Vehicle</span>
+          <span>2025 LC76 GXL (GDJ76)</span>
+        </div>
+        <div class="urnieta-spec-row">
+          <span>Engine</span>
+          <span>2.8L 4 Cyl Turbo Diesel (1GD‑FTV)</span>
+        </div>
+        <div class="urnieta-spec-row">
+          <span>Transmission</span>
+          <span>6 Speed Automatic, Full Time 4WD</span>
+        </div>
+        <div class="urnieta-spec-row">
+          <span>Key Package</span>
+          <span>Full Urnieta Exterior Suite, PVS Bespoke Interior</span>
+        </div>
+        <div class="urnieta-spec-row">
+          <span>Protection</span>
+          <span>XPEL Self‑Healing PPF Wrap (Entire Vehicle)</span>
+        </div>
+        <div class="urnieta-spec-row">
+          <span>Odometer</span>
+          <span>Approx. 128 km</span>
+        </div>
+        <div class="urnieta-spec-row">
+          <span>Notes</span>
+          <span>One of the Final Pre‑AdBlue 70 Series Wagons</span>
+        </div>
+
+        <div class="urnieta-price">
+          Vehicle Price $200,000 + GST
+          <small>Price is for the LC76 wagon as photographed. On road costs are additional.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="urnieta-section light" id="overview">
+    <div class="urnieta-section-inner urnieta-two-column fade-up">
+      <div class="urnieta-body-text">
+        <div class="urnieta-section-header">
+          <h6>A New Take on the 70 Series · Bespoke Build No. 001</h6>
+          <p>
+            The 70 Series has never been subtle. This LC76 keeps the boxy silhouette and ladder-frame toughness, but reworks the details with the full Urnieta exterior kit, PVS bespoke interior and XPEL self-healing PPF so it feels more like a limited-run special than a basic work wagon.
+          </p>
+        </div>
+
+        <p>
+          Starting from a 2025 GDJ76 GXL automatic, the build focuses on a strong road presence without losing the upright character that defines the 70 Series. The entire exterior is wrapped in XPEL self-healing PPF for long-term protection, gloss and consistency.
+        </p>
+
+        <p>
+          Inside, the factory seating has been replaced with Japanese-model Recaro Cross Sportster GK100 buckets trimmed in Alcantara 9055, with a matching rear bench, orange belts and orange stitching. A custom carbon Toyota Tundra-style steering wheel with a bespoke 17 mm centre stripe, carbon air vent rings, navy plush pile carpet and a PVS 9" MK4 headunit complete the cockpit. The dash, roof lining, door cards and rear drawer system are all trimmed in Alcantara 9055 so the cabin feels closer to a concept build than a farm truck.
+        </p>
+      </div>
+
+      <div class="fade-up">
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/76_Wagon_Blue_Studio_Interior_00022.png" alt="LC76 interior studio front view" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/76_Wagon_Blue_Studio_Interior_00022.png">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key upgrades -->
+  <section class="urnieta-section grey" id="features">
+    <div class="urnieta-section-inner fade-up">
+      <div class="urnieta-section-header">
+        <h6>Key Upgrades</h6>
+        <p>
+          Exterior styling, interior trim and storage upgrades that turn a 2025 LC76 GXL automatic into a finished, ready to drive bespoke build.
+        </p>
+      </div>
+
+      <ul class="urnieta-list">
+        <li>Full Urnieta exterior catalogue including front bumper, side steps, roof platform, forged wheels, rear window storage, rear ladder, spare tyre cover and tailgate platform table.</li>
+        <li>Entire exterior wrapped in XPEL self-healing PPF, for impact resistance and long-term protection.</li>
+        <li>Japanese-spec Recaro Cross Sportster GK100 seats re-trimmed in Alcantara 9055, with the rear bench trimmed to match.</li>
+        <li>Custom carbon Toyota Tundra-style steering wheel with a bespoke 17 mm centre stripe, paired with carbon air vent rings.</li>
+        <li>Full Alcantara 9055 coverage across the dashboard, roof lining, door cards and rear drawer system, with orange stitching and orange seat belts throughout.</li>
+        <li>Navy blue plush pile carpet and a PVS 9" MK4 headunit that tie the interior together and add modern connectivity without changing the classic 70 Series dash layout.</li>
+        <li>Rear drawer system integrated into the touring layout so storage remains neat, usable and aligned with the interior finish.</li>
+      </ul>
+
+      <div class="urnieta-feature-pills">
+        <div class="urnieta-feature-pill">
+          <h6>Complete Exterior Package</h6>
+          <p>
+            The wagon runs the full Urnieta catalogue, so the front, mid and rear sections all read as one cohesive design rather than separate bolt-ons. XPEL self-healing PPF keeps the finish consistent from day one.
+          </p>
+        </div>
+        <div class="urnieta-feature-pill">
+          <h6>PVS Bespoke Interior</h6>
+          <p>
+            Japanese-model Recaro Cross Sportster GK100 seats, Alcantara 9055 throughout, orange highlights and carbon details create an interior that feels closer to a coach-built special than a 70 Series cab.
+          </p>
+        </div>
+        <div class="urnieta-feature-pill">
+          <h6>Touring Ready Hardware</h6>
+          <p>
+            Roof platform, rear ladder, window storage, tailgate table and the rear drawer system make the LC76 ready for extended trips without sacrificing daily usability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interior Studio Gallery -->
+  <section class="urnieta-section grey" id="interior">
+    <div class="urnieta-section-inner fade-up">
+      <div class="urnieta-section-header">
+        <h6>Interior Studio Gallery</h6>
+        <p>
+          A closer look at the PVS bespoke interior – Recaro Cross Sportster GK100 seats, Alcantara 9055 trim, orange belts and stitching, carbon steering wheel and vent rings, navy plush pile carpet and the PVS 9" MK4 headunit.
+        </p>
+      </div>
+
+      <div class="urnieta-gallery-grid" id="gallery-interior"></div>
+    </div>
+  </section>
+
+  <!-- Lifestyle -->
+  <section class="urnieta-section light fade-up" id="lifestyle">
+    <div class="urnieta-section-inner">
+      <div class="urnieta-section-header">
+        <h6>Beyond the Workshop</h6>
+        <p>
+          Putting the LC76 Urnieta build into real daylight. These frames show the stance, proportions and personality that only appear once the wagon is out in the open, away from the studio.
+        </p>
+      </div>
+
+      <div class="urnieta-gallery-grid">
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_3.png" alt="LC76 lifestyle 3" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_3.png">
+        </div>
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_4.png" alt="LC76 lifestyle 4" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_4.png">
+        </div>
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_5.png" alt="LC76 lifestyle 5" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_5.png">
+        </div>
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_6.png" alt="LC76 lifestyle 6" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_6.png">
+        </div>
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_7.png" alt="LC76 lifestyle 7" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_7.png">
+        </div>
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_8.png" alt="LC76 lifestyle 8" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_8.png">
+        </div>
+        <div class="urnieta-gallery-item">
+          <img class="urnieta-lightbox-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_9.png" alt="LC76 lifestyle 9" data-full="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urnieta_LC76_Lifestyle_9.png">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exterior styling gallery -->
+  <section class="urnieta-section light" id="gallery">
+    <div class="urnieta-section-inner fade-up">
+      <div class="urnieta-section-header">
+        <h6>Exterior Styling and Hardware</h6>
+        <p>
+          Closer looks at the Urnieta components and supporting hardware fitted to this LC76 wagon, grouped by area so you can see how each part contributes to the overall build.
+        </p>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Front Bumper, Grille and Lighting</h6>
+        <div class="urnieta-gallery-grid" id="gallery-front"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Mid Exterior Angles</h6>
+        <div class="urnieta-gallery-grid" id="gallery-mid"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Roof Platform</h6>
+        <div class="urnieta-gallery-grid" id="gallery-roof"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Side Steps and Sills</h6>
+        <div class="urnieta-gallery-grid" id="gallery-side-steps"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Rear Window Panels</h6>
+        <div class="urnieta-gallery-grid" id="gallery-rear-panels"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Spare Tyre Cover and Rear Ladder</h6>
+        <div class="urnieta-gallery-grid" id="gallery-rear-ladder"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Wheels</h6>
+        <div class="urnieta-gallery-grid" id="gallery-wheels"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Close Up Details and Badges</h6>
+        <div class="urnieta-gallery-grid" id="gallery-badges"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Engine Bay Presentation</h6>
+        <div class="urnieta-gallery-grid" id="gallery-engine"></div>
+      </div>
+
+      <div class="urnieta-gallery-block">
+        <h6>Rear Drawer System</h6>
+        <div class="urnieta-gallery-grid" id="gallery-drawers"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components section -->
+  <section class="urnieta-section grey fade-up" id="components">
+    <div class="urnieta-section-inner">
+      <div class="urnieta-section-header">
+        <h6>Bring These Upgrades to Your Own Build</h6>
+        <p>
+          This LC76 shows what is possible with the Urnieta x PVS catalogue. If you already have a 70 Series, you can add the same components to your own build using the products below.
+        </p>
+      </div>
+
+      {% assign prod_tailgate = all_products['urnieta-tailgate-platform-landcruiser-76-wagon'] %}
+      {% assign prod_ladder = all_products['urnieta-rear-door-ladder-landcruiser-76-wagon'] %}
+      {% assign prod_bull = all_products['urnieta-bull-bar-70-series-landcruiser-2023'] %}
+      {% assign prod_spare = all_products['urnieta-spare-tyre-cover-landcruiser-76-wagon'] %}
+      {% assign prod_steps = all_products['urnieta-side-steps-70-series-landcruiser'] %}
+      {% assign prod_window = all_products['urnieta-window-storage-box-70-series-landcruiser'] %}
+      {% assign prod_wheels = all_products['urnieta-forged-aluminium-wheels-lc70'] %}
+      {% assign prod_roof = all_products['urnieta-roof-rack-backbones-landcruiser-70'] %}
+
+      <div class="urnieta-feature-pills">
+        {% if prod_bull %}
+        <a class="urnieta-feature-link" href="{{ prod_bull.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_bull.featured_image %}
+              <img src="{{ prod_bull.featured_image | img_url: '800x' }}" alt="Urnieta Front Bull Bar" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Front Bull Bar</h6>
+            <p>Front bumper and styling upgrade for 2023+ 70 Series, matching the LC76 front end.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_steps %}
+        <a class="urnieta-feature-link" href="{{ prod_steps.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_steps.featured_image %}
+              <img src="{{ prod_steps.featured_image | img_url: '800x' }}" alt="Urnieta Side Steps" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Side Steps</h6>
+            <p>Model-specific side steps that tie into the rest of the Urnieta kit for LC70.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_roof %}
+        <a class="urnieta-feature-link" href="{{ prod_roof.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_roof.featured_image %}
+              <img src="{{ prod_roof.featured_image | img_url: '800x' }}" alt="Urnieta Roof Platform" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Roof Platform and Backbones</h6>
+            <p>Roof platform and backbones designed around the 70 Series roof and gutter system.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_window %}
+        <a class="urnieta-feature-link" href="{{ prod_window.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_window.featured_image %}
+              <img src="{{ prod_window.featured_image | img_url: '800x' }}" alt="Urnieta Rear Window Storage" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Rear Window Storage</h6>
+            <p>Rear window storage box as shown on this LC76, ideal for tools and smaller items.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_ladder %}
+        <a class="urnieta-feature-link" href="{{ prod_ladder.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_ladder.featured_image %}
+              <img src="{{ prod_ladder.featured_image | img_url: '800x' }}" alt="Urnieta Rear Door Ladder" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Rear Door Ladder</h6>
+            <p>Rear ladder to access the roof platform, matching the touring layout of this wagon.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_spare %}
+        <a class="urnieta-feature-link" href="{{ prod_spare.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_spare.featured_image %}
+              <img src="{{ prod_spare.featured_image | img_url: '800x' }}" alt="Urnieta Spare Tyre Cover" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Spare Tyre Cover</h6>
+            <p>Spare wheel cover for the 76 wagon, as seen on the rear of this build.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_tailgate %}
+        <a class="urnieta-feature-link" href="{{ prod_tailgate.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_tailgate.featured_image %}
+              <img src="{{ prod_tailgate.featured_image | img_url: '800x' }}" alt="Urnieta Tailgate Platform" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Tailgate Platform</h6>
+            <p>Rear door platform table for the 76 wagon, turning the barn door into a usable work surface.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+
+        {% if prod_wheels %}
+        <a class="urnieta-feature-link" href="{{ prod_wheels.url }}">
+          <div class="urnieta-feature-pill">
+            {% if prod_wheels.featured_image %}
+              <img src="{{ prod_wheels.featured_image | img_url: '800x' }}" alt="Urnieta Forged Wheels" style="border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h6>Urnieta Forged Aluminium Wheels</h6>
+            <p>Forged wheels to suit LC70, matching the wheel style used on this LC76.</p>
+            <p style="font-size:12px; margin-top:6px;">View product →</p>
+          </div>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid page CTA -->
+  <section class="urnieta-section light fade-up">
+    <div class="urnieta-mid-cta">
+      <div class="urnieta-finance-pill">Finance Available</div>
+      <h6>Interested in This LC76 Build</h6>
+      <p>
+        This LC76 Urnieta wagon is offered exactly as built, including the full Urnieta exterior suite, PVS bespoke interior and XPEL self-healing PPF. It is a complete, finished build.
+      </p>
+
+      <button class="urnieta-btn-primary" data-scroll="#enquire">
+        Enquire to Purchase
+      </button>
+    </div>
+  </section>
+
+  <!-- Specs and pricing -->
+  <section class="urnieta-section grey" id="specs">
+    <div class="urnieta-section-inner fade-up">
+      <div class="urnieta-section-header">
+        <h6>Technical Specs and Pricing</h6>
+        <p>
+          Key specifications for the 2025 GDJ76 GXL base vehicle and notes on pricing for this completed build. Figures are based on typical Australian delivered 76 Series data.
+        </p>
+      </div>
+
+      <div class="specs-flex">
+        <div class="urnieta-specs-grid-compact">
+          <div class="urnieta-spec-card">
+            <h6>Engine and Drivetrain</h6>
+            <p>Engine: 2.8L four cylinder turbo diesel (1GD-FTV).</p>
+            <p>Output: around 150 kW and 500 Nm in Australian specification.</p>
+            <p>Transmission: 6 speed automatic with full time 4WD.</p>
+            <p>Driveline: high and low range with locking centre differential.</p>
+            <p>Emissions: non-AdBlue 70 Series specification prior to upcoming AdBlue-equipped models.</p>
+          </div>
+
+          <div class="urnieta-spec-card">
+            <h6>Weights and Towing</h6>
+            <p>Braked towing capacity: typically 3,500 kg.</p>
+            <p>Unbraked towing capacity: 750 kg.</p>
+            <p>GVM: usually around 3,350 kg in standard form.</p>
+            <p>GCM: typically around 6,850 kg for this configuration.</p>
+            <p>Actual payload will depend on final accessories and compliance options.</p>
+          </div>
+
+          <div class="urnieta-spec-card">
+            <h6>Dimensions and Chassis</h6>
+            <p>Body style: 5 door wagon with barn doors at the rear.</p>
+            <p>Chassis: traditional ladder frame LandCruiser 70 platform.</p>
+            <p>Suspension: live axle front and rear with coil and leaf spring combinations.</p>
+            <p>Seating: 5 seat layout in this build.</p>
+          </div>
+        </div>
+
+        <div class="urnieta-price-box">
+          <h6>Vehicle Price Guide</h6>
+          <div class="bigprice">$200,000 + GST</div>
+          <small>Price is for the LC76 wagon as photographed with the Urnieta exterior, PVS bespoke interior, XPEL PPF and storage system. On road costs are additional.</small>
+          <p>This vehicle represents one of the last opportunities to own a pre-AdBlue 70 Series wagon built to a high specification straight out of the workshop. Finance options are available through approved partners for eligible applicants.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing bottom hero (side profile) -->
+  <section class="urnieta-bottom-hero">
+    <div class="urnieta-bottom-hero-inner">
+      <div class="urnieta-bottom-hero-kicker">Bespoke Wagon Build No. 001</div>
+      <div class="urnieta-bottom-hero-title">LC76 Urnieta Side Profile</div>
+      <div class="urnieta-bottom-hero-subtitle">
+        A full studio side profile of the completed wagon – lifted stance, Urnieta exterior suite, forged wheels and XPEL-wrapped paint, exactly as offered for sale.
+      </div>
+      <button class="urnieta-btn-primary" data-scroll="#enquire">
+        Enquire to Purchase This Vehicle
+      </button>
+    </div>
+  </section>
+
+  <!-- Enquiry CTA -->
+  <section class="urnieta-section dark" id="enquire">
+    <div class="urnieta-section-inner fade-up">
+      <div class="urnieta-cta">
+        <div class="urnieta-section-header">
+          <h6>Enquire About This LC76 Urnieta Wagon</h6>
+          <p>
+            To discuss purchasing this vehicle, or commissioning a similar LC76 build in the future, contact the PVS Automotive team with your details and location.
+          </p>
+        </div>
+
+        <p>
+          Serious enquiries only. This build is sold exactly as shown. Transport can be arranged across Australia.
+        </p>
+
+        <button class="urnieta-btn-primary" onclick="window.location.href='mailto:sales@pvsautomotive.com.au?subject=LC76 Urnieta Bespoke Build 001 Enquiry';">
+          Email Our Team
+        </button>
+
+        <p class="urnieta-cta-note" style="margin-top:16px; font-size:12px; opacity:0.65;">
+          PVS Automotive and Urnieta are independent aftermarket companies. We are not affiliated with, endorsed by or approved by Toyota Motor Corporation, Toyota Australia or any related entities. Names such as Toyota, LandCruiser and 76 Series are used only to describe compatibility and fitment. All vehicles remain Toyota manufactured vehicles with aftermarket components installed by PVS Automotive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox (migrated from urnieta-lc76-wagon) -->
+  <div id="urnieta-lightbox">
+    <span id="urnieta-lightbox-close">&times;</span>
+    <span id="urnieta-lightbox-prev" class="urnieta-lightbox-arrow">&#10094;</span>
+    <img id="urnieta-lightbox-img" src="" alt="">
+    <span id="urnieta-lightbox-next" class="urnieta-lightbox-arrow">&#10095;</span>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cdnBase = "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/";
+
+      /* HERO IMAGES */
+      const heroFiles = [1, 2, 3, 4, 5, 6].map(function (n) {
+        return "Urnieta_LC76_Hero_Images_" + n + ".png";
+      });
+
+      const heroSlidesContainer = document.getElementById("urnietaHeroSlides");
+      heroFiles.forEach(function (file, index) {
+        const slide = document.createElement("div");
+        slide.className = "urnieta-hero-slide";
+        slide.style.backgroundImage = "url(" + cdnBase + file + ")";
+        if (index === 0) slide.classList.add("is-active");
+        heroSlidesContainer.appendChild(slide);
+      });
+
+      const slides = Array.from(document.querySelectorAll(".urnieta-hero-slide"));
+      let currentIndex = 0;
+      function showNextSlide() {
+        if (!slides.length) return;
+        slides[currentIndex].classList.remove("is-active");
+        currentIndex = (currentIndex + 1) % slides.length;
+        slides[currentIndex].classList.add("is-active");
+      }
+      setInterval(showNextSlide, 5000);
+
+      /* Helper to build gallery tiles */
+      function buildGallery(containerId, filenames, altPrefix) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        filenames.forEach(function (file) {
+          const item = document.createElement("div");
+          item.className = "urnieta-gallery-item";
+
+          const img = document.createElement("img");
+          const url = cdnBase + file;
+          img.src = url;
+          img.alt = altPrefix;
+          img.classList.add("urnieta-lightbox-img");
+          img.dataset.full = url;
+
+          img.onerror = function () {
+            item.remove();
+          };
+
+          item.appendChild(img);
+          container.appendChild(item);
+        });
+      }
+
+      /* Interior studio gallery – appears before “Beyond the Workshop” section in the layout */
+      const interiorNumbers = [
+        "00001","00002","00003","00004","00005","00006",
+        "00007","00008","00009","00010","00011","00013",
+        "00014","00015","00016","00017","00018","00019",
+        "00020","00021","00022"
+      ];
+      const interiorFiles = interiorNumbers.map(function (suffix) {
+        return "76_Wagon_Blue_Studio_Interior_" + suffix + ".png";
+      });
+      buildGallery("gallery-interior", interiorFiles, "LC76 interior studio");
+
+      /* Front bumper & grille */
+      const frontFiles = [1, 2, 3, 4].map(function (n) {
+        return "Front_Bumper_" + n + ".png";
+      });
+      buildGallery("gallery-front", frontFiles, "LC76 front bumper and grille");
+
+      /* Mid exterior */
+      const midFiles = [1, 2, 3, 4, 5, 6].map(function (n) {
+        return "Urnieta_LC76_Mid_Exterior_" + n + ".png";
+      });
+      buildGallery("gallery-mid", midFiles, "LC76 mid exterior");
+
+      /* Roof platform */
+      const roofFiles = [1, 2, 3].map(function (n) {
+        return "Roof_Platform_" + n + ".png";
+      });
+      buildGallery("gallery-roof", roofFiles, "LC76 roof platform");
+
+      /* Side steps */
+      const sideStepFiles = [1, 2].map(function (n) {
+        return "Side_Steps_" + n + ".png";
+      });
+      buildGallery("gallery-side-steps", sideStepFiles, "LC76 side steps");
+
+      /* Rear window panels */
+      const rearPanelFiles = [1, 2, 3].map(function (n) {
+        return "Rear_Window_Panels_" + n + ".png";
+      });
+      buildGallery("gallery-rear-panels", rearPanelFiles, "LC76 rear window panels");
+
+      /* Rear ladder & spare tyre cover */
+      const rearLadderFiles = [
+        "Rear_Ladder_1.png",
+        "Rear_Ladder_2.png",
+        "Spare_Tyre_Cover_1.png",
+        "Spare_Tyre_Cover_2.png"
+      ];
+      buildGallery("gallery-rear-ladder", rearLadderFiles, "LC76 rear ladder and spare wheel cover");
+
+      /* Wheels */
+      const wheelFiles = [1, 2, 3].map(function (n) {
+        return "Wheels_" + n + ".png";
+      });
+      buildGallery("gallery-wheels", wheelFiles, "LC76 wheels");
+
+      /* Close up details */
+      const badgeFiles = [1, 2, 3, 4].map(function (n) {
+        return "Close_Up_Details_" + n + ".png";
+      });
+      buildGallery("gallery-badges", badgeFiles, "LC76 close up details");
+
+      /* Engine bay */
+      const engineFiles = [1, 2, 3, 4, 5, 6].map(function (n) {
+        return "Engine_" + n + ".png";
+      });
+      buildGallery("gallery-engine", engineFiles, "LC76 engine bay");
+
+      /* Drawer system */
+      const drawerFiles = [1, 2, 3, 4].map(function (n) {
+        return "Drawer_System_" + n + ".png";
+      });
+      buildGallery("gallery-drawers", drawerFiles, "LC76 rear drawer system");
+
+      /* Disable dragging on gallery images */
+      function lockGalleryInteraction() {
+        const imgs = document.querySelectorAll(".urnieta-gallery-item img");
+        imgs.forEach(function (img) {
+          img.setAttribute("draggable", "false");
+          img.addEventListener("dragstart", function (e) {
+            e.preventDefault();
+          });
+        });
+      }
+      lockGalleryInteraction();
+
+      /* Disable right-click on gallery tiles */
+      document.addEventListener("contextmenu", function (e) {
+        if (e.target.closest(".urnieta-gallery-item")) {
+          e.preventDefault();
+        }
+      });
+
+      /* Lightbox – click gallery image to open fullscreen; Escape to close; arrows to navigate */
+      var galleryImages = [];
+      function refreshGalleryImages() {
+        galleryImages = Array.from(document.querySelectorAll(".urnieta-lightbox-img"));
+        galleryImages.forEach(function (img, index) {
+          img.removeEventListener("click", img._lbClick);
+          img._lbClick = function () { openLightbox(index); };
+          img.addEventListener("click", img._lbClick);
+        });
+      }
+      refreshGalleryImages();
+
+      var lbIndex = 0;
+      var lightbox = document.getElementById("urnieta-lightbox");
+      var lightboxImg = document.getElementById("urnieta-lightbox-img");
+      var closeBtn = document.getElementById("urnieta-lightbox-close");
+      var prevBtn = document.getElementById("urnieta-lightbox-prev");
+      var nextBtn = document.getElementById("urnieta-lightbox-next");
+
+      function openLightbox(index) {
+        if (!galleryImages.length) return;
+        lbIndex = index;
+        lightboxImg.src = galleryImages[lbIndex].dataset.full;
+        lightbox.classList.add("active");
+      }
+      function showPrev() {
+        if (!galleryImages.length) return;
+        lbIndex = (lbIndex - 1 + galleryImages.length) % galleryImages.length;
+        lightboxImg.src = galleryImages[lbIndex].dataset.full;
+      }
+      function showNext() {
+        if (!galleryImages.length) return;
+        lbIndex = (lbIndex + 1) % galleryImages.length;
+        lightboxImg.src = galleryImages[lbIndex].dataset.full;
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", function () { lightbox.classList.remove("active"); });
+      if (lightbox) lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) lightbox.classList.remove("active");
+      });
+      if (prevBtn) prevBtn.addEventListener("click", showPrev);
+      if (nextBtn) nextBtn.addEventListener("click", showNext);
+
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox || !lightbox.classList.contains("active")) return;
+        if (e.key === "Escape") lightbox.classList.remove("active");
+        if (e.key === "ArrowLeft") showPrev();
+        if (e.key === "ArrowRight") showNext();
+      });
+
+      /* Smooth scroll – uses scrollIntoView so scroll-margin-top is respected */
+      document.querySelectorAll("[data-scroll]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-scroll");
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      /* Fade up on scroll (no-op but keeps class hooks consistent) */
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      document.querySelectorAll(".fade-up").forEach(function (el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+</section>
+{% schema %}
+{
+  "name": "LC76 Build",
+  "settings": []
+}
+{% endschema %}

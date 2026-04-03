@@ -1,0 +1,227 @@
+{% comment %}
+  Reusable headunit product section (skeleton).
+  Structure: sticky nav → hero → compatibility → fascia → features → starlink → apps → explore by use → lifestyle → evolution → specs → FAQ → compare → buy CTA.
+  Schema placeholders: screen_size_display, model_label, compatibility_intro, show_allocation_bar, show_trade_in_section, show_in_the_box, install_notes.
+  Full CSS/JS and content to be migrated or added via shared assets/snippets.
+{% endcomment %}
+
+<section class="pvs-prod-page" id="top" data-section-id="{{ section.id }}">
+  <style>
+    .pvs-prod-page { font-family: inherit; background: #fff; color: #111; }
+    .pvs-prod-nav-wrap {
+      position: sticky;
+      top: var(--header-height, 76px);
+      z-index: var(--z-subnav, 25);
+      background: rgba(245,245,247,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e4e4e8;
+      margin-bottom: 24px;
+    }
+    .pvs-prod-nav { max-width: 1180px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 16px; overflow-x: auto; }
+    .pvs-prod-nav-link { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #888; padding: 6px 0; white-space: nowrap; cursor: pointer; }
+    .pvs-prod-nav-link.is-active { color: #111; }
+    .pvs-prod-hero, .pvs-headunit-skeleton-section { max-width: 1180px; margin: 0 auto 32px; padding: 20px 18px; }
+    .pvs-headunit-skeleton-section { background: #f5f5f7; border-radius: 12px; min-height: 80px; }
+    .pvs-headunit-skeleton-section h2 { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #666; margin: 0 0 8px; }
+    .pvs-headunit-skeleton-section p { font-size: 13px; color: #777; margin: 0; }
+  </style>
+
+  <div class="pvs-prod-nav-wrap">
+    <nav class="pvs-prod-nav">
+      <div class="pvs-prod-nav-link is-active" data-scroll="#overview">Overview</div>
+      <div class="pvs-prod-nav-link" data-scroll="#compatibility">Compatibility</div>
+      <div class="pvs-prod-nav-link" data-scroll="#fascia-upgrade">Fascia</div>
+      <div class="pvs-prod-nav-link" data-scroll="#features">Features</div>
+      <div class="pvs-prod-nav-link" data-scroll="#starlink">Starlink</div>
+      <div class="pvs-prod-nav-link" data-scroll="#apps">Apps &amp; Connectivity</div>
+      <div class="pvs-prod-nav-link" data-scroll="#ideas">Explore By Use</div>
+      <div class="pvs-prod-nav-link" data-scroll="#lifestyle">Story</div>
+      <div class="pvs-prod-nav-link" data-scroll="#evolution">Evolution</div>
+      <div class="pvs-prod-nav-link" data-scroll="#specs">Tech Specs</div>
+      {% if section.settings.show_in_the_box %}
+        <div class="pvs-prod-nav-link" data-scroll="#box">In The Box</div>
+      {% endif %}
+      <div class="pvs-prod-nav-link" data-scroll="#faq">FAQ</div>
+      <div class="pvs-prod-nav-link" data-scroll="#compare">Compare</div>
+      <div class="pvs-prod-nav-link" data-scroll="#buy">Buy Now</div>
+    </nav>
+  </div>
+
+  <section class="pvs-prod-hero" id="overview">
+    <div class="pvs-headunit-skeleton-section">
+      <h2>Hero</h2>
+      <p>Product: {{ product.title }}</p>
+      {% if section.settings.model_label != blank %}<p>Model: {{ section.settings.model_label }}</p>{% endif %}
+      {% if section.settings.screen_size_display != blank %}<p>Display: {{ section.settings.screen_size_display }}</p>{% endif %}
+      {% if section.settings.show_allocation_bar %}<p>[Allocation bar placeholder]</p>{% endif %}
+      <p>Variant selector + add to cart will go here.</p>
+    </div>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="compatibility">
+    <h2>Compatibility</h2>
+    {% if section.settings.compatibility_intro != blank %}
+      <p>{{ section.settings.compatibility_intro }}</p>
+    {% else %}
+      <p>Vehicle fitment cards placeholder.</p>
+    {% endif %}
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="fascia-upgrade">
+    <h2>Fascia Upgrade</h2>
+    <p>Hero-wide fascia / “More Than Just a Headunit” placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="features">
+    <h2>Key Features</h2>
+    <p>6 feature cards placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="starlink">
+    <h2>Starlink Ready</h2>
+    <p>Starlink hero-wide placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="apps">
+    <h2>Apps &amp; Connectivity</h2>
+    <p>Apps grid placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="ideas">
+    <h2>Explore By Use</h2>
+    <p>Use-case blocks placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="lifestyle">
+    <h2>Story</h2>
+    <p>On-vehicle perspective / lifestyle placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="evolution">
+    <h2>PVS Headunit Evolution</h2>
+    <p>Evolution table placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="specs">
+    <h2>Tech Specs</h2>
+    <p>Collapsible spec tiles placeholder.</p>
+  </section>
+
+  {% if section.settings.show_trade_in_section %}
+    <section class="pvs-headunit-skeleton-section" id="trade-in">
+      <h2>Trade-in</h2>
+      <p>Trade-in section placeholder.</p>
+    </section>
+  {% endif %}
+
+  {% if section.settings.show_in_the_box %}
+    <section class="pvs-headunit-skeleton-section" id="box">
+      <h2>In The Box</h2>
+      <p>In the box contents placeholder.</p>
+    </section>
+  {% endif %}
+
+  <section class="pvs-headunit-skeleton-section" id="faq">
+    <h2>FAQ</h2>
+    <p>FAQ accordion placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="compare">
+    <h2>Compare</h2>
+    <p>Comparison table placeholder.</p>
+  </section>
+
+  <section class="pvs-headunit-skeleton-section" id="buy">
+    <h2>Buy Now</h2>
+    {% if section.settings.install_notes != blank %}
+      <p>{{ section.settings.install_notes }}</p>
+    {% else %}
+      <p>Bottom CTA + form placeholder.</p>
+    {% endif %}
+  </section>
+
+  <script>
+    (function() {
+      var links = document.querySelectorAll('.pvs-prod-nav-link[data-scroll]');
+      links.forEach(function(link) {
+        link.addEventListener('click', function() {
+          var id = this.getAttribute('data-scroll');
+          var el = id && document.querySelector(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Headunit (reusable)",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Display & model"
+    },
+    {
+      "type": "text",
+      "id": "screen_size_display",
+      "label": "Screen size display",
+      "info": "E.g. “9\\\" HD 1280x720” or “12.1\\\" HD 1280x720”."
+    },
+    {
+      "type": "text",
+      "id": "model_label",
+      "label": "Model label",
+      "info": "E.g. “MK4”, “MK2” for hero and copy."
+    },
+    {
+      "type": "header",
+      "content": "Compatibility"
+    },
+    {
+      "type": "textarea",
+      "id": "compatibility_intro",
+      "label": "Compatibility intro",
+      "info": "Intro text for the compatibility / vehicle fitment section."
+    },
+    {
+      "type": "header",
+      "content": "Optional sections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_allocation_bar",
+      "label": "Show allocation bar",
+      "info": "Show allocation status in hero.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trade_in_section",
+      "label": "Show trade-in section",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_in_the_box",
+      "label": "Show In The Box section",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Install & CTA"
+    },
+    {
+      "type": "textarea",
+      "id": "install_notes",
+      "label": "Install notes",
+      "info": "Shown near buy CTA (e.g. install or compatibility notes)."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Headunit"
+    }
+  ]
+}
+{% endschema %}

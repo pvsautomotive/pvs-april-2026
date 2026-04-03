@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Headunit has power but won’t turn on",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "won’t boot, black screen powered, backlight only, MK4, ACC 12V, stuck on logo, troubleshooting, ACC constant check, USB brick boot, flash recovery, powered no Android, boot hang MK4, headunit wont turn on but lights up, black screen with power, boot loop logo, wont start mk4, has power but wont turn on, screen black but powered, logo loop, wont boot past logo, acc problem, radio lights up no screen, partial boot, stereo wont turn on, stereo won't turn on, radio wont turn on, radio won't turn on, head unit dead, deck wont power on, screen totally dead, not turning on, wont boot, head unit wont turn on but lights up",
+        "search_index_extra": "headunit wont turn on but lights up, powered no android, black screen with power, boot loop logo, wont start mk4, has power but wont turn on, screen black but powered, logo loop, wont boot past logo, acc problem, radio lights up no screen, partial boot",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send whether key positions change anything, if you see a dim backlight, and any USB update tried just before it failed.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20powered%20won%27t%20start",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this if supply at the plug looks right (or you see backlight/logo) but the screen stays black or Android never fully loads. If there is no sign of power at all, start with <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">won’t turn on / restarts</a>; if it boots then locks up or reboots while driving, use <a href=\"/pages/support-headunits-mk4-troubleshoot-resets-or-freezes\">resets or freezes</a>.</p>",
+            "symptoms": "<ul><li>You measure correct supply at the plug (or cabin lights prove the circuit lives), but the screen stays black.</li><li>Or the logo appears once, then never finishes boot.</li><li>Differs from ‘everything stone dead’ - there are signs the unit is partially awake.</li></ul>",
+            "cause": "<ul><li>ACC and constant behaviour at the harness do not match the diagram - partial wake without healthy boot supply.</li><li>A USB device or hub is hanging early USB enumeration before Android completes boot.</li><li>Long first‑boot optimisation or storage maintenance stalls that look like a fault.</li><li>Corrupted firmware or unofficial image flash left the system partition inconsistent.</li></ul>",
+            "fix": "<ol><li>Confirm <strong>both</strong> constant and ACC behave per <a href=\"/pages/support-headunits-mk4-install-harness\">the harness diagram</a> with ignition - not just battery voltage at one pin.</li><li>Disconnect every USB accessory from the headunit and long‑press power if your build has a hard key (per quick‑start).</li><li>Leave ignition on for several minutes once to rule out first‑boot optimisation stalls - then key cycle.</li><li>If the problem began right after copying files from an unknown source, <strong>stop</strong> and email PVS before flashing again.</li></ol>",
+            "notes": "<ul><li>Full power checks: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Won’t turn on / restarts</a></li><li>Harness: <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 wiring</a></li><li>Reboots after boot: <a href=\"/pages/support-headunits-mk4-troubleshoot-resets-or-freezes\">Resets or freezes</a></li><li>Wizard: <a href=\"/pages/support-headunits-mk4-first-boot\">First-time setup</a></li></ul><p><strong>No multimeter?</strong></p><ul><li><strong>Safe checks without a meter:</strong> Remove every USB device from the MK4; long-press power if your build has a hard key; leave ignition on several minutes once for first-boot optimisation, then key off/on; re-seat the main loom plugs; confirm wire positions still match the printed diagram (no pins swapped by a prior installer).</li><li><strong>A multimeter</strong> is needed to confirm ACC goes live/off with ignition and that constant stays present - partial voltage often looks “fine” until both pins are checked under the right key states.</li><li><strong>If you can’t meter:</strong> Continue with USB/unseat steps, then use an auto electrician for a 10‑minute harness verify, or email PVS describing key positions, backlight vs no backlight, and any USB update before failure.</li></ul>",
+            "problem": "<ul><li>Power is present at the plug but the screen stays black or boot never finishes.</li></ul>",
+            "quick_answer": "If lights come on but Android never fully boots, disconnect all USB add-ons, confirm both constant and ACC are correct on the main harness, and allow a long first-boot wait once before assuming hardware fault.",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>What you see:</strong> short video of key cycles - note backlight only, frozen logo, or black glass after logo.</li><li><strong>Confirm:</strong> every USB device unplugged from the MK4 for this test (say so in the email).</li><li><strong>Photos:</strong> main harness at the headunit (plugs latched); fuse position if you suspect a radio-circuit fault.</li><li><strong>Meter notes (if available):</strong> constant vs ACC at the radio plug with key off and key on - write the values against the PVS diagram labels.</li><li><strong>USB / firmware:</strong> whether an unofficial or non-PVS USB image was flashed before the problem started.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Unit resets or freezes",
+            "url": "/pages/support-headunits-mk4-troubleshoot-resets-or-freezes"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

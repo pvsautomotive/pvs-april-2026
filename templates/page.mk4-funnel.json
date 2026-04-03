@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "pvs-mk4-funnel",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

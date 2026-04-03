@@ -1,0 +1,1915 @@
+{% comment %}
+  PVS Merch T-Shirt Product Layout – V4
+  - Sticky nav
+  - Hero image slider:
+      * Mobile: 1 image per slide
+      * Desktop: shows current + next image side-by-side
+  - Take a Closer Look table
+  - Gallery grid + Model Fit card
+  - Size Guide (reference + detailed tables)
+  - Specs
+  - In the Box
+  - Bottom "Buy it now" CTA
+  - Sticky bottom add-to-cart bar (desktop + mobile) with size sync
+  - Upsell from pvs-merch collection
+{% endcomment %}
+
+<section class="pvs-merch-page" id="top">
+  <style>
+    :root {
+      --pvs-merch-grey-bg: #faf7f5;
+      --pvs-merch-grey-soft: #f5f2f0;
+      --pvs-merch-grey-border: #e6ded8;
+      --pvs-merch-dark: #121212;
+      --pvs-merch-mid: #777777;
+      --pvs-merch-red: #C11B1B;
+      --pvs-merch-accent: #ff5a5f;
+      --pvs-merch-radius-card: 18px;
+      --pvs-merch-max-width: 1180px;
+    }
+
+    .pvs-merch-page {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: var(--pvs-merch-dark);
+      padding-bottom: 80px;
+    }
+
+    .pvs-merch-inner {
+      max-width: var(--pvs-merch-max-width);
+      margin: 0 auto;
+      padding: 20px 18px 0;
+    }
+
+    /* Sticky nav */
+
+    .pvs-merch-nav-wrap {
+      position: sticky;
+      top: var(--header-height);
+      z-index: var(--z-subnav);
+      background: rgba(250,247,245,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #ebdfd8;
+      margin-bottom: 24px;
+    }
+
+    .pvs-merch-nav {
+      max-width: var(--pvs-merch-max-width);
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pvs-merch-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pvs-merch-nav-link {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #999;
+      padding: 6px 0;
+      position: relative;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pvs-merch-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--pvs-merch-accent);
+      transition: width .2s ease;
+    }
+
+    .pvs-merch-nav-link.is-active {
+      color: var(--pvs-merch-dark);
+    }
+
+    .pvs-merch-nav-link.is-active::after {
+      width: 100%;
+    }
+
+    /* HERO */
+
+    .pvs-merch-hero {
+      background: var(--pvs-merch-grey-bg);
+      border-bottom: 1px solid var(--pvs-merch-grey-border);
+      padding-bottom: 24px;
+    }
+
+    .pvs-merch-hero-inner {
+      max-width: var(--pvs-merch-max-width);
+      margin: 0 auto;
+      padding: 20px 18px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-merch-hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 12px;
+      }
+    }
+
+    .pvs-merch-hero-media {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #111;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pvs-merch-hero-main {
+      position: relative;
+      width: 100%;
+      background: #111;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* each slide is ONE image */
+    .pvs-merch-hero-slide {
+      width: 100%;
+      display: none;
+    }
+
+    .pvs-merch-hero-slide img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    /* visible primary slide */
+    .pvs-merch-hero-slide.is-primary {
+      display: block;
+    }
+
+    /* hover zoom on main image */
+    .pvs-merch-hero-main:hover .pvs-merch-hero-slide.is-primary img {
+      transform: scale(1.03);
+    }
+
+    /* Desktop: show TWO slides (primary + secondary) side by side */
+    @media (min-width: 960px) {
+      .pvs-merch-hero-main {
+        height: 400px;
+        display: flex;
+      }
+
+      .pvs-merch-hero-slide {
+        flex: 1 1 0;
+        height: 100%;
+      }
+
+      .pvs-merch-hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom; /* bias crop so tee is in frame */
+      }
+
+      .pvs-merch-hero-slide.is-secondary {
+        display: block;
+      }
+    }
+
+    .pvs-merch-hero-badge {
+      position: absolute;
+      left: 14px;
+      top: 10px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.7);
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      z-index: 3;
+    }
+
+    .pvs-merch-hero-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #000;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pvs-merch-hero-thumb {
+      flex: 0 0 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: .6;
+    }
+
+    .pvs-merch-hero-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-merch-hero-thumb.is-active {
+      border-color: #ffffff;
+      opacity: 1;
+    }
+
+    .pvs-merch-hero-slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 3;
+    }
+
+    .pvs-merch-hero-slider-arrow--prev {
+      left: 10px;
+    }
+
+    .pvs-merch-hero-slider-arrow--next {
+      right: 10px;
+    }
+
+    /* Hero right */
+
+    .pvs-merch-hero-kicker {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .pvs-merch-hero-title {
+      font-size: 22px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pvs-merch-hero-subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+
+    .pvs-merch-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pvs-merch-tag {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #e1d5cd;
+      background: #fff;
+      color: #444;
+    }
+
+    .pvs-merch-price-card {
+      background: #ffffff;
+      border-radius: var(--pvs-merch-radius-card);
+      border: 1px solid var(--pvs-merch-grey-border);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.06);
+      padding: 16px 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pvs-merch-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pvs-merch-price-main {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .pvs-merch-price-compare {
+      font-size: 13px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .pvs-merch-stock {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #2f8a47;
+    }
+
+    .pvs-merch-price-benefits {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .pvs-merch-benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .pvs-merch-benefits-list li {
+      margin-bottom: 4px;
+    }
+
+    .pvs-merch-buy-form {
+      margin-top: 8px;
+    }
+
+    .pvs-merch-variant-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d9cfc7;
+      font-size: 13px;
+      margin-bottom: 10px;
+      background: #fdf9f6;
+    }
+
+    .pvs-merch-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pvs-merch-qty-row input[type="number"] {
+      width: 70px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid #d9cfc7;
+      font-size: 13px;
+    }
+
+    .pvs-merch-atc-btn {
+      width: 100%;
+      border-radius: 999px;
+      padding: 11px 20px;
+      border: none;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      background: var(--pvs-merch-accent);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background .18s ease, transform .14s ease, box-shadow .18s ease;
+    }
+
+    .pvs-merch-atc-btn:hover {
+      background: #f2464b;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(255,90,95,0.45);
+    }
+
+    .pvs-merch-atc-btn:disabled {
+      background: #cccccc;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .pvs-merch-note {
+      font-size: 11px;
+      color: #777;
+      margin-top: 8px;
+    }
+
+    .pvs-merch-size-link {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .pvs-merch-size-link a {
+      color: var(--pvs-merch-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pvs-merch-size-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky add to cart bar */
+
+    .pvs-merch-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255,255,255,0.97);
+      border-top: 1px solid #e5d8cf;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.12);
+      padding: 8px 14px;
+      display: none;
+    }
+
+    .pvs-merch-sticky-inner {
+      max-width: var(--pvs-merch-max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pvs-merch-sticky-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .pvs-merch-sticky-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #000;
+    }
+
+    .pvs-merch-sticky-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-merch-sticky-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .pvs-merch-sticky-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pvs-merch-sticky-sub {
+      font-size: 11px;
+      color: #777;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pvs-merch-sticky-size {
+      margin-left: 10px;
+      flex-shrink: 0;
+    }
+
+    .pvs-merch-sticky-size-select {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #d9cfc7;
+      font-size: 11px;
+      background: #fdf9f6;
+    }
+
+    .pvs-merch-sticky-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .pvs-merch-sticky-price {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pvs-merch-sticky-btn {
+      border-radius: 999px;
+      padding: 8px 18px;
+      border: none;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      background: var(--pvs-merch-accent);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pvs-merch-sticky-btn:disabled {
+      background: #ccc;
+      cursor: default;
+    }
+
+    @media (max-width: 700px) {
+      .pvs-merch-sticky-inner {
+        flex-wrap: wrap;
+      }
+      .pvs-merch-sticky-size {
+        margin-left: 0;
+      }
+      .pvs-merch-sticky-thumb {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pvs-merch-sticky-sub {
+        display: none;
+      }
+    }
+
+    /* Generic sections */
+
+    .pvs-merch-section {
+      padding: 40px 18px 0;
+    }
+
+    .pvs-merch-section-inner {
+      max-width: var(--pvs-merch-max-width);
+      margin: 0 auto;
+    }
+
+    .pvs-merch-section-header {
+      margin-bottom: 18px;
+    }
+
+    .pvs-merch-section-header h2 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 6px;
+    }
+
+    .pvs-merch-section-header p {
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* Take a Closer Look */
+
+    .pvs-merch-closer {
+      background: #ffffff;
+      padding-bottom: 32px;
+    }
+
+    .pvs-merch-closer-table {
+      border-radius: 18px;
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: var(--pvs-merch-grey-soft);
+      padding: 18px 20px;
+      font-size: 13px;
+    }
+
+    .pvs-merch-closer-row {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      gap: 18px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e4dad3;
+    }
+
+    .pvs-merch-closer-row:last-child {
+      border-bottom: none;
+    }
+
+    .pvs-merch-closer-label {
+      font-weight: 600;
+    }
+
+    .pvs-merch-closer-body {
+      color: #555;
+    }
+
+    @media (max-width: 720px) {
+      .pvs-merch-closer-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    /* Gallery */
+
+    .pvs-merch-gallery {
+      background: var(--pvs-merch-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-merch-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pvs-merch-gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .pvs-merch-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .5s ease, opacity .3s ease;
+      opacity: 0.96;
+    }
+
+    .pvs-merch-gallery-item:hover img {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-merch-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pvs-merch-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Model fit card */
+
+    .pvs-merch-model-card {
+      margin: 4px 0 20px;
+      border-radius: 16px;
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: var(--pvs-merch-grey-soft);
+      padding: 10px 14px 9px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pvs-merch-model-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #777;
+    }
+
+    .pvs-merch-model-text {
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* Size Guide */
+
+    .pvs-merch-size {
+      background: #ffffff;
+      padding-bottom: 40px;
+    }
+
+    .pvs-merch-size-block {
+      margin-bottom: 26px;
+    }
+
+    .pvs-merch-size-block h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 12px;
+    }
+
+    .pvs-merch-size-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: #fff;
+    }
+
+    .pvs-merch-size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 620px;
+    }
+
+    .pvs-merch-size-table thead {
+      background: var(--pvs-merch-grey-soft);
+    }
+
+    .pvs-merch-size-table th,
+    .pvs-merch-size-table td {
+      padding: 8px 10px;
+      text-align: center;
+      border-bottom: 1px solid #eee2da;
+      white-space: nowrap;
+    }
+
+    .pvs-merch-size-table th:first-child,
+    .pvs-merch-size-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .pvs-merch-size-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pvs-merch-size-note {
+      font-size: 12px;
+      color: #777;
+      margin-top: 8px;
+    }
+
+    .pvs-merch-size-diagrams {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+
+    .pvs-merch-size-diagrams img {
+      flex: 1 1 0;
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-merch-size-diagrams {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* Specs */
+
+    .pvs-merch-specs {
+      background: var(--pvs-merch-grey-bg);
+      padding-bottom: 32px;
+    }
+
+    .pvs-merch-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-merch-spec-card {
+      border-radius: var(--pvs-merch-radius-card);
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: #ffffff;
+      padding: 16px 17px 14px;
+      font-size: 13px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.03);
+    }
+
+    .pvs-merch-spec-card h3 {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .pvs-merch-spec-card p {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    /* In the box */
+
+    .pvs-merch-inbox {
+      background: #ffffff;
+      padding-bottom: 40px;
+    }
+
+    .pvs-merch-inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-merch-inbox-item {
+      border-radius: var(--pvs-merch-radius-card);
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: #ffffff;
+      padding: 14px 14px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.03);
+    }
+
+    .pvs-merch-inbox-item-title {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .pvs-merch-inbox-item-qty {
+      font-size: 12px;
+      color: #777;
+    }
+
+    /* Bottom Buy Now CTA */
+
+    .pvs-merch-bottom-cta {
+      background: #faf7f5;
+      padding-bottom: 40px;
+    }
+
+    .pvs-merch-bottom-cta-card {
+      border-radius: var(--pvs-merch-radius-card);
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: #ffffff;
+      padding: 18px 20px 16px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pvs-merch-bottom-cta-main {
+      flex: 1 1 260px;
+    }
+
+    .pvs-merch-bottom-cta-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 4px;
+    }
+
+    .pvs-merch-bottom-cta-sub {
+      font-size: 13px;
+      color: #777;
+    }
+
+    .pvs-merch-bottom-cta-price {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .pvs-merch-bottom-cta-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pvs-merch-bottom-cta-btn {
+      border-radius: 999px;
+      padding: 10px 22px;
+      border: none;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      background: var(--pvs-merch-accent);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pvs-merch-bottom-cta-btn:hover {
+      background: #f2464b;
+    }
+
+    .pvs-merch-bottom-cta-btn:disabled {
+      background: #ccc;
+      cursor: default;
+    }
+
+    .pvs-merch-bottom-cta-note {
+      font-size: 11px;
+      color: #777;
+    }
+
+    @media (max-width: 640px) {
+      .pvs-merch-bottom-cta-card {
+        align-items: flex-start;
+      }
+      .pvs-merch-bottom-cta-form {
+        margin-top: 6px;
+      }
+    }
+
+    /* Related */
+
+    .pvs-merch-related {
+      background: var(--pvs-merch-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-merch-related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-merch-related-card {
+      border-radius: var(--pvs-merch-radius-card);
+      border: 1px solid var(--pvs-merch-grey-border);
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.03);
+      padding: 12px 14px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pvs-merch-related-left {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pvs-merch-related-left:hover .pvs-merch-related-title {
+      text-decoration: underline;
+    }
+
+    .pvs-merch-related-img {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      height: 70px;
+    }
+
+    .pvs-merch-related-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pvs-merch-related-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pvs-merch-related-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .pvs-merch-related-price {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .pvs-merch-related-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .pvs-merch-related-qty {
+      width: 48px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid #d4d4d4;
+      font-size: 12px;
+    }
+
+    .pvs-merch-related-add {
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid var(--pvs-merch-accent);
+      background: #ffffff;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--pvs-merch-accent);
+      cursor: pointer;
+    }
+
+    .pvs-merch-related-add:hover {
+      background: var(--pvs-merch-accent);
+      color: #ffffff;
+    }
+
+    .pvs-merch-related-note {
+      font-size: 11px;
+      color: #777;
+      margin-top: 10px;
+    }
+
+    /* Lightbox */
+
+    .pvs-merch-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .pvs-merch-lightbox-img {
+      max-width: 92%;
+      max-height: 92%;
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    .pvs-merch-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      font-size: 32px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .pvs-merch-lightbox-img {
+        max-width: 100%;
+        max-height: 80%;
+      }
+    }
+  </style>
+
+  <!-- Sticky nav -->
+  <div class="pvs-merch-nav-wrap">
+    <nav class="pvs-merch-nav">
+      <div class="pvs-merch-nav-link is-active" data-scroll="#overview">Overview</div>
+      <div class="pvs-merch-nav-link" data-scroll="#closer-look">Details</div>
+      <div class="pvs-merch-nav-link" data-scroll="#gallery">Gallery</div>
+      <div class="pvs-merch-nav-link" data-scroll="#size-guide">Size Guide</div>
+      <div class="pvs-merch-nav-link" data-scroll="#specs">Specs</div>
+      <div class="pvs-merch-nav-link" data-scroll="#box">In the Box</div>
+      <div class="pvs-merch-nav-link" data-scroll="#related">More Merch</div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="pvs-merch-hero" id="overview">
+    <div class="pvs-merch-hero-inner">
+
+      <!-- Left: hero slider -->
+      <div class="pvs-merch-hero-media">
+        <div class="pvs-merch-hero-main" id="pvs-merch-hero-main">
+          {% for image in product.images %}
+            <div
+              class="pvs-merch-hero-slide{% if forloop.first %} is-primary{% endif %}"
+              data-index="{{ forloop.index0 }}"
+            >
+              <img src="{{ image | img_url: '1200x' }}" alt="{{ image.alt | escape }}">
+            </div>
+          {% endfor %}
+
+          {% if product.images.size > 1 %}
+            <div class="pvs-merch-hero-slider-arrow pvs-merch-hero-slider-arrow--prev" id="pvs-merch-hero-prev">
+              &#10094;
+            </div>
+            <div class="pvs-merch-hero-slider-arrow pvs-merch-hero-slider-arrow--next" id="pvs-merch-hero-next">
+              &#10095;
+            </div>
+          {% endif %}
+
+          <div class="pvs-merch-hero-badge">PVS MERCH</div>
+        </div>
+
+        {% if product.images.size > 0 %}
+          <div class="pvs-merch-hero-thumbs" id="pvs-merch-hero-thumbs">
+            {% for image in product.images %}
+              <div
+                class="pvs-merch-hero-thumb{% if forloop.first %} is-active{% endif %}"
+                data-slide-index="{{ forloop.index0 }}"
+              >
+                <img src="{{ image | img_url: '200x' }}" alt="{{ image.alt | escape }}">
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Right: summary / buy -->
+      <div>
+        <div class="pvs-merch-hero-kicker">PVS T-SHIRT COLLECTION</div>
+        <h1 class="pvs-merch-hero-title">{{ product.title }}</h1>
+        <div class="pvs-merch-hero-subtitle">
+          {% if product.metafields.custom.subtitle != blank %}
+            {{ product.metafields.custom.subtitle }}
+          {% else %}
+            A breathable, everyday tee with high quality print for LC and PVS fans.
+          {% endif %}
+        </div>
+
+        <div class="pvs-merch-hero-tags">
+          <span class="pvs-merch-tag">Unisex fit</span>
+          <span class="pvs-merch-tag">Premium cotton blend</span>
+          <span class="pvs-merch-tag">Screen printed graphics</span>
+        </div>
+
+        <div class="pvs-merch-price-card">
+          <div class="pvs-merch-price-row">
+            <div>
+              <div class="pvs-merch-price-main">{{ product.price | money }}</div>
+              {% if product.compare_at_price_max > product.price %}
+                <div class="pvs-merch-price-compare">{{ product.compare_at_price_max | money }}</div>
+              {% endif %}
+            </div>
+            <div class="pvs-merch-stock">
+              {% if product.available %}IN STOCK{% else %}SOLD OUT{% endif %}
+            </div>
+          </div>
+
+          <div class="pvs-merch-price-benefits">
+            Ships from Sydney. Apparel orders are usually dispatched same day.
+          </div>
+
+          <ul class="pvs-merch-benefits-list">
+            <li>Soft, mid-weight fabric that works year round</li>
+            <li>Screen print or embroidery depending on design</li>
+            <li>True-to-size with a slightly slimmer streetwear fit</li>
+          </ul>
+
+          <div class="pvs-merch-buy-form">
+            {% form 'product', product %}
+              {% unless product.has_only_default_variant %}
+                <select
+                  name="id"
+                  class="pvs-merch-variant-select"
+                  id="pvs-merch-variant-select"
+                >
+                  {% for variant in product.variants %}
+                    <option
+                      value="{{ variant.id }}"
+                      {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                      {% unless variant.available %}disabled{% endunless %}
+                    >
+                      {{ variant.title }}{% if variant.available == false %} - Sold out{% endif %}
+                    </option>
+                  {% endfor %}
+                </select>
+              {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endunless %}
+
+              <div class="pvs-merch-qty-row">
+                <label for="pvs-merch-qty" style="font-size:12px; color:#555;">Qty</label>
+                <input id="pvs-merch-qty" type="number" name="quantity" value="1" min="1">
+              </div>
+
+              <button
+                type="submit"
+                class="pvs-merch-atc-btn"
+                {% unless product.available %}disabled{% endunless %}
+              >
+                {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+              </button>
+            {% endform %}
+          </div>
+
+          <div class="pvs-merch-note">
+            For bulk orders or team merch, contact the PVS Automotive team for custom pricing.
+          </div>
+
+          <div class="pvs-merch-size-link">
+            <a href="#size-guide">View size guide</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAKE A CLOSER LOOK -->
+  <section class="pvs-merch-section pvs-merch-closer" id="closer-look">
+    <div class="pvs-merch-section-inner">
+      <div class="pvs-merch-section-header">
+        <h2>Take a Closer Look</h2>
+        <p>Key details covering fabric, care, what's included and core specs.</p>
+      </div>
+
+      <div class="pvs-merch-closer-table">
+        <div class="pvs-merch-closer-row">
+          <div class="pvs-merch-closer-label">Overview</div>
+          <div class="pvs-merch-closer-body">
+            {% if product.metafields.custom.overview != blank %}
+              {{ product.metafields.custom.overview }}
+            {% else %}
+              A cool, breathable tee with a regular fit and clean automotive styling.
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="pvs-merch-closer-row">
+          <div class="pvs-merch-closer-label">Tips</div>
+          <div class="pvs-merch-closer-body">
+            {% if product.metafields.custom.tips != blank %}
+              {{ product.metafields.custom.tips }}
+            {% else %}
+              Machine wash cold (30°C / 86°F) or below. Avoid bleach and dry cleaning.
+              Hang to dry in a cool place and do not iron directly over printed areas.
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="pvs-merch-closer-row">
+          <div class="pvs-merch-closer-label">In The Box</div>
+          <div class="pvs-merch-closer-body">
+            {% if product.metafields.custom.in_the_box != blank %}
+              {{ product.metafields.custom.in_the_box }}
+            {% else %}
+              1 × PVS T-shirt in your selected size and colour.
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="pvs-merch-closer-row">
+          <div class="pvs-merch-closer-label">Specifications</div>
+          <div class="pvs-merch-closer-body">
+            {% if product.metafields.custom.specifications != blank %}
+              {{ product.metafields.custom.specifications }}
+            {% else %}
+              Materials: 77% cotton, 23% polyester. Decoration: high quality screen print/embroidery
+              (varies by design).
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY + MODEL FIT -->
+  <section class="pvs-merch-section pvs-merch-gallery" id="gallery">
+    <div class="pvs-merch-section-inner">
+      <div class="pvs-merch-section-header">
+        <h2>Gallery</h2>
+      </div>
+
+      {% assign model_name = product.metafields.custom.model_name %}
+      {% assign model_height = product.metafields.custom.model_height %}
+      {% assign model_size = product.metafields.custom.model_size %}
+
+      {% if model_name or model_height or model_size %}
+        <div class="pvs-merch-model-card">
+          <div class="pvs-merch-model-title">Model fit</div>
+          <div class="pvs-merch-model-text">
+            {% if model_name %}{{ model_name }}{% else %}Model{% endif %}
+            {% if model_height %} is {{ model_height }}{% endif %}
+            {% if model_size %} and is wearing size {{ model_size }}{% endif %}.
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="pvs-merch-gallery-grid">
+        {% for image in product.images %}
+          {% unless forloop.first %}
+            <div class="pvs-merch-gallery-item">
+              <img src="{{ image | img_url: '600x' }}" alt="{{ image.alt | escape }}">
+            </div>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZE GUIDE -->
+  <section class="pvs-merch-section pvs-merch-size" id="size-guide">
+    <div class="pvs-merch-section-inner">
+      <div class="pvs-merch-section-header">
+        <h2>Size Guide</h2>
+        <p>Use the height/weight reference and flat measurements to choose your best fit.</p>
+      </div>
+
+      <!-- Size Reference -->
+      <div class="pvs-merch-size-block">
+        <h3>Size Reference</h3>
+        <div class="pvs-merch-size-table-wrap">
+          <table class="pvs-merch-size-table">
+            <thead>
+              <tr>
+                <th>Height</th>
+                <th>140 lbs (65 kg)</th>
+                <th>150 lbs (70 kg)</th>
+                <th>165 lbs (75 kg)</th>
+                <th>175 lbs (80 kg)</th>
+                <th>185 lbs (85 kg)</th>
+                <th>200 lbs (90 kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>5'3&quot; (160 cm)</td>
+                <td>M</td><td>M</td><td>XL</td><td>XL</td><td>XL</td><td>2XL</td>
+              </tr>
+              <tr>
+                <td>5'4&quot; (163 cm)</td>
+                <td>M</td><td>L</td><td>XL</td><td>XL</td><td>XL</td><td>2XL</td>
+              </tr>
+              <tr>
+                <td>5'5&quot; (165 cm)</td>
+                <td>M</td><td>L</td><td>XL</td><td>XL</td><td>XL</td><td>2XL</td>
+              </tr>
+              <tr>
+                <td>5'6&quot; (168 cm)</td>
+                <td>M</td><td>L</td><td>XL</td><td>XL</td><td>XL</td><td>2XL</td>
+              </tr>
+              <tr>
+                <td>5'7&quot; (170 cm)</td>
+                <td>L</td><td>L</td><td>XL</td><td>XL</td><td>XL</td><td>2XL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pvs-merch-size-note">
+          These tees follow a slimmer (Asian-style) fit and can run slightly small. Use this as a guide and
+          choose based on how you like your shirts to fit.
+        </div>
+      </div>
+
+      <!-- Size Details -->
+      <div class="pvs-merch-size-block">
+        <h3>Size Details</h3>
+
+        <div class="pvs-merch-size-diagrams">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Male_Size_Measurements.png"
+            alt="Male measurement guide: body length (back), chest circumference, shoulder width and sleeve length">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Female_Size_Measurements.png"
+            alt="Female measurement guide: body length (back), chest circumference, shoulder width and sleeve length">
+        </div>
+
+        <!-- Inches -->
+        <div class="pvs-merch-size-table-wrap" style="margin-bottom:18px;">
+          <table class="pvs-merch-size-table">
+            <thead>
+              <tr>
+                <th>Inches</th>
+                <th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Body Length (Back)</td>
+                <td>25.5</td><td>26.7</td><td>27.9</td><td>28.7</td><td>28.7</td><td>29.5</td>
+              </tr>
+              <tr>
+                <td>Chest Circumference</td>
+                <td>20.4</td><td>21.6</td><td>23.2</td><td>24.8</td><td>26.3</td><td>27.9</td>
+              </tr>
+              <tr>
+                <td>Shoulder Width</td>
+                <td>17.7</td><td>18.3</td><td>19.1</td><td>19.8</td><td>20.6</td><td>21.4</td>
+              </tr>
+              <tr>
+                <td>Sleeve Length</td>
+                <td>8.3</td><td>8.6</td><td>9.0</td><td>9.4</td><td>9.8</td><td>10.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Centimetres -->
+        <div class="pvs-merch-size-table-wrap">
+          <table class="pvs-merch-size-table">
+            <thead>
+              <tr>
+                <th>Centimetres</th>
+                <th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Body Length (Back)</td>
+                <td>65</td><td>68</td><td>71</td><td>73</td><td>73</td><td>75</td>
+              </tr>
+              <tr>
+                <td>Chest Circumference</td>
+                <td>52</td><td>55</td><td>59</td><td>63</td><td>67</td><td>71</td>
+              </tr>
+              <tr>
+                <td>Shoulder Width</td>
+                <td>45</td><td>46.5</td><td>48.5</td><td>50.5</td><td>52.5</td><td>54.5</td>
+              </tr>
+              <tr>
+                <td>Sleeve Length</td>
+                <td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>25.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pvs-merch-size-note">
+          Measurements are taken flat. Please allow for a tolerance of about ±2 cm.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="pvs-merch-section pvs-merch-specs" id="specs">
+    <div class="pvs-merch-section-inner">
+      <div class="pvs-merch-section-header">
+        <h2>Specifications</h2>
+        <p>Fabric, print method and production details for this tee.</p>
+      </div>
+
+      <div class="pvs-merch-specs-grid">
+        <article class="pvs-merch-spec-card">
+          <h3>Fabric & Weight</h3>
+          <p>77% cotton, 23% polyester (mid-weight streetwear blank).</p>
+          <p>Soft handfeel with enough structure to hold shape over time.</p>
+        </article>
+
+        <article class="pvs-merch-spec-card">
+          <h3>Print & Artwork</h3>
+          <p>High quality screen print or embroidery depending on design.</p>
+          <p>Artwork is developed in-house by PVS; colours are chosen to complement common LC builds.</p>
+        </article>
+
+        <article class="pvs-merch-spec-card">
+          <h3>Care & Longevity</h3>
+          <p>Wash inside-out on a gentle, cold cycle to maximise print life.</p>
+          <p>Avoid tumble drying on high heat and do not iron directly over graphics.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN THE BOX -->
+  <section class="pvs-merch-section pvs-merch-inbox" id="box">
+    <div class="pvs-merch-section-inner">
+      <div class="pvs-merch-section-header">
+        <h2>In The Box</h2>
+        <p>What arrives when your PVS merch order turns up.</p>
+      </div>
+
+      <div class="pvs-merch-inbox-grid">
+        <div class="pvs-merch-inbox-item">
+          <div class="pvs-merch-inbox-item-title">{{ product.title }}</div>
+          <div class="pvs-merch-inbox-item-qty">1 × tee in your chosen size</div>
+          <div style="font-size:12px; color:#777;">
+            Packed in a protective satchel or carton. Colours may differ slightly from on-screen depending on
+            calibration and lighting.
+          </div>
+        </div>
+
+        <div class="pvs-merch-inbox-item">
+          <div class="pvs-merch-inbox-item-title">Order Support</div>
+          <div class="pvs-merch-inbox-item-qty">Included</div>
+          <div style="font-size:12px; color:#777;">
+            If you’re between sizes or not sure about fit, reach out to the PVS team before ordering and we’ll
+            help you pick the right size. Returns are subject to our standard merch policy.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM BUY NOW CTA -->
+  <section class="pvs-merch-section pvs-merch-bottom-cta" id="bottom-buy-now">
+    <div class="pvs-merch-section-inner">
+      <div class="pvs-merch-bottom-cta-card">
+        <div class="pvs-merch-bottom-cta-main">
+          <div class="pvs-merch-bottom-cta-title">Ready to check out?</div>
+          <div class="pvs-merch-bottom-cta-sub">
+            Lock in your size now – stock is limited and popular sizes go first.
+          </div>
+          <div class="pvs-merch-bottom-cta-price">
+            {{ product.price | money }}
+            {% if product.compare_at_price_max > product.price %}
+              <span style="font-size:13px; color:#999; text-decoration:line-through; margin-left:6px;">
+                {{ product.compare_at_price_max | money }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div>
+          {% form 'product', product %}
+            <input
+              type="hidden"
+              id="pvs-merch-bottom-variant-id"
+              name="id"
+              value="{{ product.selected_or_first_available_variant.id }}"
+            >
+            <div class="pvs-merch-bottom-cta-form">
+              <input
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                style="width:70px; padding:6px 8px; border-radius:10px; border:1px solid #d9cfc7; font-size:13px;"
+              >
+              <button
+                type="submit"
+                class="pvs-merch-bottom-cta-btn"
+                {% unless product.available %}disabled{% endunless %}
+              >
+                {% if product.available %}Buy it now{% else %}Sold out{% endif %}
+              </button>
+            </div>
+          {% endform %}
+          <div class="pvs-merch-bottom-cta-note">
+            You can still review shipping and taxes at checkout before confirming your order.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED / MORE MERCH -->
+  {% assign related_collection = collections['pvs-merch'] %}
+  {% if related_collection != blank and related_collection.products_count > 1 %}
+    <section class="pvs-merch-section pvs-merch-related" id="related">
+      <div class="pvs-merch-section-inner">
+        <div class="pvs-merch-section-header">
+          <h2>More PVS Merch</h2>
+          <p>
+            Add another tee or hoodie to your cart. Tap a card to view the product, or use the Add buttons for
+            a quick add.
+          </p>
+        </div>
+
+        <div class="pvs-merch-related-grid" id="pvs-merch-related-grid">
+          {% for p in related_collection.products %}
+            {% if p.id != product.id %}
+              <div class="pvs-merch-related-card" data-related-product-id="{{ p.variants.first.id }}">
+                <a href="{{ p.url }}" class="pvs-merch-related-left">
+                  <div class="pvs-merch-related-img">
+                    {% if p.featured_image %}
+                      <img src="{{ p.featured_image | img_url: '360x' }}" alt="{{ p.featured_image.alt | escape }}">
+                    {% endif %}
+                  </div>
+                  <div class="pvs-merch-related-info">
+                    <div class="pvs-merch-related-title">{{ p.title }}</div>
+                    {% if p.price %}
+                      <div class="pvs-merch-related-price">From {{ p.price | money }}</div>
+                    {% endif %}
+                  </div>
+                </a>
+
+                <div class="pvs-merch-related-controls">
+                  <input type="number" class="pvs-merch-related-qty" value="1" min="1">
+                  <button type="button" class="pvs-merch-related-add">Add</button>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="pvs-merch-related-note">
+          Adding items here drops them into your cart as separate line items. Shipping for merch is automatically
+          quoted at checkout.
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- STICKY ADD TO CART BAR -->
+  <div class="pvs-merch-sticky-bar" id="pvs-merch-sticky-bar">
+    <div class="pvs-merch-sticky-inner">
+      <div class="pvs-merch-sticky-left">
+        <div class="pvs-merch-sticky-thumb">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | img_url: '160x160' }}" alt="{{ product.featured_image.alt | escape }}">
+          {% endif %}
+        </div>
+        <div class="pvs-merch-sticky-text">
+          <div class="pvs-merch-sticky-title">{{ product.title }}</div>
+          <div class="pvs-merch-sticky-sub">
+            {% if product.available %}
+              In stock · Ships from Sydney
+            {% else %}
+              Currently sold out
+            {% endif %}
+          </div>
+        </div>
+
+        {% unless product.has_only_default_variant %}
+          <div class="pvs-merch-sticky-size">
+            <select class="pvs-merch-sticky-size-select" id="pvs-merch-sticky-size-select">
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }}{% if variant.available == false %} - Sold out{% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endunless %}
+      </div>
+
+      <div class="pvs-merch-sticky-right">
+        <div class="pvs-merch-sticky-price">{{ product.price | money }}</div>
+        <button
+          type="button"
+          class="pvs-merch-sticky-btn"
+          id="pvs-merch-sticky-btn"
+          {% unless product.available %}disabled{% endunless %}
+        >
+          {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="pvs-merch-lightbox" id="pvs-merch-lightbox">
+    <div class="pvs-merch-lightbox-close" id="pvs-merch-lightbox-close">&times;</div>
+    <img src="" alt="" class="pvs-merch-lightbox-img" id="pvs-merch-lightbox-img">
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    (function() {
+      // Smooth scroll for nav
+      var navLinks = document.querySelectorAll('.pvs-merch-nav-link');
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          var target = document.querySelector(this.getAttribute('data-scroll'));
+          if (!target) return;
+          var offset = 80;
+          var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      });
+
+      // Active nav on scroll
+      var sections = [
+        { id: '#overview', el: document.querySelector('#overview') },
+        { id: '#closer-look', el: document.querySelector('#closer-look') },
+        { id: '#gallery', el: document.querySelector('#gallery') },
+        { id: '#size-guide', el: document.querySelector('#size-guide') },
+        { id: '#specs', el: document.querySelector('#specs') },
+        { id: '#box', el: document.querySelector('#box') },
+        { id: '#bottom-buy-now', el: document.querySelector('#bottom-buy-now') },
+        { id: '#related', el: document.querySelector('#related') }
+      ];
+
+      function onScroll() {
+        var scrollPos = window.pageYOffset + 120;
+        var activeId = null;
+        sections.forEach(function(sec) {
+          if (sec.el && scrollPos >= sec.el.offsetTop) {
+            activeId = sec.id;
+          }
+        });
+        if (activeId) {
+          navLinks.forEach(function(link) {
+            if (link.getAttribute('data-scroll') === activeId) {
+              link.classList.add('is-active');
+            } else {
+              link.classList.remove('is-active');
+            }
+          });
+        }
+      }
+      window.addEventListener('scroll', onScroll);
+
+      // Hero slider (single image per slide, shows 2 side-by-side on desktop)
+      var heroSlides = document.querySelectorAll('.pvs-merch-hero-slide');
+      var heroThumbs = document.querySelectorAll('.pvs-merch-hero-thumb');
+      var heroPrev = document.getElementById('pvs-merch-hero-prev');
+      var heroNext = document.getElementById('pvs-merch-hero-next');
+      var currentSlideIndex = 0;
+      var heroTimer;
+
+      function showSlide(i) {
+        if (!heroSlides.length) return;
+        var total = heroSlides.length;
+        currentSlideIndex = (i + total) % total;
+        var secondaryIndex = (currentSlideIndex + 1) % total;
+
+        heroSlides.forEach(function(slide, idx) {
+          slide.classList.remove('is-primary', 'is-secondary');
+          if (idx === currentSlideIndex) {
+            slide.classList.add('is-primary');
+          } else if (idx === secondaryIndex) {
+            slide.classList.add('is-secondary');
+          }
+        });
+
+        heroThumbs.forEach(function(thumb) {
+          var slideIdx = parseInt(thumb.getAttribute('data-slide-index'), 10);
+          thumb.classList.toggle('is-active', slideIdx === currentSlideIndex);
+        });
+      }
+
+      function startHeroTimer() {
+        if (heroTimer) clearInterval(heroTimer);
+        if (heroSlides.length > 1) {
+          heroTimer = setInterval(function() {
+            showSlide(currentSlideIndex + 1);
+          }, 5000);
+        }
+      }
+
+      if (heroSlides.length) {
+        showSlide(0);
+        startHeroTimer();
+
+        heroThumbs.forEach(function(thumb) {
+          thumb.addEventListener('click', function() {
+            var slideIdx = parseInt(thumb.getAttribute('data-slide-index'), 10);
+            if (isNaN(slideIdx)) slideIdx = 0;
+            showSlide(slideIdx);
+            startHeroTimer();
+          });
+        });
+
+        if (heroPrev) {
+          heroPrev.addEventListener('click', function(e) {
+            e.stopPropagation();
+            showSlide(currentSlideIndex - 1);
+            startHeroTimer();
+          });
+        }
+
+        if (heroNext) {
+          heroNext.addEventListener('click', function(e) {
+            e.stopPropagation();
+            showSlide(currentSlideIndex + 1);
+            startHeroTimer();
+          });
+        }
+      }
+
+      // Lightbox for hero (gallery grid is NOT clickable)
+      var heroMain = document.getElementById('pvs-merch-hero-main');
+      var lightbox = document.getElementById('pvs-merch-lightbox');
+      var lightboxImg = document.getElementById('pvs-merch-lightbox-img');
+      var lightboxClose = document.getElementById('pvs-merch-lightbox-close');
+
+      function openLightbox(src) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightbox.style.display = 'flex';
+      }
+
+      if (heroMain) {
+        heroMain.addEventListener('click', function(e) {
+          var target = e.target;
+          if (target.tagName && target.tagName.toLowerCase() === 'img') {
+            openLightbox(target.src);
+          } else {
+            var activeImg = heroMain.querySelector('.pvs-merch-hero-slide.is-primary img');
+            if (activeImg) openLightbox(activeImg.src);
+          }
+        });
+      }
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', function() {
+          lightbox.style.display = 'none';
+        });
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', function(e) {
+          if (e.target === lightbox) lightbox.style.display = 'none';
+        });
+      }
+
+      // Sticky bar + variant sync
+      var stickyBar = document.getElementById('pvs-merch-sticky-bar');
+      var stickyBtn = document.getElementById('pvs-merch-sticky-btn');
+      var stickySizeSelect = document.getElementById('pvs-merch-sticky-size-select');
+      var mainForm = document.querySelector('.pvs-merch-buy-form form');
+      var mainVariantSelect = document.getElementById('pvs-merch-variant-select');
+      var bottomVariantInput = document.getElementById('pvs-merch-bottom-variant-id');
+
+      if (stickyBtn && mainForm && !stickyBtn.disabled) {
+        stickyBtn.addEventListener('click', function() {
+          mainForm.submit();
+        });
+      }
+
+      function syncFromMainVariant() {
+        if (!mainVariantSelect) return;
+        var val = mainVariantSelect.value;
+        if (stickySizeSelect) stickySizeSelect.value = val;
+        if (bottomVariantInput) bottomVariantInput.value = val;
+      }
+
+      if (mainVariantSelect) {
+        mainVariantSelect.addEventListener('change', syncFromMainVariant);
+        syncFromMainVariant();
+      }
+
+      if (stickySizeSelect) {
+        stickySizeSelect.addEventListener('change', function() {
+          var val = this.value;
+          if (!val) return;
+          if (mainVariantSelect) {
+            mainVariantSelect.value = val;
+            mainVariantSelect.dispatchEvent(new Event('change'));
+          }
+          if (bottomVariantInput) bottomVariantInput.value = val;
+        });
+      }
+
+      // Show sticky bar slightly after hero
+      function handleSticky() {
+        if (!stickyBar) return;
+        var hero = document.querySelector('.pvs-merch-hero');
+        if (!hero) return;
+        var extraOffset = 120;
+        var trigger = hero.offsetTop + hero.offsetHeight + extraOffset;
+        if (window.pageYOffset > trigger) {
+          stickyBar.style.display = 'block';
+        } else {
+          stickyBar.style.display = 'none';
+        }
+      }
+      window.addEventListener('scroll', handleSticky);
+      handleSticky();
+
+      // Upsell add buttons
+      var relatedCards = document.querySelectorAll('.pvs-merch-related-card');
+      relatedCards.forEach(function(card) {
+        var addBtn = card.querySelector('.pvs-merch-related-add');
+        var qtyInput = card.querySelector('.pvs-merch-related-qty');
+        var variantId = card.getAttribute('data-related-product-id');
+        if (!addBtn || !qtyInput || !variantId) return;
+
+        addBtn.addEventListener('click', function() {
+          var qty = parseInt(qtyInput.value, 10);
+          if (!qty || qty < 1) qty = 1;
+
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              items: [{ id: parseInt(variantId, 10), quantity: qty }]
+            })
+          }).then(function() {
+            addBtn.textContent = 'Added';
+            setTimeout(function() {
+              addBtn.textContent = 'Add';
+            }, 1200);
+          }).catch(function() {
+            console.error('Upsell add to cart failed');
+          });
+        });
+      });
+    })();
+  </script>
+</section>

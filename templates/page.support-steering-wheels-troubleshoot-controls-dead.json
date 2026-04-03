@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Steering wheel controls not working after an upgrade",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "SWC not working, steering controls dead, PVS, module learn, troubleshooting, SWC dead, steering buttons no response, learn failed, pinched SWC wire, headunit SWC setting, volume buttons dont work wheel, steering controls stopped working, volume buttons dead, swc not responding, buttons died after install, wheel controls no function, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering, head unit SWC setting",
+        "search_index_extra": "volume buttons dont work wheel, steering buttons no response, steering controls stopped working, volume buttons dead, swc not responding, buttons died after install, wheel controls no function",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send headunit model, vehicle year, and which SWC module/part numbers are fitted.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=SWC%20dead",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>No response from volume/track/voice buttons on an upgraded wheel or headunit.</li><li>Worked once - then nothing after a firmware update or battery disconnect.</li><li>Only some buttons dead; horn still works.</li></ul>",
+            "cause": "<ul><li><strong>Module not learned</strong> or map cleared.</li><li><strong>Wrong key protocol</strong> for vehicle (resistor vs CAN).</li><li><strong>Pinched or unplugged</strong> SWC tail during final trim.</li><li><strong>Headunit SWC input disabled</strong> in settings.</li></ul>",
+            "fix": "<ol><li>In the headunit, confirm steering-key learning mode is enabled and not mapped to a conflicting device.</li><li>Re-run learn procedure from the supplier sheet - often clear old map first.</li><li>Visually inspect plug at clock spring / module; reseat with battery-safe procedure only.</li><li>Prove the headunit side by short bench test only if a technician instructs - otherwise stop and email photos.</li></ol>",
+            "notes": "<p>MK4-specific: <a href=\"/pages/support-headunits-mk4-troubleshoot-steering-not-responding\">Steering wheel controls not responding (MK4)</a> · <a href=\"/pages/support-headunits-mk4-steering\">Steering wheel buttons with MK4</a>.</p>",
+            "problem": "<ul><li>Steering controls dead after a wheel or headunit upgrade.</li></ul>",
+            "quick_answer": "Dead steering buttons are usually fixed by turning steering-key learning back on in the headunit, running the learn procedure from scratch, and re-seating the module or clock-spring connector.",
+            "use_this_if": "<ul><li><strong>General</strong> (any vehicle), steering buttons dead after wheel/radio upgrade.</li><li><strong>MK4 only</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-steering-not-responding\">MK4 steering not responding</a>. Learn basics → <a href=\"/pages/support-steering-wheels-swc-pairing\">SWC pairing</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Wrong buttons or random volume",
+            "url": "/pages/support-steering-wheels-troubleshoot-wrong-functions"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

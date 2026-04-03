@@ -1,0 +1,306 @@
+{% comment %}
+  Reusable tail lights product section.
+  Uses global product only (no all_products). Clear vs Smoked driven by finish_type setting (or product tag/metafield).
+  Layout: sticky nav → hero → overview → technical details → gallery → buy block → FAQ → sticky bottom CTA.
+{% endcomment %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign finish = section.settings.finish_type | default: 'clear' %}
+{% assign vehicle = section.settings.vehicle_type | default: '79-series' %}
+
+<section class="pvs-tail-lights-shell" id="tail-lights-top" data-section-id="{{ section.id }}">
+  <style>
+    .pvs-tail-lights-shell {
+      --content-max-width: 1200px;
+      --pvs-radius: 20px;
+      --pvs-dark: #111111;
+      --pvs-mid: #777777;
+      --pvs-blue: #0071e3;
+      font-family: inherit;
+      color: var(--pvs-dark);
+      background: #fff;
+      padding-bottom: 80px;
+    }
+    .pvs-tl-nav-wrap {
+      position: sticky;
+      top: var(--header-height, 76px);
+      z-index: var(--z-subnav, 25);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .pvs-tl-nav-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pvs-tl-nav-inner::-webkit-scrollbar { display: none; }
+    .pvs-tl-nav-title { font-weight: 600; font-size: 12px; text-transform: uppercase; white-space: nowrap; }
+    .pvs-tl-nav-link {
+      background: none; border: none; font-weight: 600; font-size: 11px; text-transform: uppercase;
+      cursor: pointer; color: #999; padding: 8px 0; white-space: nowrap;
+    }
+    .pvs-tl-nav-link:hover { color: #333; }
+    .pvs-tl-nav-link.is-highlight { color: var(--pvs-blue); }
+    .pvs-tl-sec { padding: 60px 24px; }
+    .pvs-tl-inner { max-width: var(--content-max-width); margin: 0 auto; }
+    .pvs-tl-hero {
+      position: relative; width: 100%; min-height: 70vh; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; color: #fff; text-align: center;
+    }
+    .pvs-tl-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .pvs-tl-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+    .pvs-tl-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); z-index: 1; }
+    .pvs-tl-hero-content { position: relative; z-index: 2; padding: 24px; }
+    .pvs-tl-hero-title { font-size: clamp(24px, 5vw, 36px); font-weight: 700; margin-bottom: 12px; }
+    .pvs-tl-hero-sub { font-size: clamp(14px, 2.5vw, 18px); opacity: 0.95; }
+    .pvs-tl-buy-box { background: #f5f5f7; border-radius: 24px; padding: 32px; }
+    .pvs-tl-price { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+    .pvs-tl-sticky-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: #fff; border-top: 1px solid #e5e5e5;
+      padding: 12px 24px; z-index: 1000; box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+      display: none;
+    }
+    .pvs-tl-sb-inner { max-width: var(--content-max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .pvs-tl-sb-left { display: flex; align-items: center; gap: 12px; }
+    .pvs-tl-sb-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #f0f0f0; }
+    .pvs-tl-sb-title { font-weight: 600; font-size: 13px; color: #111; }
+    .pvs-tl-sb-price { font-size: 13px; color: #666; }
+    .pvs-tl-sb-btn { background: var(--pvs-blue); color: #fff; border: none; padding: 10px 24px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; text-decoration: none; display: inline-block; }
+    .pvs-tl-sb-btn:hover { opacity: 0.95; color: #fff; }
+    @media (max-width: 768px) {
+      .pvs-tl-buy-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="pvs-tl-nav-wrap">
+    <div class="pvs-tl-nav-inner">
+      <span class="pvs-tl-nav-title">{{ product.title }}</span>
+      <button type="button" class="pvs-tl-nav-link is-active" data-scroll="#overview">Overview</button>
+      <button type="button" class="pvs-tl-nav-link" data-scroll="#technical-details">Technical Details</button>
+      <button type="button" class="pvs-tl-nav-link" data-scroll="#gallery">Gallery</button>
+      {% if section.settings.show_modes_section %}
+        <button type="button" class="pvs-tl-nav-link" data-scroll="#modes">Modes</button>
+      {% endif %}
+      <button type="button" class="pvs-tl-nav-link is-highlight" data-scroll="#buy">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="pvs-tl-hero" id="hero">
+    <div class="pvs-tl-hero-bg">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 1600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="1600" height="900" loading="eager">
+      {% else %}
+        <div style="width:100%;height:100%;background:#1a1a1a;"></div>
+      {% endif %}
+    </div>
+    <div class="pvs-tl-hero-overlay"></div>
+    <div class="pvs-tl-hero-content">
+      <h1 class="pvs-tl-hero-title">{{ product.title }}</h1>
+      <p class="pvs-tl-hero-sub">
+        {% if finish == 'smoked' %}Stealth. Style. Visibility.{% else %}Clean. Classic. Bright.{% endif %}
+      </p>
+    </div>
+  </div>
+
+  <section class="pvs-tl-sec" id="overview">
+    <div class="pvs-tl-inner">
+      <h2 class="pvs-tl-hero-title" style="font-size: 28px; margin-bottom: 16px;">
+        {% if finish == 'smoked' %}The Dark Aesthetic{% else %}The OEM+ Aesthetic{% endif %}
+      </h2>
+      {% if product.description != blank %}
+        <div class="rte" style="max-width: 720px; line-height: 1.6; color: var(--pvs-mid);">
+          {{ product.description }}
+        </div>
+      {% else %}
+        <p style="color: var(--pvs-mid);">Overview copy placeholder. Use product description or section blocks.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="pvs-tl-sec" id="technical-details" style="background: #f9f9fa;">
+    <div class="pvs-tl-inner">
+      <h2 style="font-size: 22px; margin-bottom: 24px;">Technical Details</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+        <div style="background: #fff; border-radius: var(--pvs-radius); padding: 24px; border: 1px solid #eee;">
+          <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pvs-mid); margin-bottom: 8px;">{% if finish == 'smoked' %}Smoked Optics{% else %}Clear Optics{% endif %}</h3>
+          <p style="font-size: 14px; color: #333; line-height: 1.5;">Technical details card 1 placeholder.</p>
+        </div>
+        <div style="background: #fff; border-radius: var(--pvs-radius); padding: 24px; border: 1px solid #eee;">
+          <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pvs-mid); margin-bottom: 8px;">LED Module</h3>
+          <p style="font-size: 14px; color: #333; line-height: 1.5;">Technical details card 2 placeholder.</p>
+        </div>
+        <div style="background: #fff; border-radius: var(--pvs-radius); padding: 24px; border: 1px solid #eee;">
+          <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pvs-mid); margin-bottom: 8px;">Plug &amp; Play</h3>
+          <p style="font-size: 14px; color: #333; line-height: 1.5;">Technical details card 3 placeholder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if section.settings.show_modes_section %}
+    <section class="pvs-tl-sec" id="modes">
+      <div class="pvs-tl-inner">
+        <h2 style="font-size: 22px; margin-bottom: 24px;">Modes</h2>
+        <p style="color: var(--pvs-mid);">Park / Indicator / Brake / Reverse modes placeholder (LC76).</p>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="pvs-tl-sec" id="gallery" style="background: #f9f9fa;">
+    <div class="pvs-tl-inner">
+      <h2 style="font-size: 22px; margin-bottom: 24px;">Gallery</h2>
+      {% if product.images.size > 0 %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+          {% for image in product.images %}
+            <img src="{{ image | image_url: width: 600 }}" alt="{{ image.alt | default: product.title | escape }}" width="600" loading="lazy" style="width:100%; border-radius: var(--pvs-radius); object-fit: cover; aspect-ratio: 4/3;">
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="color: var(--pvs-mid);">Add product images to show gallery.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="pvs-tl-sec" id="buy">
+    <div class="pvs-tl-inner">
+      <div class="pvs-tl-buy-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+        <div>
+          {% if product.images.size > 0 %}
+            <img src="{{ product.featured_image | default: product.images.first | image_url: width: 800 }}" alt="{{ product.title | escape }}" width="800" style="width:100%; border-radius: var(--pvs-radius); aspect-ratio: 1; object-fit: cover;">
+          {% endif %}
+        </div>
+        <div class="pvs-tl-buy-box">
+          <h2 style="font-size: 20px; margin-bottom: 16px;">{% if finish == 'smoked' %}Smoked Finish{% else %}Clear Finish{% endif %}</h2>
+          <div class="pvs-tl-price">{{ current_variant.price | money }}</div>
+          {% form 'product', product, id: 'tail-lights-product-form' %}
+            <select name="id" style="width:100%; padding: 12px; margin-bottom: 16px; border-radius: 8px; border: 1px solid #ddd;">
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}" {% if variant.id == current_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  {{ variant.title }} · {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}
+                </option>
+              {% endfor %}
+            </select>
+            <button type="submit" name="add" class="pvs-tl-sb-btn" style="width: 100%;" {% unless current_variant.available %}disabled{% endunless %}>
+              {% if current_variant.available %}Add to cart{% else %}Notify me{% endif %}
+            </button>
+          {% endform %}
+          {% if section.settings.alternate_finish_product != blank %}
+            <p style="margin-top: 20px; font-size: 14px;">
+              <a href="{{ section.settings.alternate_finish_product.url }}" style="color: var(--pvs-blue); font-weight: 600;">
+                View {% if finish == 'smoked' %}Clear{% else %}Smoked{% endif %} Finish
+              </a>
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-tl-sec" id="faq" style="background: #f9f9fa;">
+    <div class="pvs-tl-inner">
+      <h2 style="font-size: 22px; margin-bottom: 24px;">FAQ</h2>
+      <p style="color: var(--pvs-mid);">FAQ accordion placeholder. Add blocks or metafields for FAQ content.</p>
+    </div>
+  </section>
+
+  <div class="pvs-tl-sticky-bar" id="pvs-tl-sticky-bar" aria-hidden="true">
+    <div class="pvs-tl-sb-inner">
+      <div class="pvs-tl-sb-left">
+        {% if product.featured_image %}
+          <img class="pvs-tl-sb-thumb" src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="48" height="48">
+        {% endif %}
+        <div>
+          <span class="pvs-tl-sb-title">{{ product.title }}</span>
+          <span class="pvs-tl-sb-price">{{ current_variant.price | money }}</span>
+        </div>
+      </div>
+      <a href="#buy" class="pvs-tl-sb-btn">Buy Now</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var bar = document.getElementById('pvs-tl-sticky-bar');
+      var buySection = document.getElementById('buy');
+      if (!bar || !buySection) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          bar.style.display = e.isIntersecting ? 'none' : 'block';
+        });
+      }, { rootMargin: '-60px 0px 0px 0px', threshold: 0 });
+      observer.observe(buySection);
+
+      document.querySelectorAll('.pvs-tl-nav-link[data-scroll]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var id = this.getAttribute('data-scroll');
+          var el = id && document.querySelector(id);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.pvs-tl-nav-link').forEach(function(l) { l.classList.remove('is-active'); });
+            this.classList.add('is-active');
+          }
+        });
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Tail lights (reusable)",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Finish & vehicle"
+    },
+    {
+      "type": "select",
+      "id": "finish_type",
+      "label": "Finish type",
+      "info": "Drives hero/overview/buy copy. Can also use product tag or metafield for clear vs smoked.",
+      "default": "clear",
+      "options": [
+        { "value": "clear", "label": "Clear" },
+        { "value": "smoked", "label": "Smoked" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "vehicle_type",
+      "label": "Vehicle type",
+      "info": "79 Series (clear/smoked) vs LC76. Affects optional Modes section and copy.",
+      "default": "79-series",
+      "options": [
+        { "value": "79-series", "label": "79 Series" },
+        { "value": "lc76", "label": "LC76" }
+      ]
+    },
+    {
+      "type": "product",
+      "id": "alternate_finish_product",
+      "label": "Alternate finish product",
+      "info": "Link to the other finish (e.g. smoked product when this is clear) for cross-link in buy block."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_modes_section",
+      "label": "Show Modes section",
+      "info": "LC76: Park / Indicator / Brake / Reverse. Hide for 79 Series.",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tail lights"
+    }
+  ]
+}
+{% endschema %}

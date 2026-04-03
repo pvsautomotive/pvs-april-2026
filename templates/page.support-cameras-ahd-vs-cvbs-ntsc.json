@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "AHD vs CVBS vs NTSC - what your headunit expects",
+        "category_label": "Choosing & specs",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "AHD, CVBS, NTSC, camera format, reversing camera, PVS guide, AHD camera, CVBS composite, NTSC PAL, video format, camera compatibility, reversing camera standard, wrong format black screen, video standard car, ahd vs cvbs, camera format wrong, composite vs hd camera, ntsc vs pal camera, what format my camera, video standard mismatch, hd analog camera, hd vs analog camera",
+        "search_index_extra": "camera compatibility, video standard car, ahd vs cvbs, camera format wrong, composite vs hd camera, ntsc vs pal camera, what format my camera, video standard mismatch, hd analog camera",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Mention your vehicle and headunit model so we can point to the right diagram.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Camera%20format%20AHD%20CVBS",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You need the camera video format to match what the headunit decodes.</li></ul>",
+            "symptoms": "<ul><li>Black screen, rolling bars, or sparkles after a camera change.</li><li>Plug fits but picture is wrong.</li></ul>",
+            "cause": "<ul><li>Camera output encoding does not match the headunit decoder / menu selection (AHD, CVBS, NTSC/PAL labels).</li></ul>",
+            "fix": "<ol><li><strong>Read the camera label or dip switches</strong> - AHD 720/1080, CVBS/composite, or hardware switchable? If unknown, buy switchable or stick to the headunit approved list.</li><li><strong>Capture headunit defaults</strong> - Camera menu: AHD vs CVBS vs NTSC/PAL - screenshot before changes. Many units need a full reverse cycle between tweaks.</li><li><strong>Short-lead bench test</strong> - Known camera, &lt;2 m coax, fused +12 - prove picture before cable goes through sills. <strong>Common mistake:</strong> burying 5 m of lead then debating format.</li><li><strong>Change one thing at a time</strong> - Camera dip <em>or</em> menu <em>or</em> new extension - not all three at once.</li><li><strong>NTSC/PAL under CVBS</strong> - Rolling monochrome usually means composite timing wrong - toggle once per direction with a reverse re-test.</li><li><strong>Stable format, flaky picture</strong> - Only then chase power brown-out, wet RCA, or tailgate vibration.</li></ol><p><strong>Ordering / install mistakes</strong></p><ul><li>Assuming “HD backup camera” = headunit already in AHD mode - many default CVBS.</li><li>OEM parking camera for a factory screen whose encoding differs from your aftermarket receiver.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a></li><li><a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "Black screen, rolling bars, or sparkles right after a camera change almost always mean encoder and decoder disagree - AHD versus CVBS (and NTSC/PAL menu labels). Buy or switch the camera to match what the headunit decodes before chasing wiring.",
+            "use_this_if": "<ul><li>You are <strong>matching camera output to headunit decode</strong> before or while buying (specs - not a wiring fault yet).</li><li>Installed and broken picture → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a>. <strong>MK4</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse black screen</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Black screen or wrong picture",
+            "url": "/pages/support-cameras-troubleshoot-black-or-wrong-picture"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

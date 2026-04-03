@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Line-level (RCA) vs speaker-level inputs to amplifiers",
+        "category_label": "Amplifiers & processing",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "high level input LOC RCA car amp, RCA line level, high level input, LOC line output converter, factory radio to amp, preout vs speaker tap, speaker wire to amp inputs, line in vs high level, rca or speaker wires to amp, loc vs rca, no rca preouts, high level amp input hiss, line level meaning",
+        "search_index_extra": "speaker wire to amp inputs, line in vs high level, rca or speaker wires to amp, loc vs rca, no rca preouts, high level amp input hiss, line level meaning",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Line%20vs%20speaker%20level",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You must choose line (RCA) vs speaker-level feed into an amp or DSP.</li></ul>",
+            "symptoms": "<ul><li>Hiss or weak signal.</li></ul>",
+            "cause": "<ul><li>Factory radio with no RCA pre-outs.</li></ul>",
+            "fix": "<ol><li><strong>Audit the headunit</strong> - Dedicated front/rear/sub RCAs? If yes and you are not trapped in a factory DSP chain, plan RCA → amp/DSP first.</li><li><strong>No RCAs / factory radio stays</strong> - Pick a quality LOC, amp high-level in, or DSP with rated high-level - not “twisted speaker wire jammed in an RCA.”</li><li><strong>Retained factory amplifier</strong> - Tap only where the integration sheet allows; wrong tap = hiss or amp mute. Match turn-on and voltage expectations.</li><li><strong>Set the amp input switch</strong> - LINE vs HI (or label per brand). <strong>Common mistake:</strong> leaving high-level into a line jack - weak or distorted instantly.</li><li><strong>Minimise hops</strong> - Radio → DSP → amp beats radio → budget LOC → second LOC → amp.</li><li><strong>Gains last</strong> - Minimum gains, sane headunit baseline volume, then follow the gain guide - high-level paths expose noise floor faster.</li></ol><p><strong>Real-world gotchas</strong></p><ul><li>LOC grounded under-dash while amp grounds at the tail - ground-loop hiss.</li><li>Feeding RCA and high-level into the same channel “just to test” - often damages input stages.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-audio-factory-amp-retention\">Factory amp retention</a></li><li><a href=\"/pages/support-audio-amp-gain-setting\">Gain setting</a></li><li><a href=\"/pages/support-audio\">Audio hub</a></li></ul>",
+            "quick_answer": "Hiss or weak signal into downstream amps usually means too many cheap conversions or tapping the wrong point. Prefer real headunit pre-outs when available; otherwise use a quality LOC or DSP high-level input and keep the path as short as possible."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Factory amp retention",
+            "url": "/pages/support-audio-factory-amp-retention"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

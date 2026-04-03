@@ -1,0 +1,507 @@
+<section class="build-250">
+
+  {%- if section.settings.social_share_image != blank -%}
+    <meta property="og:image" content="{{ section.settings.social_share_image | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="{{ section.settings.social_share_image | image_url: width: 1200 }}">
+  {%- endif -%}
+
+  <style>
+    .build-250 {
+      --pvs-red: #C11B1B;
+      --pvs-dark: #111111;
+      --pvs-grey: #f4f4f4;
+      --pvs-mid: #777777;
+      --content-max-width: 1200px;
+      font-family: "Montserrat", sans-serif;
+      color: var(--pvs-dark);
+      background: #ffffff;
+    }
+
+    .build-250 * {
+      box-sizing: border-box;
+    }
+
+    .build-250 .page-wrap {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+    }
+
+    .build-250 .eyebrow {
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--pvs-mid);
+      margin-bottom: 8px;
+    }
+
+    /* HERO */
+    .build-250 .lc250-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .build-250 .lc250-hero-text h1 {
+      font-size: var(--text-section-heading);
+      margin-bottom: 16px;
+    }
+
+    .build-250 .lc250-hero-text p {
+      font-size: var(--text-support);
+      color: var(--pvs-mid);
+      margin-bottom: 20px;
+    }
+
+    .build-250 .lc250-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: var(--text-caption);
+      color: var(--pvs-mid);
+      margin-bottom: 24px;
+    }
+
+    .build-250 .lc250-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--pvs-dark);
+      color: #ffffff;
+      font-size: var(--text-support);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .build-250 .lc250-hero-cta:hover {
+      background: var(--pvs-red);
+    }
+
+    .build-250 .lc250-hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0a0a0a;
+      min-height: 260px;
+    }
+
+    .build-250 .lc250-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SPECS */
+    .build-250 .lc250-specs {
+      margin-bottom: 56px;
+    }
+
+    .build-250 .lc250-specs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .build-250 .lc250-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .build-250 .lc250-spec-card {
+      background: var(--pvs-grey);
+      border-radius: 18px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .build-250 .lc250-spec-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pvs-mid);
+    }
+
+    .build-250 .lc250-spec-title {
+      font-size: var(--text-support);
+      font-weight: 600;
+    }
+
+    .build-250 .lc250-spec-body {
+      font-size: var(--text-caption);
+      color: var(--pvs-mid);
+    }
+
+    /* BUILD GALLERY */
+    .build-250 .lc250-build-gallery {
+      margin-bottom: 56px;
+    }
+
+    .build-250 .lc250-build-gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .build-250 .lc250-build-gallery-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 160px;
+    }
+
+    .build-250 .lc250-build-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .build-250 .lc250-build-gallery-item.large {
+      grid-row: span 2;
+    }
+
+    /* TECH SECTION */
+    .build-250 .lc250-tech {
+      margin-bottom: 56px;
+      padding: 24px 18px;
+      border-radius: 20px;
+      background: #0d0d0f;
+      color: #ffffff;
+    }
+
+    .build-250 .lc250-tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .build-250 .lc250-tech-card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    /* LIFESTYLE */
+    .build-250 .lc250-lifestyle {
+      margin-bottom: 56px;
+    }
+
+    .build-250 .lc250-lifestyle-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-auto-rows: 170px;
+      gap: 12px;
+    }
+
+    .build-250 .lc250-lifestyle-item {
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .build-250 .lc250-lifestyle-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .build-250 .lc250-lifestyle-item.tall {
+      grid-row: span 2;
+    }
+
+    /* LMCT LINK CARD */
+    .build-250 .lc250-lmct-link {
+      margin-top: 12px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #f2f2f2;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .build-250 .lc250-lmct-logo {
+      width: 80px;
+    }
+
+    @media (max-width: 960px) {
+      .build-250 .lc250-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .build-250 .lc250-build-gallery-grid,
+      .build-250 .lc250-lifestyle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .build-250 .lc250-tech-grid,
+      .build-250 .lc250-spec-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .build-250 .lc250-tech-grid,
+      .build-250 .lc250-spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+
+  <div class="page-wrap">
+
+    <!-- HERO -->
+    <div class="lc250-hero">
+      <div class="lc250-hero-text">
+        <div class="eyebrow">Urnieta x PVS Automotive</div>
+        <h1>{{ section.settings.hero_heading }}</h1>
+        <p>{{ section.settings.hero_subheading }}</p>
+
+        <div class="lc250-hero-meta">
+          <span>LC250 Prado</span>
+          <span>{% if section.settings.hero_location != blank %}{{ section.settings.hero_location }}{% else %}Sydney, Australia{% endif %}</span>
+          <span>Urnieta forged package</span>
+        </div>
+
+        <a class="lc250-hero-cta" href="{{ section.settings.hero_cta_link }}">
+          {{ section.settings.hero_cta_label }}
+        </a>
+      </div>
+
+      <div class="lc250-hero-media">
+        {%- if section.settings.hero_image != blank -%}
+          <img src="{{ section.settings.hero_image | image_url: width: 1600 }}" loading="lazy" alt="">
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.concept_sketch_image != blank -%}
+    <!-- Concept sketch (optional, from Urnieta blob content) -->
+    <section class="lc250-concept" style="margin-bottom: 56px;">
+      <div class="eyebrow">Design concept</div>
+      <h2 style="margin-bottom: 12px;">{{ section.settings.concept_sketch_heading | default: 'Design concept sketch' }}</h2>
+      {%- if section.settings.concept_sketch_caption != blank -%}
+      <p style="max-width: 720px; margin-bottom: 20px; font-size: var(--text-support); color: var(--pvs-mid);">{{ section.settings.concept_sketch_caption }}</p>
+      {%- endif -%}
+      <div style="display: flex; justify-content: center; align-items: center;">
+        <img src="{{ section.settings.concept_sketch_image | image_url: width: 1200 }}" alt="{{ section.settings.concept_sketch_heading | default: 'LC250 Prado Urnieta concept' }}" loading="lazy" style="max-width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.12);">
+      </div>
+    </section>
+    {%- endif -%}
+
+    <!-- SPECS -->
+    <section class="lc250-specs">
+      <div class="lc250-specs-header">
+        <div>
+          <div class="eyebrow">Build overview</div>
+          <h2>Where factory LC250 meets Urnieta engineering</h2>
+        </div>
+
+        <p>
+          This LC250 Prado started life as a clean new platform. We worked with Urnieta to transform it into a true ultimate 4x4.
+        </p>
+      </div>
+
+      <div class="lc250-spec-grid">
+        <div class="lc250-spec-card">
+          <div class="lc250-spec-label">Engine & drivetrain</div>
+          <div class="lc250-spec-title">2.8L turbo diesel</div>
+          <div class="lc250-spec-body">{{ section.settings.spec_engine }}</div>
+        </div>
+
+        <div class="lc250-spec-card">
+          <div class="lc250-spec-label">Chassis & suspension</div>
+          <div class="lc250-spec-title">Touring focused setup</div>
+          <div class="lc250-spec-body">{{ section.settings.spec_chassis }}</div>
+        </div>
+
+        <div class="lc250-spec-card">
+          <div class="lc250-spec-label">Electrical</div>
+          <div class="lc250-spec-title">Clean, compliant upgrades</div>
+          <div class="lc250-spec-body">{{ section.settings.spec_electrical }}</div>
+        </div>
+
+        <div class="lc250-spec-card">
+          <div class="lc250-spec-label">Interior</div>
+          <div class="lc250-spec-title">OEM-plus finish</div>
+          <div class="lc250-spec-body">{{ section.settings.spec_interior }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILD GALLERY -->
+    <section class="lc250-build-gallery">
+      <div class="eyebrow">The finished build</div>
+      <h2>LC250 on Urnieta forged wheels</h2>
+      <p>
+        A full vehicle view so you can see how the forged package, stance and lighting all work together.
+      </p>
+
+      <div class="lc250-build-gallery-grid">
+
+        {%- if section.settings.build_gallery_image_1 != blank -%}
+        <div class="lc250-build-gallery-item large">
+          <img src="{{ section.settings.build_gallery_image_1 | image_url: width: 1600 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.build_gallery_image_2 != blank -%}
+        <div class="lc250-build-gallery-item">
+          <img src="{{ section.settings.build_gallery_image_2 | image_url: width: 900 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.build_gallery_image_3 != blank -%}
+        <div class="lc250-build-gallery-item">
+          <img src="{{ section.settings.build_gallery_image_3 | image_url: width: 900 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+      </div>
+    </section>
+
+    <!-- TECH SECTION -->
+    <section class="lc250-tech">
+      <div class="eyebrow">LC250 platform info</div>
+      <h2>{{ section.settings.tech_title }}</h2>
+      <p>Figures vary by trim. Always check your compliance plate.</p>
+
+      <div class="lc250-tech-grid">
+        <div class="lc250-tech-card">
+          <div class="lc250-tech-label">GVM</div>
+          <div class="lc250-tech-value">{{ section.settings.tech_gvm }}</div>
+        </div>
+
+        <div class="lc250-tech-card">
+          <div class="lc250-tech-label">Braked towing</div>
+          <div class="lc250-tech-value">{{ section.settings.tech_braked_tow }}</div>
+        </div>
+
+        <div class="lc250-tech-card">
+          <div class="lc250-tech-label">Payload</div>
+          <div class="lc250-tech-value">{{ section.settings.tech_payload }}</div>
+        </div>
+
+        <div class="lc250-tech-card">
+          <div class="lc250-tech-label">Notes</div>
+          <div class="lc250-tech-value">{{ section.settings.tech_notes }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIFESTYLE -->
+    <section class="lc250-lifestyle">
+      <div class="eyebrow">Real world shots</div>
+      <h2>{{ section.settings.lifestyle_heading }}</h2>
+      <p>{{ section.settings.lifestyle_subheading }}</p>
+
+      <div class="lc250-lifestyle-grid">
+
+        {%- if section.settings.lifestyle_image_1 != blank -%}
+        <div class="lc250-lifestyle-item tall">
+          <img src="{{ section.settings.lifestyle_image_1 | image_url: width: 1200 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.lifestyle_image_2 != blank -%}
+        <div class="lc250-lifestyle-item">
+          <img src="{{ section.settings.lifestyle_image_2 | image_url: width: 900 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.lifestyle_image_3 != blank -%}
+        <div class="lc250-lifestyle-item">
+          <img src="{{ section.settings.lifestyle_image_3 | image_url: width: 900 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.lifestyle_image_4 != blank -%}
+        <div class="lc250-lifestyle-item">
+          <img src="{{ section.settings.lifestyle_image_4 | image_url: width: 900 }}" loading="lazy" alt="">
+        </div>
+        {%- endif -%}
+
+      </div>
+
+      <!-- LMCT LINK -->
+      <div class="lc250-lmct-link">
+
+        {%- if section.settings.lmct_logo != blank -%}
+        <img class="lc250-lmct-logo" src="{{ section.settings.lmct_logo | image_url: width: 200 }}" alt="">
+        {%- endif -%}
+
+        <div>
+          <h3>{{ section.settings.lmct_title }}</h3>
+          <p>{{ section.settings.lmct_text }}</p>
+        </div>
+
+        <a class="lc250-hero-cta" href="{{ section.settings.lmct_button_link }}">
+          {{ section.settings.lmct_button_label }}
+        </a>
+
+      </div>
+
+    </section>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "250 Build",
+  "settings": [
+    { "type": "image_picker", "id": "social_share_image", "label": "Social share image" },
+
+    { "type": "text", "id": "hero_heading", "label": "Hero heading" },
+    { "type": "textarea", "id": "hero_subheading", "label": "Hero subheading" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_location", "label": "Hero location", "default": "Sydney NSW" },
+    { "type": "text", "id": "hero_cta_label", "label": "Hero button label" },
+    { "type": "url", "id": "hero_cta_link", "label": "Hero button link" },
+
+    { "type": "header", "content": "Concept sketch (optional)" },
+    { "type": "image_picker", "id": "concept_sketch_image", "label": "Concept sketch image" },
+    { "type": "text", "id": "concept_sketch_heading", "label": "Concept sketch heading", "default": "Design concept sketch" },
+    { "type": "textarea", "id": "concept_sketch_caption", "label": "Concept sketch caption" },
+
+    { "type": "textarea", "id": "spec_engine", "label": "Engine specification" },
+    { "type": "textarea", "id": "spec_chassis", "label": "Chassis & suspension specification" },
+    { "type": "textarea", "id": "spec_electrical", "label": "Electrical specification" },
+    { "type": "textarea", "id": "spec_interior", "label": "Interior specification" },
+
+    { "type": "text", "id": "tech_title", "label": "Tech section title" },
+    { "type": "text", "id": "tech_gvm", "label": "GVM value" },
+    { "type": "text", "id": "tech_braked_tow", "label": "Braked towing capacity" },
+    { "type": "text", "id": "tech_payload", "label": "Payload value" },
+    { "type": "textarea", "id": "tech_notes", "label": "Tech notes" },
+
+    { "type": "image_picker", "id": "build_gallery_image_1", "label": "Build gallery image 1 (large)" },
+    { "type": "image_picker", "id": "build_gallery_image_2", "label": "Build gallery image 2" },
+    { "type": "image_picker", "id": "build_gallery_image_3", "label": "Build gallery image 3" },
+
+    { "type": "text", "id": "lifestyle_heading", "label": "Lifestyle heading" },
+    { "type": "textarea", "id": "lifestyle_subheading", "label": "Lifestyle subheading" },
+    { "type": "image_picker", "id": "lifestyle_image_1", "label": "Lifestyle image 1 (tall)" },
+    { "type": "image_picker", "id": "lifestyle_image_2", "label": "Lifestyle image 2" },
+    { "type": "image_picker", "id": "lifestyle_image_3", "label": "Lifestyle image 3" },
+    { "type": "image_picker", "id": "lifestyle_image_4", "label": "Lifestyle image 4" },
+
+    { "type": "text", "id": "lmct_title", "label": "LMCT title" },
+    { "type": "textarea", "id": "lmct_text", "label": "LMCT description" },
+    { "type": "text", "id": "lmct_button_label", "label": "LMCT button label" },
+    { "type": "url", "id": "lmct_button_link", "label": "LMCT button link" },
+    { "type": "image_picker", "id": "lmct_logo", "label": "LMCT logo image" }
+  ]
+}
+{% endschema %}

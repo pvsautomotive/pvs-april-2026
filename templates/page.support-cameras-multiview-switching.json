@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Multiple cameras and manual vs automatic switching",
+        "category_label": "Front & multi-camera",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "multi camera, AUX camera, reverse priority, headunit, camera switching, multiview timeout, front cam override, trigger priority, multi camera rules, switch between cameras, cameras switch wrong, reverse not overriding, multiview stuck, front cam blocks reverse, which camera shows first, camera priority list, head unit",
+        "search_index_extra": "switch between cameras, cameras switch wrong, reverse not overriding, multiview stuck, front cam blocks reverse, which camera shows first, camera priority list",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Mention your vehicle and headunit model so we can point to the right diagram.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Multi%20camera%20switching",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You need predictable switching between multiple camera views.</li></ul>",
+            "symptoms": "<ul><li>Reverse does not override when expected.</li><li>Front cam blocks reverse view.</li></ul>",
+            "cause": "<ul><li>Headunit logic may favour front or aux over reverse when more than one live video path exists.</li></ul>",
+            "fix": "<ol><li><strong>Sketch a truth table</strong> - Park + front button → front; any reverse → reverse; ignition off behaviour - write it before wiring.</li><li><strong>One electrical meaning per trigger</strong> - Reverse sense only in reverse; front override only from its switch/input. <strong>Common mistake:</strong> diode-OR two +12 feeds into one camera sense - the headunit can’t tell what you meant.</li><li><strong>Menu: reverse priority / timeout</strong> - Force reverse-on-top; shorten front multiview timeout if the manual allows - stops “stuck front” over reverse.</li><li><strong>Isolate video streams</strong> - Enable “close aux on reverse” (wording varies) so the decoder isn’t blending two live feeds.</li><li><strong>Road-cycle test</strong> - Standstill: manual front on → shift reverse → back to Drive - reverse must preempt every time.</li><li><strong>Trailer harness check</strong> - Back-feed on reverse pin can fake a permanent reverse - meter with trailer disconnected.</li></ol><p><strong>Field scenarios</strong></p><ul><li>LED tail upgrade + cheap trailer tap: pulsing sense keeps front cam latched.</li><li>Wireless front transmitter left powered - always-on stream blocks reverse handoff.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-cameras-front-and-multiview\">Front and multiview</a></li><li><a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger</a></li><li><a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "When reverse does not override as expected, open the headunit’s reverse-priority settings and simplify triggers so two sources are not fighting one input - then retest gear changes with only one live camera at a time.",
+            "use_this_if": "<ul><li><strong>Several cameras</strong> fight for the display (reverse should win but doesn’t, front sticks on, etc.).</li><li>Single feed, wrong image → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Picture troubleshoot</a>. Physical setup → <a href=\"/pages/support-cameras-front-and-multiview\">Front &amp; multiview</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Front dash camera",
+            "url": "/pages/support-cameras-front-and-multiview"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

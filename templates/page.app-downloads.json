@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "pvs_headunit_app_downloads": {
+      "type": "pvs-headunit-app-downloads",
+      "settings": {}
+    }
+  },
+  "order": ["pvs_headunit_app_downloads"]
+}

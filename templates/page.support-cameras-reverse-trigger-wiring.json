@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Reverse trigger wiring that actually works",
+        "category_label": "Wiring & signals",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse trigger, reverse light tap, camera switch, Toyota wiring, reverse trigger wire, backup light tap, PWM tail light, relay reverse, camera switch gear, body pin reverse, integration harness trigger, reverse wire headunit, gear sensor, reverse wire not working, trigger not switching, reverse signal headunit, tail light tap wrong, no trigger to radio, reverse sense wire, triger wiring, reverse wire head unit, reverse signal head unit",
+        "search_index_extra": "reverse wire headunit, gear sensor, reverse wire not working, trigger not switching, reverse signal headunit, tail light tap wrong, no trigger to radio, reverse sense wire, triger wiring",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Mention your vehicle and headunit model so we can point to the right diagram.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Reverse%20trigger%20wiring",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Reverse gear must deliver a reliable +12 V sense to the headunit.</li></ul>",
+            "symptoms": "<ul><li>Reverse camera input never switches when selecting reverse.</li><li>Multimeter shows odd or pulsing voltage on a tail-lamp reverse tap.</li><li>Behaviour changed after trailer loom work or LED tail upgrades.</li></ul>",
+            "cause": "<ul><li>Many tail-lamp circuits are PWM-filtered or current-limited - your headunit may never see a solid +12 V reverse sense.</li></ul>",
+            "fix": "<ol><li>Confirm reverse lamps work; then meter trigger at the headunit harness in reverse.</li><li>Avoid PWM-only tail taps - use body pin or relay output if the sheet says so.</li><li>Assign the correct camera input in headunit settings.</li><li>Boot-cycle; test with parking brake set and wheels chocked.</li></ol>",
+            "notes": "<ul><li><a href=\"/pages/support-cameras-troubleshoot-no-reverse-display\">No reverse display</a></li><li><a href=\"/pages/support-headunits-mk4-cameras\">MK4 camera wiring</a></li><li><a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "Headunits that never see reverse are very often tapped into a PWM or current-limited tail lamp that never reads as solid +12 V - meter the trigger at the radio harness in reverse and move to a relay, body pin, or integration output if the diagram says so.",
+            "use_this_if": "<ul><li>You need a <strong>reliable reverse +12 V sense</strong> (PWM tails, taps, relays), not lens cleaning or video format.</li><li>No switch on screen → <a href=\"/pages/support-cameras-troubleshoot-no-reverse-display\">No reverse display</a>. <strong>MK4</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">MK4 no reverse display</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "No reverse image (troubleshooting)",
+            "url": "/pages/support-cameras-troubleshoot-no-reverse-display"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Reverse camera won’t come on, or the picture is wrong",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera, camera not working, black screen, AHD, CVBS, rolling picture, trigger, LC76, adapter, MK4, troubleshooting, reverse camera fault, camera wrong picture, AHD CVBS switch, black reverse, camera trigger, adapter harness camera, intermittent camera, LC76 reverse, backup camera issues, rear cam problems, reverse camera black screen, camera fuzzy, wrong camera format, multi camera mk4, front camera pvs, backup camera not working, rear cam glitchy, reverse camera fuzzy, camera rolls, picture scrambled, camera worked now doesnt, revers camera",
+        "search_index_extra": "backup camera issues, rear cam problems, reverse camera black screen, camera fuzzy, wrong camera format, multi camera mk4, front camera pvs, backup camera not working, rear cam glitchy, reverse camera fuzzy, camera rolls, picture scrambled, camera worked now doesnt, revers camera",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send a video shifting into reverse, a screenshot of the camera format menu, and photos of adapters between camera and headunit.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20camera%20fault",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Black screen only in reverse - other sources fine.</li><li>Camera never switches; you only see the last source.</li><li>Rolling, tinted, or scrambled image.</li><li>Works cold, fails after a bump (intermittent).</li></ul>",
+            "cause": "<ul><li>Reverse trigger wire missing or reading low (PWM tail-light tap, bad ground).</li><li>Adapter harness (e.g. 28-pin conversions) partly unplugged or pin-damaged.</li><li>Trailer/loom grounds sharing the reverse circuit.</li><li>Rare: camera body failed while radio still good.</li></ul>",
+            "fix": "<ol><li>Open camera settings and flip between AHD and CVBS to match your camera type; reboot once after changing.</li><li>With wheels chocked and brakes set, meter the reverse input at the MK4 loom while selecting reverse - expect solid activation per your diagram.</li><li>Reseat every adapter shell; look for backed-out terminals.</li><li>Swap camera inputs temporarily (where safe) to prove a specific port works.</li><li>Clean shared earth points if you tow with an aftermarket harness.</li></ol>",
+            "notes": "<ul><li>Install wiring: <a href=\"/pages/support-headunits-mk4-cameras\">How to wire cameras to the MK4</a></li><li>No switch in reverse: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse display</a></li><li>Black / wrong picture: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse black screen</a></li><li>Picture OK, no parking lines: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-parking-lines-missing\">Parking guidelines missing</a></li><li>Trigger theory: <a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger wiring</a>, <a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">AHD vs CVBS</a></li><li>Harness power: <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 harness</a></li></ul><p><strong>No multimeter?</strong></p><ul><li><strong>Safe checks without a meter:</strong> Toggle AHD/CVBS to match the camera, reboot once; re-seat every adapter shell; confirm reverse input assignment in settings; swap the camera feed to another allowed input to test the port (helper in reverse, vehicle safe).</li><li><strong>A multimeter</strong> is required for the “prove reverse trigger at the loom” step - needed when the screen never switches or the trigger is suspected marginal (PWM tails, trailer looms).</li><li><strong>If you can’t meter:</strong> Finish format/adapter seating first; for pure-black with a camera page use <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse black screen</a>; for no switch at all use <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse display</a> - then an installer trigger test or PVS email with video plus adapter photos.</li></ul>",
+            "problem": "<ul><li>Reverse or extra camera will not switch on, or the picture is wrong.</li></ul><p><strong>Which article?</strong> <em>Black / blank / “no signal”</em> with the camera layout visible → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse camera shows black screen</a>. <em>Never leaves the previous source</em> in reverse → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse camera showing when in reverse</a>. <em>Live picture but distorted</em> (rolling, colours, interference), stay on this page and use <strong>Fix</strong>.</p>",
+            "quick_answer": "Triage first: black or “no signal” with the camera page open goes to the black-screen guide; no switch from radio/maps goes to the no-display guide; this overview covers wrong or rolling pictures, intermittent faults, and the full adapter/trigger/format checklist.",
+            "use_this_if": "<p><strong>Pick your symptom (one line):</strong> <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Black or “no signal”</a> (reverse opens but no video) · <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">Never switches off radio / maps</a> · <strong>Picture wrong but not blank</strong> (rolling, tinted, scrambled, fuzzy), use <strong>Fix</strong> on this page.</p><ul><li><strong>Use this overview article if:</strong> you need the <strong>MK4 camera fault overview</strong>, wrong or distorted image with video present, intermittent camera after bumps, loose-adapter suspicion, or multi-step AHD/CVBS + trigger + LC76 / 28‑pin context in one place.</li><li><strong>Do not use this as your first stop if:</strong> the reverse screen <strong>opens</strong> but the image area is <strong>only</strong> black / blank / “no signal” → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse camera shows black screen</a>.</li><li><strong>Do not use this as your first stop if:</strong> reverse <strong>never</strong> opens a camera page (you stay on radio, maps, or the last source) → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse camera showing when in reverse</a>.</li><li><strong>Parking / trajectory lines missing</strong> with otherwise OK video → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-parking-lines-missing\">Parking guidelines missing</a>.</li><li><strong>Not an MK4 headunit</strong> → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture (generic)</a> · <a href=\"/pages/support-cameras\">Cameras hub</a>.</li></ul>",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Short video:</strong> chocked, brakes on - shift into reverse twice; show whether the UI switches and what the picture does.</li><li><strong>Screenshots:</strong> MK4 camera format menu (AHD/CVBS) and reverse input assignment / multiview page.</li><li><strong>Photos:</strong> every adapter shell or 28‑pin conversion between camera loom and headunit - both sides, plugs latched.</li><li><strong>Camera:</strong> brand or part number on the camera body / box if visible.</li><li><strong>Say which branch matches:</strong> black screen vs no switch vs wrong picture - so we do not re-route you in email.</li></ul>"
+          }
+        },
+        "r_bs": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse camera shows black screen",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-black-screen"
+          }
+        },
+        "r_nd": {
+          "type": "related",
+          "settings": {
+            "title": "No reverse camera showing when in reverse",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-no-display"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "How do I wire reverse and extra cameras to the MK4?",
+            "url": "/pages/support-headunits-mk4-cameras"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r_bs",
+        "r_nd",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

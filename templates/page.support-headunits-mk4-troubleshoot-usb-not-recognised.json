@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "USB drive or device not recognised (MK4)",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4 USB not working, flash drive not seen, USB music headunit, exFAT FAT32 LC70, OTG Android, USB port MK4, usb not recognized headunit, flash drive wont read car radio, mk4 usb port dead, car stereo usb no device, usb stick not showing, unsupported filesystem, usb stick not recognised, flash drive not detected, pen drive wont read, USB music head unit, usb not recognized head unit",
+        "search_index_extra": "usb not recognized headunit, flash drive wont read car radio, mk4 usb port dead, car stereo usb no device, usb stick not showing, unsupported filesystem",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Include whether the same stick works on a PC, capacity, format (FAT32/exFAT/NTFS), and if the port still charges a phone.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20USB%20not%20recognised",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li>The MK4 <strong>does not mount</strong> a USB stick, drive, or accessory - not “phone projects but music skips.”</li><li>Phone data for CarPlay/AA → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. Unit won’t boot with USB inserted → <a href=\"/pages/support-headunits-mk4-troubleshoot-has-power-wont-start\">Has power, won’t start</a>.</li></ul>",
+            "problem": "<ul><li>USB storage or a simple USB accessory is not detected by the MK4 when plugged into the factory USB port(s).</li></ul>",
+            "symptoms": "<ul><li>No popup and no new source in the music/file browser.</li><li>Port charges a phone but “unknown” or empty for storage.</li><li>Worked until you added a hub or long extension.</li><li>Only tiny drives work; large SSDs never appear.</li></ul>",
+            "cause": "<ul><li>File system not supported (e.g. NTFS-only stick when the host expects FAT32/exFAT).</li><li>Power-hungry SSD or unpowered hub browning out the port.</li><li>Pocket lint or dash dust stopping data pins mating - power pins still touch.</li><li>Cable or adapter is charge-only.</li><li>Folder depth or file count beyond what the media scanner tolerates - looks like “empty.”</li></ul>",
+            "fix": "<ol><li>Test a <strong>known small</strong> USB stick (≤32 GB) formatted <strong>exFAT or FAT32</strong> with a few MP3s in the root folder - no hub.</li><li>Blow out the port gently; re-plug with the vehicle in ACC and the MK4 awake.</li><li>Remove USB‑C/Lightning phone cables - retry storage on its own.</li><li>If you must use a hub, power it separately per manufacturer spec; MK4 ports are not meant for multi-drive farms.</li><li>Recreate the library: shallow folders, Latin filenames, avoid DRM oddities for the first proof.</li><li>After firmware or file copies from unknown PCs, scan the stick on a desktop for errors.</li></ol>",
+            "notes": "<ul><li>Phone projection uses data-capable leads - see <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a></li><li>Random reboots with devices inserted: <a href=\"/pages/support-headunits-mk4-troubleshoot-resets-or-freezes\">Resets or freezes</a></li><li>Official updates: <a href=\"/pages/support-headunits-mk4-first-boot\">First boot / USB packages from PVS only</a></li></ul>",
+            "quick_answer": "When the MK4 ignores USB storage, rule out charge-only adapters and NTFS-only sticks first - try a small exFAT/FAT32 flash drive directly in the port with shallow folders, clean the socket, and avoid unpowered hubs."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Unit resets or freezes",
+            "url": "/pages/support-headunits-mk4-troubleshoot-resets-or-freezes"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Has power but won’t start",
+            "url": "/pages/support-headunits-mk4-troubleshoot-has-power-wont-start"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

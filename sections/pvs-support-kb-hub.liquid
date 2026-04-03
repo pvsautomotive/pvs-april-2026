@@ -1,0 +1,264 @@
+{%- liquid
+  assign pvs_logo_url = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/New_PVS_Logo_2025-2026_2053f69e-c599-4ba5-8c82-970a513d858d.svg'
+  assign support_home = section.settings.breadcrumb_support_url | default: '/pages/support'
+  assign hub_title = section.settings.heading | default: page.title
+-%}
+{%- style -%}
+  .pvs-kb-hub { --kb-link:#0066cc; --kb-text:#1d1d1f; --kb-muted:#6e6e73; --kb-bg:#fff; --kb-soft:#f5f5f7; --kb-line:#d2d2d7; --kb-max:720px; --kb-radius:12px; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--kb-text); background:var(--kb-bg); font-size:17px; line-height:1.47; }
+  .pvs-kb-hub a { color:var(--kb-link); text-decoration:none; }
+  .pvs-kb-hub a:hover { text-decoration:underline; }
+  .pvs-kb-hub .kb-wrap { max-width:980px; margin:0 auto; padding:0 20px 64px; }
+  .pvs-kb-hub .kb-logo { display:flex; justify-content:center; padding:32px 0 8px; }
+  .pvs-kb-hub .kb-logo img { max-width:160px; height:auto; }
+  .pvs-kb-hub .kb-bc { font-size:13px; color:var(--kb-muted); margin:0 0 20px; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+  .pvs-kb-hub .kb-bc li { display:inline; }
+  .pvs-kb-hub .kb-bc li:not(:last-child)::after { content:"›"; margin-left:10px; color:var(--kb-line); speak:none; }
+  .pvs-kb-hub h1 { margin:0 0 12px; font-size:clamp(28px,5vw,40px); font-weight:600; letter-spacing:-0.02em; line-height:1.1; }
+  .pvs-kb-hub .kb-intro { margin:0 0 36px; color:var(--kb-muted); font-size:19px; max-width:40rem; }
+  .pvs-kb-hub .kb-top-issues { margin:0 0 32px; padding:20px 18px; background:linear-gradient(180deg,#f8f9fb 0%,#f5f5f7 100%); border-radius:var(--kb-radius); border:1px solid #e8e8ed; }
+  .pvs-kb-hub .kb-top-issues-h { margin:0 0 8px; font-size:15px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--kb-muted); }
+  .pvs-kb-hub .kb-top-issues-intro { margin:0 0 14px; font-size:15px; color:var(--kb-muted); max-width:42rem; line-height:1.4; }
+  .pvs-kb-hub .kb-top-issues-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; grid-template-columns:1fr; }
+  @media (min-width:640px) {
+    .pvs-kb-hub .kb-top-issues-list { grid-template-columns:1fr 1fr; gap:10px; }
+  }
+  .pvs-kb-hub .kb-top-issues-link { display:block; padding:14px 16px; border-radius:10px; background:#fff; border:1px solid var(--kb-line); color:var(--kb-text); transition:box-shadow .2s; }
+  .pvs-kb-hub .kb-top-issues-link:hover { text-decoration:none; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+  .pvs-kb-hub .kb-top-issues-title { display:block; font-weight:600; font-size:17px; color:var(--kb-link); margin-bottom:4px; }
+  .pvs-kb-hub .kb-top-issues-sum { display:block; font-size:14px; color:var(--kb-muted); line-height:1.35; }
+  .pvs-kb-hub .kb-group { margin-bottom:40px; scroll-margin-top:24px; }
+  .pvs-kb-hub .kb-jump { margin:0 0 28px; padding:14px 16px; background:var(--kb-soft); border-radius:var(--kb-radius); border:1px solid #e8e8ed; }
+  .pvs-kb-hub .kb-jump-label { margin:0 0 10px; font-size:13px; font-weight:600; color:var(--kb-muted); letter-spacing:0.03em; text-transform:uppercase; }
+  .pvs-kb-hub .kb-jump ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 10px; }
+  .pvs-kb-hub .kb-jump a { display:inline-block; padding:8px 14px; font-size:15px; border-radius:999px; background:#fff; border:1px solid var(--kb-line); color:var(--kb-link); }
+  .pvs-kb-hub .kb-jump a:hover { text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .pvs-kb-hub .kb-group h2 { margin:0 0 16px; font-size:15px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--kb-muted); border-bottom:1px solid var(--kb-line); padding-bottom:10px; }
+  .pvs-kb-hub .kb-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .pvs-kb-hub .kb-list a { display:block; padding:16px 18px; border-radius:var(--kb-radius); background:var(--kb-soft); border:1px solid #e8e8ed; color:var(--kb-text); transition:box-shadow .2s; }
+  .pvs-kb-hub .kb-list a:hover { text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+  .pvs-kb-hub .kb-list .kb-item-title { font-weight:600; font-size:17px; margin:0 0 4px; color:var(--kb-link); }
+  .pvs-kb-hub .kb-list .kb-item-sum { margin:0; font-size:15px; color:var(--kb-muted); line-height:1.4; }
+  .pvs-kb-hub .kb-tags { margin-top:48px; padding-top:24px; border-top:1px solid var(--kb-line); }
+  .pvs-kb-hub .kb-tags h3 { font-size:13px; font-weight:600; color:var(--kb-muted); margin:0 0 10px; text-transform:uppercase; letter-spacing:0.04em; }
+  .pvs-kb-hub .kb-tags ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .pvs-kb-hub .kb-tags li { font-size:13px; padding:6px 12px; background:var(--kb-soft); border-radius:999px; color:var(--kb-muted); }
+{%- endstyle -%}
+
+<div class="pvs-kb-hub" data-template="support-kb-hub">
+  {% if section.settings.show_logo %}
+    <div class="kb-logo">
+      <a href="{{ support_home }}" aria-label="{{ section.settings.logo_link_label | escape }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 320 }}" width="160" height="50" alt="" loading="lazy" />
+        {% else %}
+          <img src="{{ pvs_logo_url }}" width="160" height="40" alt="{{ section.settings.logo_alt | escape }}" loading="lazy" />
+        {% endif %}
+      </a>
+    </div>
+  {% endif %}
+
+  <article class="kb-wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="kb-bc">
+        <li><a href="{{ shop.url }}">{{ section.settings.bc_store_label | escape }}</a></li>
+        <li><a href="{{ section.settings.breadcrumb_support_url | default: '/pages/support' }}">{{ section.settings.breadcrumb_support_label | escape }}</a></li>
+        <li aria-current="page">{{ hub_title | escape }}</li>
+      </ol>
+    </nav>
+
+    <header>
+      <h1>{{ hub_title | escape }}</h1>
+      {% if section.settings.intro != blank %}
+        <p class="kb-intro">{{ section.settings.intro | newline_to_br }}</p>
+      {% endif %}
+    </header>
+
+    {%- liquid
+      assign top_issue_count = 0
+      for block in section.blocks
+        if block.type == 'top_issue' and block.settings.title != blank and block.settings.url != blank
+          assign top_issue_count = top_issue_count | plus: 1
+        endif
+      endfor
+    -%}
+    {% if section.settings.show_top_issues and top_issue_count > 0 %}
+      <section class="kb-top-issues" aria-labelledby="kb-top-issues-h">
+        <h2 id="kb-top-issues-h" class="kb-top-issues-h">{{ section.settings.top_issues_heading | escape }}</h2>
+        {% if section.settings.top_issues_intro != blank %}
+          <p class="kb-top-issues-intro">{{ section.settings.top_issues_intro | escape }}</p>
+        {% endif %}
+        <ul class="kb-top-issues-list">
+          {% for block in section.blocks %}
+            {% if block.type == 'top_issue' and block.settings.title != blank and block.settings.url != blank %}
+              <li {{ block.shopify_attributes }}>
+                <a class="kb-top-issues-link" href="{{ block.settings.url }}">
+                  <span class="kb-top-issues-title">{{ block.settings.title | escape }}</span>
+                  {% if block.settings.summary != blank %}
+                    <span class="kb-top-issues-sum">{{ block.settings.summary | escape }}</span>
+                  {% endif %}
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {%- liquid
+      assign group_order_raw = section.settings.hub_group_order | strip
+      if group_order_raw == blank
+        assign group_order_raw = 'Installation|Phone Connectivity|Internet & SIM|Cameras|Audio|Steering Controls|Troubleshooting'
+      endif
+      assign group_parts = group_order_raw | split: '|'
+    -%}
+    {% if section.settings.show_jump_nav %}
+      <nav class="kb-jump" aria-label="{{ section.settings.jump_nav_label | escape }}">
+        <p class="kb-jump-label">{{ section.settings.jump_nav_label | escape }}</p>
+        <ul>
+          {% for g_raw in group_parts %}
+            {% assign g = g_raw | strip %}
+            {% if g == blank %}{% continue %}{% endif %}
+            {% assign has_j = false %}
+            {% for block in section.blocks %}
+              {% if block.type == 'guide_link' and block.settings.group == g %}
+                {% assign has_j = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {% if has_j %}
+              <li><a href="#{{ g | handleize }}">{{ g | escape }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+    {% for g_raw in group_parts %}
+      {% assign g = g_raw | strip %}
+      {% if g == blank %}{% continue %}{% endif %}
+      {% assign has = false %}
+      {% for block in section.blocks %}
+        {% if block.type == 'guide_link' and block.settings.group == g %}
+          {% assign has = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if has %}
+        <section class="kb-group" id="{{ g | handleize }}">
+          <h2>{{ g | escape }}</h2>
+          <ul class="kb-list">
+            {% for block in section.blocks %}
+              {% if block.type == 'guide_link' and block.settings.group == g %}
+                <li {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.url }}">
+                    <div class="kb-item-title">{{ block.settings.title | escape }}</div>
+                    {% if block.settings.summary != blank %}
+                      <p class="kb-item-sum">{{ block.settings.summary | escape }}</p>
+                    {% endif %}
+                  </a>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endfor %}
+
+    {% if section.settings.hub_tags != blank %}
+      <div class="kb-tags">
+        <h3>{{ section.settings.hub_tags_heading | escape }}</h3>
+        <ul>
+          {% assign tag_parts = section.settings.hub_tags | split: ',' %}
+          {% for t in tag_parts %}
+            {% assign tag_trim = t | strip %}
+            {% if tag_trim != blank %}
+              <li>{{ tag_trim | escape }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if section.settings.hub_search_index_extra != blank %}
+      <p class="visually-hidden" aria-hidden="true">{{ section.settings.hub_search_index_extra | replace: ',', ' ' }}</p>
+    {% endif %}
+  </article>
+</div>
+
+{%- assign hub_desc = section.settings.intro | strip_newlines | default: hub_title -%}
+{%- assign hub_kw = section.settings.hub_tags -%}
+{%- if section.settings.hub_search_index_extra != blank -%}
+  {%- if hub_kw != blank -%}
+    {%- assign hub_kw = hub_kw | append: ', ' | append: section.settings.hub_search_index_extra -%}
+  {%- else -%}
+    {%- assign hub_kw = section.settings.hub_search_index_extra -%}
+  {%- endif -%}
+{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ hub_title | json }},
+  "description": {{ hub_desc | json }},
+  "url": {{ request.origin | append: page.url | json }},
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": {{ shop.name | json }}
+  }{% if hub_kw != blank %},
+  "keywords": {{ hub_kw | json }}{% endif %}
+}
+</script>
+
+{% schema %}
+{
+  "name": "Support KB hub",
+  "tag": "section",
+  "class": "section-pvs-support-kb-hub",
+  "settings": [
+    { "type": "checkbox", "id": "show_logo", "label": "Show logo above content", "default": true },
+    { "type": "image_picker", "id": "logo", "label": "Logo override" },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt text", "default": "PVS Automotive" },
+    { "type": "text", "id": "logo_link_label", "label": "Logo link aria label", "default": "Support home" },
+    { "type": "text", "id": "heading", "label": "Page heading override", "info": "Blank uses current page title." },
+    { "type": "textarea", "id": "intro", "label": "Introduction", "default": "Quick guides split by topic. Open an article for steps, checks, and fixes." },
+    { "type": "checkbox", "id": "show_top_issues", "label": "Show Top issues block", "default": true, "info": "Renders above jump nav when “Top issue link” blocks are present." },
+    { "type": "text", "id": "top_issues_heading", "label": "Top issues heading", "default": "Top issues" },
+    { "type": "textarea", "id": "top_issues_intro", "label": "Top issues intro (one line)", "default": "Pick the symptom that matches - each row opens the fix guide." },
+    { "type": "textarea", "id": "hub_group_order", "label": "Subcategory order", "info": "Pipe-separated list (|). Order matches jump nav and page sections. Put Troubleshooting first for a fix-first hub. Blank = default Headunits layout.", "default": "Installation|Phone Connectivity|Internet & SIM|Cameras|Audio|Steering Controls|Troubleshooting" },
+    { "type": "checkbox", "id": "show_jump_nav", "label": "Show subcategory jump links", "default": true },
+    { "type": "text", "id": "jump_nav_label", "label": "Jump nav label", "default": "Browse this topic" },
+    { "type": "text", "id": "bc_store_label", "label": "Breadcrumb: store label", "default": "Home" },
+    { "type": "url", "id": "breadcrumb_support_url", "label": "Breadcrumb: Support URL", "info": "Blank = /pages/support" },
+    { "type": "text", "id": "breadcrumb_support_label", "label": "Breadcrumb: Support label", "default": "Support" },
+    { "type": "text", "id": "hub_tags_heading", "label": "Tags section heading", "default": "Search tags" },
+    { "type": "textarea", "id": "hub_tags", "label": "Search / indexing tags", "info": "Comma-separated keywords for structured data and on-page tags.", "default": "PVS headunit, MK4, LC70, 70 Series, installation, CarPlay, Android Auto, reverse camera, SIM, steering controls" },
+    { "type": "textarea", "id": "hub_search_index_extra", "label": "Extra hub search terms (hidden)", "info": "Comma-separated misspellings and alternate phrasing for on-site search. Not shown as tag chips." }
+  ],
+  "blocks": [
+    {
+      "type": "top_issue",
+      "name": "Top issue link",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Issue title" },
+        { "type": "url", "id": "url", "label": "Fix article URL" },
+        { "type": "textarea", "id": "summary", "label": "One-line summary" }
+      ]
+    },
+    {
+      "type": "guide_link",
+      "name": "Article link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "group",
+          "label": "Subcategory",
+          "default": "Troubleshooting",
+          "info": "Must match one segment from “Subcategory order” exactly (spelling and spacing)."
+        },
+        { "type": "text", "id": "title", "label": "Article title" },
+        { "type": "url", "id": "url", "label": "Article URL" },
+        { "type": "textarea", "id": "summary", "label": "Short summary (optional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Support KB hub" }]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "No sound from speakers",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "no sound, no audio, speakers silent, MK4, radio silent, amp, speaker wiring, LC70, volume, mute, factory amp, troubleshooting, speakers not working, silent stereo, factory amp retention, speaker harness, mute volume, all sources quiet, MK4 no output, no soumd, cant hear radio, no sound from headunit, amp no output, FM no sound, USB no audio, landcruiser stereo silent, 70 series speakers dead, stereo silent, no volume landcruiser, speakers dead, headunit no sound, radio mute wont come off, amp not waking, speekers, cant hear anything, all silent, no sound car stereo, speakers dont work, no sound from head unit, head unit no sound",
+        "search_index_extra": "no soumd, silent stereo, cant hear radio, no sound from headunit, speakers not working, amp no output, all sources quiet, FM no sound, USB no audio, landcruiser stereo silent, 70 series speakers dead, stereo silent, no volume landcruiser, speakers dead, headunit no sound, radio mute wont come off, amp not waking, speekers",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Say whether it is all sources or only CarPlay/BT, and if you upgraded amps or retained a factory amplifier.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20no%20speaker%20sound",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this if there is no sound from any source through the car speakers (FM, USB, Bluetooth, etc.). If the phone pairs but only Bluetooth media is silent, use <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth connects but no audio</a> first.</p>",
+            "symptoms": "<ul><li>No audio from any source - FM, USB test tone, or Bluetooth.</li><li>Or only front L/R dead while rear works.</li></ul>",
+            "cause": "<ul><li>Retained factory amplifier is not waking or missing correct turn‑on / integration feeds for your build.</li><li>Speaker plugs loose, shifted one pin, or shorting at the MK4 harness.</li><li>Persistent software mute, stuck audio focus after a bad app, or rare output-path fault after wiring is ruled out.</li></ul>",
+            "fix": "<ol><li>On the MK4, raise master volume and disable mute; try a built‑in test tone if available.</li><li>Power cycle ignition and wait for full boot before testing.</li><li>Re‑seat every speaker connector per <a href=\"/pages/support-headunits-mk4-install-harness\">the PVS harness diagram</a> - no stray strands bridging tabs.</li><li>If you retain a factory amp, confirm turn‑on lead and integration leads match your build sheet.</li><li>Temporarily connect a known speaker to one channel (qualified installer) to prove output from the headunit if in doubt.</li><li>Still dead after checks? Rule out <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">power / boot issues</a> and <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Bluetooth routing</a>.</li></ol>",
+            "notes": "<ul><li>Harness: <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 power and speaker wires</a></li><li>Bluetooth shows connected but silent: <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth connects but no audio</a></li><li>Phone projection: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone won’t pair</a>, <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">wireless CP/AA</a></li><li>General audio builds: <a href=\"/pages/support-audio\">Audio hub</a></li></ul>",
+            "problem": "<ul><li>No sound from vehicle speakers from any or some sources.</li></ul>",
+            "quick_answer": "Most “no sound” cases are volume/mute on the MK4, loose speaker plugs, or - when a factory amplifier is retained - the amp not waking because the turn-on or integration leads are wrong. Check those before swapping hardware.",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Screenshot:</strong> MK4 volume level and mute state while playing a test source.</li><li><strong>Photos:</strong> speaker / multi-plug harness ends at the headunit (latched); any factory amp retention module and remote turn-on wiring you can show safely.</li><li><strong>List which sources are silent:</strong> FM, USB built-in player, Bluetooth media - all dead vs only some.</li><li><strong>Amplifier path:</strong> factory amp retained or direct-to-speaker? Name the retention kit or amp if known.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Bluetooth connects but no audio",
+            "url": "/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

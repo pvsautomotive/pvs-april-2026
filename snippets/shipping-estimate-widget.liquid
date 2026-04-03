@@ -1,0 +1,21 @@
+<div id="shipping-estimate" class="mb-4">
+  <p><strong>Estimate Shipping:</strong></p>
+  <input type="text" id="postal-code" placeholder="Enter postcode" class="input w-full mb-2">
+  <button type="button" class="btn btn--secondary w-full" onclick="getShippingEstimate()">Get Quote</button>
+  <p id="quote-result" class="mt-2 text-sm"></p>
+</div>
+
+<script>
+  function getShippingEstimate() {
+    const postcode = document.getElementById('postal-code').value;
+    const result = document.getElementById('quote-result');
+
+    if (!postcode) {
+      result.textContent = 'Please enter a postcode.';
+      return;
+    }
+
+    // Replace this with actual API call later if needed
+    result.textContent = 'Estimated Shipping: $15.00 (Standard)';
+  }
+</script>

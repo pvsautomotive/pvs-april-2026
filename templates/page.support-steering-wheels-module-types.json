@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Bluetooth vs CAN / vehicle-specific SWC interfaces",
+        "category_label": "Controls & modules",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "Bluetooth SWC, CAN bus steering module, wireless steering controls, SWC module choice, vehicle compatibility module, harness match SWC, cruise retention module, steering translator, swc bluetooth vs wired, which steering module, swc module for landcruiser, compatible module, right module for my car, buy steering control module, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "swc bluetooth vs wired, which steering module, swc module for landcruiser, compatible module, right module for my car, buy steering control module",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Describe your headunit SWC port (analog, digital, manufacturer-specific dongle).",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=SWC%20module%20types",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are choosing between SWC module families for your vehicle.</li></ul>",
+            "symptoms": "<ul><li>Unsure which steering interface fits your vehicle generation.</li></ul>",
+            "cause": "<ul><li>Bluetooth bridges, wired CAN translators, and resistor ladders solve different vehicle architectures.</li><li>Feature vs complexity trade-offs (pairing, firmware, support) vary by module family.</li></ul>",
+            "fix": "<ol><li>Start from vehicle year, make, and factory audio type.</li><li>Confirm harness plugs in product photos match yours.</li><li>Check whether cruise / phone buttons need extra leads.</li><li>Buy from a supplier that lists your exact chassis code.</li></ol>",
+            "notes": "<ul><li><a href=\"/pages/support-steering-wheels-resistor-vs-electronic\">Resistor vs electronic</a></li><li><a href=\"/pages/support-steering-wheels-swc-pairing\">Pairing</a></li><li><a href=\"/pages/support-steering-wheels\">Steering hub</a></li></ul>",
+            "quick_answer": "Choosing the wrong SWC module - Bluetooth bridge versus wired CAN translator versus resistor ladder - usually traces back to guessing from photos instead of chassis year and harness type; match the vehicle’s bus or analog SWC architecture before checkout.",
+            "use_this_if": "<ul><li><strong>Choosing</strong> interface family (Bluetooth bridge vs CAN translator vs resistor), before purchase.</li><li>Wrong type installed → <a href=\"/pages/support-steering-wheels-resistor-vs-electronic\">Resistor vs electronic</a> + <a href=\"/pages/support-steering-wheels-troubleshoot-controls-dead\">Troubleshoot</a>. <strong>MK4</strong> → <a href=\"/pages/support-headunits-mk4-steering\">MK4 steering</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Pairing guide",
+            "url": "/pages/support-steering-wheels-swc-pairing"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

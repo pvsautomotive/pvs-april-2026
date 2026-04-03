@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Reverse camera shows black screen",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera black screen, backup camera, no camera picture, AHD, CVBS, MK4, LC76, camera format, video signal, troubleshooting, no signal camera, AHD CVBS format, backup camera blank, camera page black, coax fault, video standard, revers camera, rear camera black, reversing screen black, backup cam blank, camera black in reverse, no image reversing, black screen when backing up, LC70 reverse cam, 70 series camera black, backing camera black, rear cam no image, black when reversing, camera says no signal, revers black, blank reverse picture, reversing camera, backup cam not working",
+        "search_index_extra": "revers camera, rear camera black, reversing screen black, backup cam blank, camera black in reverse, no image reversing, black screen when backing up, LC70 reverse cam, 70 series camera black, reverse camera black screen, backing camera black, rear cam no image, black when reversing, camera says no signal, revers black, blank reverse picture",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Include your camera brand/type if known and a screenshot of the headunit camera format menu (AHD/CVBS).",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20reverse%20camera%20black",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Selecting reverse opens the camera page but the image area stays black or “no signal.”</li><li>Other sources (e.g. front cam on another input) may still work.</li></ul>",
+            "cause": "<ul><li><strong>AHD vs CVBS</strong> mismatch - the headunit is decoding the wrong standard.</li><li>Camera or cable fault on that coax run.</li><li>Very low light on entry‑level sensors (rare - usually a format issue first).</li></ul>",
+            "fix": "<ol><li>In MK4 camera / video settings, match format to the camera - usually try <strong>AHD</strong> for HD aftermarket, <strong>CVBS</strong> for older composite. <strong>Common mistake:</strong> a single tap on “auto” without a deliberate <strong>AHD ↔ CVBS</strong> toggle. After each change, key fully off/on once and test in reverse.</li><li><strong>Still black after both formats:</strong> with reverse engaged, gently flex the coax barrel - if the picture flashes, re-seat or replace the connector/adapter. <strong>If flexing does nothing,</strong> swap the camera to another allowed RCA input (helper in reverse); video on a different port means the original input path or extension is suspect.</li><li>Meter reverse <strong>camera supply and trigger</strong> against your sheet - some cameras stay black if +12 V on the video line is weak or trigger never rises. <strong>Common mistake:</strong> assuming “black” is only format when the camera never fully powers. Use <a href=\"/pages/support-headunits-mk4-cameras\">Camera wiring</a> for routing checks.</li><li>If this camera worked on the factory screen, compare the adapter - wrong video pin or missing feed can look like “no signal.” <strong>If the reverse page never opens at all,</strong> stop here and use <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse display</a>; overview → <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting</a>.</li></ol>",
+            "notes": "<ul><li>No camera page in reverse (stays on radio): <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse display</a></li><li>Wiring: <a href=\"/pages/support-headunits-mk4-cameras\">Wire cameras to the MK4</a></li><li>Overview: <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting</a></li><li>Format primer: <a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">AHD vs CVBS</a></li></ul>",
+            "problem": "<ul><li>Reverse view opens but the image stays black or shows no signal.</li></ul>",
+            "quick_answer": "A reverse screen that opens but stays black is very often AHD versus CVBS mismatch. Toggle the camera format in MK4 settings, reboot once, and test again in reverse.",
+            "use_this_if": "<ul><li><strong>Use this article only on MK4 when</strong> selecting reverse <strong>clearly opens the camera view</strong> (layout/source changes) and the video area is <strong>black, blank, or shows “no signal”</strong>, even if another camera input still works.</li><li><strong>Do not use this article if</strong> reverse <strong>never</strong> leaves radio, maps, or CarPlay/Android Auto → that is a <strong>trigger / input assignment</strong> problem: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse camera showing when in reverse</a>.</li><li><strong>Do not use this article first if</strong> you see a live picture that is <strong>rolling, wrong colours, or scrambled</strong> (not a blank feed), start with <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting overview</a> for AHD/CVBS and cabling context.</li><li><strong>Other headunits</strong> → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a>.</li></ul>",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Screenshot:</strong> MK4 camera / video format page showing current AHD vs CVBS (or NTSC) after your last toggle and key cycle.</li><li><strong>Photos:</strong> camera label or part number; RCA/coax at the headunit and at the camera tail (connectors fully seated).</li><li><strong>Short clip:</strong> reverse engaged after a key cycle - hold on the black or “no signal” view for a few seconds.</li><li><strong>State:</strong> does another camera input on the same headunit show a picture, or is every video input dead?</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "No reverse camera showing when in reverse",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-no-display"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse camera won’t come on, or the picture is wrong (overview)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-cameras"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

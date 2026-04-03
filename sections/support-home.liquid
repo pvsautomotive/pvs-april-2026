@@ -1,0 +1,393 @@
+{%- liquid
+  assign pvs_logo_url = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/New_PVS_Logo_2025-2026_2053f69e-c599-4ba5-8c82-970a513d858d.svg'
+  assign support_hub = 'https://support.pvsautomotive.com.au'
+  assign account_portal = 'https://account.pvsautomotive.com.au/'
+  assign headunits_base = section.settings.headunits_kb_url | default: '/pages/support-headunits'
+  assign sh_icon_headunits = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Headunit_Icon_e8aec394-7102-4c20-a808-773f6abe3b8b.png?v=1774566271'
+  assign sh_icon_phone = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Phone_Connectivity_Icon_b2fd9d2f-c47f-4e66-bd2b-39b895e260fc.png?v=1774566271'
+  assign sh_icon_steering = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Steering_Wheels_Icon_c3560a9c-b1cb-44d0-b5e3-843c74290426.png?v=1774566275'
+  assign sh_icon_cameras = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Cameras_Icon_13d4e462-d232-48f3-9ef7-42b722dd1096.png?v=1774566265'
+  assign sh_icon_audio = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Audio_Icon_fbcde26c-2f66-49dc-b6e6-acccd33e820a.png?v=1774566271'
+  assign sh_icon_install = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Installation_Icon_5ee1c2a3-7ed6-4b51-a66f-a4ba1b8d11a5.png?v=1774566270'
+-%}
+{%- style -%}
+  .support-home {
+    --support-link: #0066cc;
+    --support-text: #1d1d1f;
+    --support-muted: #6e6e73;
+    --support-bg-page: #ffffff;
+    --support-bg-section: #f5f5f7;
+    --support-tile-bg: #f5f5f7;
+    --support-radius-lg: 18px;
+    --support-radius-md: 12px;
+    --support-max: 980px;
+  }
+  .support-home { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--support-text); background: var(--support-bg-page); font-size: 17px; line-height: 1.47059; }
+  .support-home a { color: var(--support-link); text-decoration: none; }
+  .support-home a:hover { text-decoration: underline; }
+  .support-home .wrap { max-width: var(--support-max); margin: 0 auto; padding: 0 22px; }
+  .support-home .hero-logo { display: flex; justify-content: center; padding: 48px 0 24px; }
+  .support-home .hero-logo-link:hover { text-decoration: none; }
+  .support-home .hero-logo-link:hover .hero-logo-mark { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .support-home .hero-logo .hero-logo-mark { width: 159px; height: 159px; border-radius: 50%; background: #f5f5f7; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; border: 1px solid #e8e8ed; }
+  .support-home .hero-logo img { width: 100%; max-width: 200px; height: auto; max-height: 56px; object-fit: contain; object-position: center; background: transparent; border-radius: 0; }
+  .support-home .page-title { text-align: center; padding: 0 0 40px; }
+  .support-home .page-title h1 { margin: 0 0 8px; font-size: 48px; line-height: 1.08349; font-weight: 600; letter-spacing: -0.003em; }
+  .support-home .page-title .intro { margin: 0; font-size: 21px; line-height: 1.381; font-weight: 400; }
+  .support-home .grid-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 24px; padding: 0 0 48px; max-width: 960px; margin: 0 auto; }
+  .support-home .grid-cats a { display: flex; flex-direction: column; align-items: center; width: 120px; color: var(--support-text); font-size: 13px; line-height: 1.25; text-align: center; }
+  .support-home .grid-cats a:hover { text-decoration: none; color: var(--support-link); }
+  .support-home .grid-cats .ph { width: 68px; height: 68px; background: #e8e8ed; border-radius: 8px; margin-bottom: 10px; flex-shrink: 0; }
+  .support-home .grid-cats .cat-icon { width: 68px; height: 68px; margin-bottom: 10px; border-radius: 8px; object-fit: contain; object-position: center; background: #f5f5f7; flex-shrink: 0; }
+  .support-home .tiles-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 0 56px; }
+  @media (max-width: 900px) { .support-home .tiles-3 { grid-template-columns: 1fr; } }
+  .support-home .tile-card { display: block; background: var(--support-tile-bg); border-radius: var(--support-radius-lg); padding: 28px 20px; text-align: center; color: var(--support-link); font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,.06); min-height: 140px; }
+  .support-home .tile-card:hover { text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .support-home .tile-card .chiklet { width: 48px; height: 48px; margin: 0 auto 14px; background: #d2d2d7; border-radius: 10px; }
+  .support-home .tile-card p { margin: 0; }
+  .support-home .search-section { padding: 56px 0 64px; background: var(--support-bg-page); }
+  .support-home .search-section h2 { text-align: center; font-size: 40px; line-height: 1.1; font-weight: 600; margin: 0 0 28px; letter-spacing: -0.003em; }
+  .support-home .search-form-wrap { max-width: 680px; margin: 0 auto; }
+  .support-home .search-field { position: relative; border: 1px solid #d2d2d7; border-radius: 12px; background: #fff; display: flex; align-items: center; padding: 0 12px 0 44px; min-height: 52px; }
+  .support-home .search-field::before { content: ""; position: absolute; left: 14px; width: 18px; height: 18px; border: 2px solid #86868b; border-radius: 50%; opacity: 0.7; }
+  .support-home .search-field input { flex: 1; border: 0; outline: 0; font-size: 17px; padding: 14px 8px; font-family: inherit; background: transparent; }
+  .support-home .section-muted { background: var(--support-bg-section); padding: 64px 0; }
+  .support-home .banner-row { display: flex; flex-direction: column; gap: 20px; }
+  .support-home .tile-h { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: var(--support-radius-lg); overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  @media (max-width: 734px) { .support-home .tile-h { grid-template-columns: 1fr; } .support-home .tile-h.repair .content { order: 1; } .support-home .tile-h.repair .media { order: 2; } }
+  .support-home .tile-h .content { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; }
+  .support-home .tile-h .content h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.14; font-weight: 600; }
+  .support-home .tile-h .content p { margin: 0 0 16px; }
+  .support-home .tile-h .media { background: #e8e8ed; min-height: 280px; display: flex; align-items: center; justify-content: center; color: var(--support-muted); font-size: 13px; }
+  .support-home .tile-h .media img { width: 100%; height: auto; display: block; max-height: 380px; object-fit: cover; }
+  .support-home .link-chevron { font-size: 17px; }
+  .support-home .link-chevron::after { content: " ›"; }
+  .support-home .section-title { text-align: center; padding: 48px 0 32px; }
+  .support-home .section-title h2 { margin: 0; font-size: 28px; font-weight: 600; }
+  .support-home .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 32px; }
+  @media (max-width: 734px) { .support-home .two-up { grid-template-columns: 1fr; } }
+  .support-home .content-block { text-align: center; }
+  .support-home .content-block .ph-img { width: 100%; max-width: 343px; height: 180px; margin: 0 auto 20px; background: #d2d2d7; border-radius: var(--support-radius-md); }
+  .support-home .content-block h3 { margin: 0 0 10px; font-size: 19px; font-weight: 600; }
+  .support-home .content-block p { margin: 0 0 14px; text-align: center; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .support-home .tile-full { background: #fff; border-radius: var(--support-radius-lg); padding: 40px 32px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.06); margin-bottom: 24px; }
+  .support-home .tile-full h2 { margin: 0 0 16px; font-size: 19px; font-weight: 600; }
+  .support-home .tile-full p { margin: 0 0 12px; text-align: left; max-width: 820px; margin-left: auto; margin-right: auto; }
+  .support-home .split-2-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding-bottom: 48px; }
+  @media (max-width: 900px) { .support-home .split-2-3 { grid-template-columns: 1fr; } }
+  .support-home .tile-split { background: #fff; border-radius: var(--support-radius-lg); padding: 32px 28px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .support-home .tile-split h2 { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+  .support-home .tile-split p { margin: 0 0 12px; font-size: 17px; }
+  .support-home .tile-split .gift-icon { width: 40px; height: 40px; background: #e8e8ed; border-radius: 8px; margin-bottom: 12px; }
+  .support-home .programs { background: #fff; padding: 48px 0 80px; border-top: 1px solid #d2d2d7; }
+  .support-home .programs h2 { font-size: 19px; font-weight: 600; margin: 0 0 16px; }
+  .support-home .programs ul { list-style: none; padding: 0; margin: 0; }
+  .support-home .programs li { margin-bottom: 10px; }
+  .support-home .programs a { font-size: 17px; }
+{%- endstyle -%}
+
+<div class="support-home" role="main">
+  <div class="hero-logo">
+    <a href="{{ section.settings.hub_url | default: support_hub }}" class="hero-logo-link" style="text-decoration:none;color:inherit;" aria-label="PVS Support, home">
+      <div class="hero-logo-mark">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 400 }}" width="140" height="90" alt="{{ section.settings.logo_alt | default: 'PVS Automotive' }}" loading="eager" />
+        {% else %}
+          <img src="{{ pvs_logo_url }}" width="140" height="90" alt="{{ section.settings.logo_alt | default: 'PVS Automotive' }}" loading="eager" />
+        {% endif %}
+      </div>
+    </a>
+  </div>
+
+  <div class="page-title wrap">
+    <h1>{{ section.settings.heading | default: 'PVS Support' }}</h1>
+    <p class="intro">{{ section.settings.intro | default: 'Need help? Start here.' }}</p>
+  </div>
+
+  <div class="wrap">
+    <nav class="grid-cats" aria-label="Support topics">
+      {% for block in section.blocks %}
+        {% if block.type == 'product_link' %}
+          <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+            {% if block.settings.icon_url != blank %}
+              <img src="{{ block.settings.icon_url | escape }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" />
+            {% elsif block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 136 }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" />
+            {% else %}
+              <span class="ph" aria-hidden="true"></span>
+            {% endif %}
+            <span aria-label="{{ block.settings.label }}">{{ block.settings.label }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+      {% if section.blocks.size == 0 %}
+        <a href="{{ headunits_base }}"><img src="{{ sh_icon_headunits }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" /><span>Headunits</span></a>
+        <a href="{{ headunits_base }}#phone-connectivity"><img src="{{ sh_icon_phone }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" /><span>Phone Connectivity</span></a>
+        <a href="{{ headunits_base }}#steering-controls"><img src="{{ sh_icon_steering }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" /><span>Steering Controls</span></a>
+        <a href="{{ headunits_base }}#cameras"><img src="{{ sh_icon_cameras }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" /><span>Cameras</span></a>
+        <a href="{{ headunits_base }}#audio"><img src="{{ sh_icon_audio }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" /><span>Audio</span></a>
+        <a href="{{ headunits_base }}#installation"><img src="{{ sh_icon_install }}" width="68" height="68" alt="" class="cat-icon" loading="lazy" /><span>Installation</span></a>
+      {% endif %}
+    </nav>
+
+    <div class="tiles-3">
+      <a class="tile-card" href="{{ section.settings.tile_1_url | default: account_portal }}">
+        {% if section.settings.tile_1_icon != blank %}
+          <img src="{{ section.settings.tile_1_icon | image_url: width: 96 }}" alt="" width="48" height="48" class="chiklet" loading="lazy" style="border-radius:10px;" />
+        {% else %}
+          <div class="chiklet" aria-hidden="true"></div>
+        {% endif %}
+        <p>{{ section.settings.tile_1_text | default: 'Track your order' }}</p>
+      </a>
+      <a class="tile-card" href="{{ section.settings.tile_2_url | default: account_portal }}">
+        {% if section.settings.tile_2_icon != blank %}
+          <img src="{{ section.settings.tile_2_icon | image_url: width: 96 }}" alt="" width="48" height="48" class="chiklet" loading="lazy" style="border-radius:10px;" />
+        {% else %}
+          <div class="chiklet" aria-hidden="true"></div>
+        {% endif %}
+        <p>{{ section.settings.tile_2_text | default: 'View your order history' }}</p>
+      </a>
+      <a class="tile-card" href="{% if section.settings.tile_3_url != blank %}{{ section.settings.tile_3_url }}{% else %}{{ support_hub }}/warranty-returns{% endif %}">
+        {% if section.settings.tile_3_icon != blank %}
+          <img src="{{ section.settings.tile_3_icon | image_url: width: 96 }}" alt="" width="48" height="48" class="chiklet" loading="lazy" style="border-radius:10px;" />
+        {% else %}
+          <div class="chiklet" aria-hidden="true"></div>
+        {% endif %}
+        <p>{{ section.settings.tile_3_text | default: 'Warranty & returns' }}</p>
+      </a>
+    </div>
+  </div>
+
+  <section class="search-section" aria-label="Search support">
+    <h2 class="wrap">{{ section.settings.search_heading | default: 'Search for More Topics' }}</h2>
+    <div class="search-form-wrap wrap">
+      <form action="{% if section.settings.search_action_url != blank %}{{ section.settings.search_action_url }}{% else %}{{ routes.search_url }}{% endif %}" method="get" id="support-search-form" class="search-form">
+        {% if section.settings.search_action_url == blank %}
+          <input type="hidden" name="type" value="page" />
+        {% endif %}
+        <label for="support-search-input" class="visually-hidden">{{ section.settings.search_placeholder | default: 'Search support' }}</label>
+        <div class="search-field">
+          <input id="support-search-input" name="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="{{ section.settings.search_placeholder | default: 'Search support' }}" />
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section-muted">
+    <div class="wrap banner-row">
+      <div class="tile-h">
+        <div class="content">
+          <h2>{{ section.settings.applecare_heading | default: 'Backed by PVS' }}</h2>
+          <div>
+            <p>{{ section.settings.applecare_body | default: "PVS support helps you get the most from your upgrade. We're here for product questions, compatibility checks, and guidance on care and use of your PVS headunit and accessories." }}</p>
+          </div>
+          <p><a class="link-chevron" href="{% if section.settings.applecare_url != blank %}{{ section.settings.applecare_url }}{% else %}{{ support_hub }}/about-support{% endif %}">{{ section.settings.applecare_link | default: 'Learn more' }}</a></p>
+        </div>
+        <div class="media">
+          {% if section.settings.applecare_image != blank %}
+            <img src="{{ section.settings.applecare_image | image_url: width: 980 }}" alt="" loading="lazy" />
+          {% else %}
+            [Placeholder] PVS support image
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="tile-h repair">
+        <div class="content">
+          <h2>{{ section.settings.repair_heading | default: 'Installation & service' }}</h2>
+          <div>
+            <p>{{ section.settings.repair_body | default: 'We can help you plan a correct fitment or connect you with trusted installers who work to PVS specifications and use genuine or approved parts where it matters.' }}</p>
+          </div>
+          <p><a class="link-chevron" href="{% if section.settings.repair_url != blank %}{{ section.settings.repair_url }}{% else %}{{ support_hub }}/service{% endif %}">{{ section.settings.repair_link | default: 'Get help' }}</a></p>
+        </div>
+        <div class="media">
+          {% if section.settings.repair_image != blank %}
+            <img src="{{ section.settings.repair_image | image_url: width: 980 }}" alt="" loading="lazy" />
+          {% else %}
+            [Placeholder] Installation & service image
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>{{ section.settings.explore_heading | default: 'More to explore' }}</h2>
+      </div>
+
+      <div class="two-up">
+        <div class="content-block">
+          {% if section.settings.youtube_image != blank %}
+            <img src="{{ section.settings.youtube_image | image_url: width: 686 }}" alt="" width="343" height="180" loading="lazy" style="border-radius:var(--support-radius-md);margin:0 auto 20px;display:block;max-width:343px;height:auto;object-fit:cover;" />
+          {% else %}
+            <div class="ph-img" role="img" aria-label="Placeholder"></div>
+          {% endif %}
+          <h3>{{ section.settings.youtube_heading | default: 'PVS on YouTube' }}</h3>
+          <p>{{ section.settings.youtube_body | default: 'Watch install walkthroughs, product overviews, and tips for CarPlay, Android Auto, and off-road apps on your headunit.' }}</p>
+          <p><a class="link-chevron" href="{% if section.settings.youtube_url != blank %}{{ section.settings.youtube_url }}{% else %}{{ support_hub }}/youtube{% endif %}" rel="nofollow">Visit PVS on YouTube</a></p>
+        </div>
+        <div class="content-block">
+          {% if section.settings.today_image != blank %}
+            <img src="{{ section.settings.today_image | image_url: width: 686 }}" alt="" width="343" height="180" loading="lazy" style="border-radius:var(--support-radius-md);margin:0 auto 20px;display:block;max-width:343px;height:auto;object-fit:cover;" />
+          {% else %}
+            <div class="ph-img" role="img" aria-label="Placeholder"></div>
+          {% endif %}
+          <h3>{{ section.settings.today_heading | default: 'Visit PVS' }}</h3>
+          <p>{{ section.settings.today_body | default: 'See products in person, ask fitment questions, and get advice tailored to your vehicle.' }}</p>
+          <p><a class="link-chevron" href="{% if section.settings.today_url != blank %}{{ section.settings.today_url }}{% else %}{{ support_hub }}/contact{% endif %}">Contact &amp; location</a></p>
+        </div>
+      </div>
+
+      <div class="tile-full">
+        <h2>{{ section.settings.longevity_heading | default: 'Built for the long haul' }}</h2>
+        <div>
+          <p>{{ section.settings.longevity_body | default: "At PVS, we focus on upgrades that suit real-world driving: touring, daily use, and harsh conditions. Our approach balances performance, durability, and support so you can rely on your system for years to come." }}</p>
+          <p>Learn more about how PVS approaches product quality and ongoing support. <a href="{% if section.settings.longevity_pdf_url != blank %}{{ section.settings.longevity_pdf_url }}{% else %}{{ support_hub }}/quality{% endif %}">Quality overview</a></p>
+        </div>
+      </div>
+
+      <div class="split-2-3">
+        <div class="tile-split">
+          <h2>{{ section.settings.counterfeit_heading | default: 'Genuine parts &amp; safe installs' }}</h2>
+          <div>
+            {% if section.settings.counterfeit_body != blank %}
+              <p>{{ section.settings.counterfeit_body }}</p>
+            {% else %}
+              <p>Some third-party adapters, harnesses, and displays may not meet vehicle or safety standards. For battery, charging, and critical electronics work, we recommend sourcing through <a href="{% if section.settings.pvs_store_url != blank %}{{ section.settings.pvs_store_url }}{% else %}{{ support_hub }}/genuine-parts{% endif %}">PVS</a> or a <a href="{% if section.settings.authorized_partner_url != blank %}{{ section.settings.authorized_partner_url }}{% else %}{{ support_hub }}/genuine-parts{% endif %}">PVS-authorized partner</a>. If you need a replacement power adapter or cable, choose parts rated for in-vehicle use.</p>
+              <p>Non-genuine screens and camera kits can affect image quality and reliability. PVS-approved fitment paths are designed around correct integration with your vehicle.</p>
+            {% endif %}
+          </div>
+        </div>
+        <div class="tile-split">
+          <div class="gift-icon" aria-hidden="true"></div>
+          <h2>{{ section.settings.giftcard_heading | default: 'Beware of payment scams' }}</h2>
+          <p>{{ section.settings.giftcard_body | default: 'Be cautious of scams involving prepaid cards, wire transfers, or requests for payment outside our official checkout. PVS will never ask you to pay with gift cards to secure an order.' }}</p>
+          <p><a class="link-chevron" href="{% if section.settings.giftcard_url != blank %}{{ section.settings.giftcard_url }}{% else %}{{ support_hub }}/payment-scams{% endif %}">Learn more</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs wrap">
+    <h2>{{ section.settings.programs_heading | default: 'Service bulletins &amp; notices' }}</h2>
+    <ul class="links-stacked">
+      {% if section.settings.program_1_text != blank %}
+        <li><a href="{% if section.settings.program_1_url != blank %}{{ section.settings.program_1_url }}{% else %}{{ support_hub }}/bulletins{% endif %}">{{ section.settings.program_1_text }}</a></li>
+      {% endif %}
+      {% if section.settings.program_2_text != blank %}
+        <li><a href="{% if section.settings.program_2_url != blank %}{{ section.settings.program_2_url }}{% else %}{{ support_hub }}/bulletins{% endif %}">{{ section.settings.program_2_text }}</a></li>
+      {% endif %}
+      {% if section.settings.program_3_text != blank %}
+        <li><a href="{% if section.settings.program_3_url != blank %}{{ section.settings.program_3_url }}{% else %}{{ support_hub }}/bulletins{% endif %}">{{ section.settings.program_3_text }}</a></li>
+      {% endif %}
+      {% if section.settings.program_1_text == blank and section.settings.program_2_text == blank and section.settings.program_3_text == blank %}
+        <li><a href="{{ support_hub }}/bulletins">LC70 headunit firmware &amp; compatibility notice</a></li>
+        <li><a href="{{ support_hub }}/bulletins">Wireless CarPlay &amp; Android Auto troubleshooting</a></li>
+        <li><a href="{{ support_hub }}/bulletins">AHD reverse camera wiring reference</a></li>
+      {% endif %}
+      <li style="margin-top: 16px;"><a class="link-chevron" href="{% if section.settings.programs_all_url != blank %}{{ section.settings.programs_all_url }}{% else %}{{ support_hub }}/bulletins{% endif %}">See all bulletins</a></li>
+    </ul>
+  </section>
+</div>
+
+<script src="{{ 'pvs-support-analytics.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Support Home",
+  "tag": "section",
+  "class": "section-support-home",
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "paragraph", "content": "Headunits is the primary knowledge base. Phone, cameras, audio, steering, and installation tiles link into that hub (section anchors). Track order and order history use the customer account portal." },
+    { "type": "paragraph", "content": "Support search submits fire support_search_submit to the dataLayer (support_search_query, support_search_source: support_home) for GA4 / GTM." },
+    { "type": "url", "id": "headunits_kb_url", "label": "Headunits knowledge base URL", "info": "Blank = /pages/support-headunits. Category tiles append #phone-connectivity, #cameras, #audio, #steering-controls, #installation. Set full URL if the hub lives on another host." },
+    { "type": "paragraph", "content": "If no logo is selected, the PVS logo (SVG) from Shopify CDN is used on a light circle." },
+    { "type": "url", "id": "hub_url", "label": "Support hub URL (logo link)", "info": "Leave blank to use https://support.pvsautomotive.com.au" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (optional override)" },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt text", "default": "PVS Automotive" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "PVS Support" },
+    { "type": "text", "id": "intro", "label": "Intro", "default": "Need help? Start here." },
+    { "type": "header", "content": "Quick action tiles" },
+    { "type": "image_picker", "id": "tile_1_icon", "label": "Tile 1 icon" },
+    { "type": "text", "id": "tile_1_text", "label": "Tile 1 text", "default": "Track your order" },
+    { "type": "url", "id": "tile_1_url", "label": "Tile 1 URL (track order)", "info": "Blank = https://account.pvsautomotive.com.au/" },
+    { "type": "image_picker", "id": "tile_2_icon", "label": "Tile 2 icon" },
+    { "type": "text", "id": "tile_2_text", "label": "Tile 2 text", "default": "View your order history" },
+    { "type": "url", "id": "tile_2_url", "label": "Tile 2 URL (order history)", "info": "Blank = https://account.pvsautomotive.com.au/" },
+    { "type": "image_picker", "id": "tile_3_icon", "label": "Tile 3 icon" },
+    { "type": "text", "id": "tile_3_text", "label": "Tile 3 text", "default": "Warranty & returns" },
+    { "type": "url", "id": "tile_3_url", "label": "Tile 3 URL", "info": "Blank = …/warranty-returns" },
+    { "type": "header", "content": "Search" },
+    { "type": "text", "id": "search_heading", "label": "Search heading", "default": "Search for More Topics" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search support" },
+    { "type": "url", "id": "search_action_url", "label": "Search form action URL", "info": "Blank = this shop’s /search with type=page only (support articles, not products). Set a full URL to use an external help centre instead." },
+    { "type": "header", "content": "Support banner (Backed by PVS)" },
+    { "type": "image_picker", "id": "applecare_image", "label": "Banner image" },
+    { "type": "text", "id": "applecare_heading", "label": "Heading", "default": "Backed by PVS" },
+    { "type": "textarea", "id": "applecare_body", "label": "Body" },
+    { "type": "url", "id": "applecare_url", "label": "Link URL", "info": "Blank = …/about-support" },
+    { "type": "text", "id": "applecare_link", "label": "Link text", "default": "Learn more" },
+    { "type": "header", "content": "Installation & service" },
+    { "type": "image_picker", "id": "repair_image", "label": "Image" },
+    { "type": "text", "id": "repair_heading", "label": "Heading", "default": "Installation & service" },
+    { "type": "textarea", "id": "repair_body", "label": "Body" },
+    { "type": "url", "id": "repair_url", "label": "Link URL", "info": "Blank = …/service" },
+    { "type": "text", "id": "repair_link", "label": "Link text", "default": "Get help" },
+    { "type": "header", "content": "More to explore" },
+    { "type": "text", "id": "explore_heading", "label": "Section heading", "default": "More to explore" },
+    { "type": "image_picker", "id": "youtube_image", "label": "YouTube block image" },
+    { "type": "text", "id": "youtube_heading", "label": "Column 1 heading", "default": "PVS on YouTube" },
+    { "type": "textarea", "id": "youtube_body", "label": "Column 1 body" },
+    { "type": "url", "id": "youtube_url", "label": "Column 1 URL", "info": "Blank = …/youtube" },
+    { "type": "image_picker", "id": "today_image", "label": "Visit PVS block image" },
+    { "type": "text", "id": "today_heading", "label": "Column 2 heading", "default": "Visit PVS" },
+    { "type": "textarea", "id": "today_body", "label": "Column 2 body" },
+    { "type": "url", "id": "today_url", "label": "Column 2 URL", "info": "Blank = …/contact" },
+    { "type": "header", "content": "Built for the long haul" },
+    { "type": "text", "id": "longevity_heading", "label": "Heading", "default": "Built for the long haul" },
+    { "type": "textarea", "id": "longevity_body", "label": "Body" },
+    { "type": "url", "id": "longevity_pdf_url", "label": "Quality overview URL", "info": "Blank = …/quality" },
+    { "type": "header", "content": "Warnings" },
+    { "type": "text", "id": "counterfeit_heading", "label": "Parts & installs heading", "default": "Genuine parts & safe installs" },
+    { "type": "textarea", "id": "counterfeit_body", "label": "Parts body (leave blank for default)" },
+    { "type": "url", "id": "pvs_store_url", "label": "PVS / genuine parts URL", "info": "Blank = …/genuine-parts" },
+    { "type": "url", "id": "authorized_partner_url", "label": "Authorized partner URL", "info": "Blank = …/genuine-parts" },
+    { "type": "text", "id": "giftcard_heading", "label": "Scams heading", "default": "Beware of payment scams" },
+    { "type": "textarea", "id": "giftcard_body", "label": "Scams body" },
+    { "type": "url", "id": "giftcard_url", "label": "Learn more URL", "info": "Blank = …/payment-scams" },
+    { "type": "header", "content": "Bulletins & notices" },
+    { "type": "text", "id": "programs_heading", "label": "Heading", "default": "Service bulletins & notices" },
+    { "type": "text", "id": "program_1_text", "label": "Notice 1 text" },
+    { "type": "url", "id": "program_1_url", "label": "Notice 1 URL" },
+    { "type": "text", "id": "program_2_text", "label": "Notice 2 text" },
+    { "type": "url", "id": "program_2_url", "label": "Notice 2 URL" },
+    { "type": "text", "id": "program_3_text", "label": "Notice 3 text" },
+    { "type": "url", "id": "program_3_url", "label": "Notice 3 URL" },
+    { "type": "url", "id": "programs_all_url", "label": "See all bulletins URL", "info": "Blank = …/bulletins" }
+  ],
+  "blocks": [
+    {
+      "type": "product_link",
+      "name": "Category link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "url", "label": "URL" },
+        { "type": "url", "id": "icon_url", "label": "Icon image URL", "info": "Optional. Full CDN URL from Shopify Files. Overrides Icon when set." },
+        { "type": "image_picker", "id": "image", "label": "Icon" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Home",
+      "blocks": [
+        { "type": "product_link", "settings": { "label": "Headunits", "url": "/pages/support-headunits", "icon_url": "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Headunit_Icon_e8aec394-7102-4c20-a808-773f6abe3b8b.png?v=1774566271" } },
+        { "type": "product_link", "settings": { "label": "Phone Connectivity", "url": "/pages/support-headunits#phone-connectivity", "icon_url": "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Phone_Connectivity_Icon_b2fd9d2f-c47f-4e66-bd2b-39b895e260fc.png?v=1774566271" } },
+        { "type": "product_link", "settings": { "label": "Steering Controls", "url": "/pages/support-headunits#steering-controls", "icon_url": "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Steering_Wheels_Icon_c3560a9c-b1cb-44d0-b5e3-843c74290426.png?v=1774566275" } },
+        { "type": "product_link", "settings": { "label": "Cameras", "url": "/pages/support-headunits#cameras", "icon_url": "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Cameras_Icon_13d4e462-d232-48f3-9ef7-42b722dd1096.png?v=1774566265" } },
+        { "type": "product_link", "settings": { "label": "Audio", "url": "/pages/support-headunits#audio", "icon_url": "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Audio_Icon_fbcde26c-2f66-49dc-b6e6-acccd33e820a.png?v=1774566271" } },
+        { "type": "product_link", "settings": { "label": "Installation", "url": "/pages/support-headunits#installation", "icon_url": "https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Installation_Icon_5ee1c2a3-7ed6-4b51-a66f-a4ba1b8d11a5.png?v=1774566270" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

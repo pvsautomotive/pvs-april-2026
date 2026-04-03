@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "How do I remove the factory radio and fit the MK4 fascia?",
+        "category_label": "Installation",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "remove factory radio, fascia, trim clips, LC70, dash panel, 9 inch, MK4, install, PVS, guide, install fascia, dash trim, LC70 stereo removal, MK4 panel, clip kit, facia fit, center stack, plastic trim, PVS fascia, dash trim removal 70 series, landcruiser radio removal, fitting mk4 kit, how to remove stock stereo, how to remove toyota radio, landcruiser dash removal, fascia wont clip, gap on side, trapped wire, facsia, trim clips broke, radio stuck, retro fit, take out factory radio, remove stock stereo, dash wont clip, facia wont fit, facia, install facia, PVS facia, facia wont clip",
+        "search_index_extra": "dash trim removal 70 series, landcruiser radio removal, fitting mk4 kit, how to remove stock stereo, how to remove toyota radio, landcruiser dash removal, fascia wont clip, gap on side, trapped wire, facsia, trim clips broke, radio stuck, retro fit",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send photos of the factory opening beside the PVS fascia and note your model year if gaps or clips don’t line up.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20fascia%20fitment",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this when you are physically removing the factory radio and clipping in the MK4 fascia and trim. For fitment and kit-contents checks before you start, use <a href=\"/pages/support-headunits-mk4-install-before\">install before you begin</a>; for power, earth, and speaker wiring after the stack is in, use the <a href=\"/pages/support-headunits-mk4-install-harness\">harness</a> guide.</p>",
+            "problem": "<ul><li>You are swapping the factory radio stack for the MK4 fascia and screen.</li></ul>",
+            "symptoms": "<ul><li>Clips will not seat; gap on one side.</li><li>Harness bundle trapped behind the screen.</li><li>Wrong vehicle dash family.</li></ul>",
+            "cause": "<ul><li>Wrong dash family, clip order, or a thick harness bundle behind the stack stops the fascia seating squarely.</li></ul>",
+            "fix": "<ol><li>Disconnect battery negative if your procedure requires it near airbag trim.</li><li>Remove surrounding trim; unplug looms and antenna; label if needed.</li><li>Remove factory unit; move any brackets the PVS sheet specifies.</li><li>Offer MK4 assembly square; clip evenly - no twist.</li><li>Screws firm, not over-tight.</li><li>Check gaps before zip-tying harnesses.</li><li>Next: <a href=\"/pages/support-headunits-mk4-install-harness\">Route and plug the PVS harness</a>, then <a href=\"/pages/support-headunits-mk4-first-boot\">run first-time setup</a>.</li></ol>",
+            "notes": "<ul><li>Fitment: <a href=\"/pages/support-headunits-mk4-install-before\">Will it fit / what’s in the box</a></li><li>Wiring: <a href=\"/pages/support-headunits-mk4-install-harness\">Harness</a></li><li>Cameras: <a href=\"/pages/support-headunits-mk4-cameras\">Camera wiring</a></li><li>No boot after install: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power troubleshooting</a></li></ul>",
+            "quick_answer": "Clips that will not bite or a gap along one edge on MK4 usually means trim order is wrong or the loom is bunched behind the stack - re-offer the assembly square, relieve harness bulk, then clip evenly before final screws."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Will the MK4 fit my 70 Series? What’s in the box?",
+            "url": "/pages/support-headunits-mk4-install-before"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "How do I wire cameras and the reverse trigger?",
+            "url": "/pages/support-headunits-mk4-cameras"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

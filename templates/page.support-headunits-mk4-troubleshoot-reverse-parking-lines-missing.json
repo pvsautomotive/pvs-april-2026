@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Reverse camera parking guidelines missing (MK4)",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera guidelines, parking lines missing, backup overlay MK4, dynamic parking lines LC70, reverse assist overlay, no parking lines reverse camera, guidelines missing backup cam, parking assist lines gone, reverse overlay not showing, trajectory lines missing, no guidelines reverse, parking lines gone",
+        "search_index_extra": "no parking lines reverse camera, guidelines missing backup cam, parking assist lines gone, reverse overlay not showing, trajectory lines missing",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send camera model, whether lines appeared on the factory screen before, and a photo of the MK4 reverse settings page if possible.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20reverse%20guidelines",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li><strong>Use this article only when</strong> reverse <strong>video is normal</strong> but <strong>parking / trajectory guidelines</strong> never show - that is not a black-screen or trigger fault.</li><li><strong>No camera page in reverse (stays on radio)</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse camera showing when in reverse</a>.</li><li><strong>Camera opens but black or “no signal”</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse camera shows black screen</a>.</li><li><strong>General camera faults</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting overview</a>.</li></ul>",
+            "problem": "<ul><li>The reverse camera image works, but dynamic or static parking guidelines expected on the MK4 are missing.</li></ul>",
+            "symptoms": "<ul><li>Live video with no overlay while reversing.</li><li>Factory Toyota camera lost “predictive” lines after moving to MK4.</li><li>Lines present on another monitor previously, absent only on MK4.</li><li>Menu toggle for guidelines seems to do nothing.</li></ul>",
+            "cause": "<ul><li>Many aftermarket cameras only send video - <strong>guidelines are generated</strong> only when the camera or headunit explicitly supports and enables them.</li><li>Factory cameras sometimes embed metadata or use a manufacturer-specific bus the aftermarket unit cannot decode - only a plain image arrives.</li><li>MK4 camera menu option for guidelines disabled after a firmware reset or wrong input profile.</li><li>Wrong camera SKU: parking lines were a marketing photo on the retail box, not a feature of that sensor.</li></ul>",
+            "fix": "<ol><li>Open <strong>Camera / reverse settings</strong> on the MK4 and enable parking lines, mirroring, and any “trajectory” option trial - full key cycle between changes.</li><li>Confirm which camera model is fitted; read the datasheet for “movable guidelines” vs simple overlay - budget sensors often have <strong>none</strong>.</li><li>If replacing to gain lines, shortlist cameras that advertise <strong>headunit-generated or camera-generated</strong> overlays compatible with your stack - see <a href=\"/pages/support-cameras-choose-reverse-camera\">choosing a camera</a>.</li><li>When upgrading from factory Toyota camera integration, expect some OEM-only overlays not to carry across - plan on an aftermarket camera with built-in static lines if required.</li><li>Re-seat the video harness after menu proves the feature exists - rare blank overlay channel from a half-latched adapter.</li></ol>",
+            "notes": "<ul><li>Camera wiring overview: <a href=\"/pages/support-headunits-mk4-cameras\">MK4 cameras</a></li><li>General faults: <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">MK4 camera troubleshooting</a></li><li>Video format issues: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Black screen</a> · <a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">AHD vs CVBS</a></li><li>Non-MK4: <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a></li></ul>",
+            "quick_answer": "Missing parking lines on MK4 usually means the camera simply doesn’t output overlays the unit can draw - or the feature is off in camera settings - enable guidelines in the MK4 menu, confirm the camera actually supports lines, and expect some factory Toyota overlays not to transfer to aftermarket heads.",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Screenshot:</strong> MK4 reverse / camera menu with parking-line, mirroring, or trajectory toggles visible (show each state you tried).</li><li><strong>Short clip:</strong> reverse with live video - hold steady so we see the image with no overlay.</li><li><strong>Camera:</strong> model name, box label, or link to the product listing if aftermarket; say whether lines worked on the <strong>factory</strong> screen before the MK4.</li><li><strong>State:</strong> after a full key cycle, are guidelines still absent on every reverse?</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse camera shows black screen",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-black-screen"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse camera won’t come on, or the picture is wrong",
+            "url": "/pages/support-headunits-mk4-troubleshoot-cameras"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Choosing a reverse camera",
+            "url": "/pages/support-cameras-choose-reverse-camera"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

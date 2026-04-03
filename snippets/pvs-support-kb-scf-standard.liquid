@@ -1,0 +1,49 @@
+{%- comment -%}
+  Standard support article body (single reusable structure):
+  Use this article if… (optional) → Quick answer → Problem → Symptoms → Cause → Fix → Notes → Escalation (optional).
+  @param block {block} Theme section block with type symptom_cause_fix
+{%- endcomment -%}
+<section class="kb-section kb-section--scf" id="scf-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.use_this_if != blank %}
+    <div class="kb-use-this-if" aria-label="When to use this article">
+      <h2 class="kb-use-this-if__title">Use this article if…</h2>
+      <div class="kb-prose rte">{{ block.settings.use_this_if }}</div>
+    </div>
+  {% endif %}
+  {% if block.settings.quick_answer != blank %}
+    <div class="kb-quick-answer">
+      <h2 class="kb-quick-answer__title">Quick answer</h2>
+      <p class="kb-quick-answer__text">{{ block.settings.quick_answer | escape | newline_to_br }}</p>
+    </div>
+  {% endif %}
+  {% if block.settings.problem != blank %}
+    <h2 id="scf-prob-{{ block.id }}" class="kb-scf-h2">Problem</h2>
+    <div class="kb-prose rte">{{ block.settings.problem }}</div>
+  {% endif %}
+  {% if block.settings.symptoms != blank %}
+    <h2 id="scf-sym-{{ block.id }}" class="kb-scf-h2">Symptoms</h2>
+    <div class="kb-prose rte">{{ block.settings.symptoms }}</div>
+  {% endif %}
+  {% if block.settings.cause != blank %}
+    <h2 id="scf-cause-{{ block.id }}" class="kb-scf-h2">Cause</h2>
+    <div class="kb-prose rte">{{ block.settings.cause }}</div>
+  {% endif %}
+  {% if block.settings.fix != blank %}
+    <h2 id="scf-fix-{{ block.id }}" class="kb-scf-h2 kb-scf-h2--fix">
+      Fix <span class="kb-heading-hint">Step-by-step</span>
+    </h2>
+    <div class="kb-prose rte kb-prose--fix">{{ block.settings.fix }}</div>
+  {% endif %}
+  {% if block.settings.notes != blank %}
+    <div class="kb-scf-notes">
+      <h2 id="scf-notes-{{ block.id }}" class="kb-scf-h2">Notes</h2>
+      <div class="kb-prose rte">{{ block.settings.notes }}</div>
+    </div>
+  {% endif %}
+  {% if block.settings.escalation != blank %}
+    <div class="kb-scf-escalation">
+      <h2 id="scf-escalation-{{ block.id }}" class="kb-scf-h2">Still stuck? Send us these photos</h2>
+      <div class="kb-prose rte">{{ block.settings.escalation }}</div>
+    </div>
+  {% endif %}
+</section>

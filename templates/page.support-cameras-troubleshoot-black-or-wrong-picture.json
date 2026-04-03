@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Black screen, rolling lines, or wrong picture when reversing",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera, black screen, AHD, CVBS, wrong format, rolling picture, troubleshooting, PVS, camera black screen, wrong aspect camera, format mismatch, adapter wrong pinout, coax fault reverse, backup cam blank, revers camera fuzzy, camera stripes, doesnt match headunit, reverse camera black screen, backup cam lines rolling, picture upside down camera, stripes on camera, fuzzy reverse image, black backup cam, reversing camera, backup cam not working, rear camera black, camera no signal, doesnt match head unit",
+        "search_index_extra": "backup cam blank, revers camera fuzzy, camera stripes, doesnt match headunit, reverse camera black screen, backup cam lines rolling, picture upside down camera, stripes on camera, fuzzy reverse image, black backup cam",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send your headunit model, camera part number, and whether it ever worked after install.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Camera%20picture%20wrong%20%2F%20black",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Black screen but reverse overlay or “camera” page appears.</li><li>Scrolling or rolling bars; monochrome noise.</li><li>Image upside-down or wrong aspect - was OK until a settings change.</li></ul>",
+            "cause": "<ul><li><strong>Format mismatch</strong>: camera outputs AHD while input expects CVBS (or vice versa).</li><li><strong>Cable/connector</strong>: shield open, water wicking, bent centre pin.</li><li><strong>Adapter</strong> between factory loom and aftermarket headunit on wrong pinout.</li><li><strong>Loose extension</strong> on a long coax run.</li></ul>",
+            "fix": "<ol><li>On the headunit, open camera settings and try the other video standard (AHD/CVBS/NTSC) one at a time - with a full reverse cycle between changes.</li><li>Reseat every RCA/extension; inspect for corrosion behind the number plate.</li><li>Short test: temporarily run a known-good camera with a short lead direct to the headunit input.</li><li>If factory integration is involved, compare to the supplier diagram - especially shared ground references.</li><li>Still wrong? Photograph both ends of the loom before emailing support.</li></ol>",
+            "notes": "<p>Headunit-specific MK4 paths: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse camera shows black screen (MK4)</a> · <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Reverse camera won’t come on or picture is wrong (MK4)</a>.</p>",
+            "problem": "<ul><li>Black screen, rolling lines, or wrong picture when reversing.</li></ul>",
+            "quick_answer": "Black screen, noise, or rolling bars right after install usually mean the headunit video format does not match the camera. In camera settings, try the other standard (e.g. AHD vs CVBS) one step at a time.",
+            "use_this_if": "<ul><li>You have a <strong>generic reversing camera</strong> (any headunit) and the image is black, rolling, noisy, or wrong aspect - not an MK4-only workflow.</li><li><strong>MK4</strong> with black picture once reverse opens? → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">MK4 reverse black screen</a> · overview <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">MK4 camera troubleshooting</a>.</li><li>Shopping / format theory first → <a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">AHD vs CVBS vs NTSC</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "AHD vs CVBS vs NTSC - what your headunit expects",
+            "url": "/pages/support-cameras-ahd-vs-cvbs-ntsc"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Choosing a reverse camera for 4WD and utility builds",
+        "category_label": "Choosing & specs",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera choice, IP67, field of view, IR night, 4WD, pick reverse camera, IP rating camera, IR night camera, ute reverse cam, 4WD camera choice, number plate camera, which backup camera, best reverse camera 4wd, waterproof camera, night vision reversing, choose backup cam, recomend camera, reverse cam buying",
+        "search_index_extra": "which backup camera, ute reverse cam, best reverse camera 4wd, waterproof camera, night vision reversing, choose backup cam, recomend camera, reverse cam buying",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Mention your vehicle and headunit model so we can point to the right diagram.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Choose%20reverse%20camera",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are picking a reverse camera for a 4WD or work vehicle.</li></ul>",
+            "symptoms": "<ul><li>Hard to shortlist a reverse camera for mud, night work, tray height, and connector exposure.</li></ul>",
+            "cause": "<ul><li>Field of view, IP rating, IR or low-light performance, and mount style must match your bar, plate, or flush opening.</li><li>Video standard (AHD/CVBS) must match the headunit decode or menu setting.</li></ul>",
+            "fix": "<ol><li>Match AHD/CVBS (and headunit menu) to the camera output.</li><li>Prefer sealed connectors and IP rating for mud/wash.</li><li>Check night assist (IR / good sensor) if you camp or load at night.</li><li>Confirm mounting matches bar, flush, or bracket on your tray/tailgate.</li></ol>",
+            "notes": "<ul><li><a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">AHD vs CVBS vs NTSC</a></li><li><a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "Shortlist a reverse camera by matching AHD or CVBS to your headunit first, then choose mount, IP sealing, and low-light performance for mud and night loading - wrong video standard guarantees a bad picture no matter how good the sensor is.",
+            "use_this_if": "<ul><li>You are <strong>shortlisting hardware</strong> (FOV, IR, IP rating, mount), before checkout - not debugging a failed install.</li><li>Format choice → <a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">AHD vs CVBS</a>. Fault find → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "AHD vs CVBS vs NTSC",
+            "url": "/pages/support-cameras-ahd-vs-cvbs-ntsc"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

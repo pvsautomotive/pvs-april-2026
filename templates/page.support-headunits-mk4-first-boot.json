@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "First time turning on the MK4: Wi‑Fi, updates, and mic",
+        "category_label": "Installation",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "first boot, setup wizard, Wi-Fi, firmware update, USB update, microphone, MK4, Android setup, guide, Wi-Fi setup, firmware USB, microphone placement, initial setup, Android wizard, new headunit setup, PVS MK4 start, initial setup headunit, new radio wizard, update firmware mk4, first time turn on, setup wizzard, wont connect wifi, mic location, update firmware, out of box setup, brand new mk4, getting started, intial setup, new stereo setup, out of the box setup, stuck on wifi, wifi stuck, wont connect to wifi, initial setup head unit, wifi, wifi setup, new head unit setup",
+        "search_index_extra": "initial setup headunit, new radio wizard, update firmware mk4, first time turn on, setup wizzard, wont connect wifi, mic location, update firmware, out of box setup, brand new mk4, getting started, intial setup",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Firmware files and steps come from PVS - don’t flash unknown images. Say whether the unit reboots during the wizard or only after you open apps.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20first%20setup",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Harness is done; you are running the MK4 setup wizard and network for the first time.</li></ul>",
+            "symptoms": "<ul><li>Wizard loops or reboots.</li><li>Wi‑Fi will not join - or the setup screen stays stuck on Wi‑Fi.</li><li>Microphone test in the wizard never passes.</li><li>Google account sign-in errors, loops, or “couldn’t sign in.”</li></ul>",
+            "cause": "<ul><li>Network, date/time, mic routing, and account webviews all gate first-boot - one weak link makes the wizard look “broken.”</li><li>Firmware over USB and mic placement are easy to get wrong without the quick-start.</li></ul>",
+            "fix": "<ol><li>Confirm stable power before trusting the wizard - idle the engine if the battery is soft and re-check <a href=\"/pages/support-headunits-mk4-install-harness\">harness</a> constant, ACC, and earth. <strong>Common mistake:</strong> chasing setup errors while voltage dips at the radio plug or a fuse is weak.</li><li>Work through prompts in order (language → terms → Wi‑Fi, etc.). If the unit reboots mid-wizard, remove every USB device and retest; <strong>if it still loops,</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power / restarts</a>.</li><li><strong>Wi‑Fi won’t join:</strong> re-type the password; prefer 2.4 GHz if the router splits SSIDs; move closer; avoid guest/captive-only networks during setup. <strong>Stuck on the Wi‑Fi step</strong> (spinning, no “Next”): wait on a strong signal, then forget the network and re-add, key-cycle the headunit, or switch to a phone hotspot. Wrong date/time breaks sign-in - set <strong>automatic date &amp; time</strong> as soon as Settings allows. <strong>Says connected but nothing loads,</strong> → <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on MK4</a> (captive portal, DNS, SIM).</li><li><strong>Google account won’t sign in:</strong> fix internet first (previous step), no stable data means endless errors. Confirm automatic date/time. In the wizard, use <strong>Skip</strong> if offered, finish to the home screen, then add the account under <strong>Settings → Accounts</strong> (built-in browser there is often more reliable). For 2‑step verification, approve the prompt on your phone or use a backup code - not just the password. Family Link / child-only prompts may block adding an account on this class of device - use an adult account for setup or skip and add later.</li><li><strong>Firmware / USB updates:</strong> only packages from PVS - follow <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates</a> for build checks, safe USB rules, and when to stop. If an update hangs, power-cycle with the USB removed and contact PVS before retrying.</li><li><strong>Microphone test fails:</strong> fully re-seat the mic plug, keep the cable off kinks/hot ducts, aim the pickup toward the driver, and retry with the HVAC fan low. <strong>If it still fails,</strong> use <strong>Skip</strong> if the wizard allows, complete setup, then check levels in sound/voice settings - ongoing issues → <a href=\"/pages/support-headunits-mk4-troubleshoot-external-microphone\">External microphone</a>.</li><li>When the home screen is stable, pair the phone; <strong>if CarPlay or Android Auto won’t start,</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a> · <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-first-connect\">CarPlay first connect</a>.</li></ol>",
+            "notes": "<ul><li>Wiring check first: <a href=\"/pages/support-headunits-mk4-install-harness\">Harness guide</a></li><li>Rebooting in wizard: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power</a></li><li>Internet: <a href=\"/pages/support-headunits-mk4-internet-sim\">Wi‑Fi / SIM / hotspot</a></li><li>iPhone Wi‑Fi vs CarPlay: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay and Starlink / camp Wi‑Fi</a></li><li>Phone: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Pairing</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-first-connect\">CarPlay first connect</a></li><li>Mic after setup: <a href=\"/pages/support-headunits-mk4-troubleshoot-external-microphone\">External microphone</a></li><li>USB updates (detailed): <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates (PVS)</a></li></ul><p><strong>Firmware &amp; updates (quick)</strong></p><ul><li><strong>Check build:</strong> Finish basic wizard where possible, then <strong>Settings</strong> → <strong>System</strong> → <strong>About device</strong> / <strong>About tablet</strong>, full paths in <a href=\"/pages/support-headunits-mk4-firmware-updates\">firmware guide</a>.</li><li><strong>When it’s relevant:</strong> PVS emailed a package or support tied your symptom to a release - never download random “Android 10/11” images from forums.</li><li><strong>Safe rules:</strong> Strong battery, FAT32/exFAT stick per guide, don’t unplug until the unit reboots itself.</li><li><strong>Stop - contact PVS:</strong> Wizard brick, loop after flash, or unknown file attempted.</li></ul>",
+            "quick_answer": "First-boot pain is usually Wi‑Fi (join or a stuck Wi‑Fi screen - hotspot, forget network, then real internet), wrong date/time, Google sign-in in a bad webview (Skip and add under Settings), or a mic test before the plug is seated - Skip if allowed, then use PVS firmware only.",
+            "use_this_if": "<ul><li>You are running <strong>MK4 first-boot</strong> (wizard, Wi‑Fi, mic, Google account, updates), not a dedicated phone- or camera-fault article.</li><li>Wi‑Fi says connected but nothing loads → <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on MK4</a>. Phone won’t project after setup → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a> · <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "No internet on the MK4 (Wi‑Fi, SIM, or hotspot)",
+            "url": "/pages/support-headunits-mk4-internet-sim"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r5": {
+          "type": "related",
+          "settings": {
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r5",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

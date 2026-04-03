@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "GPS inaccurate, slow lock, or weak signal (MK4)",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4 GPS weak, GPS wrong location, maps offset, Android location, GNSS headunit, GPS accuracy LC70, satellite fix slow, gps not accurate carplay, maps wrong location headunit, gps signal weak android, navigation offset, satellites not locking, google maps gps mk4, waze location wrong, gps not accurate, maps showing wrong place, sat nav wrong, GNSS head unit, gps not accurate car play, maps wrong location head unit",
+        "search_index_extra": "gps not accurate carplay, maps wrong location headunit, gps signal weak android, navigation offset, satellites not locking, google maps gps mk4, waze location wrong",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Say whether issue is built-in maps only or also when CarPlay/Android Auto shows maps, vehicle location (metal canopy/deck), and if date/time is correct.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20GPS%20accuracy",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li>Built-in maps show <strong>wrong position, slow lock, or “searching for GPS”</strong>, not only when the app has no internet.</li><li>Maps stall with no data at all → <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on MK4</a>. CarPlay maps wrong with good phone GPS → usually phone/app, start with <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>.</li></ul>",
+            "problem": "<ul><li>On-board navigation or Android location on the MK4 is unreliable: offset, drifting, or very slow first fix.</li></ul>",
+            "symptoms": "<ul><li>Arrow lags hundreds of metres in the bush or on highway.</li><li>“GPS” icon grey or flickering for many minutes with clear sky view.</li><li>Position jumps when you exit a shed or dense canopy.</li><li>Time zone or map recents look wrong after battery work.</li></ul>",
+            "cause": "<ul><li>Location permission or high-accuracy mode disabled for navigation / Google Play services.</li><li>No AGNSS/cellular or Wi‑Fi assist - first lock after long storage is legitimately slower.</li><li>Vehicle structure: steel bull bar, roof rack, or canopy shielding the internal antenna at certain headings.</li><li>Automatic date/time off - some map stacks misbehave until the clock is correct.</li><li>Power-saving or battery-optimiser policies throttling location when the screen is dim.</li></ul>",
+            "fix": "<ol><li>Open Android <strong>location</strong> settings: enable On, set mode to <strong>High accuracy</strong> (GNSS + Wi‑Fi + if available mobile).</li><li>Confirm date/time set to <strong>automatic</strong> with correct time zone; key cycle after DST or battery removal.</li><li>Grant location to your nav app and to <strong>Google Play services</strong>; revoke “approximate only” if offered.</li><li>Test with a short drive - first ute tray open vs canopy closed - to see if metal cover is the variable.</li><li>Download or update <a href=\"/pages/support-headunits-mk4-internet-sim\">offline map regions</a> so routing still works when data drops.</li><li>Disable aggressive battery optimisation for maps and location services for one trip.</li></ol>",
+            "notes": "<ul><li>Data path: <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet / SIM / hotspot</a></li><li>When using phone projection: many apps use the <strong>phone’s</strong> GNSS - fix phone location permissions there.</li><li>Wireless projection stability: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a></li></ul>",
+            "quick_answer": "Weak or wrong GPS on the MK4 is usually location mode set to low accuracy, missing permissions for maps or Play services, wrong automatic time, or the vehicle blocking sky - turn on high-accuracy location, fix the clock, grant permissions, then verify with a short drive in the open."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "No internet on the MK4 (Wi‑Fi, SIM, or hotspot)",
+            "url": "/pages/support-headunits-mk4-internet-sim"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay keeps disconnecting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-disconnects"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

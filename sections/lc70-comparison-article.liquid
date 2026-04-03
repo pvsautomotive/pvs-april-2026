@@ -1,0 +1,1191 @@
+{% comment %}
+  Static LC70 comparison article section.
+  Contains full article markup so page renders even when page.content is empty.
+{% endcomment %}
+
+<article class="lc70-comparison-guide">
+  <style>
+    .lc70-comparison-guide {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0;
+      font-size: 16px;
+      line-height: 28px;
+      color: #2b3036;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    .lc70-comparison-guide .lc70-article-hero {
+      position: relative;
+      min-height: clamp(320px, 62vh, 720px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      width: 100vw;
+      max-width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-color: #0a0a0a;
+      background-image: url("https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Modern_Landscape_Layout_9MK4.png?v=1765771407");
+      background-size: cover;
+      background-position: center center;
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__inner {
+      position: relative;
+      z-index: 1;
+      padding: 48px 24px 56px;
+      max-width: 920px;
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 0 0 20px;
+    }
+
+    .lc70-comparison-guide .lc70-hero-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lc70-comparison-guide a.lc70-hero-tag:hover,
+    .lc70-comparison-guide a.lc70-hero-tag:focus {
+      background: #fff;
+      color: #0a0a0a;
+    }
+
+    .lc70-comparison-guide .lc70-article-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.85rem, 4.2vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__meta {
+      margin: 0 0 28px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 400;
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__meta span {
+      white-space: nowrap;
+    }
+
+    .lc70-comparison-guide .lc70-article-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lc70-comparison-guide .lc70-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none !important;
+      border: 2px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lc70-comparison-guide .lc70-btn--primary {
+      background: #fff;
+      color: #0a0a0a !important;
+      border-color: #fff;
+    }
+
+    .lc70-comparison-guide .lc70-btn--primary:hover,
+    .lc70-comparison-guide .lc70-btn--primary:focus {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+    }
+
+    .lc70-comparison-guide .lc70-btn--ghost {
+      background: transparent;
+      color: #fff !important;
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .lc70-comparison-guide .lc70-btn--ghost:hover,
+    .lc70-comparison-guide .lc70-btn--ghost:focus {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .lc70-comparison-guide .lc70-btn__chevron {
+      margin-left: 8px;
+      font-size: 1.05em;
+      line-height: 1;
+      opacity: 0.95;
+    }
+
+    .lc70-comparison-guide .lc70-breadcrumb {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      font-size: 14px;
+      color: #4b5563;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fff;
+    }
+
+    .lc70-comparison-guide .lc70-breadcrumb a {
+      color: #111827;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .lc70-comparison-guide .lc70-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .lc70-comparison-guide .lc70-breadcrumb__sep {
+      margin: 0 10px;
+      color: #9ca3af;
+      user-select: none;
+    }
+
+    .lc70-comparison-guide .lc70-breadcrumb [aria-current="page"] {
+      color: #6b7280;
+      font-weight: 400;
+    }
+
+    .lc70-comparison-guide .lc70-article-body {
+      padding: 40px 28px 72px;
+      background: #f4f5f7;
+    }
+
+    .lc70-comparison-guide header,
+    .lc70-comparison-guide section {
+      margin-bottom: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+    }
+
+    .lc70-comparison-guide .article-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .lc70-comparison-guide .lc70-intro-block {
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 20px;
+      padding: 36px 40px 32px;
+      margin-bottom: 0;
+      box-shadow: 0 4px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .lc70-comparison-guide .article-kicker {
+      margin: 0 0 12px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #868e96;
+    }
+
+    .lc70-comparison-guide .article-section[id],
+    .lc70-comparison-guide .lc70-intro-block,
+    .lc70-comparison-guide #lc70-limits-of-comparison {
+      scroll-margin-top: 96px;
+    }
+
+    .lc70-comparison-guide .lc70-article-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 28px 0 0;
+    }
+
+    .lc70-comparison-guide .lc70-article-cta-row .lc70-btn {
+      padding: 13px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .lc70-comparison-guide .lc70-btn--dark {
+      background: #0a0a0a;
+      color: #fff !important;
+      border-color: #0a0a0a;
+    }
+
+    .lc70-comparison-guide .lc70-btn--dark:hover,
+    .lc70-comparison-guide .lc70-btn--dark:focus {
+      background: #1f2937;
+      border-color: #1f2937;
+    }
+
+    .lc70-comparison-guide .lc70-btn--outline {
+      background: #fff;
+      color: #111827 !important;
+      border-color: #d1d5db;
+    }
+
+    .lc70-comparison-guide .lc70-btn--outline:hover,
+    .lc70-comparison-guide .lc70-btn--outline:focus {
+      border-color: #111827;
+      background: #f9fafb;
+    }
+
+    .lc70-comparison-guide .article-standfirst {
+      margin: 0 0 20px;
+      max-width: none;
+      font-size: 16px;
+      line-height: 28px;
+      font-weight: 400;
+      color: #3d444d;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide .article-meta {
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 28px;
+      color: #868e96;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide .toc a {
+      color: #0a0a0a;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: normal;
+      transition: color 0.15s ease;
+    }
+
+    .lc70-comparison-guide .toc a:hover {
+      color: #4b5563;
+    }
+
+    .lc70-comparison-guide .article-summary {
+      margin: 28px 0 0;
+      padding: 20px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: linear-gradient(180deg, #fafbfc 0%, #f4f5f7 100%);
+      font-size: 16px;
+      line-height: 28px;
+      color: #3d444d;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide .article-summary__label {
+      display: block;
+      font-weight: 600;
+      color: #0a0a0a;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      line-height: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .lc70-comparison-guide .lc70-skim-summary {
+      margin: 22px 0 0;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #f8fafc;
+      font-size: 16px;
+      line-height: 28px;
+      color: #3d444d;
+    }
+
+    .lc70-comparison-guide .lc70-skim-summary__label {
+      display: block;
+      font-weight: 600;
+      color: #0a0a0a;
+      letter-spacing: 0.12em;
+      font-size: 10px;
+      line-height: 18px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .lc70-comparison-guide .lc70-skim-summary p {
+      margin: 0;
+    }
+
+    .lc70-comparison-guide .article-limits {
+      margin: 24px 0 0;
+      padding: 22px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #f1f3f5;
+      font-size: 16px;
+      line-height: 28px;
+      color: #3d444d;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide .article-limits__label {
+      display: block;
+      font-weight: 600;
+      color: #0a0a0a;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      line-height: 20px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .lc70-comparison-guide .article-limits__label:not(:first-child) {
+      margin-top: 22px;
+    }
+
+    .lc70-comparison-guide .article-limits ul {
+      margin: 0 0 0 1.15rem;
+      padding: 0;
+    }
+
+    .lc70-comparison-guide .article-limits li {
+      margin: 0 0 10px;
+      padding: 0;
+    }
+
+    .lc70-comparison-guide .article-limits__p {
+      margin: 0 0 12px;
+    }
+
+    .lc70-comparison-guide .article-limits__p--flush {
+      margin-bottom: 0;
+    }
+
+    .lc70-comparison-guide .toc {
+      margin: 32px 0 0;
+      padding: 24px 0 0;
+      border: none;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .lc70-comparison-guide .toc-title {
+      margin: 0 0 16px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #868e96;
+    }
+
+    .lc70-comparison-guide .toc ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lc70-comparison-guide .toc li {
+      margin: 0;
+      line-height: 28px;
+      font-size: 16px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .lc70-comparison-guide .toc li:last-child {
+      border-bottom: none;
+    }
+
+    .lc70-comparison-guide .toc a {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      font-size: 16px;
+      line-height: 28px;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide .toc__num {
+      flex-shrink: 0;
+      min-width: 2.25rem;
+      width: auto;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 28px;
+      color: #adb5bd;
+    }
+
+    .lc70-comparison-guide .article-section__heading {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 28px;
+    }
+
+    .lc70-comparison-guide .article-section__step {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: #adb5bd;
+    }
+
+    .lc70-comparison-guide .article-section__title {
+      font-size: clamp(1.85rem, 1.35rem + 1.75vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #0a0a0a;
+    }
+
+    .lc70-comparison-guide .article-section__heading--solo .article-section__step {
+      display: none;
+    }
+
+    .lc70-comparison-guide h2.article-section__heading {
+      margin: 0 0 28px;
+      padding: 0;
+      border: none;
+    }
+
+    .lc70-comparison-guide .article-section h3 {
+      font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 36px 0 14px;
+      color: #0a0a0a;
+      letter-spacing: -0.02em;
+    }
+
+    .lc70-comparison-guide .article-section h2 + h3 {
+      margin-top: 8px;
+    }
+
+    .lc70-comparison-guide .article-section__heading + .lc70-category-stack > h3 {
+      margin-top: 4px;
+    }
+
+    .lc70-comparison-guide .lc70-category-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #868e96;
+    }
+
+    .lc70-comparison-guide .lc70-category-stack {
+      margin-top: 8px;
+    }
+
+    .lc70-comparison-guide .lc70-category-stack + .lc70-category-stack {
+      margin-top: 40px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .lc70-comparison-guide .lc70-insight {
+      margin-top: 20px;
+    }
+
+    .lc70-comparison-guide .lc70-insight:first-of-type {
+      margin-top: 22px;
+    }
+
+    .lc70-comparison-guide .lc70-insight__label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #868e96;
+      margin-bottom: 8px;
+    }
+
+    .lc70-comparison-guide .lc70-insight__text {
+      margin: 0;
+      font-size: 16px;
+      line-height: 28px;
+      color: #3d444d;
+      font-weight: 400;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 28px;
+      color: #3d444d;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide p strong,
+    .lc70-comparison-guide .lc70-intro-block strong {
+      font-size: 16px;
+      line-height: 28px;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide .article-section {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 48px 0 52px;
+      box-shadow: none;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .lc70-comparison-guide .article-section--panel {
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 20px;
+      padding: 36px 32px 40px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 32px rgba(15, 23, 42, 0.05);
+      border-bottom: none;
+    }
+
+    .lc70-comparison-guide .article-section--panel .article-section__heading {
+      margin-bottom: 24px;
+    }
+
+    .lc70-comparison-guide .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .lc70-comparison-guide table.lc70-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+      table-layout: fixed;
+    }
+
+    .lc70-comparison-guide table.lc70-compare-table col.lc70-col-feature {
+      width: 22%;
+    }
+
+    .lc70-comparison-guide table.lc70-compare-table col.lc70-col-data {
+      width: 26%;
+    }
+
+    .lc70-comparison-guide table.lc70-compare-table th,
+    .lc70-comparison-guide table.lc70-compare-table td {
+      padding: 14px 16px;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      text-align: left;
+      font-size: 16px;
+      line-height: 28px;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+      color: #3d444d;
+      letter-spacing: normal;
+    }
+
+    .lc70-comparison-guide table.lc70-compare-table th {
+      font-weight: 600;
+      color: #0a0a0a;
+      background: #f8f9fa;
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lc70-comparison-guide table.lc70-compare-table td:first-child {
+      font-weight: 600;
+      color: #0a0a0a;
+      min-width: 200px;
+      font-size: 16px;
+      line-height: 28px;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .lc70-comparison-guide .article-section a,
+    .lc70-comparison-guide .lc70-intro-block a {
+      text-decoration: none;
+      color: #0a0a0a;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: normal;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.22);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lc70-comparison-guide .article-section a:hover,
+    .lc70-comparison-guide .lc70-intro-block a:hover {
+      border-bottom-color: #0a0a0a;
+      color: #0a0a0a;
+    }
+
+    .lc70-comparison-guide .toc a {
+      border-bottom: none;
+    }
+
+    .lc70-comparison-guide .toc a:hover {
+      border-bottom: none;
+    }
+
+    .lc70-comparison-guide .article-section a.lc70-btn,
+    .lc70-comparison-guide .article-section a.lc70-btn:hover {
+      border-bottom: none;
+    }
+
+    .pvs-image-block {
+      margin: 32px auto 40px;
+      text-align: center;
+      max-width: 1240px;
+    }
+
+    .pvs-image-block img {
+      width: 100%;
+      max-width: 1240px;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 8px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .lc70-comparison-guide .image-caption {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 28px;
+      color: #868e96;
+      letter-spacing: normal;
+    }
+
+    @media (max-width: 768px) {
+      .lc70-comparison-guide .lc70-article-hero__inner {
+        padding: 36px 16px 44px;
+      }
+
+      .lc70-comparison-guide .lc70-article-hero__meta span {
+        white-space: normal;
+      }
+
+      .lc70-comparison-guide .lc70-breadcrumb {
+        padding: 14px 16px;
+        font-size: 13px;
+      }
+
+      .lc70-comparison-guide .lc70-article-body {
+        padding: 20px 12px 40px;
+      }
+
+      .lc70-comparison-guide .lc70-intro-block {
+        padding: 20px 16px 16px;
+      }
+
+      .lc70-comparison-guide .lc70-btn {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .lc70-comparison-guide .article-inner {
+        max-width: 100%;
+      }
+
+      .pvs-image-block,
+      .pvs-image-block img {
+        max-width: 100%;
+      }
+
+      .lc70-comparison-guide .article-section__title {
+        font-size: clamp(1.45rem, 1.15rem + 1.2vw, 1.85rem);
+      }
+
+      .lc70-comparison-guide .article-section h3 {
+        font-size: 1rem;
+      }
+
+      .lc70-comparison-guide p,
+      .lc70-comparison-guide .lc70-insight__text {
+        font-size: 16px;
+        line-height: 28px;
+      }
+
+      .lc70-comparison-guide table.lc70-compare-table {
+        min-width: 960px;
+      }
+
+      .lc70-comparison-guide table.lc70-compare-table th,
+      .lc70-comparison-guide table.lc70-compare-table td {
+        padding: 10px 12px;
+        font-size: 16px;
+        line-height: 28px;
+      }
+
+      .lc70-comparison-guide table.lc70-compare-table th {
+        font-size: 11px;
+        line-height: 18px;
+      }
+
+      .pvs-image-block {
+        margin: 18px 0 22px;
+      }
+
+      .lc70-comparison-guide .article-section {
+        padding: 36px 0 40px;
+      }
+
+      .lc70-comparison-guide .article-section--panel {
+        padding: 24px 16px 28px;
+        margin-left: 0;
+        margin-right: 0;
+        border-radius: 16px;
+      }
+
+      .lc70-comparison-guide .lc70-intro-block {
+        padding: 28px 22px 24px;
+      }
+    }
+  </style>
+
+  <div class="lc70-article-hero" role="banner">
+    <div class="lc70-article-hero__bg" aria-hidden="true"></div>
+    <div class="lc70-article-hero__overlay" aria-hidden="true"></div>
+    <div class="lc70-article-hero__inner article-inner">
+      <div class="lc70-article-hero__tags">
+        <span class="lc70-hero-tag">LC70</span>
+        <span class="lc70-hero-tag">Comparison</span>
+        <a class="lc70-hero-tag" href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">PVS MK4</a>
+      </div>
+      <h1>LC70 head unit comparison: traditional receivers, integrated Android, and generic screens</h1>
+      <p class="lc70-article-hero__meta">
+        <span>By PVS Automotive</span>
+        <span aria-hidden="true"> · </span>
+        <span>Updated April 2026</span>
+        <span aria-hidden="true"> · </span>
+        <span>~12 min read</span>
+      </p>
+      <div class="lc70-article-hero__actions">
+        <a class="lc70-btn lc70-btn--primary" href="#lc70-comparison-table">Jump to comparison table</a>
+        <a class="lc70-btn lc70-btn--ghost" href="https://www.pvsautomotive.com.au/pages/9-inch-mk4">Learn More<span class="lc70-btn__chevron" aria-hidden="true">›</span></a>
+        <a class="lc70-btn lc70-btn--ghost" href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">Pre-order<span class="lc70-btn__chevron" aria-hidden="true">›</span></a>
+        <a class="lc70-btn lc70-btn--ghost" href="#lc70-category-breakdown">Category breakdown</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="lc70-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="lc70-breadcrumb__sep" aria-hidden="true">›</span>
+    <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">LC70 MK4</a>
+    <span class="lc70-breadcrumb__sep" aria-hidden="true">›</span>
+    <span aria-current="page">Head unit comparison guide</span>
+  </nav>
+
+  <div class="lc70-article-body">
+    <header class="article-inner lc70-intro-block">
+      <p class="article-kicker">Comparison guide</p>
+      <p class="article-standfirst">
+        A practical, LC70-focused comparison for 70 Series owners weighing premium traditional receivers (Alpine, Kenwood, Pioneer), an integrated LC70 platform (PVS MK4), and budget generic Android screens.
+        The <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">MK4</a> exists to <strong>bridge the gap between simple phone-based head units and generic Android systems</strong> by combining <strong>LC70-specific integration</strong> with <strong>full onboard capability</strong>.
+        This page is written to surface trade-offs, not to crown a single “winner.” The MK4 is a family-owned Australian product in market since 2018 with deeper onboard capability than a phone-only receiver. For Android-specific behaviour and long-run performance, see <a href="#lc70-android-reality">Android in vehicles</a> and <a href="#lc70-ownership-3-5">Three- to five-year ownership</a>.
+        For hardware, harness detail, and warranty wording, see the <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">PVS MK4 product page</a>.
+      </p>
+      <p class="article-meta">Editorial approach: we outline strengths and limitations in each category so you can match the product type to what you actually prioritise (stability, features, integration, support, and total cost).</p>
+      <p>
+        PVS is a <strong>family-owned Australian business</strong> that has been supplying LC70 head unit systems since <strong>2018</strong>. We have a commercial interest in the MK4; we still aim to credit where established brands are strong and to be clear about what complex head units can and cannot promise.
+      </p>
+      <p>
+        The guide compares three categories: premium traditional decks, integrated LC70 systems (PVS MK4 as the example we know in depth), and mass-market Android. The MK4 is <strong>built as a vehicle-specific system for the LC70</strong>, rather than a universal head unit adapted to fit. No category is “best” in every dimension; the right choice depends on whether you weight long-term simplicity, onboard apps and touring workflows, upfront price, or something else.
+      </p>
+      <p class="article-summary">
+        <span class="article-summary__label">In short</span>
+        Alpine-type receivers often lead on predictable, phone-centric behaviour and conservative feature sets; the MK4 trades some of that simplicity for deeper LC70-oriented software integration and standalone apps. Generic Android is the highest-variance option. Your job is to decide which downsides you are willing to live with, not which marketing list reads longest.
+      </p>
+      <div class="article-limits" id="lc70-limits-of-comparison">
+        <span class="article-limits__label">What this page does not prove</span>
+        <p class="article-limits__p">No matter how detailed the prose reads, we are not presenting:</p>
+        <ul>
+          <li><strong>Long-term reliability versus Alpine / Kenwood / Pioneer</strong> - no controlled field study, failure-rate data, or returns statistics compared head-to-head.</li>
+          <li><strong>Software support lifespan</strong> - no independent guarantee here of how many years the MK4 (or any alternative) will receive firmware or Android compatibility work; that only exists in whatever each vendor publishes and honours over time.</li>
+          <li><strong>Real-world failure rates</strong> for any column in the table.</li>
+        </ul>
+        <p class="article-limits__p article-limits__p--flush">So <strong>“best overall” is not objectively proven on this page</strong> and should not be read into architecture, feature lists, or tone. At best you get structured argument and disclosed trade-offs, not a scientific verdict.</p>
+        <span class="article-limits__label">Perspective</span>
+        <p class="article-limits__p article-limits__p--flush">This guide is written by <strong>PVS Automotive</strong> and covers the MK4 in more depth than competing models because it is our product. Treat it as a <strong>structured comparison from a manufacturer’s perspective</strong>, then weigh it against independent installer advice, competitor documentation, and your own priorities.</p>
+      </div>
+      <nav class="toc" aria-label="Article sections">
+        <p class="toc-title">In this guide</p>
+        <ul>
+          <li><a href="#lc70-limits-of-comparison"><span class="toc__num">00</span> Limits of this comparison</a></li>
+          <li><a href="#lc70-category-breakdown"><span class="toc__num">01</span> Category breakdown</a></li>
+          <li><a href="#lc70-mk4-tradeoffs"><span class="toc__num">02</span> Where the MK4 is not the best choice</a></li>
+          <li><a href="#lc70-android-reality"><span class="toc__num">03</span> Android in vehicles: reality and MK4</a></li>
+          <li><a href="#lc70-vehicle-specific"><span class="toc__num">04</span> Why vehicle-specific matters (LC70)</a></li>
+          <li><a href="#lc70-comparison-table"><span class="toc__num">05</span> Comparison table</a></li>
+          <li><a href="#lc70-stability"><span class="toc__num">06</span> Reliability, support, and long-term use</a></li>
+          <li><a href="#lc70-not-for-you"><span class="toc__num">07</span> This is not for you if</a></li>
+          <li><a href="#lc70-ownership-3-5"><span class="toc__num">08</span> Three- to five-year ownership</a></li>
+          <li><a href="#lc70-use-cases"><span class="toc__num">09</span> Real-world use cases</a></li>
+          <li><a href="#lc70-misconceptions"><span class="toc__num">10</span> Common oversimplifications</a></li>
+          <li><a href="#lc70-verdict"><span class="toc__num">11</span> How to choose (no single winner)</a></li>
+          <li><a href="#lc70-how-to-use"><span class="toc__num">12</span> How to use this guide</a></li>
+        </ul>
+      </nav>
+    </header>
+
+  <section class="article-inner article-section" id="lc70-category-breakdown">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">01</span>
+      <span class="article-section__title">Category breakdown</span>
+    </h2>
+
+    <div class="lc70-category-stack">
+      <h3>Premium traditional head units</h3>
+      <p class="lc70-category-sub">Alpine, Kenwood, Pioneer</p>
+      <p>These brands have decades of receiver experience. Flagship models are not “basic CarPlay boxes”: they prioritise conservative, well-tested behaviour, refined UIs for core tasks, and firmware paths that are often easier to reason about over years than a full Android stack. With the right LC70-specific or “perfect fit” style kits, physical and electrical integration can be excellent; the trade-off is that deep onboard apps, offline touring workflows, and vehicle-specific software layers are usually thinner than on a dedicated Android platform.</p>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Strengths</span>
+        <p class="lc70-insight__text">Strong track record for long-run stability in the phone-tethered use case; polished core UI for calls, music, and maps via CarPlay/Android Auto; predictable upgrade story relative to open Android; deep integration with many factory and aftermarket audio ecosystems on flagship units. Many buyers consciously choose this category because the failure modes are familiar and the stack is simpler.</p>
+      </div>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Limitations</span>
+        <p class="lc70-insight__text">Cold boots are usually part of normal use; advanced workflows often stay phone-dependent. LC70-specific software features (standalone nav, multi-app workflows without tethering) are limited compared with a full Android head unit. In Australia, warranty and repairs for global brands typically flow through distributors, which can add steps versus dealing directly with a local manufacturer.</p>
+      </div>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Best for</span>
+        <p class="lc70-insight__text">Owners who prioritise long-term predictability, minimal onboard complexity, and are happy living inside CarPlay or Android Auto for most “smart” functions.</p>
+      </div>
+    </div>
+
+    <div class="lc70-category-stack">
+      <h3>Integrated LC70 systems</h3>
+      <p class="lc70-category-sub"><a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">PVS MK4</a></p>
+      <p>The MK4 is engineered only for the 70 Series: LC70-oriented fascia, harnessing, and firmware, with Australian support handled in-house by PVS. It is <strong>built as a vehicle-specific system for the LC70</strong>, not a universal screen adapted with spacers. Read <a href="#lc70-vehicle-specific">Why vehicle-specific matters (LC70)</a> for the integration argument; see <a href="#lc70-android-reality">Android in vehicles: reality and MK4</a> and <a href="#lc70-mk4-tradeoffs">where the MK4 is not the best choice</a> for plain-language downsides.</p>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Strengths</span>
+        <p class="lc70-insight__text">Strong LC70-focused software integration and standalone apps for navigation, media, and touring when you do not want everything to depend on a phone. Generous DSP and multichannel options on paper (including Dolby DTS-related processing and multiple outputs where configured). Optional sleep-style standby can make the display feel ready quickly on key-on compared with a full cold boot each trip, when the feature is enabled and tuned appropriately.</p>
+      </div>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Trade-offs</span>
+        <p class="lc70-insight__text">Android-class complexity applies to the MK4 too: apps, updates, storage, heat, and sleep/standby behaviour. For a blunt list of where the MK4 is a <em>poor</em> fit (setup burden, cost, “overkill”), read <a href="#lc70-mk4-tradeoffs">Known trade-offs: where the MK4 is not the best choice</a>. For the category-level Android reality, read <a href="#lc70-android-reality">Android in vehicles: reality and MK4</a>.</p>
+      </div>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Best for</span>
+        <p class="lc70-insight__text">Owners who accept added onboard complexity in exchange for LC70-native integration, standalone workflows, and direct local support from the team that builds the platform, and who will read warranty and update policy on the product page rather than assuming lifetime parity with a global tier-one receiver line.</p>
+      </div>
+    </div>
+
+    <div class="lc70-category-stack">
+      <h3>Generic Android units</h3>
+      <p class="lc70-category-sub">Unbranded or mass-produced screens</p>
+      <p>These listings often emphasise screen size and spec sheets. Variance in engineering, validation, and support is usually higher than with tier-one receivers or a focused LC70 platform; support can vanish when the listing changes.</p>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Strengths</span>
+        <p class="lc70-insight__text">Lowest upfront cost and aggressive feature marketing.</p>
+      </div>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Limitations</span>
+        <p class="lc70-insight__text">Very high unit-to-unit variance: build quality, thermal design, firmware discipline, and after-sales support are often the weak link. Long-term stability is harder to predict than with tier-one receivers or a focused LC70 platform vendor.</p>
+      </div>
+      <div class="lc70-insight">
+        <span class="lc70-insight__label">Best for</span>
+        <p class="lc70-insight__text">Budget-first buyers who consciously accept that uncertainty and may treat the purchase as disposable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-mk4-tradeoffs">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">02</span>
+      <span class="article-section__title">Known trade-offs: where the MK4 is not the best choice</span>
+    </h2>
+    <p>PVS gains more trust when we say plainly where a tier-one receiver or a simpler deck still wins. The MK4 is the wrong tool if you want minimal thinking after install.</p>
+    <ul>
+      <li><strong>More setup than a typical Alpine path.</strong> You are managing Android settings, apps, storage, and occasional updates. A CarPlay-centric receiver is often closer to “pair phone and drive.”</li>
+      <li><strong>More complex system overall.</strong> More software means more ways for configuration, third-party apps, or environmental factors to surface issues.</li>
+      <li><strong>Depends on the software environment.</strong> Long-term behaviour ties to OS, PVS firmware, Google Play apps you choose, and how full or hot the unit runs.</li>
+      <li><strong>Higher upfront cost than basic options.</strong> Versus a minimal generic Android listing it is not the cheapest screen; versus a flagship Alpine LC70 build the ticket can be lower or similar depending on spec and install, but it is not “budget radio” money.</li>
+      <li><strong>Overkill for basic users.</strong> If you only want Bluetooth and occasional CarPlay, rarely care about onboard maps or touring apps, and dislike touching settings, a traditional receiver may be the rational buy.</li>
+    </ul>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-android-reality">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">03</span>
+      <span class="article-section__title">Android in vehicles: the reality, and what is different on the MK4</span>
+    </h2>
+    <h3>Android systems: the reality</h3>
+    <p>Android head units are <strong>more capable and more complex</strong> than phone-host receivers. That is the product category, full stop.</p>
+    <p><strong>“Yeah, but Android units slow down over time.”</strong> Fair concern. <strong>Like any Android-based system</strong>, long-term performance depends on <strong>app load, storage headroom, thermal conditions, and maintenance</strong>. Heavy multitasking and a crowded app drawer show limits first; a lean, updated install stays more consistent.</p>
+    <ul>
+      <li>They <strong>require proper configuration</strong>: accounts, permissions, app choices, and sane storage hygiene matter.</li>
+      <li><strong>Performance depends on hardware quality</strong>, thermal design, and firmware tuned for in-car heat and vibration.</li>
+      <li><strong>Poor implementations flood the market</strong> (under-cooled SoCs, generic images, no support). Buyers are right to be suspicious until they separate a focused platform from random listings.</li>
+    </ul>
+    <p><strong>This applies across Android-based head units, not just the MK4.</strong> The category carries that profile versus a typical Alpine-class phone-host receiver; it is not a risk unique to PVS.</p>
+    <h3>What is different with the MK4</h3>
+    <p>The MK4 does not repeal Android behaviour. It <strong>narrows the variance</strong> compared with anonymous Android because the stack is <strong>built for one vehicle family</strong>, not adapted from a universal tablet (see <a href="#lc70-vehicle-specific">Why vehicle-specific matters</a>):</p>
+    <ul>
+      <li><strong>Fixed hardware spec</strong> for the product you buy (Snapdragon-class platform, defined RAM/storage tiers as listed on the product page), not a rolling mystery SKU.</li>
+      <li><strong>Controlled software environment</strong>: PVS LC70 firmware on top of Android, aimed at one vehicle family rather than a universal tablet image.</li>
+      <li><strong>Pre-configured for LC70 use</strong>: fascia, harnessing, and vehicle logic oriented to 70 Series fitment and factory feature retention where the kit supports it.</li>
+      <li><strong>Local support if issues occur</strong>: Australian team, no importer-distributor chain for PVS-branded support paths (see <a href="#lc70-stability">Reliability, support, and long-term use</a>).</li>
+    </ul>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-vehicle-specific">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">04</span>
+      <span class="article-section__title">Why vehicle-specific matters (LC70)</span>
+    </h2>
+    <p>The main differentiator for the MK4 is not “Android on a big screen.” It is that the system is <strong>built for the LC70 platform</strong>, not a universal double-DIN slab adapted with brackets and hope.</p>
+    <ul>
+      <li><strong>Electrical and vehicle logic:</strong> Configured around LC70 harnessing and factory-style integration paths (reverse camera, steering, aerial, etc.) per the kit documentation - not a one-size-fits-all loom.</li>
+      <li><strong>Plug-and-play harness:</strong> Supports a proper LC70 install without cutting factory wiring for the supported configuration (always follow the current harness guide for your build).</li>
+      <li><strong>Fit and finish:</strong> Fascia and layout match factory dash proportions for supported models so the result reads as intentional, not “floating tablet.”</li>
+      <li><strong>Fewer universal-unit surprises:</strong> Universal Android screens often fight CAN, camera formats, and steering protocols; an LC70-native kit reduces that class of compatibility roulette.</li>
+    </ul>
+    <p><strong>Universal units</strong> often rely on adaptors and trial-and-error for steering controls, cameras, and harness compatibility. The <strong>MK4</strong> reduces that by starting with <strong>LC70-specific fitment, fascia, and wiring logic</strong> in the supported kit.</p>
+    <p><strong>Contrast:</strong> <em>Universal units</em> are adapted to whatever vehicle they land in. The <em>MK4</em> is <strong>built for the 70 Series platform</strong> first - Android is the software layer on top, not the product definition.</p>
+  </section>
+
+  <div class="pvs-image-block">
+    <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Physical_Button_Row_9MK4.png" alt="Toyota LandCruiser 70 Series interior close-up showing PVS MK4 physical button integration" loading="lazy" />
+  </div>
+
+  <section class="article-inner article-section article-section--panel" id="lc70-comparison-table">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">05</span>
+      <span class="article-section__title">Comparison table</span>
+    </h2>
+    <div class="table-wrap">
+      <table class="lc70-compare-table">
+        <colgroup>
+          <col class="lc70-col-feature" />
+          <col class="lc70-col-data" />
+          <col class="lc70-col-data" />
+          <col class="lc70-col-data" />
+        </colgroup>
+        <thead>
+          <tr><th>Feature</th><th>PVS MK4</th><th>Alpine / Kenwood</th><th>Generic Android</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Boot / wake</td><td>Sleep or standby (when enabled) can feel closer to “instant on” at key-on than a full cold boot each time; trade-offs can include battery behaviour and occasional need for a full restart. Behaviour depends on settings and vehicle electrical health.</td><td>Typically a full boot each start; once running, behaviour is usually predictable. Many owners accept that in return for a simpler stack.</td><td>Highly variable cold boot and resume behaviour.</td></tr>
+          <tr><td>Responsiveness</td><td>Current Snapdragon-class hardware and PVS LC70 firmware aim for snappy day-one use; long-run speed still depends on storage use, heat, and app load, as with any Android unit.</td><td>Generally consistent for core CarPlay/Android Auto tasks after boot; less dependent on onboard app sprawl.</td><td>Often quick at first; many units degrade as storage fills or thermals bite.</td></tr>
+          <tr><td>Audio quality</td><td>Feature-rich DSP and multichannel options; real-world results still depend on installation, gains, and measurement. Not automatically superior to a well-chosen Alpine build.</td><td>Often very strong in tier-one flagships; conservative tuning philosophy and years of OEM audio integration experience.</td><td>Depends heavily on DAC, analogue stages, and whether specs on paper match execution.</td></tr>
+          <tr><td>Multichannel out</td><td>5.1-style outputs including dedicated centre where configured (Dolby DTS-related processing as specified for the product).</td><td>Varies by model; many solutions centre on front, rear, and sub without a discrete centre channel.</td><td>Rarely backed by credible surround processing or honest power claims.</td></tr>
+          <tr><td>DSP control</td><td>Broad on-screen control when you want to build and tune a complex system; depth versus Alpine is a listening-room and setup question, not something this table can score objectively.</td><td>Deep DSP on selected flagships; not every model in the range is equal.</td><td>Menus may look busy; real tuning quality varies wildly.</td></tr>
+          <tr><td>Touring / offline</td><td>Strong potential for standalone maps and apps on the unit without tethering, subject to how you configure storage and connectivity.</td><td>Usually leans on phone-based apps and data for rich offline workflows.</td><td>Possible in theory; consistency is all over the map.</td></tr>
+          <tr><td>Phone independence</td><td>High for apps that run on the unit</td><td>Moderate to low for “smart” features</td><td>Variable</td></tr>
+          <tr><td>Integration type</td><td>LC70-focused software layers, fascia, and harnessing aimed at vehicle-specific logic and factory feature retention where the kit supports it.</td><td>Strong physical and electrical integration via manufacturer kits (e.g. “perfect fit” style solutions); less emphasis on full onboard Android ecosystems.</td><td>Fit, finish, and factory feature retention vary by supplier; often generic.</td></tr>
+          <tr><td>Ease of install</td><td>PVS supplies an LC70-oriented plug-and-play style path (camera, steering, aerial, etc. per product documentation); DIY suitability still depends on skill and vehicle condition.</td><td>Often moderate complexity: correct parts and an experienced installer matter.</td><td>Documentation and harness quality differ; rarely a true LC70-native kit.</td></tr>
+          <tr><td>Support path</td><td>PVS based in Sydney, NSW: direct contact with the team behind the platform, published troubleshooting and update material, replacement parts stocked in Australia for supported assemblies; <strong>36-month warranty</strong> on the MK4 as stated on the product page (always confirm current terms before purchase).</td><td>Global brand backing; in practice Australia often works through distributors, which can add steps or time versus a local manufacturer.</td><td>Seller-dependent; long-term support is often the weakest link.</td></tr>
+          <tr><td>Long-term predictability</td><td>Update policy and how you load the unit matter; tier-one receivers are not automatically “more reliable” in every failure mode, but their simpler role can mean fewer variables. Ask PVS how updates and obsolescence are handled.</td><td>Often chosen specifically for conservative, phone-tethered stability and familiar failure modes.</td><td>Highest variance over years of ownership.</td></tr>
+          <tr><td>Price</td><td>Often lower upfront than a flagship Alpine-class LC70 build with similar headline features; weigh total ownership against how hard you will run onboard apps and how you value local support.</td><td>Premium pricing reflects brand QA pipelines and long retail history; not only “paying for a logo.”</td><td>Lowest upfront cost; frequently the highest uncertainty cost.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lc70-skim-summary">
+      <span class="lc70-skim-summary__label">At a glance</span>
+      <p>The table compares <strong>feature sets and integration style</strong> across three paths, not lab-measured reliability. Use it to see where the MK4 trades phone-tethered simplicity for LC70-native depth, then read <a href="#lc70-stability">Reliability and support</a> for warranty and ownership detail.</p>
+    </div>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-stability">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">06</span>
+      <span class="article-section__title">Reliability, support, and long-term use</span>
+    </h2>
+    <p>We still do <strong>not</strong> publish head-to-head failure rates versus Alpine or Kenwood. What we can give you are <strong>concrete signals</strong> so this section feels grounded instead of hand-wavy.</p>
+    <h3>Built for real LC70 duty (MK4)</h3>
+    <ul>
+      <li><strong>In-vehicle environment:</strong> The platform is <strong>built for</strong> continuous cabin heat, vibration, and dust typical of Australian LC70 use, not bench-only tablet duty.</li>
+      <li><strong>Climate and use cases:</strong> Customer vehicles span daily driving, touring, and remote work; PVS firmware is <strong>configured for</strong> that mix rather than a single demo loop.</li>
+      <li><strong>Field presence:</strong> Dedicated LC70 head units in continuous production since <strong>2018</strong> (we do not publish a live sold counter on this page; treat “years in market” as the verifiable signal).</li>
+      <li><strong>Warranty period:</strong> The MK4 is sold with a <strong>36-month warranty</strong> from PVS Automotive as stated on the <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">product page</a> (confirm current wording before you buy).</li>
+    </ul>
+    <h3>Support and ownership experience (MK4)</h3>
+    <p><strong>Issues are handled directly by the same team that supplies the product</strong>, not a separate call centre reading scripts for a brand PVS does not control. <strong>Most issues are resolved through troubleshooting first</strong> before parts replacement.</p>
+    <ul>
+      <li><strong>Location:</strong> PVS operates from <strong>Sydney, NSW</strong>.</li>
+      <li><strong>Direct access:</strong> Support and warranty assessment run through PVS, not an offshore distributor layer for PVS-branded product.</li>
+      <li><strong>Documentation:</strong> Troubleshooting guides, software/update files, and install-related material are supplied through PVS support channels when released (availability is spelled out with support, not buried).</li>
+      <li><strong>Parts:</strong> Replacement assemblies and service parts for supported hardware are <strong>stocked in Australia</strong> subject to supply; exact SKUs and lead times depend on the failure mode - email support with your order details.</li>
+      <li><strong>Failure handling (typical flow):</strong> Contact PVS with symptoms and vehicle/kits details → triage (remote where possible) → if covered under warranty, assessment per published policy → repair or replacement path as documented. <strong>Turnaround varies by fault and parts availability;</strong> ask for current expectations when you open a ticket.</li>
+    </ul>
+    <p>The <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">MK4</a> pairs a Snapdragon-class platform with PVS LC70-specific software, which tightens the stack versus grey-market Android. Sleep/standby remains optional trade space (convenience versus battery/state); some owners still schedule full reboots.</p>
+    <p>Anyone claiming “best overall reliability” without comparative data is overselling. Alpine and Kenwood buyers should read distributor and retailer warranty terms the same way.</p>
+    <div class="lc70-skim-summary">
+      <span class="lc70-skim-summary__label">At a glance</span>
+      <p><strong>36-month MK4 warranty</strong> (confirm on product page), <strong>Sydney-based</strong> support, parts stocked in Australia for supported hardware, triage through the <strong>same team that supplies the unit</strong>, and <strong>troubleshooting before parts</strong> in most cases. We still do not publish failure-rate tables versus other brands.</p>
+    </div>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-not-for-you">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">07</span>
+      <span class="article-section__title">This is not for you if</span>
+    </h2>
+    <p>Filtering the wrong buyers out saves everyone time. <strong>Do not buy an MK4 if:</strong></p>
+    <ul>
+      <li>You want a <strong>simple plug-in radio replacement</strong> and never intend to use onboard apps or deep settings.</li>
+      <li>You only use <strong>CarPlay or Android Auto occasionally</strong> and are satisfied keeping all “smart” work on the phone with minimal screen interaction.</li>
+      <li>You <strong>do not want to deal with apps, accounts, or occasional updates</strong>.</li>
+      <li>You strongly prefer <strong>set-and-forget</strong> behaviour and get frustrated when any head unit asks for attention beyond volume and source.</li>
+    </ul>
+    <p>In those cases, a tier-one traditional receiver is often the better match.</p>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-ownership-3-5">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">08</span>
+      <span class="article-section__title">Three- to five-year ownership expectation</span>
+    </h2>
+    <p>Serious buyers ask what years three to five look like, not just day one.</p>
+    <ul>
+      <li><strong>Performance</strong> tracks how hard you lean on multitasking (maps + cameras + heavy apps), how full storage gets, and how Android and third-party apps evolve. Hardware is fixed; workload is not.</li>
+      <li><strong>Core driving functions</strong> (Bluetooth, wired/wireless CarPlay and Android Auto as specified, amplifier and audio paths per product docs) are <strong>built to stay usable</strong> as the app ecosystem shifts, within normal limits of Google, phone OS, and vehicle electrical health.</li>
+      <li><strong>Do not assume</strong> perpetual major Android version upgrades on any aftermarket head unit; ask PVS what the current policy is for MK4 firmware and security-related updates.</li>
+      <li>The <strong>core stack</strong> is <strong>built to</strong> remain functional without you constantly chasing updates; that does <strong>not</strong> mean every Play Store app you install today will behave identically in five years.</li>
+    </ul>
+    <h3>Performance over time</h3>
+    <p><strong>Performance depends on usage</strong>: a crowded app set and full storage add RAM and I/O load; a lean install stays more responsive.</p>
+    <ul>
+      <li><strong>Heavily loaded systems</strong> with many apps <strong>can slow over time</strong>.</li>
+      <li><strong>Keeping apps minimal and updated</strong> improves long-term stability more than any single spec bullet.</li>
+      <li><strong>Core functions</strong> (calls, Bluetooth audio, CarPlay/Android Auto as specified, reverse camera switching when configured) <strong>remain the baseline job</strong> of the unit even when the app drawer feels busier.</li>
+    </ul>
+    <p>If you need a written promise for a specific timeline beyond the published warranty, get it in email from support before purchase - do not infer it from a comparison article.</p>
+  </section>
+
+  <div class="pvs-image-block">
+    <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Offline_Touring_Maps_9MK4.png" alt="Toyota LandCruiser 70 Series PVS MK4 display running offline touring maps" loading="lazy" />
+    <p class="image-caption">Offline mapping and touring workflow on the MK4 platform.</p>
+  </div>
+
+  <section class="article-inner article-section" id="lc70-use-cases">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">09</span>
+      <span class="article-section__title">Real-world use cases</span>
+    </h2>
+    <p>MK4 units show up in the field as <strong>touring vehicles</strong>, <strong>tradie/work setups</strong>, and <strong>daily drivers</strong>, not just forum theory.</p>
+    <p><strong>Common setup:</strong> maps running with audio while switching camera views <strong>without restarting the system</strong>.</p>
+    <ul>
+      <li><strong>Navigation:</strong> Supports onboard navigation apps including <strong>Gaia GPS</strong>, <strong>Google Maps</strong>, and other mapping titles from the Play Store; <strong>offline mapping</strong> works when you download or cache map data to the unit (per app behaviour and storage).</li>
+      <li><strong>Cameras and vehicle data:</strong> <strong>Reverse camera</strong> integration on supported builds; <strong>OBD2</strong> live data on the screen where configured; <strong>multiple camera inputs</strong> so you can run reverse plus front/side views and switch between them while driving tasks overlap (maps + audio + camera preview), subject to how you wire and configure the kit.</li>
+    </ul>
+    <p>For deep audio builds, DSP, and fair comparison to Alpine in a finished system, see <a href="#lc70-verdict">How to choose</a> and the <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">product page</a> for RCA, SPDIF, and amp integration detail.</p>
+    <div class="pvs-image-block">
+      <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Big_Audio_Music_9MK4.png" alt="Toyota LandCruiser 70 Series PVS MK4 interface showing audio and media playback screen" loading="lazy" />
+      <p class="image-caption">Audio playback interface and in-cabin media workflow.</p>
+    </div>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-misconceptions">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">10</span>
+      <span class="article-section__title">Common oversimplifications</span>
+    </h2>
+    <p>Screen size and spec counts do not equal better engineering. What matters is how the unit behaves in your vehicle after months of heat cycles, dust, and real installs.</p>
+    <p>Premium Alpine, Kenwood, and Pioneer receivers are not “dumb screens.” In the LC70 context they are often chosen because the product philosophy emphasises stable phone-tethered use and predictable firmware, not because buyers are unaware of Android.</p>
+    <p>Android boot and wake behaviour varies by implementation. Sleep-style designs can feel fast at key-on; they are not magic, and they are not universally preferred once battery, software state, and long-term maintenance are considered.</p>
+    <p>The MK4 should be judged as PVS’s LC70 platform (Australian support, vehicle-specific build, years on the road), not lumped in with anonymous imports.</p>
+    <p>“Integration” means different things: perfect-fit style traditional kits can excel at physical and electrical fit; the MK4 emphasises LC70-oriented software and harnessing. Those are different axes, not a single score.</p>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-verdict">
+    <h2 class="article-section__heading">
+      <span class="article-section__step" aria-hidden="true">11</span>
+      <span class="article-section__title">How to choose (no single winner)</span>
+    </h2>
+    <p><strong>None</strong> of these is “the best choice” for everyone - match the column to your use case:</p>
+    <ul>
+      <li><strong><a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">PVS MK4</a></strong> suits <strong>full onboard capability</strong> and <strong>LC70-specific integration</strong> (<a href="#lc70-vehicle-specific">why vehicle-specific matters</a>). Before buying, check <a href="#lc70-not-for-you">not for you</a> and <a href="#lc70-mk4-tradeoffs">known trade-offs</a>.</li>
+      <li><strong>Alpine / Kenwood / Pioneer</strong> suit <strong>simplicity</strong> and <strong>predictable behaviour</strong> in a phone-tethered CarPlay/Android Auto stack.</li>
+      <li><strong>Generic Android</strong> suits <strong>budget</strong> or <strong>experimental</strong> builds - lowest ticket, highest variance.</li>
+    </ul>
+    <p>The MK4 is <strong>not</strong> “best overall” here; it is for buyers who want <strong>LC70-native depth</strong> enough to own an onboard system. Long-term simplicity still points many buyers to an established receiver brand.</p>
+    <p>For current pricing, warranty duration, dispatch timing, and detailed specs, use the <a href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">PVS MK4 product page</a> and compare against written quotes and documentation for any alternative you are considering.</p>
+    <div class="lc70-skim-summary">
+      <span class="lc70-skim-summary__label">At a glance</span>
+      <p><strong>MK4</strong> = full onboard capability + LC70 integration. <strong>Alpine / Kenwood / Pioneer</strong> = simplicity + predictable phone-tethered behaviour. <strong>Generic Android</strong> = budget or experimental. No single winner.</p>
+    </div>
+  </section>
+
+  <section class="article-inner article-section" id="lc70-how-to-use">
+    <h2 class="article-section__heading article-section__heading--solo">
+      <span class="article-section__step" aria-hidden="true">12</span>
+      <span class="article-section__title">How to use this guide</span>
+    </h2>
+    <p>Decide what matters: onboard depth versus phone-tethered simplicity, offline maps and apps, audio goals, install path, who answers your support email, and total cost including risk. Rank those factors yourself.</p>
+    <p class="lc70-article-cta-row">
+      <a class="lc70-btn lc70-btn--primary lc70-btn--dark" href="https://www.pvsautomotive.com.au/products/lc70-mk4-9-inch-headunit">MK4 product page (PVS)</a>
+      <a class="lc70-btn lc70-btn--outline" href="#lc70-comparison-table">Back to table</a>
+    </p>
+  </section>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "LC70 Comparison Article",
+  "class": "section section--template",
+  "settings": [],
+  "presets": [
+    {
+      "name": "LC70 Comparison Article"
+    }
+  ]
+}
+{% endschema %}

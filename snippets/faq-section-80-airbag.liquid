@@ -1,0 +1,163 @@
+{% comment %}
+  80 Series (1990–2007) steering wheel upgrade – Airbag models. FAQ.
+  For vehicles with factory driver airbag; retains airbag and horn; headunit required.
+{% endcomment %}
+<style>
+  .pvs-sw-apple .pvs-faq-wrap {
+    border-top: 1px solid var(--pvs-border);
+  }
+
+  .pvs-sw-apple .pvs-faq-item {
+    border-bottom: 1px solid var(--pvs-border);
+  }
+
+  .pvs-sw-apple .pvs-faq-question {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: var(--pvs-space-section) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pvs-space-section);
+    text-align: left;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-faq-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--pvs-muted);
+    transition: transform 0.2s ease;
+    flex: 0 0 auto;
+  }
+
+  .pvs-sw-apple .pvs-faq-item.is-open .pvs-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .pvs-sw-apple .pvs-faq-answer {
+    display: none;
+    max-width: 780px;
+    padding: 0 0 var(--pvs-space-section);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--pvs-muted);
+  }
+
+  .pvs-sw-apple .pvs-faq-item.is-open .pvs-faq-answer {
+    display: block;
+  }
+
+  .pvs-sw-apple .pvs-faq-answer p {
+    margin: 0 0 0.75em;
+  }
+
+  .pvs-sw-apple .pvs-faq-answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-faq-question {
+      font-size: 1rem;
+      padding: var(--pvs-space-section) 0;
+    }
+
+    .pvs-sw-apple .pvs-faq-answer {
+      font-size: 1rem;
+    }
+  }
+</style>
+<div class="pvs-section" id="pvs-faq-{{ section.id }}">
+  <div class="pvs-section-head">
+    <h2 class="pvs-section-title">Frequently Asked Questions</h2>
+  </div>
+
+  <div class="pvs-faq-wrap" id="pvsFaqWrap-{{ section.id }}">
+    <div class="pvs-faq-item is-open">
+      <button type="button" class="pvs-faq-question">
+        <span>What vehicles is this for?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        This kit is for Toyota LandCruiser 80 Series (1990–2007) vehicles that have a factory driver airbag. It retains the factory airbag module and horn pad and uses an airbag-compatible steering wheel hub. It is not for 80 Series vehicles without a driver airbag; use the Non Airbag product for those.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Why do I need to choose my headunit?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        The 80 Series never had factory steering wheel controls, so every order includes a wireless control module that connects the new wheel's buttons to your headunit. Selecting your headunit is required so we supply the correct module for your setup; the steering wheel controls will work correctly once installed.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Does this only change the look of the wheel?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        No. You get a premium look and feel with improved materials and OEM style fitment, plus full steering wheel control functionality via the included wireless module kit. The upgrade improves both the appearance and usability of your 80 Series while retaining your factory airbag and horn.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>What about cruise control?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        <p>If your 80 Series has factory cruise control, the original stalk is removed and the cruise control buttons are relocated to the right-hand side of the steering wheel controls, just like on the 300 Series. The wireless module included in this upgrade is for audio and phone controls that pair with your headunit.</p>
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Why does ADR compliance matter?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        <p>ADR safety is too important to ignore. A steering wheel that is not ADR certified can put your insurance, warranty, and, most importantly, your safety at risk. This airbag version retains your factory airbag and is certified for use with the 80 Series airbag system.</p>
+        <p>Our steering wheels are ADR certified by ADR Compliance Services, so you are buying a wheel built to Australian safety standards. We know cheaper options exist, but when it comes to something as critical as your steering wheel, choosing a certified, compliant option is the responsible choice.</p>
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>What support do I get if I buy direct from PVS?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        Buying direct from PVS gives you access to our Australian team for installation advice, fitment questions, and after sales support. We also provide fitting resources to help you install your 80 Series steering wheel upgrade with confidence.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const sectionId = "{{ section.id }}";
+    const faqWrap = document.getElementById('pvsFaqWrap-' + sectionId);
+    if (!faqWrap) return;
+
+    const faqItems = Array.from(faqWrap.querySelectorAll('.pvs-faq-item'));
+    faqItems.forEach(item => {
+      const button = item.querySelector('.pvs-faq-question');
+      if (!button) return;
+
+      button.addEventListener('click', function() {
+        const isOpen = item.classList.contains('is-open');
+        faqItems.forEach(faq => faq.classList.remove('is-open'));
+        if (!isOpen) item.classList.add('is-open');
+      });
+    });
+  })();
+</script>

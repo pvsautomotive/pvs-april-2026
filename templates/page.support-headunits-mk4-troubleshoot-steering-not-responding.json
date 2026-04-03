@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Steering wheel controls not responding",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "steering controls, SWC not working, volume buttons, MK4, LC70, steering module, aftermarket wheel, troubleshooting, steering buttons dead, learn steering controls, volume wheel not working, PVS steering kit, harness SWC plug, steering wheel buttons dead, swc volume not working, landcruiser steering wheel volume, cant change volume wheel, steering wheel buttons dont work, volume buttons no response, swc dead, landcruiser steering volume broken, sterring controls, wheel keys not learning, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "steering wheel buttons dead, swc volume not working, landcruiser steering wheel volume, cant change volume wheel, steering wheel buttons dont work, volume buttons no response, swc dead, landcruiser steering volume broken, sterring controls, wheel keys not learning",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "State factory Toyota wheel vs PVS vs other brand, and whether any button ever worked post-install.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20steering%20controls",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Steering buttons do nothing: volume, track, mode, voice.</li><li>Or one row works and the other doesn’t.</li><li>SWC not learned after a reset or firmware change.</li></ul>",
+            "cause": "<ul><li>Steering learn map was cleared or never completed after a reset or firmware change.</li><li>PVS wireless SWC receiver not paired or learn sequence not finished in supplier order.</li><li>SWC harness header at the headunit is loose or partially unlatched.</li><li>Aftermarket vs factory steering path mismatch - you are following the wrong setup branch for your wheel.</li></ul>",
+            "fix": "<ol><li>Identify your path first - factory LC70 wheel, PVS wheel kit, or other aftermarket - and follow <strong>that</strong> branch in <a href=\"/pages/support-headunits-mk4-steering\">Steering buttons with my MK4</a>. <strong>Common mistake:</strong> running the wired factory learn sequence on a wireless kit (or skipping receiver pairing entirely).</li><li>Open Android <strong>steering / key learning</strong> (wording varies), clear old maps if offered, then run a full learn - press each requested button once, firmly, in time with prompts. <strong>If only some keys work,</strong> repeat learn; partial maps usually mean the session didn’t finish.</li><li>PVS wireless kits: redo receiver <strong>learn + wheel pairing</strong> exactly in the paper order - LED/blink states matter. <strong>If pairing won’t stick,</strong> key off, unplug USB clutter, power-cycle headunit and receiver, and learn again with other phones’ Bluetooth out of range.</li><li>Key off; unplug and fully re-seat the SWC-related header(s) at the MK4 until latches click. <strong>Common mistake:</strong> pins flush but latch not seated - often one row of buttons stays dead.</li><li><strong>If there is still zero response,</strong> compare against a known-good source screen if your build shows live key codes; no codes after re-seat points to wiring or the wrong SWC strategy. <strong>If volume on the wheel is dead but on-screen volume works,</strong> stay on steering - not <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">phone pairing</a> unless calls are the only issue.</li></ol>",
+            "notes": "<ul><li>Setup guide: <a href=\"/pages/support-headunits-mk4-steering\">Steering wheel buttons with my MK4</a></li><li>Wiring: <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 harness</a></li><li>Phone audio only: <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth no audio</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">phone pairing</a></li><li>Other vehicles: <a href=\"/pages/support-steering-wheels-troubleshoot-controls-dead\">SWC dead (general)</a></li></ul>",
+            "problem": "<ul><li>Steering wheel buttons do not change volume or tracks on the MK4.</li></ul>",
+            "quick_answer": "Non-working wheel buttons on the MK4 are usually a learn/pairing issue, not a failed radio. Open steering-key learning in Android settings and complete the wireless kit learn sequence from your wheel instructions.",
+            "use_this_if": "<ul><li><strong>MK4</strong>, wheel buttons don’t work <strong>after setup should be finished</strong> (troubleshooting).</li><li>First-time correct path → <a href=\"/pages/support-headunits-mk4-steering\">MK4 steering setup</a>. Non-MK4 headunit → <a href=\"/pages/support-steering-wheels-troubleshoot-controls-dead\">SWC dead (general)</a>.</li></ul>",
+            "escalation": "<ul><li><strong>Wheel type:</strong> factory LC70 wheel, PVS wheel kit, or other brand (name it).</li><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Photos:</strong> every steering / SWC-related header at the MK4 fully latched; if you use a PVS wireless kit, the receiver module + how it is powered (without opening live 12 V).</li><li><strong>State clearly:</strong> whether <em>any</em> button ever worked after install, and whether on-screen volume still works.</li><li><strong>Screenshot (if possible):</strong> Android steering / key learning screen showing a completed or failed learn.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheel buttons don’t work with my MK4 (setup guide)",
+            "url": "/pages/support-headunits-mk4-steering"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

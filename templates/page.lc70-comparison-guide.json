@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "lc70-comparison-article",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

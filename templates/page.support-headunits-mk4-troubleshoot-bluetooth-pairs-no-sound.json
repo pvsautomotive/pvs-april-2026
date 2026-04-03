@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Bluetooth connects but no audio",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "Bluetooth no audio, paired but silent, music no sound, MK4, phone connected, media audio, A2DP, volume, CarPlay, paired no music, media audio off, A2DP silent, Spotify silent car, phone connected no sound, Bluetooth routing, bluetooth connected no sound, bt no music, phone pairs but cant hear, spotify silent bluetooth, streaming no audio, a2dp no output, bluetooth works but no speakers, bluetooth connected but no sound, bt pairs no music, phone plays no audio in car, media profile off, cant hear bluetooth music, connected but no music, spotify no sound car, bt no audio, car play",
+        "search_index_extra": "bluetooth connected no sound, bt no music, phone pairs but cant hear, spotify silent bluetooth, streaming no audio, a2dp no output, bluetooth works but no speakers, bluetooth connected but no sound, bt pairs no music, phone plays no audio in car, media profile off, cant hear bluetooth music",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Say if phone calls work while Spotify is silent, and your phone model + OS version.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20Bluetooth%20no%20audio",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Phone shows connected for calls/media, but music or Maps voice is silent.</li><li>Or sound returns only while CarPlay/Android Auto is active, not on plain Bluetooth.</li></ul>",
+            "cause": "<ul><li><strong>Media audio</strong> (A2DP-style playback) disabled on the phone’s Bluetooth profile for the MK4.</li><li>Phone or MK4 media volume at zero, or a focus / Do Not Disturb mode blocks playback.</li><li>An active CarPlay or Android Auto session is claiming audio while plain Bluetooth looks connected.</li><li>Edge-case Bluetooth stack or firmware mismatch between phone generation and MK4.</li></ul>",
+            "fix": "<ol><li>On the phone, open Bluetooth → MK4 → ensure <strong>Media audio</strong> (Android) or equivalent is enabled.</li><li>Disconnect CarPlay/Android Auto for the test - play a local MP3 via Bluetooth only.</li><li>Raise volume on <strong>both</strong> phone and headunit; exit any focus mode that mutes media.</li><li>Forget pairing on phone and MK4, reboot both, pair clean.</li><li>If still silent on <strong>all</strong> sources, jump to <a href=\"/pages/support-headunits-mk4-troubleshoot-no-audio-speakers\">No sound from speakers</a>.</li></ol>",
+            "notes": "<ul><li>Pairing fails: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">My phone won’t pair</a></li><li>All sources silent: <a href=\"/pages/support-headunits-mk4-troubleshoot-no-audio-speakers\">No sound from speakers</a></li><li>Wireless projection: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">CarPlay disconnects</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-android-auto-wont-connect\">Android Auto not connecting</a>, <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">wireless guide</a></li></ul>",
+            "problem": "<ul><li>Bluetooth pairs but music or nav audio is silent.</li></ul>",
+            "quick_answer": "Bluetooth that pairs but stays silent is often media audio toggled off on the phone profile or volume at zero on the phone while projection is fighting for audio. Turn media audio on and raise volume on both phone and MK4.",
+            "use_this_if": "<ul><li>Phone <strong>pairs</strong> but <strong>media / nav audio is silent</strong>, Bluetooth routing - not “won’t pair.”</li><li>Pairing fails → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. <strong>All sources silent</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-no-audio-speakers\">No audio from speakers</a>.</li></ul>",
+            "escalation": "<ul><li><strong>Phone:</strong> exact model and OS version (e.g. iOS or Android + release).</li><li><strong>Screenshot:</strong> Bluetooth device details for the MK4 on the phone - show <strong>Media audio</strong> / phone audio toggles (Android) or equivalent on iPhone.</li><li><strong>Confirm:</strong> FM or USB on the MK4 still plays normally while Bluetooth media stays silent.</li><li><strong>Screenshot (if available):</strong> MK4 Bluetooth paired-device screen during failed playback.</li><li><strong>Vehicle:</strong> model and year for logs context.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "No sound from speakers",
+            "url": "/pages/support-headunits-mk4-troubleshoot-no-audio-speakers"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

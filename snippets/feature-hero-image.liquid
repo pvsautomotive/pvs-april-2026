@@ -1,0 +1,19 @@
+{% assign hero_image = '' %}
+
+{% if product.handle contains '200-series' %}
+  {% assign hero_image = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/200_Series_Facelift_300_Series_Sports_Black_16-9.png' %}
+{% elsif product.handle contains '150-prado' and product.handle contains '2009-2015' %}
+  {% assign hero_image = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/150_Prado_2009-2015_300_Series_Sports_Black_16-9.png' %}
+{% elsif product.handle contains '150-prado' and product.handle contains '2016-2023' %}
+  {% assign hero_image = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/150_Prado_2016-2023_300_Series_Sports_Black_16-9.png' %}
+{% elsif product.handle contains '80-series' %}
+  {% assign hero_image = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/80_Series_LandCruiser_300_Series_Sports_Black_16-9.png' %}
+{% endif %}
+
+{% if hero_image == '' and section.settings.installed_wheel_image != blank %}
+  {% assign hero_image = section.settings.installed_wheel_image | image_url: width: 2400 %}
+{% elsif hero_image == '' %}
+  {% assign hero_image = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Sports_Black_300_Installed_Black_Studio.png' %}
+{% endif %}
+
+<img src="{{ hero_image }}" alt="{{ product.title | escape }}">

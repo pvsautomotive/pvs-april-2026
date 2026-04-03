@@ -1,0 +1,164 @@
+/**
+ * Shared variant selector styles (PVS pill/chip design)
+ * Used by: default product variant-picker, steering wheel selectors
+ * Single source of truth for option button styling
+ */
+:root {
+  --pvs-soft: #f5f5f7;
+  --pvs-link: #0071e3;
+  --pvs-border: #d2d2d7;
+  --pvs-text: #1d1d1f;
+  --pvs-muted: #6e6e73;
+}
+
+/* Pill group layout */
+.pvs-pill-group,
+.pvs-leather-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  max-width: 100%;
+}
+
+/* Pill – text option button (used for size, headunit, etc.) */
+.pvs-pill {
+  appearance: none;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--pvs-border);
+  background: #fff;
+  color: var(--pvs-text);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: var(--text-body, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  display: block;
+  min-width: 0;
+}
+
+.pvs-pill:hover {
+  border-color: #a1a1a6;
+  background: var(--pvs-soft);
+}
+
+/* Active state: class for button elements, adjacent sibling for radio+label */
+.pvs-pill.is-active,
+input.opt-btn:checked + .pvs-pill {
+  border: 2px solid var(--pvs-link);
+  background: #fff;
+  padding: 13px 17px;
+}
+
+/* Disabled state */
+.pvs-pill.is-disabled,
+input.opt-btn.is-unavailable + .pvs-pill {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+input.opt-btn.is-unavailable + .pvs-pill:hover {
+  border-color: var(--pvs-border);
+  background: #fff;
+}
+
+/* Chip – option with swatch (colour) */
+.pvs-leather-chip {
+  appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--pvs-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pvs-leather-chip:hover {
+  border-color: #a1a1a6;
+  background: var(--pvs-soft);
+}
+
+.pvs-leather-chip.is-active,
+input.opt-btn:checked + .pvs-leather-chip {
+  border: 2px solid var(--pvs-link);
+  background: #fff;
+  padding: 13px 17px;
+}
+
+.pvs-leather-chip.is-disabled,
+input.opt-btn.is-unavailable + .pvs-leather-chip {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+input.opt-btn.is-unavailable + .pvs-leather-chip:hover {
+  border-color: var(--pvs-border);
+  background: #fff;
+}
+
+.pvs-leather-chip-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.pvs-leather-chip-label {
+  font-size: var(--text-body, 16px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.3;
+  color: var(--pvs-text);
+}
+
+/* Variant picker integration – use pill layout for buttons style */
+.option-selector__btns.pvs-pill-group {
+  margin-top: 0;
+}
+
+.option-selector__btns.pvs-pill-group .opt-btn {
+  /* Keep visually-hidden from theme - input stays for form/change handling */
+}
+
+.option-selector__btns.pvs-pill-group label.pvs-pill,
+.option-selector__btns.pvs-pill-group label.pvs-leather-chip {
+  margin: 0;
+  min-width: 0;
+  position: relative;
+}
+
+/* Override default opt-label ::after overlays - we use border for active state */
+.option-selector__btns.pvs-pill-group .opt-btn:checked + .pvs-pill::after,
+.option-selector__btns.pvs-pill-group .opt-btn:checked + .pvs-leather-chip::after,
+.option-selector__btns.pvs-pill-group .is-unavailable + .pvs-pill::after,
+.option-selector__btns.pvs-pill-group .is-unavailable + .pvs-leather-chip::after {
+  display: none !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pvs-pill,
+  .pvs-leather-chip {
+    min-height: 48px;
+    padding: 14px 20px;
+  }
+  .pvs-pill.is-active,
+  input:checked + .pvs-pill,
+  .pvs-leather-chip.is-active,
+  input:checked + .pvs-leather-chip {
+    padding: 13px 19px;
+  }
+}

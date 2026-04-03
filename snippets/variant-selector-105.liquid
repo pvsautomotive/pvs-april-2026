@@ -1,0 +1,1071 @@
+{{ 'variant-selector-pvs.css' | asset_url | stylesheet_tag }}
+<style>
+  .pvs-sw-apple .pvs-config {
+    padding-top: 0;
+    max-width: 480px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pvs-sw-apple .pvs-config-no-selection .pvs-pill,
+  .pvs-sw-apple .pvs-config-no-selection .pvs-design-card,
+  .pvs-sw-apple .pvs-config-no-selection .pvs-leather-chip {
+    opacity: 0.55;
+  }
+
+  .pvs-sw-apple .pvs-config-no-selection .pvs-pill:hover,
+  .pvs-sw-apple .pvs-config-no-selection .pvs-design-card:hover,
+  .pvs-sw-apple .pvs-config-no-selection .pvs-leather-chip:hover {
+    opacity: 0.85;
+  }
+
+  .pvs-sw-apple .pvs-step-rail {
+    position: fixed;
+    top: 50%;
+    right: 32px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .pvs-sw-apple .pvs-step-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d2d2d7;
+    transition: background 0.2s ease, height 0.2s ease;
+  }
+
+  .pvs-sw-apple .pvs-step-dot.is-active {
+    background: #111111;
+    height: 32px;
+  }
+
+  @media (max-width: 1024px) {
+    .pvs-sw-apple .pvs-step-rail {
+      display: none;
+    }
+  }
+
+  .pvs-sw-apple .pvs-config h2 {
+    margin: 0 0 var(--pvs-space-grid);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .pvs-sw-apple .pvs-config h2 span {
+    color: var(--pvs-muted);
+    font-weight: 600;
+  }
+
+  .pvs-sw-apple .pvs-config-copy {
+    margin: 0 0 var(--pvs-space-section);
+    max-width: 560px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.47;
+    color: #6e6e73;
+  }
+
+  .pvs-sw-apple .pvs-design-list {
+    display: grid;
+    gap: var(--pvs-space-grid);
+    margin: var(--pvs-space-section) 0 var(--pvs-space-section);
+  }
+
+  .pvs-sw-apple .pvs-design-card {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--pvs-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pvs-sw-apple .pvs-design-card:hover {
+    border-color: #a1a1a6;
+    transform: translateY(-1px);
+  }
+
+  .pvs-sw-apple .pvs-design-card.is-active {
+    border: 2px solid var(--pvs-link);
+  }
+
+  .pvs-sw-apple .pvs-design-media {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--pvs-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pvs-sw-apple .pvs-design-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pvs-sw-apple .pvs-design-title {
+    margin: 0 0 2px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-design-copy {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #6e6e73;
+  }
+
+  .pvs-sw-apple .pvs-design-price {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-label {
+    margin: 0 0 var(--pvs-space-section);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-label-main {
+    font-weight: 600;
+    color: #1d1d1f;
+  }
+
+  .pvs-sw-apple .pvs-label-sub {
+    font-weight: 600;
+    color: var(--pvs-muted);
+  }
+
+  .pvs-sw-apple .pvs-headunit-group .pvs-pill-group {
+    margin-bottom: 32px;
+  }
+
+  .pvs-sw-apple .pvs-headunit-group {
+    margin-top: 64px;
+    margin-bottom: 72px;
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pvs-space-section);
+    margin-bottom: var(--pvs-space-section);
+    padding: 18px 20px;
+    background: var(--pvs-soft);
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s ease;
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo:hover {
+    background: #ebebed;
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo-text strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--pvs-text);
+    margin-bottom: 2px;
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo-text span {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--pvs-muted);
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--pvs-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-mk4-promo-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pvs-sw-apple .pvs-wheel-carousel {
+    margin: var(--pvs-space-section) 0;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-card {
+    flex: none;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+    padding: 14px 18px;
+    border: 1px solid var(--pvs-border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-card:hover:not(.is-disabled) {
+    border-color: #a1a1a6;
+    background: var(--pvs-soft);
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-card.is-active {
+    border: 2px solid var(--pvs-link);
+    background: #fff;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-card.is-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .pvs-sw-apple .pvs-wheel-image {
+    display: none;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-card-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-specs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-spec {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--pvs-muted);
+    margin: 0 0 2px;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-spec:last-child {
+    margin-bottom: 0;
+  }
+
+  .pvs-sw-apple .pvs-wheel-track .pvs-design-price {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--pvs-text);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .pvs-sw-apple .pvs-wheel-nav {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #d2d2d7;
+    background: #fff;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .pvs-sw-apple .pvs-wheel-nav:hover {
+    border-color: #1d1d1f;
+    background: #f5f5f7;
+  }
+
+  .pvs-sw-apple .pvs-wheel-nav-prev {
+    left: -12px;
+  }
+
+  .pvs-sw-apple .pvs-wheel-nav-next {
+    right: -12px;
+  }
+
+  .pvs-sw-apple .pvs-wheel-nav svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+  }
+
+  .pvs-sw-apple .pvs-wheel-carousel-wrap {
+    position: relative;
+  }
+
+  @media (min-width: 769px) {
+    .pvs-sw-apple .pvs-wheel-carousel-wrap {
+      margin-bottom: 72px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-wheel-carousel-wrap {
+      padding: 0 36px;
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-wheel-nav {
+      display: flex;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track .pvs-design-card {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track .pvs-design-card.is-active {
+      border: 2px solid var(--pvs-link);
+      border-radius: 16px;
+    }
+
+    .pvs-sw-apple .pvs-wheel-image {
+      display: flex;
+      width: 100%;
+      min-height: 220px;
+      padding: var(--pvs-space-section);
+      margin-bottom: 0;
+      align-items: center;
+      justify-content: center;
+      background: var(--pvs-soft);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .pvs-sw-apple .pvs-wheel-image img {
+      width: 100%;
+      max-width: 280px;
+      max-height: 220px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track .pvs-design-card-left {
+      padding: 14px 18px 8px;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track .pvs-design-specs {
+      display: none;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track .pvs-design-price {
+      padding: 0 18px 14px;
+      margin-top: 0;
+      align-self: flex-start;
+    }
+
+    .pvs-sw-apple .pvs-wheel-track .pvs-design-card.is-active .pvs-wheel-image {
+      background: var(--pvs-soft);
+    }
+
+    .pvs-sw-apple .pvs-wheel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    .pvs-sw-apple .pvs-wheel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #c7c7cc;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .pvs-sw-apple .pvs-wheel-dot.is-active {
+      background: #0071e3;
+      transform: scale(1.15);
+    }
+
+    .pvs-sw-apple .pvs-wheel-dot:hover {
+      background: #86868b;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .pvs-sw-apple .pvs-wheel-dots {
+      display: none;
+    }
+  }
+
+  .pvs-sw-apple .pvs-leather-chips {
+    margin-bottom: 72px;
+  }
+
+  .pvs-sw-apple .pvs-buybox {
+    padding: 24px 24px 28px;
+    margin-top: 72px;
+    display: grid;
+    gap: 24px;
+    border-radius: 18px;
+    background: var(--pvs-soft);
+  }
+
+  .pvs-sw-apple .pvs-reassurance-block {
+    padding-top: 0;
+    border-top: none;
+    margin-top: 0;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-block + .pvs-reassurance-block {
+    margin-top: 4px;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-heading {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--pvs-text);
+    margin: 0 0 6px;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-list {
+    list-style: none;
+    margin: 0 0 6px;
+    padding: 0;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-list:last-child {
+    margin-bottom: 0;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-item {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--pvs-text);
+    margin: 0 0 2px;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-item::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--pvs-muted);
+    font-size: 0.75rem;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-block .pvs-reassurance-link {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--pvs-link);
+    text-decoration: none;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-block .pvs-reassurance-link:hover {
+    text-decoration: underline;
+  }
+
+  .pvs-sw-apple .pvs-config h2.pvs-config-title,
+  .pvs-sw-apple .pvs-config-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--pvs-text);
+    margin: 0 0 16px;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .pvs-sw-apple .pvs-delivery-block {
+    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .pvs-sw-apple .pvs-delivery-heading {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--pvs-text);
+    margin: 0 0 4px;
+  }
+
+  .pvs-sw-apple .pvs-delivery-sub {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--pvs-muted);
+    margin: 0 0 4px;
+  }
+
+  .pvs-sw-apple .pvs-delivery-text {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--pvs-text);
+    margin: 0;
+  }
+
+  .pvs-sw-apple .pvs-delivery-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--pvs-link);
+    text-decoration: none;
+  }
+
+  .pvs-sw-apple .pvs-delivery-link:hover {
+    text-decoration: underline;
+  }
+
+  .pvs-sw-apple .pvs-price-block {
+    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .pvs-sw-apple .pvs-price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--pvs-text);
+    margin: 0 0 4px;
+  }
+
+  .pvs-sw-apple .pvs-price-support {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--pvs-muted);
+    margin: 0;
+  }
+
+  .pvs-sw-apple .pvs-addtocart {
+    width: 100%;
+    max-width: 280px;
+    border: none;
+    border-radius: 8px;
+    background: #0071e3;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 10px 22px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .pvs-sw-apple .pvs-addtocart:hover:not([disabled]) {
+    background: #0077ed;
+  }
+
+  .pvs-sw-apple .pvs-addtocart[disabled] {
+    background: rgba(0, 113, 227, 0.25);
+    color: #0071e3;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 1024px) {
+    .pvs-sw-apple .pvs-config h2,
+    .pvs-sw-apple .pvs-label {
+      font-size: 1.375rem;
+    }
+
+    .pvs-sw-apple .pvs-config h2.pvs-config-title {
+      font-size: 0.8125rem;
+    }
+
+    .pvs-sw-apple .pvs-price {
+      font-size: 1.375rem;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1399px) {
+    .pvs-sw-apple .pvs-config {
+      align-self: center;
+      padding-top: calc(50vh - 300px);
+    }
+  }
+
+  @media (min-width: 1201px) {
+    .pvs-sw-apple .pvs-config {
+      position: sticky;
+      top: 280px;
+      align-self: center;
+      padding-top: calc(50vh - 300px);
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .pvs-sw-apple .pvs-config {
+      width: 420px;
+      max-width: 420px;
+      top: 300px;
+      padding-top: calc(50vh - 320px);
+    }
+  }
+
+  @media (min-width: 1201px) and (max-height: 800px) {
+    .pvs-sw-apple .pvs-config {
+      top: 72px;
+      padding-top: 0;
+      align-self: start;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1023px) {
+    .pvs-sw-apple .pvs-headunit-group {
+      margin-bottom: 240px;
+    }
+
+    .pvs-sw-apple .pvs-wheel-carousel-wrap {
+      margin-bottom: 240px;
+    }
+
+    .pvs-sw-apple .pvs-leather-chips {
+      margin-bottom: 240px;
+    }
+
+    .pvs-sw-apple .pvs-buybox {
+      margin-top: 240px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pvs-sw-apple .pvs-config-copy {
+      margin-bottom: 640px;
+    }
+
+    .pvs-sw-apple .pvs-headunit-group {
+      margin-bottom: 640px;
+    }
+
+    .pvs-sw-apple .pvs-wheel-carousel-wrap {
+      margin-bottom: 640px;
+    }
+
+    .pvs-sw-apple .pvs-leather-chips {
+      margin-bottom: 640px;
+    }
+
+    .pvs-sw-apple .pvs-buybox {
+      margin-top: 640px;
+      margin-bottom: 12vh;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .pvs-sw-apple .pvs-config {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-config h2 {
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-config-copy {
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-headunit-group {
+      margin-top: 0;
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-wheel-carousel-wrap {
+      margin-top: 0;
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-config .pvs-label[id^="pvsLeatherSection-"] {
+      margin-top: 0;
+    }
+
+    .pvs-sw-apple .pvs-leather-chips {
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-buybox {
+      margin-top: 0;
+    }
+
+    .pvs-sw-apple .pvs-config {
+      max-width: min(420px, 100%);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pvs-sw-apple .pvs-pill-group,
+    .pvs-sw-apple .pvs-wheel-carousel-wrap,
+    .pvs-sw-apple .pvs-leather-chips,
+    .pvs-sw-apple .pvs-buybox {
+      max-width: 100%;
+    }
+
+    .pvs-sw-apple .pvs-config h2,
+    .pvs-sw-apple .pvs-label {
+      font-size: 1.25rem;
+    }
+
+    .pvs-sw-apple .pvs-config h2.pvs-config-title {
+      font-size: 0.75rem;
+    }
+
+    .pvs-sw-apple .pvs-price {
+      font-size: 1.25rem;
+    }
+
+    .pvs-sw-apple .pvs-design-card {
+      grid-template-columns: 48px minmax(0, 1fr);
+      padding: 10px 14px;
+    }
+
+    .pvs-sw-apple .pvs-design-title {
+      font-size: 1rem;
+    }
+
+    .pvs-sw-apple .pvs-design-copy {
+      font-size: 0.8125rem;
+    }
+
+    .pvs-sw-apple .pvs-design-price {
+      font-size: 0.8125rem;
+    }
+
+    .pvs-sw-apple .pvs-design-media {
+      width: 48px;
+      height: 48px;
+    }
+
+    .pvs-sw-apple .pvs-design-price {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 2px;
+    }
+
+    .pvs-sw-apple .pvs-config-title {
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+  }
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-config-inner {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pvs-sw-apple .pvs-label.pvs-config-mobile-order-model {
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .pvs-sw-apple .pvs-config-mobile-order-model { order: 1; }
+    .pvs-sw-apple .pvs-config-mobile-order-leather { order: 2; }
+    .pvs-sw-apple .pvs-config-mobile-order-headunit { order: 3; }
+    .pvs-sw-apple .pvs-config-mobile-order-delivery { order: 4; }
+    .pvs-sw-apple .pvs-config-mobile-order-price { order: 5; }
+    .pvs-sw-apple .pvs-config-mobile-order-reassurance { order: 6; }
+    .pvs-sw-apple .pvs-config-mobile-order-form { order: 7; }
+
+    .pvs-sw-apple .pvs-config .pvs-buybox {
+      display: contents;
+    }
+
+    .pvs-sw-apple .pvs-config > .pvs-config-inner > h2:first-of-type,
+    .pvs-sw-apple .pvs-config-copy,
+    .pvs-sw-apple .pvs-config .pvs-config-title {
+      order: 0;
+    }
+
+    .pvs-sw-apple .pvs-config > .pvs-config-inner > h2:first-of-type,
+    .pvs-sw-apple .pvs-config-copy {
+      display: none;
+    }
+
+    .pvs-sw-apple .pvs-config .pvs-config-title {
+      display: none;
+    }
+
+    .pvs-sw-apple .pvs-pill {
+      min-height: 48px;
+      padding: 14px 20px;
+      font-size: 1rem;
+    }
+
+    .pvs-sw-apple .pvs-leather-chip {
+      min-height: 48px;
+      padding: 12px 20px;
+      font-size: 1rem;
+    }
+
+    .pvs-sw-apple .pvs-addtocart {
+      min-height: 52px;
+      padding: 16px 24px;
+      font-size: 1rem;
+    }
+
+    .pvs-sw-apple .pvs-config-mobile-order-form {
+      display: flex;
+      justify-content: center;
+    }
+  }
+</style>
+<div class="pvs-config" id="pvsConfig-{{ section.id }}">
+  <div class="pvs-config-inner">
+  <h2>Choose your setup. <span>We’ll match the right kit.</span></h2>
+  <p class="pvs-config-copy">
+    Choose your wheel style, leather colour, and headunit configuration. We’ll automatically match the correct steering wheel control kit variant for your setup.
+  </p>
+
+  <div class="pvs-label pvs-config-mobile-order-model"><span class="pvs-label-main">Model.</span> <span class="pvs-label-sub">Choose your style.</span></div>
+  <div class="pvs-wheel-carousel-wrap pvs-config-mobile-order-model" id="pvsWheelSection-{{ section.id }}">
+    <button type="button" class="pvs-wheel-nav pvs-wheel-nav-prev" id="pvsWheelPrev-{{ section.id }}" aria-label="Previous wheel style">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="pvs-wheel-nav pvs-wheel-nav-next" id="pvsWheelNext-{{ section.id }}" aria-label="Next wheel style">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="pvs-wheel-carousel" id="pvsWheelCarousel-{{ section.id }}">
+    <div class="pvs-wheel-track" id="pvsWheelTrack-{{ section.id }}">
+    {% for design_value in product.options_with_values[1].values %}
+      {% assign first_matching_variant = blank %}
+      {% for variant in product.variants %}
+        {% if variant.option2 == design_value %}
+          {% assign first_matching_variant = variant %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      {% if first_matching_variant %}
+        {% assign design_media = first_matching_variant.featured_media | default: product.featured_media %}
+        <button
+          type="button"
+          class="pvs-design-card"
+          data-design="{{ design_value | escape }}"
+          data-image="{% if design_media %}{{ design_media | image_url: width: 1600 }}{% endif %}"
+          data-alt="{{ design_media.alt | escape | default: design_value | escape }}"
+        >
+            <div class="pvs-wheel-image">
+              {% if design_media %}
+                <img
+                  src="{{ design_media | image_url: width: 800 }}"
+                  alt="{{ design_media.alt | escape | default: design_value | escape }}"
+                  width="800"
+                  height="800"
+                >
+              {% endif %}
+            </div>
+            <div class="pvs-design-card-left">
+              <div class="pvs-design-title">{{ design_value }}</div>
+              <ul class="pvs-design-specs">
+                {% case design_value %}
+                  {% when 'Classic' %}
+                    <li class="pvs-design-spec">OEM-style shape</li>
+                    <li class="pvs-design-spec">Premium Italian Napa leather</li>
+                    <li class="pvs-design-spec">OEM stitching</li>
+                  {% when 'Sports' %}
+                    <li class="pvs-design-spec">Flat-bottom sports shape</li>
+                    <li class="pvs-design-spec">Premium Italian Napa leather</li>
+                    <li class="pvs-design-spec">Sports stitching</li>
+                  {% when 'Carbon Fibre' %}
+                    <li class="pvs-design-spec">Flat-bottom sports shape</li>
+                    <li class="pvs-design-spec">Real carbon fibre + Napa leather</li>
+                    <li class="pvs-design-spec">Sports stitching</li>
+                  {% when 'Forged Carbon Fibre' %}
+                    <li class="pvs-design-spec">Flat-bottom sports shape</li>
+                    <li class="pvs-design-spec">Real forged carbon fibre + Napa leather</li>
+                    <li class="pvs-design-spec">Sports stitching</li>
+                  {% else %}
+                    <li class="pvs-design-spec">Premium steering wheel</li>
+                    <li class="pvs-design-spec">Quality materials</li>
+                    <li class="pvs-design-spec">Refined finish</li>
+                {% endcase %}
+              </ul>
+            </div>
+            <div class="pvs-design-price">{{ first_matching_variant.price | money }}</div>
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    </div>
+    <div class="pvs-wheel-dots" id="pvsWheelDots-{{ section.id }}" aria-hidden="true"></div>
+  </div>
+
+  <div class="pvs-label pvs-config-mobile-order-leather" id="pvsLeatherSection-{{ section.id }}"><span class="pvs-label-main">Leather.</span> <span class="pvs-label-sub">Choose grey or black.</span></div>
+  <div class="pvs-leather-chips pvs-config-mobile-order-leather" id="pvsLeatherPills-{{ section.id }}">
+    {% for leather_value in product.options_with_values[2].values %}
+      {% assign swatch_color = '#888888' %}
+      {% if leather_value == 'Grey' %}
+        {% assign swatch_color = '#d2d2d7' %}
+      {% elsif leather_value == 'Black' %}
+        {% assign swatch_color = '#1d1d1f' %}
+      {% endif %}
+      <button type="button" class="pvs-leather-chip" data-leather="{{ leather_value | escape }}" aria-label="{{ leather_value | escape }} leather">
+        <span class="pvs-leather-chip-swatch" style="background-color: {{ swatch_color }}"></span>
+        <span class="pvs-leather-chip-label">{{ leather_value }}</span>
+      </button>
+    {% endfor %}
+  </div>
+
+  <div class="pvs-headunit-group pvs-config-mobile-order-headunit" id="pvsHeadunitSection-{{ section.id }}">
+    <div class="pvs-label"><span class="pvs-label-main">Headunit.</span> <span class="pvs-label-sub">Choose the headunit installed in your vehicle.</span></div>
+    <div class="pvs-pill-group" id="pvsHeadunitPills-{{ section.id }}">
+      {% for headunit_value in product.options_with_values[0].values %}
+        <button type="button" class="pvs-pill" data-headunit="{{ headunit_value | escape }}">{{ headunit_value }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="pvs-buybox" id="pvsBuyboxSection-{{ section.id }}" {% if product.tags contains 'preorder' %}data-preorder="true"{% endif %} data-min-price="{{ product.price_min | money }}">
+    <h2 class="pvs-config-title" id="pvsConfigTitle-{{ section.id }}">Choose your options</h2>
+
+    <div class="pvs-delivery-block pvs-config-mobile-order-delivery">
+      <h3 class="pvs-delivery-heading">Delivery</h3>
+      <p class="pvs-delivery-sub">Shipping May</p>
+      <p class="pvs-delivery-text" id="pvsDeliveryText-{{ section.id }}">{% if product.tags contains 'preorder' %}{% if current_variant.available %}Pre-order. Shipping world-wide.{% else %}Sold out.{% endif %}{% elsif current_variant.available %}In stock. Shipping world-wide.{% else %}Sold out.{% endif %}</p>
+      <a href="mailto:info@pvsautomotive.com.au?subject=Steering%20Wheel%20Sale%20Question" class="pvs-delivery-link" id="pvsDeliveryLink-{{ section.id }}">Got a question?</a>
+    </div>
+
+    <div class="pvs-price-block pvs-config-mobile-order-price">
+      <div class="pvs-price" id="pvsCurrentPrice-{{ section.id }}">{{ current_variant.price | money }}</div>
+      <p class="pvs-price-support">Includes GST. Afterpay available.</p>
+    </div>
+
+    <div class="pvs-reassurance-block pvs-config-mobile-order-reassurance">
+      <h3 class="pvs-reassurance-heading">ADR Certified Steering Wheel Upgrade</h3>
+      <ul class="pvs-reassurance-list">
+        <li class="pvs-reassurance-item">Certified to Australian ADR safety standards</li>
+        <li class="pvs-reassurance-item">Designed for safe integration with factory vehicle systems</li>
+        <li class="pvs-reassurance-item">Compliant for road use across Australia</li>
+      </ul>
+      <a href="https://www.pvsautomotive.com.au/pages/pvs-automotive-adr-approved-steering-wheels-for-toyota-landcruiser-legal-safe-upgrade" class="pvs-reassurance-link" target="_blank" rel="noopener noreferrer">Learn more about ADR certification</a>
+    </div>
+
+    <div class="pvs-reassurance-block pvs-config-mobile-order-reassurance">
+      <h3 class="pvs-reassurance-heading">Warranty Coverage</h3>
+      <ul class="pvs-reassurance-list">
+        <li class="pvs-reassurance-item">Lifetime structural warranty on the steering wheel core</li>
+        <li class="pvs-reassurance-item">12-month electronics warranty on the control module</li>
+        <li class="pvs-reassurance-item">Australian-based support from PVS Automotive</li>
+      </ul>
+    </div>
+
+    <form method="post" action="{{ routes.cart_add_url }}" id="pvsProductForm-{{ section.id }}" class="pvs-config-mobile-order-form">
+      <input type="hidden" name="id" value="{{ current_variant.id }}" id="pvsVariantIdInput-{{ section.id }}">
+      <button type="submit" class="pvs-addtocart" id="pvsAddToCart-{{ section.id }}" {% unless current_variant.available %}disabled{% endunless %}>
+        {% if current_variant.available %}
+          {% if product.tags contains 'preorder' or current_variant.inventory_quantity <= 0 %}Pre-order{% else %}Add to Cart{% endif %}
+        {% else %}Sold Out{% endif %}
+      </button>
+    </form>
+  </div>
+  </div>
+</div>
+
+<div class="pvs-step-rail" id="pvsStepRail-{{ section.id }}" aria-hidden="true">
+  <span class="pvs-step-dot is-active" data-step="model"></span>
+  <span class="pvs-step-dot" data-step="leather"></span>
+  <span class="pvs-step-dot" data-step="headunit"></span>
+  <span class="pvs-step-dot" data-step="finish"></span>
+</div>

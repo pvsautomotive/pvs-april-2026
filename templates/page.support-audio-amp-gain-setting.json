@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Setting amplifier gains without maxing the knobs",
+        "category_label": "Amplifiers & processing",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "amp gain setting car audio distortion, set amp gain, gain matching headunit, distortion gain, test tone gain, clip LED amp, safe gain setup, how to set gain amp, how to set gain, amp gain too high, clipping subs, turn down gain, gain adjustment car amp, set gains properly, distrotion gain, gain matching head unit",
+        "search_index_extra": "how to set gain amp, how to set gain, amp gain too high, clipping subs, turn down gain, gain adjustment car amp, set gains properly, distrotion gain",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Amp%20gain",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are setting amplifier gains without clipping the speakers.</li></ul>",
+            "symptoms": "<ul><li>Distortion only at high volume.</li><li>Amp clip LEDs flash.</li></ul>",
+            "cause": "<ul><li>Gain is set beyond clean headroom for your headunit’s output voltage at real listening levels.</li><li>Charging system voltage sags at the amplifier under headlights, fans, or winch load.</li></ul>",
+            "fix": "<ol><li>Start with amp gain at minimum.</li><li>Set headunit volume to a sane test level with a clean test tone or known track.</li><li>Raise gain until just before audible distortion - back off slightly.</li><li>Repeat per channel if gains are independent.</li></ol>",
+            "notes": "<ul><li><a href=\"/pages/support-audio-troubleshoot-distortion\">Distortion troubleshoot</a></li><li><a href=\"/pages/support-audio-line-vs-speaker-level\">Line vs speaker level</a></li><li><a href=\"/pages/support-audio\">Audio hub</a></li></ul>",
+            "quick_answer": "Clipping or harsh output at moderate volume is almost always gain set too high versus headunit output. Start at minimum gain, set a sane headunit test level, then raise gain only until distortion is barely audible - then back off slightly and repeat per channel if needed."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Distortion troubleshooting",
+            "url": "/pages/support-audio-troubleshoot-distortion"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

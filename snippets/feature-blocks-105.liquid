@@ -1,0 +1,301 @@
+{% comment %}
+  105 Series (1998–2007) steering wheel - Why upgrade, installation, support.
+{% endcomment %}
+<style>
+  .pvs-sw-apple .pvs-reassurance {
+    background: var(--pvs-soft);
+    padding: 48px var(--pvs-space-section);
+    text-align: center;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-art {
+    margin: 0 auto 32px;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .pvs-sw-apple .pvs-reassurance-art img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .pvs-sw-apple .pvs-reassurance p {
+    margin: 0 auto var(--pvs-space-section);
+    max-width: 640px;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    color: var(--pvs-muted);
+  }
+
+  .pvs-sw-apple .pvs-reassurance .pvs-reassurance-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pvs-space-section);
+    margin-top: var(--pvs-space-section);
+    color: var(--pvs-link);
+    text-decoration: none;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+  }
+
+  .pvs-sw-apple .pvs-feature-band {
+    position: relative;
+    min-height: 420px;
+    aspect-ratio: 16 / 9;
+    color: #ffffff;
+    padding: 48px var(--pvs-space-block);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .pvs-sw-apple .pvs-feature-band-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .pvs-sw-apple .pvs-feature-band-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pvs-sw-apple .pvs-feature-band-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.75) 28%,
+      rgba(0, 0, 0, 0.35) 55%,
+      transparent 75%
+    );
+    pointer-events: none;
+  }
+
+  .pvs-sw-apple .pvs-feature-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+  }
+
+  .pvs-sw-apple .pvs-feature-copy .pvs-feature-logo {
+    display: block;
+    margin: 0 0 20px;
+    height: 28px;
+    width: auto;
+  }
+
+  .pvs-sw-apple .pvs-feature-copy .pvs-feature-logo img {
+    display: block;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .pvs-sw-apple .pvs-feature-copy h3 {
+    margin: 0 0 20px;
+    font-size: var(--text-display);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .pvs-sw-apple .pvs-feature-copy p {
+    margin: 0 0 20px;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .pvs-sw-apple .pvs-feature-copy a {
+    color: #0066cc;
+    text-decoration: none;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1024px) {
+    .pvs-sw-apple .pvs-section-title,
+    .pvs-sw-apple .pvs-reassurance h2 {
+      font-size: var(--text-section-heading);
+    }
+
+    .pvs-sw-apple .pvs-feature-copy h3 {
+      font-size: var(--text-hero);
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .pvs-sw-apple .pvs-reassurance-inner {
+      max-width: 980px;
+    }
+
+    .pvs-sw-apple .pvs-feature-band {
+      padding: 56px var(--pvs-space-block);
+      min-height: 400px;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .pvs-sw-apple .pvs-feature-band {
+      min-height: 420px;
+    }
+
+    .pvs-sw-apple .pvs-feature-copy {
+      max-width: 100%;
+    }
+
+    .pvs-sw-apple .pvs-feature-band-gradient {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.6) 45%,
+        rgba(0, 0, 0, 0.2) 75%
+      );
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-intro,
+    .pvs-sw-apple .pvs-section-copy,
+    .pvs-sw-apple .pvs-reassurance p,
+    .pvs-sw-apple .pvs-feature-copy p {
+      font-size: var(--text-body);
+    }
+
+    .pvs-sw-apple .pvs-reassurance-link,
+    .pvs-sw-apple .pvs-feature-copy a {
+      font-size: var(--text-body);
+    }
+
+    .pvs-sw-apple .pvs-section-title,
+    .pvs-sw-apple .pvs-reassurance h2 {
+      font-size: var(--text-section-heading);
+    }
+
+    .pvs-sw-apple .pvs-reassurance {
+      padding: var(--pvs-space-block) var(--pvs-space-section);
+    }
+
+    /* Mobile: stack image above text, no overlay, image fully visible */
+    .pvs-sw-apple .pvs-feature-band {
+      flex-direction: column;
+      min-height: 0;
+      padding: 0;
+      align-items: stretch;
+    }
+
+    .pvs-sw-apple .pvs-feature-band-bg {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      min-height: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      flex-shrink: 0;
+    }
+
+    .pvs-sw-apple .pvs-feature-band-gradient {
+      display: none;
+    }
+
+    .pvs-sw-apple .pvs-feature-copy {
+      padding: var(--pvs-space-section) var(--pvs-space-section) var(--pvs-space-block);
+      background: #1d1d1f;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .pvs-sw-apple .pvs-feature-copy .pvs-feature-logo {
+      margin-top: 0;
+      margin-bottom: var(--pvs-space-section);
+    }
+
+    .pvs-sw-apple .pvs-feature-copy h3 {
+      font-size: var(--text-section-heading);
+      margin-bottom: var(--pvs-space-section);
+      color: #ffffff;
+    }
+
+    .pvs-sw-apple .pvs-feature-copy p {
+      margin-bottom: var(--pvs-space-section);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .pvs-sw-apple .pvs-feature-copy a {
+      display: inline-block;
+      margin-top: var(--pvs-space-grid);
+    }
+  }
+</style>
+<div class="pvs-section">
+  <div class="pvs-reassurance">
+    <div class="pvs-reassurance-inner">
+      <h2 class="pvs-section-title">Buy direct from PVS.<br><span>Get the support to fit it with confidence.</span></h2>
+
+      <div class="pvs-reassurance-art">
+        {% if section.settings.support_image != blank %}
+          <img
+            src="{{ section.settings.support_image | image_url: width: 1600 }}"
+            alt="PVS support and installation resources"
+            width="1600"
+            height="900"
+          >
+        {% else %}
+          <img
+            src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Get_The_Support_Steering_Wheels.png"
+            alt="PVS support and setup - steering wheel upgrade"
+            width="1600"
+            height="900"
+            loading="lazy"
+          >
+        {% endif %}
+      </div>
+
+      <p>
+        When you buy directly from PVS Automotive, you get access to our fitting guides and Australian based support. The 105 Series steering wheel upgrade (1998–2007) always includes a wireless control module so you get full steering wheel controls; select your headunit on the product page so we supply the correct kit for your vehicle.
+      </p>
+
+      <a href="#pvs-faq-{{ section.id }}" class="pvs-reassurance-link">Learn more about support <span>⊕</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="pvs-section">
+  <div class="pvs-feature-band">
+    <div class="pvs-feature-band-bg" role="presentation" aria-hidden="true">{% render 'feature-hero-image', product: product, section: section %}</div>
+    <div class="pvs-feature-band-gradient" role="presentation" aria-hidden="true"></div>
+    <div class="pvs-feature-copy">
+      <div class="pvs-feature-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PVS_Logo_R_-_White.png" alt="PVS Automotive" width="140" height="28">
+      </div>
+      <h3>Looks like it always belonged there.</h3>
+      <p>
+        The 105 Series steering wheel upgrade delivers OEM style fitment and a premium feel that matches the rest of your interior. Because the 105 never had factory steering wheel controls, every kit includes a wireless control module; choose your headunit above, then your wheel style and leather finish.
+      </p>
+      <a href="#top-{{ section.id }}">Choose your wheel ›</a>
+    </div>
+  </div>
+</div>
+

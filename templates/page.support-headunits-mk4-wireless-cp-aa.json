@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "CarPlay or Android Auto keeps dropping (wireless)",
+        "category_label": "Connectivity",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "CarPlay, Android Auto, wireless unstable, Bluetooth, USB cable, iPhone, Samsung, pairing, MK4, guide, wireless CarPlay, wireless Android Auto, Bluetooth pairing phone, USB cable data, unstable projection, AA drops, CP drops, MK4 phone menu, car play drops wireless, aa wireless problems, carplay not working wireless, unstable projection see troubleshoot disconnects, car play wireless problems, andriod auto wireless, phone wont stay connected, carplay unstable, aa disconnecting, wireless not working, pairing carplay, samsung wireless aa, phone wont connect, phone won't connect, car play not working, andriod auto, cant get carplay, car play, wireless car play, car play not working wireless, car play unstable, pairing car play, cant get car play",
+        "search_index_extra": "car play drops wireless, aa wireless problems, carplay not working wireless, unstable projection see troubleshoot disconnects, car play wireless problems, andriod auto wireless, phone wont stay connected, carplay unstable, aa disconnecting, wireless not working, pairing carplay, samsung wireless aa",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Say whether USB projection works while wireless fails, and your exact phone model + OS version.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20wireless%20CarPlay%20%2F%20AA",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Wireless CarPlay or Android Auto drops or will not stay stable on the MK4.</li></ul>",
+            "symptoms": "<ul><li>Projection starts then freezes or disconnects.</li><li>Maps stall (may be internet - not projection).</li><li>First-time pairing confusion.</li></ul>",
+            "cause": "<ul><li>Wireless projection shares RF capacity with other Bluetooth/Wi-Fi devices in the cab.</li><li>Maps stalling is often weak internet on the headunit or phone - not only wireless projection drops.</li></ul>",
+            "fix": "<ol><li>Pair from the MK4 phone / CP / AA menu; delete stale BT pairs on the phone if needed (full reset path in <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">phone pairing</a>).</li><li>Accept contacts and notification permissions.</li><li>Keep a short data-capable USB cable for first connect or after updates.</li><li>Test with fewer BT devices in the cab.</li><li>Forget car on phone and re-pair from MK4 if unstable.</li><li>New install: confirm <a href=\"/pages/support-headunits-mk4-first-boot\">first-time setup</a> finished cleanly.</li></ol>",
+            "notes": "<ul><li>Won’t connect at all: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a></li><li>CarPlay drops: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">Disconnects</a></li><li>Android only: <a href=\"/pages/support-headunits-mk4-troubleshoot-android-auto-wont-connect\">Android Auto not connecting</a></li><li>Data / maps: <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on MK4</a></li><li>iPhone camps on headunit Wi‑Fi: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay vs Starlink Wi‑Fi</a></li><li>Firmware: <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates (PVS)</a></li></ul><p><strong>Firmware &amp; updates (quick)</strong></p><ul><li><strong>Check build:</strong> <strong>Settings</strong> → <strong>System</strong> → <strong>About</strong> (see <a href=\"/pages/support-headunits-mk4-firmware-updates\">update guide</a>).</li><li><strong>When it’s relevant:</strong> Wireless still unstable after re-pair, cable baseline, and RF cleanup - or PVS names a release.</li><li><strong>Safe rules:</strong> PVS files only; don’t interrupt USB update.</li><li><strong>Stop - contact PVS:</strong> Worse after flash, unofficial image, or smell/heat.</li></ul>",
+            "quick_answer": "Unstable wireless CarPlay or Android Auto on MK4 is usually repaired by pairing from the headunit menus with a known data USB cable ready, forgetting stale Bluetooth entries on the phone, and stripping non-essential BT gadgets for one test drive.",
+            "use_this_if": "<ul><li><strong>Wireless CarPlay / AA</strong> habits and stability on MK4 (guide - not one error message).</li><li>Won’t start → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. Mid-drive CarPlay loss → <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">CarPlay disconnects</a>. Camp Wi‑Fi → <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay vs Wi‑Fi</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "No internet on the MK4 (Wi‑Fi, SIM, or hotspot)",
+            "url": "/pages/support-headunits-mk4-internet-sim"
+          }
+        },
+        "r5": {
+          "type": "related",
+          "settings": {
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r5",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

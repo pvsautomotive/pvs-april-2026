@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Camera appears dead - no IR glow, no response",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera power, 12V camera, fuse, tailgate wiring, troubleshooting, camera dead, no IR camera, 12V camera power, tailgate fuse camera, camera not waking, reverse lamp power tap, backup camera no power, camera led off, no voltage tailgate, reverse cam dead, no voltage at camera, camera not lighting up, power wire camera broke, reversing camera, backup cam not working, rear camera black, camera no signal",
+        "search_index_extra": "backup camera no power, camera led off, no voltage tailgate, reverse cam dead, no voltage at camera, camera not lighting up, power wire camera broke",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Include how you pick up +12 (reverse lamp vs dedicated feed) and any inline fuse values.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Camera%20no%20power",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>No washer/LED activity on the camera body in low light.</li><li>Headunit reports signal sometimes - camera never wakes.</li><li>Recent fitment of accessories on the same loom.</li></ul>",
+            "cause": "<ul><li><strong>Open fuse</strong> or adapter pin not delivering current under load.</li><li><strong>Tail-light tap</strong> that is PWM-only or current limited.</li><li><strong>Corrosion</strong> in joiner behind bumper.</li><li><strong>Wrong pin assumed</strong> on integrated harness.</li></ul>",
+            "fix": "<ol><li>Measure camera power connector at the device with an appropriate load test - not just idle voltage.</li><li>Confirm ground return is dedicated, not only through composite tailgate paths.</li><li>Replace suspect fuse holders; prefer waterproof sealed joints for 4WD use.</li><li>If power is stable and video still absent, return to format/input troubleshooting.</li></ol>",
+            "notes": "<p>Related: <a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger wiring</a>.</p>",
+            "problem": "<ul><li>Camera looks dead: no IR, no wake, no response.</li></ul>",
+            "quick_answer": "A camera that never wakes is often getting no usable 12 V or a poor ground at the tailgate. Measure voltage and ground at the camera plug under load, not just at the fuse.",
+            "use_this_if": "<ul><li>Camera shows <strong>no IR, no wake</strong>, dead at the bumper - power/ground first, not decoder menus.</li><li>Power OK but no picture → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a>. <strong>MK4</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">MK4 cameras</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Black screen, rolling lines, or wrong picture",
+            "url": "/pages/support-cameras-troubleshoot-black-or-wrong-picture"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

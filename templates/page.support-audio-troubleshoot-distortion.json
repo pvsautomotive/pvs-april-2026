@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Distortion, clipping, or harsh audio when you turn it up",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "clipping distortion car audio, amp gain, speaker blown, clipping distortion, harsh sound, voice coil smell, amp protect LED, undervoltage amp, crossover tune, car stereo crackles loud, speakers sound distorted, crackling speakers loud, bass distorts, amp clip light, fuzzy sound turned up, harsh trebble, sounds distorted, clipping car audio",
+        "search_index_extra": "car stereo crackles loud, speakers sound distorted, crackling speakers loud, bass distorts, amp clip light, fuzzy sound turned up, harsh trebble",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note if distortion happens all sources or only Bluetooth, and whether new speakers/amps were added.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Audio%20distortion",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Harsh buzz above moderate volume.</li><li>Bass flattens suddenly - may smell hot voice coil.</li><li>LED on amp blinks under load.</li></ul>",
+            "cause": "<ul><li><strong>Gain too high</strong> vs headunit pre-out voltage.</li><li><strong>Undervoltage</strong> at amp on idle with big draws.</li><li><strong>Driver mechanically bottoming</strong> from mis-tuned crossover.</li></ul>",
+            "fix": "<ol><li>Lower amp gain to minimum; set headunit volume to a sane test level; bring gain up per safe method in our gain guide.</li><li>Verify ground integrity and conductor gauge for the amplifier current draw.</li><li>Swap L/R channels to see if distortion follows speaker or upstream path.</li></ol>",
+            "notes": "<p>Related: <a href=\"/pages/support-audio-amp-gain-setting\">Setting amplifier gains</a>.</p>",
+            "problem": "<ul><li>Harsh, clipped, or distorted sound when you turn it up.</li></ul>",
+            "quick_answer": "Distortion that gets worse when you turn it up is most often gain set too high or the amp starving for power. Turn gain down using a safe setup method and check ground and power wire gauge."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "No sound",
+            "url": "/pages/support-audio-troubleshoot-no-sound"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

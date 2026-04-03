@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "liquidation-steering-wheel-landing-page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

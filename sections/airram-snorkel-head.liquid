@@ -1,0 +1,801 @@
+{% comment %}
+  PVS Air Ram Snorkel – Final Mobile Optimized V2
+  - Change 1: Removed ADR Logo from sticky header.
+  - Change 2: Stacked Sticky Header on mobile (Title Top / Tabs Bottom).
+{% endcomment %}
+
+{% assign airram_product = product | default: all_products['performance-air-ram-snorkel-head'] %}
+{% if airram_product and airram_product.selected_or_first_available_variant %}
+  {% assign airram_vid = airram_product.selected_or_first_available_variant.id %}
+{% endif %}
+{% assign airram_cdn_prefix = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/' %}
+
+<section id="airram-dji" class="pvs-master-shell">
+  <style>
+    /* --- UNIFIED CSS VARIABLES (uses theme tokens + shared width) --- */
+    .pvs-master-shell {
+      --subnav-height: 48px;
+      --content-max-width: 1200px;
+      --pvs-radius: 24px;
+      --pvs-dark: #111111;
+      --pvs-mid: #777780;
+      --pvs-blue: #1464ff;
+      
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--pvs-dark);
+      background: #ffffff;
+      padding-bottom: 0;
+    }
+    .pvs-master-shell * { box-sizing: border-box; }
+    .pvs-master-shell img { display: block; max-width: 100%; }
+
+    /* --- TYPOGRAPHY (theme tokens) --- */
+    .pvs-title {
+      font-size: var(--text-section-heading); letter-spacing: -0.01em; text-transform: none;
+      margin-bottom: 24px; color: #000000; font-weight: var(--font-weight-medium); line-height: 1.1;
+    }
+    .pvs-text {
+      font-size: var(--text-body); line-height: 1.6; color: #55575d; 
+      margin-bottom: 30px; font-weight: var(--font-weight-regular);
+    }
+    
+    /* DJI LEAD TEXT STYLE */
+    .pvs-dji-lead-text {
+      font-size: var(--text-subheading); 
+      line-height: 1.5; 
+      color: #1d1d1f; 
+      font-weight: var(--font-weight-medium); 
+      margin-bottom: 0;
+      text-align: center;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 768px) { .pvs-dji-lead-text { font-size: var(--text-price); } }
+
+    .pvs-text-center { text-align: center; max-width: 960px; margin-left: auto; margin-right: auto; }
+    
+    /* --- DJI STYLE GRID & CARDS --- */
+    .pvs-dji-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 40px;
+    }
+    @media (max-width: 1024px) { .pvs-dji-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .pvs-dji-grid { grid-template-columns: 1fr; } }
+
+    .pvs-dji-card {
+        position: relative;
+        border-radius: var(--pvs-radius);
+        overflow: hidden;
+        aspect-ratio: 3/5;
+        background: #000;
+        cursor: pointer;
+    }
+    .pvs-dji-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .pvs-dji-card:hover img { transform: scale(1.06); }
+
+    .pvs-dji-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 24px;
+        color: #fff;
+    }
+    
+    .pvs-dji-content {
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+    }
+    .pvs-dji-card:hover .pvs-dji-content { transform: translateY(0); }
+
+    .pvs-dji-head {
+        font-size: var(--text-body); font-weight: var(--font-weight-semibold); text-transform: uppercase;
+        letter-spacing: 0.05em; margin-bottom: 6px; line-height: 1.2;
+    }
+
+    .pvs-dji-sub {
+        font-size: var(--text-support); color: rgba(255,255,255,0.8); line-height: 1.5;
+        max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease;
+    }
+    .pvs-dji-card:hover .pvs-dji-sub { max-height: 80px; opacity: 1; margin-top: 8px; }
+
+    .pvs-dji-plus {
+        position: absolute; bottom: 20px; right: 20px;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(4px); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: var(--text-subheading); font-weight: 300; z-index: 10; transition: all 0.3s ease;
+    }
+    .pvs-dji-card:hover .pvs-dji-plus { background: rgba(255,255,255,0.3); transform: rotate(90deg); border-color: #fff; }
+
+    /* --- TECH FEATURE SECTION (DJI Split Style) --- */
+    .pvs-tech-split {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    @media (max-width: 900px) { .pvs-tech-split { grid-template-columns: 1fr; gap: 40px; } }
+    
+    .pvs-stats-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;
+    }
+    .pvs-stat-val {
+        font-size: var(--text-section-heading); font-weight: var(--font-weight-semibold); color: #ff8d00; line-height: 1; margin-bottom: 6px;
+    }
+    .pvs-stat-label { font-size: var(--text-support); font-weight: var(--font-weight-semibold); color: #111; }
+    .pvs-stat-sub { font-size: var(--text-caption); color: #666; margin-top: 4px; }
+
+
+    /* --- PARALLAX BREAK SECTION --- */
+    .pvs-parallax-break {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        max-height: 600px;
+        overflow: hidden;
+        margin: 80px 0;
+        background: #000;
+        display: flex; align-items: center; justify-content: center;
+    }
+    @media(min-width: 800px) { 
+        .pvs-parallax-break { border-radius: var(--pvs-radius); margin: 100px auto; max-width: var(--content-max-width); } 
+    }
+    .pvs-parallax-img {
+        width: 100%; height: 100%; object-fit: cover;
+        transform: scale(1.15);
+        will-change: transform;
+        transition: transform 0.1s linear;
+    }
+
+    .pvs-hero, .pvs-sec, .pvs-buy-new { scroll-margin-top: var(--sticky-stack-height); }
+    /* --- STICKY NAV – base from sticky-subnav.css --- */
+    .pvs-nav-wrap { background: rgba(255,255,255,0.96); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .pvs-nav-inner {
+      max-width: var(--content-max-width); margin: 0 auto; padding: 8px 18px;
+      display: flex; align-items: center; gap: 18px; 
+    }
+    .pvs-nav-title { 
+      font-size: var(--text-caption); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--pvs-mid); 
+    }
+    .pvs-nav-links { display: flex; gap: 14px; margin-left: auto; }
+    
+    .pvs-nav-link {
+      border: none; background: none; padding: 5px 0; font-size: var(--text-caption); letter-spacing: .16em;
+      text-transform: uppercase; color: #8b8b92; position: relative; white-space: nowrap; cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .pvs-nav-link.is-active { color: var(--pvs-dark); }
+    .pvs-nav-link.is-active::after { 
+        content: ""; position: absolute; left: 0; bottom: 0; 
+        height: 2px; width: 100%; background: var(--pvs-blue); 
+        transition: width 0.3s ease;
+    }
+
+    /* MOBILE NAV ADJUSTMENTS (Stacking) */
+    @media (max-width: 768px) {
+        
+        .pvs-nav-inner {
+            flex-direction: column; /* Stack vertically */
+            align-items: flex-start; /* Align left */
+            gap: 12px;
+            padding: 12px 18px 8px 18px;
+        }
+
+        .pvs-nav-title {
+            width: 100%;
+            margin-bottom: 0;
+            font-size: var(--text-caption);
+        }
+        
+        .pvs-nav-links {
+            margin-left: 0;
+            width: 100%;
+            overflow-x: auto; /* Allow horizontal scroll */
+            padding-bottom: 6px;
+            gap: 20px;
+            display: flex;
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+            -ms-overflow-style: none; /* Hide scrollbar IE */
+        }
+        .pvs-nav-links::-webkit-scrollbar { display: none; /* Hide scrollbar Chrome/Safari */ }
+    }
+
+
+    /* --- HERO --- */
+    .pvs-hero { position: relative; min-height: min(78vh, 720px); color: #ffffff; overflow: hidden; background: #050608; display: flex; align-items: flex-end; }
+    .pvs-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .pvs-hero-bg video, .pvs-hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+    .pvs-hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.9)); }
+    .pvs-hero-inner {
+      position: relative; z-index: 2; max-width: var(--content-max-width); margin: 0 auto; width: 100%;
+      padding: 220px 18px 40px; display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 2.2fr); gap: 32px; align-items: flex-end;
+    }
+    @media (max-width: 960px) { .pvs-hero-inner { grid-template-columns: 1fr; padding-top: 180px; gap: 30px; } }
+
+    .pvs-hero-kicker { font-size: var(--text-caption); letter-spacing: .22em; text-transform: uppercase; opacity: .86; margin-bottom: 8px; }
+    .pvs-hero-title { 
+      font-size: clamp(24px, 3.4vw, 30px); letter-spacing: .15em; text-transform: uppercase; font-weight: var(--font-weight-semibold); margin-bottom: 10px; color: #fff; 
+    }
+    .pvs-hero-sub { font-size: var(--text-support); opacity: .96; max-width: 520px; line-height: 1.7; margin-bottom: 24px; color: #f5f5f5; }
+    
+    .pvs-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pvs-hero-tag {
+      font-size: var(--text-caption); padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.32); background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px); color: #fff; text-transform: uppercase; white-space: nowrap;
+    }
+
+    .pvs-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pvs-btn {
+      border-radius: 999px; padding: 10px 22px; border: none; font-size: var(--text-caption);
+      text-transform: uppercase; letter-spacing: .18em; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 6px; text-decoration: none; transition: all 0.2s;
+      background: #ffffff; color: #111111; box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+    }
+    .pvs-btn:hover { background: #f2f2f2; transform: translateY(-1px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    
+    .pvs-btn-ghost {
+      border-radius: 999px; padding: 9px 16px; border: 1px solid rgba(255,255,255,0.55);
+      font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .18em; background: rgba(7,7,7,0.7);
+      color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: none;
+    }
+
+    .pvs-specs {
+      background: radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 55%), rgba(10,10,12,0.78);
+      backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.18); 
+      border-radius: 18px; padding: 16px 18px 18px; color: #ffffff;
+    }
+    .pvs-specs h6 { font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .16em; margin: 0 0 10px; color: #fff; opacity: 1; }
+    .pvs-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: var(--text-caption); }
+    .pvs-row:last-child { border-bottom: none; }
+    .pvs-row span:first-child { opacity: 0.78; }
+    .pvs-row span:last-child { font-weight: var(--font-weight-medium); }
+    
+    .pvs-hero-price { margin-top: 12px; font-size: var(--text-price); font-weight: var(--font-weight-semibold); }
+    .pvs-hero-price small { display: block; font-size: var(--text-caption); font-weight: var(--font-weight-regular); opacity: .8; margin-top: 4px; }
+
+    /* --- SECTIONS --- */
+    .pvs-sec { padding: 80px 18px 60px; }
+    .pvs-inner { max-width: var(--content-max-width); margin: 0 auto; }
+    
+    /* FAQ REDESIGN (Minimal Line Style) */
+    .pvs-faq-split { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; max-width: 900px; margin: 0 auto; }
+    @media (max-width: 800px) { .pvs-faq-split { grid-template-columns: 1fr; gap: 20px; } }
+
+    .pvs-faq-item { border-bottom: 1px solid #e5e5e5; }
+    .pvs-faq-item details { margin: 0; padding: 20px 0; background: transparent; border: none; border-radius: 0; }
+    .pvs-faq-item summary { 
+        cursor: pointer; font-weight: var(--font-weight-medium); font-size: var(--text-body); color: #111; 
+        list-style: none; display: flex; justify-content: space-between; align-items: center; 
+    }
+    .pvs-faq-item summary::-webkit-details-marker { display: none; }
+    
+    .pvs-faq-item summary::after { content: "+"; font-size: var(--text-price); font-weight: 300; color: #666; }
+    .pvs-faq-item details[open] summary::after { content: "−"; }
+
+    .pvs-faq-answer { margin-top: 12px; font-size: var(--text-support); color: #555; line-height: 1.6; max-width: 90%; }
+
+    /* VIDEO */
+    .airram-video-container {
+      position: relative; width: 100%; border-radius: var(--pvs-radius);
+      overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.28); background: #000;
+    }
+    .airram-video-container video { width: 100%; height: auto; display: block; }
+
+    /* BUY SECTION REBUILD */
+    .pvs-buy-new { background: #ffffff; color: #111; padding: 100px 18px 120px; text-align: center; }
+    .pvs-buy-img-wrap { 
+        margin: 40px auto; max-width: 300px; 
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    }
+    .pvs-buy-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .pvs-buy-pill { 
+        border: 1px solid #e0e0e0; border-radius: 4px; padding: 8px 16px; 
+        font-size: var(--text-caption); color: #555; background: #fff; white-space: nowrap;
+    }
+    
+    .pvs-buy-btn-final {
+        display: inline-block; 
+        background: linear-gradient(180deg, #4a4a4a 0%, #333333 100%);
+        color: #fff; 
+        text-decoration: none;
+        padding: 14px 44px; 
+        border-radius: 4px; 
+        font-size: var(--text-body); 
+        font-weight: var(--font-weight-regular);
+        letter-spacing: 0.5px;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .pvs-buy-btn-final:hover { 
+        background: linear-gradient(180deg, #555 0%, #444 100%);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    }
+
+    /* STICKY BAR */
+    .pvs-sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.97);
+      border-top: 1px solid #e5e5e5; padding: 8px 14px; display: none; backdrop-filter: blur(10px);
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.12);
+    }
+    .pvs-sticky-inner { max-width: var(--content-max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pvs-sticky-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .pvs-sticky-thumb { width: 50px; height: 50px; border-radius: 8px; overflow: hidden; background: #eee; flex-shrink: 0; border: 1px solid #eee; }
+    .pvs-sticky-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pvs-sticky-info h4 { font-size: var(--text-support); font-weight: var(--font-weight-semibold); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; }
+    .pvs-sticky-info span { font-size: var(--text-caption); color: #666; }
+    .pvs-sticky-btn {
+      background: var(--pvs-blue); color: #fff; border: none; padding: 10px 24px; border-radius: 999px;
+      font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .14em; cursor: pointer; font-weight: var(--font-weight-semibold); text-decoration: none;
+    }
+    @media (max-width: 600px) { .pvs-sticky-info span { display: none; } .pvs-sticky-btn { padding: 8px 16px; font-size: var(--text-caption); } }
+
+    .pvs-fade { opacity: 0; transform: translateY(20px); transition: 0.6s ease; }
+    .pvs-fade.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Lightbox */
+    .airram-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; z-index: 9999; }
+    .airram-lightbox-img { max-width: 90%; max-height: 85%; border-radius: 8px; box-shadow: 0 0 50px rgba(0,0,0,0.5); transition: opacity 0.3s ease; }
+    .airram-lightbox-close { position: absolute; top: 20px; right: 20px; font-size: var(--text-hero); color: #fff; cursor: pointer; background: none; border: none; opacity: 0.8; z-index: 10002; }
+    .airram-lightbox-close:hover { opacity: 1; }
+    .airram-lightbox-prev, .airram-lightbox-next {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: rgba(255,255,255,0.1); border: none; color: white;
+        font-size: var(--text-product-title); width: 50px; height: 50px; border-radius: 50%;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s; z-index: 10001;
+    }
+    .airram-lightbox-prev:hover, .airram-lightbox-next:hover { background: rgba(255,255,255,0.25); }
+    .airram-lightbox-prev { left: 20px; }
+    .airram-lightbox-next { right: 20px; }
+    @media (max-width: 768px) {
+        .airram-lightbox-prev, .airram-lightbox-next { width: 40px; height: 40px; font-size: var(--text-price); background: rgba(0,0,0,0.5); }
+        .airram-lightbox-prev { left: 10px; }
+        .airram-lightbox-next { right: 10px; }
+    }
+  </style>
+
+  <div class="sticky-subnav pvs-nav-wrap">
+    <div class="sticky-subnav__inner pvs-nav-inner">
+      <div class="pvs-nav-title">PVS Air Ram Snorkel Head</div>
+      <div class="pvs-nav-links">
+        <button class="pvs-nav-link is-active" data-scroll="#airram-overview">Overview</button>
+        <button class="pvs-nav-link" data-scroll="#airram-conditions">Conditions</button>
+        <button class="pvs-nav-link" data-scroll="#airram-lab">Lab</button>
+        <button class="pvs-nav-link" data-scroll="#airram-technical">Technical</button>
+        <button class="pvs-nav-link" data-scroll="#airram-faq">FAQ</button>
+        <button class="pvs-nav-link" data-scroll="#airram-buy">Buy</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="pvs-hero pvs-fade" id="airram-hero">
+    <div class="pvs-hero-bg">
+      <video autoplay muted loop playsinline poster="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Hero_Image_00001.png">
+        <source src="https://cdn.shopify.com/videos/c/o/v/dd95d714d3414ef99647f5a97e174f12.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="pvs-hero-overlay"></div>
+    <div class="pvs-hero-inner">
+      <div>
+        <div class="pvs-hero-kicker">PVS performance intake</div>
+        <h1 class="pvs-hero-title">Air ram snorkel head</h1>
+        <div class="pvs-hero-sub">High flow snorkel head engineered to move more clean air into your intake while helping separate water, dust and debris.</div>
+        <div class="pvs-hero-ctas">
+          {% if airram_vid %}
+            <a href="/cart/add?id={{ airram_vid }}&quantity=1" class="pvs-btn pvs-btn-white">Buy now{% if airram_product %} - {{ airram_product.price | money }}{% endif %}</a>
+          {% endif %}
+          <button class="pvs-btn pvs-btn-ghost" data-scroll="#airram-conditions">Explore</button>
+        </div>
+      </div>
+      <aside class="pvs-specs">
+        <h6>SPECIFICATIONS</h6>
+        <div class="pvs-row"><span>Fitment</span><span>3.5" Snorkel Neck</span></div>
+        <div class="pvs-row"><span>Design</span><span>High Flow Ram</span></div>
+        <div class="pvs-row"><span>Use Case</span><span>Touring, Towing</span></div>
+        <div class="pvs-row"><span>Validation</span><span>Dust, Rain Tests</span></div>
+        
+        <div class="pvs-hero-price">
+          {{ airram_product.price | money }}
+          <small>Australian stock - ships from Sydney.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pvs-sec pvs-fade" id="airram-overview">
+    <div class="pvs-text-center">
+      <p class="pvs-dji-lead-text">The snorkel head is the first point of contact for everything your engine breathes. The PVS Air Ram snorkel head is engineered to manage that air before it reaches your airbox and filter. Moulded from UV stabilised polymer with a billet style grille, it delivers performance and protection in one sleek package.</p>
+    </div>
+  </section>
+
+  <section class="pvs-sec pvs-fade" id="airram-conditions" style="background:#0a0a0a; color:#fff;">
+    <div class="pvs-inner">
+      <h2 class="pvs-title" style="color:#fff;">Tuned For Real Driving</h2>
+      <div class="pvs-text" style="color:#ccc;">Different conditions put different loads on your intake.</div>
+
+      <div class="pvs-dji-grid">
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="dust" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Dust_00001.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Dust_00001.png">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Convoy & Dust</div>
+                    <div class="pvs-dji-sub">Filters heavy particulates in convoy scenarios to keep your filter cleaner for longer.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+             <div style="display:none;">{% for i in (1..24) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="dust" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Dust_{{ num }}.png">{% endfor %}</div>
+        </div>
+
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="rain" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Rain_00001.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Rain_00001.png">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Storms & Rain</div>
+                    <div class="pvs-dji-sub">Internal hydro-dynamic vanes help separate moisture before it reaches the snorkel neck.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+            <div style="display:none;">{% for i in (1..24) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="rain" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Rain_{{ num }}.png">{% endfor %}</div>
+        </div>
+
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="water" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Water_Crossings_00001.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Water_Crossings_00001.png">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Water Crossings</div>
+                    <div class="pvs-dji-sub">Sealed single-piece body design ensures no water ingress through component joins.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+            <div style="display:none;">{% for i in (1..24) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="water" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Water_Crossings_{{ num }}.png">{% endfor %}</div>
+        </div>
+
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="night" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Night_00001.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Night_00001.png">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Night Driving</div>
+                    <div class="pvs-dji-sub">Compact profile ensures compatibility with roof racks and light bars without glare.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+            <div style="display:none;">{% for i in (1..24) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="night" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Night_{{ num }}.png">{% endfor %}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-sec pvs-fade" style="background:#f5f5f7;">
+    <div class="pvs-text-center">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:30px; margin-top:20px; text-align:left;">
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">Throttle Response</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">Improved air volume intake assists in clearer throttle response, especially in towing scenarios.</p>
+          </div>
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">Debris Separation</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">Actively rejects heavier particles like rain and dust before they reach the main filter.</p>
+          </div>
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">Universal Fitment</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">Designed for a quick, reversible install on most snorkels with a standard 3.5" neck.</p>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW 70 SERIES TRIM REFERENCE SECTION -->
+  <section class="pvs-sec pvs-fade" id="airram-trim" style="background:#ffffff;">
+    <div class="pvs-inner">
+      <h2 class="pvs-title">70 Series Trim Reference</h2>
+      <p class="pvs-text">On many factory 70 Series snorkels a small trim at the lower edge is required so the Air Ram snorkel head sits level and seals correctly on the neck. The reference guides below show the recommended trim line for a clean fit.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:flex-start;">
+        <div>
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Air_Ram_Snorkel_Head_Trim_Line_0001.png" alt="Air Ram snorkel head trim reference view 1">
+        </div>
+        <div>
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Air_Ram_Snorkel_Head_Trim_Line_0002.png" alt="Air Ram snorkel head trim reference view 2">
+        </div>
+      </div>
+      <p style="font-size:13px; color:#777; margin-top:16px; max-width:720px;">Always measure twice before cutting and check clearance around any nearby bodywork or accessories. Trimming is a normal part of installation on some 70 Series snorkels and does not affect performance when done correctly.</p>
+    </div>
+  </section>
+  <!-- END 70 SERIES TRIM REFERENCE SECTION -->
+
+  <section class="pvs-sec pvs-fade" style="background:#fff;">
+     <div class="pvs-inner pvs-tech-split">
+       <div>
+         <h2 class="pvs-title">Optimized Flow Dynamics</h2>
+         <p class="pvs-text">The internal geometry creates a high-pressure zone to force air into the intake, while simultaneously centrifuging water droplets out through the drain slots.</p>
+         
+         <div class="pvs-stats-grid">
+            <div>
+              <div class="pvs-stat-val">+30%</div>
+              <div class="pvs-stat-label">Airflow Volume</div>
+              <div class="pvs-stat-sub">Vs standard heads</div>
+            </div>
+            <div>
+              <div class="pvs-stat-val">Active</div>
+              <div class="pvs-stat-label">Water Separation</div>
+              <div class="pvs-stat-sub">Hydro-dynamic vanes</div>
+            </div>
+            <div>
+              <div class="pvs-stat-val">UV20</div>
+              <div class="pvs-stat-label">Stabilised Polymer</div>
+              <div class="pvs-stat-sub">Fade resistant</div>
+            </div>
+            <div>
+              <div class="pvs-stat-val">3.5"</div>
+              <div class="pvs-stat-label">Universal Neck</div>
+              <div class="pvs-stat-sub">Clamp fitment</div>
+            </div>
+         </div>
+       </div>
+       <div>
+         <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Renders_00001.png" style="width:100%; display:block;">
+       </div>
+     </div>
+  </section>
+
+  <section class="pvs-sec pvs-fade" id="airram-lab">
+    <div class="pvs-inner">
+      <h2 class="pvs-title">Verified Data</h2>
+      
+      <div class="pvs-dji-grid">
+         <div class="pvs-dji-card airram-lb-trigger" data-gallery="lab" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00001.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00001.png">
+             <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">Flow Simulation</div><div class="pvs-dji-sub">CFD analysis ensures optimal air velocity.</div></div><div class="pvs-dji-plus">+</div></div>
+         </div>
+         <div class="pvs-dji-card airram-lb-trigger" data-gallery="lab" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00005.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00005.png">
+             <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">Water Deflection</div><div class="pvs-dji-sub">Testing drainage channels against heavy spray.</div></div><div class="pvs-dji-plus">+</div></div>
+         </div>
+         <div class="pvs-dji-card airram-lb-trigger" data-gallery="lab" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00010.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00010.png">
+             <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">Debris Rejection</div><div class="pvs-dji-sub">Grille geometry repels leaves and larger items.</div></div><div class="pvs-dji-plus">+</div></div>
+         </div>
+         <div class="pvs-dji-card airram-lb-trigger" data-gallery="lab" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00015.png">
+            <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_00015.png">
+             <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">UV Stability</div><div class="pvs-dji-sub">Material testing for Australian sun exposure.</div></div><div class="pvs-dji-plus">+</div></div>
+         </div>
+         <div style="display:none;">{% for i in (1..24) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="lab" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Scientific_Testing_{{ num }}.png">{% endfor %}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-parallax-break pvs-fade">
+    <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Real_World_Testing_00001.png" class="pvs-parallax-img" id="parallax-img">
+  </section>
+
+  <section class="pvs-sec pvs-fade" id="airram-technical">
+    <div class="pvs-inner">
+        <h2 class="pvs-title">Inside the Design</h2>
+        <div class="pvs-dji-grid">
+            <div class="pvs-dji-card airram-lb-trigger" data-gallery="renders" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Renders_00001.png">
+                <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Renders_00001.png">
+                <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">CAD Render A</div><div class="pvs-dji-sub">Internal airflow visualization.</div></div><div class="pvs-dji-plus">+</div></div>
+            </div>
+            <div class="pvs-dji-card airram-lb-trigger" data-gallery="renders" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Renders_00003.png">
+                <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Renders_00003.png">
+                <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">CAD Render B</div><div class="pvs-dji-sub">External surface topology.</div></div><div class="pvs-dji-plus">+</div></div>
+            </div>
+            <div class="pvs-dji-card airram-lb-trigger" data-gallery="diagrams" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Technical_00001.png">
+                <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Technical_00001.png">
+                <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">Schematic 1</div><div class="pvs-dji-sub">Dimensional accuracy drawing.</div></div><div class="pvs-dji-plus">+</div></div>
+            </div>
+            <div class="pvs-dji-card airram-lb-trigger" data-gallery="diagrams" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Technical_00003.png">
+                <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Technical_00003.png">
+                <div class="pvs-dji-overlay"><div class="pvs-dji-content"><div class="pvs-dji-head">Schematic 2</div><div class="pvs-dji-sub">Mounting point breakdown.</div></div><div class="pvs-dji-plus">+</div></div>
+            </div>
+        </div>
+        <div style="display:none;">
+             {% for i in (1..6) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="renders" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Renders_{{ num }}.png">{% endfor %}
+             {% for i in (1..4) %}{% assign num = i | prepend: '00000' | slice: -5, 5 %}<img class="airram-cond-img" data-gallery="diagrams" data-src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Technical_{{ num }}.png">{% endfor %}
+        </div>
+    </div>
+  </section>
+
+  <section class="pvs-sec pvs-fade" id="airram-faq">
+    <div class="pvs-inner pvs-faq-split">
+      <div><h2 class="pvs-title">FAQ</h2></div>
+      <div class="pvs-faq-list">
+        <div class="pvs-faq-item"><details><summary>Will it fit my snorkel?</summary><div class="pvs-faq-answer">The Air Ram snorkel head suits snorkels with a 3.5" neck diameter.</div></details></div>
+        <div class="pvs-faq-item"><details><summary>Is it ADR compliant?</summary><div class="pvs-faq-answer">Designed to be suitable for road registered vehicles in Australia.</div></details></div>
+        <div class="pvs-faq-item"><details><summary>Does it help in heavy rain?</summary><div class="pvs-faq-answer">Yes. Internal vanes and drainage paths help separate rain/spray.</div></details></div>
+        <div class="pvs-faq-item"><details><summary>What tools do I need?</summary><div class="pvs-faq-answer">Usually just a 12mm socket or flat screwdriver.</div></details></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-sec pvs-fade" id="airram-video" style="padding-bottom:20px;">
+    <div class="pvs-inner">
+      <div class="airram-video-container">
+        <video autoplay muted loop playsinline poster="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Hero_Image_00001.png">
+          <source src="https://cdn.shopify.com/videos/c/o/v/dd95d714d3414ef99647f5a97e174f12.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-buy-new pvs-fade" id="airram-buy">
+    <h2 class="pvs-title" style="font-size:36px; font-weight:700; margin-bottom:8px;">AIR RAM SNORKEL HEAD</h2>
+    <div style="font-size:18px; color:#666; margin-bottom:30px;">PVS Performance Intake</div>
+    
+    <div class="pvs-buy-img-wrap">
+        <img src="{{ airram_cdn_prefix }}Air_Ram_Snorkel_Head_Studio_00001.png" style="width:100%;">
+    </div>
+
+    <div class="pvs-buy-pills">
+        <div class="pvs-buy-pill">3.5" Snorkel Neck</div>
+        <div class="pvs-buy-pill">High Flow Geometry</div>
+        <div class="pvs-buy-pill">Water Separation</div>
+        <div class="pvs-buy-pill">UV Stabilised Polymer</div>
+        <div class="pvs-buy-pill">Australian Designed</div>
+    </div>
+
+    <div style="margin-bottom:24px; font-size: 18px;">
+        {% if airram_product.compare_at_price > airram_product.price %}
+          <span style="text-decoration: line-through; color: #999; margin-right: 10px;">{{ airram_product.compare_at_price | money }}</span>
+        {% endif %}
+        <span style="font-size:24px; font-weight:600; color: #000;">{{ airram_product.price | money }}</span>
+    </div>
+
+    {% if airram_vid %}
+        <a href="/cart/add?id={{ airram_vid }}&quantity=1" class="pvs-buy-btn-final">Buy Now</a>
+    {% endif %}
+  </section>
+
+  <div class="pvs-sticky" id="airram-sticky">
+    <div class="pvs-sticky-inner">
+      <div class="pvs-sticky-left">
+        <div class="pvs-sticky-thumb"><img src="{{ airram_product.featured_image | img_url: '100x' }}"></div>
+        <div class="pvs-sticky-info"><h4>{{ airram_product.title }}</h4><span>{{ airram_product.price | money }}</span></div>
+      </div>
+      <div class="pvs-sticky-right">
+        <form action="/cart/add" method="post">
+          <input type="hidden" name="id" value="{{ airram_vid }}">
+          <button type="submit" class="pvs-sticky-btn">Add to Cart</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="airram-lightbox" id="airram-lightbox">
+    <button class="airram-lightbox-close">&times;</button>
+    <button class="airram-lightbox-prev">‹</button>
+    <img class="airram-lightbox-img">
+    <button class="airram-lightbox-next">›</button>
+  </div>
+
+  <script>
+    (function(){
+      // Smooth Scroll
+      const scroll = (sel) => { const el = document.querySelector(sel); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); scroll(b.dataset.scroll); }));
+
+      // Sticky Bar Logic
+      const bar = document.getElementById('airram-sticky');
+      const hero = document.getElementById('airram-hero');
+      window.addEventListener('scroll', () => {
+        if(bar && hero) bar.style.display = window.scrollY > (hero.offsetTop + hero.offsetHeight) ? 'block' : 'none';
+      });
+
+      // Fade Up
+      const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-visible'); }), {threshold:0.1});
+      document.querySelectorAll('.pvs-fade').forEach(e => obs.observe(e));
+
+      // Parallax Logic
+      const parallaxImg = document.getElementById('parallax-img');
+      if(parallaxImg) {
+        window.addEventListener('scroll', () => {
+             const rect = parallaxImg.parentElement.getBoundingClientRect();
+             if(rect.top < window.innerHeight && rect.bottom > 0) {
+                 const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                 const constrained = Math.max(0, Math.min(1, progress));
+                 const scale = 1.15 - (constrained * 0.15);
+                 parallaxImg.style.transform = `scale(${scale})`;
+             }
+        });
+      }
+
+      // Scroll Spy Logic
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.pvs-nav-link');
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => link.classList.remove('is-active'));
+            const activeLink = document.querySelector(`.pvs-nav-link[data-scroll="#${id}"]`);
+            if(activeLink) {
+              activeLink.classList.add('is-active');
+              activeLink.parentElement.scrollTo({ left: activeLink.offsetLeft - 20, behavior: 'smooth' });
+            }
+          }
+        });
+      }, { rootMargin: "-20% 0px -60% 0px" });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+
+      // Gallery Lightbox
+      const lb = document.getElementById('airram-lightbox');
+      const lbImg = lb.querySelector('.airram-lightbox-img');
+      const lbClose = lb.querySelector('.airram-lightbox-close');
+      const lbPrev = lb.querySelector('.airram-lightbox-prev');
+      const lbNext = lb.querySelector('.airram-lightbox-next');
+      let currentImages = [];
+      let currentIndex = 0;
+
+      function openLb(imgs, idx) {
+          currentImages = imgs; currentIndex = idx;
+          updateLb();
+          lb.style.display = 'flex';
+      }
+      function updateLb() {
+          lbImg.src = currentImages[currentIndex];
+          if(currentImages.length > 1) { lbPrev.style.display='flex'; lbNext.style.display='flex'; } 
+          else { lbPrev.style.display='none'; lbNext.style.display='none'; }
+      }
+
+      document.addEventListener('click', (e) => {
+          const trigger = e.target.closest('.airram-lb-trigger');
+          if(!trigger) return;
+          let imgs = [];
+          
+          if(trigger.dataset.gallery) {
+              const group = document.querySelectorAll(`.airram-cond-img[data-gallery="${trigger.dataset.gallery}"]`);
+              group.forEach(el => imgs.push(el.dataset.src || el.src));
+          } else {
+              imgs.push(trigger.dataset.src || trigger.src);
+          }
+          
+          const clickedSrc = trigger.dataset.src || trigger.src;
+          const startIdx = imgs.findIndex(src => src === clickedSrc);
+          openLb(imgs, startIdx !== -1 ? startIdx : 0);
+      });
+
+      lbClose.addEventListener('click', () => lb.style.display = 'none');
+      
+      lbPrev.addEventListener('click', () => { 
+        if(currentIndex > 0) {
+            currentIndex--; 
+            updateLb(); 
+        }
+      });
+
+      lbNext.addEventListener('click', () => { 
+          findNextValid(currentIndex + 1);
+      });
+
+      function findNextValid(indexToCheck, attempts = 0) {
+        if (indexToCheck >= currentImages.length || attempts > 10) {
+            if(attempts > 10) console.warn('Stopping gallery recursion: too many missing images.');
+            return;
+        }
+        const tempImg = new Image();
+        tempImg.src = currentImages[indexToCheck];
+        tempImg.onload = function() {
+            currentIndex = indexToCheck;
+            updateLb();
+        };
+        tempImg.onerror = function() {
+            findNextValid(indexToCheck + 1, attempts + 1);
+        };
+      }
+      
+    })();
+  </script>
+
+  {% schema %} { "name": "PVS Air Ram (Final)", "presets": [{"name": "PVS Air Ram (Final)"}] } {% endschema %}
+</section>

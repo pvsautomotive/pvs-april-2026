@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "pvs-front-rear-door-pods",
+      "settings": {
+        "heading": "Front + Rear Door Pods",
+        "subheading": "Choose your colour, speaker package, and vehicle model. The correct plug n play setup is matched automatically.",
+        "description": "Built for clean fitment and fast install workflow. Configure your setup once and add the exact door pod package to cart."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

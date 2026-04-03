@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "No sound after wiring work or headunit swap",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "no sound car audio, speakers silent, amp turn on, troubleshooting, amp not turning on, mute harness, speaker plug reversed, factory amp dead, all channels dead, no audio after install, radio no output, car stereo no sound, amp no output, speakers quit, radio silent all sources, cant get sound, cant hear anything, all silent, no sound car stereo, speakers dont work, no soumd",
+        "search_index_extra": "no audio after install, radio no output, car stereo no sound, amp no output, speakers quit, radio silent all sources, cant get sound",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "List sources tried (FM/BT/USB), recent harness work, and retained factory amp yes/no.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Audio%20no%20sound",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Dead on all channels and sources.</li><li>Or only amplified channels missing while dash speaker works.</li><li>Began immediately after trim went back together.</li></ul>",
+            "cause": "<ul><li><strong>Mute</strong> or “maximum startup volume” set to zero.</li><li><strong>Speaker plugs reversed</strong> on an adapter harness.</li><li><strong>Factory amp</strong> not waking (remote/LO mismatch).</li><li><strong>Pinch or screw damage</strong> in door boot.</li></ul>",
+            "fix": "<ol><li>Prove headunit outputs with a safe known-good speaker channel only where a technician approves - otherwise stop at visual inspection.</li><li>Re-seat harnesses; confirm amp remote turn-on if applicable.</li><li>Check integration sheet for steering-wheel mute harnesses accidentally grounded.</li></ol>",
+            "notes": "<p>MK4: <a href=\"/pages/support-headunits-mk4-troubleshoot-no-audio-speakers\">No sound from speakers (MK4)</a> · <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 harness basics</a>.</p>",
+            "problem": "<ul><li>No audio after wiring work or a headunit swap (general audio, not MK4-only).</li></ul>",
+            "quick_answer": "No sound after a headunit change is often a missing remote turn-on, a loose integration harness, or a mute wire grounded by mistake. Re-seat every plug and confirm amp wake-up per your build sheet."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Distortion / clipping",
+            "url": "/pages/support-audio-troubleshoot-distortion"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

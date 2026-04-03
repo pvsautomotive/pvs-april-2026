@@ -1,0 +1,1032 @@
+{% comment %}
+  Door Pod Pre Order Progress section
+{% endcomment %}
+
+<style>
+  :root {
+    --pvs-red: #C11B1B;
+    --pvs-dark: #111111;
+    --pvs-grey: #f4f4f4;
+    --pvs-mid: #777777;
+    --content-max-width: 1100px;
+    --subnav-height: 48px;
+  }
+
+  .dp-page * {
+    box-sizing: border-box;
+  }
+
+  .dp-page {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    line-height: 1.6;
+  }
+
+  .dp-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .dp-page img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Local nav – uses theme sticky variables; --content-max-width set above */
+  .dp-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+  .dp-nav-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .dp-nav-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dp-nav-badge {
+    font-size: var(--text-caption);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pvs-mid);
+  }
+
+  .dp-nav-title {
+    font-size: var(--text-support);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+  }
+
+  .dp-nav-links {
+    display: flex;
+    gap: 18px;
+    font-size: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+  }
+
+  .dp-nav-links a {
+    position: relative;
+    padding-bottom: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .dp-nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--pvs-dark);
+    transition: width .2s ease;
+  }
+
+  .dp-nav-links a:hover::after {
+    width: 100%;
+  }
+
+  @media (max-width: 840px) {
+    .dp-nav-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .dp-nav-links {
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+  }
+
+  /* Hero with slideshow background */
+  .dp-hero {
+    position: relative;
+    background: #101010;
+    color: #ffffff;
+    padding: 52px 18px 40px;
+    overflow: hidden;
+    scroll-margin-top: var(--sticky-stack-height);
+  }
+
+  .dp-hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .dp-hero-slide {
+    position: absolute;
+    inset: -8%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.08);
+    opacity: 0;
+    transition: opacity 1.2s ease, transform 8s ease;
+  }
+
+  .dp-hero-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .dp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top left, rgba(255,255,255,0.16), transparent 55%),
+      linear-gradient(to bottom, rgba(0,0,0,0.48), rgba(0,0,0,0.96));
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .dp-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1.1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .dp-hero-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dp-hero-kicker {
+    font-size: var(--text-caption);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    opacity: .85;
+    margin-bottom: 8px;
+  }
+
+  .dp-hero-title {
+    font-size: clamp(24px, 3.4vw, 30px);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: .16em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .dp-hero-subtitle {
+    font-size: var(--text-support);
+    max-width: 480px;
+    opacity: .96;
+    margin-bottom: 18px;
+  }
+
+  .dp-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .dp-hero-tag {
+    font-size: var(--text-caption);
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(0,0,0,0.22);
+  }
+
+  .dp-hero-note {
+    font-size: var(--text-caption);
+    opacity: .72;
+    margin-top: 6px;
+  }
+
+  .dp-btn-primary {
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    border: none;
+    background: #ffffff;
+    color: #111111;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+
+  .dp-btn-primary:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+  }
+
+  .dp-hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .dp-hero-card {
+    background: rgba(0,0,0,0.65);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 18px 18px 20px;
+    backdrop-filter: blur(14px);
+  }
+
+  .dp-hero-card h6 {
+    font-size: var(--text-caption);
+    margin-bottom: 8px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 0.95;
+  }
+
+  .dp-hero-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-caption);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+  }
+
+  .dp-hero-row span:first-child {
+    opacity: .78;
+  }
+
+  .dp-hero-row span:last-child {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .dp-hero-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .dp-hero-small {
+    font-size: var(--text-caption);
+    opacity: .8;
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  .dp-section {
+    padding: 50px 18px;
+    scroll-margin-top: var(--sticky-stack-height);
+  }
+
+  .dp-section.grey {
+    background: var(--pvs-grey);
+  }
+
+  .dp-section.dark {
+    background: #0c0c0c;
+    color: #ffffff;
+  }
+
+  .dp-section-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+  }
+
+  .dp-section-header {
+    margin-bottom: 22px;
+    max-width: 720px;
+  }
+
+  .dp-section-eyebrow {
+    font-size: var(--text-caption);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--pvs-mid);
+    margin-bottom: 6px;
+  }
+
+  .dp-section-title {
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+  }
+
+  .dp-section-subtitle {
+    font-size: var(--text-support);
+    color: var(--pvs-mid);
+  }
+
+  .dp-body-text p {
+    font-size: var(--text-support);
+    margin-bottom: 12px;
+    color: #222222;
+  }
+
+  .dp-section.dark .dp-body-text p {
+    color: rgba(255,255,255,0.9);
+  }
+
+  .dp-two-column {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  @media (max-width: 900px) {
+    .dp-two-column {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dp-list {
+    list-style: none;
+    font-size: var(--text-support);
+  }
+
+  .dp-list li {
+    margin-bottom: 8px;
+    padding-left: 18px;
+    position: relative;
+    color: #222222;
+  }
+
+  .dp-section.dark .dp-list li {
+    color: rgba(255,255,255,0.9);
+  }
+
+  .dp-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--pvs-red);
+  }
+
+  .dp-lock-wrap {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e3e3e3;
+    padding: 20px 22px 18px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.04);
+  }
+
+  .dp-lock-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  @media (max-width: 900px) {
+    .dp-lock-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dp-lock-meta {
+    margin-top: 12px;
+    font-size: var(--text-caption);
+    color: var(--pvs-mid);
+  }
+
+  .dp-lock-meta strong {
+    color: #111111;
+  }
+
+  .dp-fitment-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .dp-fitment-thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000000;
+  }
+
+  .dp-fitment-thumb img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+  }
+
+  .dp-fitment-caption {
+    font-size: var(--text-caption);
+    color: var(--pvs-mid);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .dp-fitment-images {
+      grid-template-columns: 1fr;
+    }
+    .dp-fitment-thumb img {
+      height: 230px;
+    }
+  }
+
+  .dp-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .dp-timeline-step {
+    border-radius: 14px;
+    border: 1px solid #e2e2e2;
+    background: #ffffff;
+    padding: 12px 14px 10px;
+    font-size: var(--text-support);
+  }
+
+  .dp-timeline-step h6 {
+    font-size: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 6px;
+    color: #111111;
+  }
+
+  .dp-timeline-step p {
+    font-size: var(--text-caption);
+    color: #555555;
+  }
+
+  .dp-timeline-note {
+    font-size: var(--text-caption);
+    color: #777777;
+    margin-top: 10px;
+  }
+
+  .dp-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .dp-gallery-item {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000000;
+  }
+
+  .dp-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    opacity: 0.96;
+    transition: transform .5s ease, opacity .3s ease;
+  }
+
+  .dp-gallery-item:hover img {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+
+  .dp-faq-list {
+    max-width: 780px;
+  }
+
+  .dp-faq-list details {
+    margin-bottom: 12px;
+    border-radius: 14px;
+    border: 1px solid #e2e2e2;
+    background: #fafafa;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    overflow: hidden;
+  }
+
+  .dp-faq-list summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: var(--font-weight-semibold);
+    padding: 14px 18px;
+    font-size: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: .18em;
+  }
+
+  .dp-faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dp-faq-list details[open] summary {
+    border-bottom: 1px solid #e8e8e8;
+    background: #ffffff;
+  }
+
+  .dp-faq-body {
+    padding: 10px 18px 14px;
+    font-size: var(--text-support);
+    color: #555555;
+    background: #ffffff;
+  }
+
+  .dp-cta {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: var(--text-support);
+  }
+
+  .dp-cta p {
+    margin-bottom: 12px;
+  }
+
+  .dp-cta-note {
+    font-size: var(--text-caption);
+    color: #999999;
+    margin-top: 10px;
+  }
+
+  .dp-section.dark .dp-section-eyebrow {
+    color: rgba(255,255,255,0.65);
+  }
+
+  .dp-section.dark .dp-section-title {
+    color: #ffffff;
+  }
+
+  .dp-section.dark .dp-cta-note {
+    color: #bbbbbb;
+  }
+
+  .dp-fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+
+  .dp-fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<section class="dp-page">
+  <header class="sticky-subnav dp-nav">
+    <div class="sticky-subnav__inner dp-nav-inner">
+      <div class="dp-nav-left">
+        <div class="dp-nav-badge">PVS Automotive</div>
+        <div class="dp-nav-title">Door Pod Pre Order Progress</div>
+      </div>
+      <nav class="dp-nav-links">
+        <a data-scroll="#dp-summary">Summary</a>
+        <a data-scroll="#dp-status">Status</a>
+        <a data-scroll="#dp-final">What Is Final</a>
+        <a data-scroll="#dp-remaining">Refinements</a>
+        <a data-scroll="#dp-fitment">Fitment</a>
+        <a data-scroll="#dp-timeline">Timeline</a>
+        <a data-scroll="#dp-gallery">Gallery</a>
+        <a data-scroll="#dp-faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="dp-hero" id="dp-summary">
+    <div class="dp-hero-bg" id="dpHeroSlides"></div>
+
+    <div class="dp-hero-inner">
+      <div>
+        <div class="dp-hero-kicker">Product Update</div>
+        <div class="dp-hero-title">Door Pod Pre Order Progress</div>
+        <div class="dp-hero-subtitle">
+          This page is for customers who have already pre ordered PVS Door Pods.
+          It shows the current production status, the final refined results and how the shipping queue is structured.
+        </div>
+
+        <div class="dp-hero-tags">
+          <span class="dp-hero-tag">500+ Sets Pre Sold</span>
+          <span class="dp-hero-tag">Now In Full Production</span>
+          <span class="dp-hero-tag">Your Order Is Locked In</span>
+        </div>
+
+        <div class="dp-hero-actions">
+          <button class="dp-btn-primary" data-scroll="#dp-gallery">
+            View Latest Photos
+          </button>
+        </div>
+
+        <div class="dp-hero-note">
+          We know that many of you have been waiting for a long time. We are pleased to confirm that testing is complete and the product now meets the standard we are happy to install on our own builds.
+        </div>
+      </div>
+
+      <aside class="dp-hero-card">
+        <h6>Quick Snapshot</h6>
+
+        <div class="dp-hero-row">
+          <span>Last Updated</span>
+          <span>07 January 2026</span>
+        </div>
+        <div class="dp-hero-row">
+          <span>Current Phase</span>
+          <span>Now in full production</span>
+        </div>
+        <div class="dp-hero-row">
+          <span>Latest Sample</span>
+          <span>Testing complete</span>
+        </div>
+        <div class="dp-hero-row">
+          <span>Shipping Window</span>
+          <span>ETD 19 January</span>
+        </div>
+        <div class="dp-hero-row">
+          <span>Your Place In Queue</span>
+          <span>Secure; based on order date</span>
+        </div>
+        <div class="dp-hero-small">
+          We will ship strictly in chronological order based on your original order date.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="dp-section" id="dp-status">
+    <div class="dp-section-inner dp-two-column dp-fade-up">
+      <div class="dp-body-text">
+        <div class="dp-section-header">
+          <div class="dp-section-eyebrow">Current Status</div>
+          <div class="dp-section-title">Where The Project Sits Today</div>
+          <div class="dp-section-subtitle">
+            Testing is complete, the design is signed off, and we are now moving through the production run.
+          </div>
+        </div>
+
+        <p>
+          The final production sample has been installed, tested, and approved. It matches the intended design, the pods sit correctly on the card, and the finish is exactly where we want it.
+        </p>
+        <p>
+          We delayed this stage intentionally to ensure every detail was correct. We chose to refine the tooling until the parts were consistent rather than rushing out a version that was only 99% there.
+        </p>
+        <p>
+          Now that the tooling is delivering the quality we demand, we have moved to full production. The extended timeline allowed us to deliver a product that is refined, consistent, and worth the wait.
+        </p>
+      </div>
+
+      <div class="dp-fade-up">
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3711_25MP.jpg" alt="Door Pod installed on door card">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section grey" id="dp-final">
+    <div class="dp-section-inner dp-fade-up">
+      <div class="dp-section-header">
+        <div class="dp-section-eyebrow">Locked In</div>
+        <div class="dp-section-title">What Is Already Final And Approved</div>
+        <div class="dp-section-subtitle">
+          These items are signed off and in production.
+        </div>
+      </div>
+
+      <div class="dp-lock-wrap">
+        <div class="dp-lock-inner">
+          <div>
+            <h6 style="font-size:13px; text-transform:uppercase; letter-spacing:.16em; color:#999999; margin-bottom:8px;">
+              Design And Structure
+            </h6>
+
+            <ul class="dp-list">
+              <li>Overall Door Pod design and geometry.</li>
+              <li>Fitment on the door card with correct clearances.</li>
+              <li>Speaker grille pattern and layout.</li>
+              <li>Mounting points and fastener locations.</li>
+              <li>Internal structure for strength and long term use.</li>
+            </ul>
+
+            <div class="dp-lock-meta">
+              <strong>Production status.</strong>
+              The shape, mounting and structure are locked. We are now running the machines to produce the units for your orders.
+            </div>
+
+            <div class="dp-lock-meta">
+              <strong>Real tools and queue.</strong>
+              We are working from final production tooling. Your place in the queue stays tied to your original order date.
+            </div>
+          </div>
+
+          <div>
+            <h6 style="font-size:13px; text-transform:uppercase; letter-spacing:.16em; color:#999999; margin-bottom:8px;">
+              Speaker Fitment
+            </h6>
+
+            <p style="font-size:12px; color:var(--pvs-mid); margin-bottom:6px;">
+              The pods are built around common 6x9 and 6.5 inch speakers. The photos below show the pods at the maximum cutout sizes.
+            </p>
+
+            <div class="dp-fitment-images">
+              <div>
+                <div class="dp-fitment-thumb">
+                  <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3718_25MP.jpg" alt="Door Pod with 6x9 speaker">
+                </div>
+                <div class="dp-fitment-caption">
+                  6x9 speaker at 237 mm by 170 mm cutout.
+                </div>
+              </div>
+
+              <div>
+                <div class="dp-fitment-thumb">
+                  <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3717_25MP.jpg" alt="Door Pod with 6.5 inch speaker">
+                </div>
+                <div class="dp-fitment-caption">
+                  6.5 inch speaker at 170 mm round cutout.
+                </div>
+              </div>
+            </div>
+
+            <div class="dp-lock-meta" style="margin-top:10px;">
+              <strong>Size limits.</strong>
+              6x9 cutout 237 mm by 170 mm. 6.5 inch round cutout up to 170 mm. If your speaker template is larger than this it will not sit correctly or seal as intended.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section" id="dp-remaining">
+    <div class="dp-section-inner dp-two-column dp-fade-up">
+      <div class="dp-body-text">
+        <div class="dp-section-header">
+          <div class="dp-section-eyebrow">The Final Result</div>
+          <div class="dp-section-title">What We Perfected</div>
+          <div class="dp-section-subtitle">
+            We spent the last few weeks tuning small details. These are the specific improvements that we insisted on before hitting the start button.
+          </div>
+        </div>
+
+        <ul class="dp-list">
+          <li>Edge transitions between the pod body and door card now feel consistent side to side.</li>
+          <li>Radii and corners have been reworked so they match each other closely.</li>
+          <li>Surface texture is uniform across the entire part, eliminating patchy areas.</li>
+          <li>Gap and flush checks during install have been verified for repeatable installs.</li>
+        </ul>
+
+        <p>
+          These points were small, but critical. Fixing them means you bolt your set in once and enjoy it rather than seeing small flaws every day. The product you receive is now at the factory level standard we promised.
+        </p>
+      </div>
+
+      <div class="dp-fade-up">
+        <div class="dp-gallery-item" style="margin-bottom:10px;">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3708_25MP.jpg" alt="Door Pod close up detail">
+        </div>
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3715_25MP.jpg" alt="Door Pod installed angle view">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section grey" id="dp-fitment">
+    <div class="dp-section-inner dp-fade-up">
+      <div class="dp-section-header">
+        <div class="dp-section-eyebrow">Speaker Fitment</div>
+        <div class="dp-section-title">Cutout Sizes The Pods Are Designed For</div>
+        <div class="dp-section-subtitle">
+          These are the maximum recommended cutout sizes at the speaker opening.
+        </div>
+      </div>
+
+      <div class="dp-body-text">
+        <ul class="dp-list">
+          <li>6x9 speaker, maximum cutout 237 mm long by 170 mm wide.</li>
+          <li>6.5 inch speaker, round cutout up to 170 mm diameter.</li>
+        </ul>
+
+        <p>
+          If your speaker template is larger than these numbers it will not sit correctly in the grille area. Always check your speaker manufacturer cutout dimensions before trimming your door card.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section grey" id="dp-timeline">
+    <div class="dp-section-inner dp-fade-up">
+      <div class="dp-section-header">
+        <div class="dp-section-eyebrow">Next Steps</div>
+        <div class="dp-section-title">How Production Will Run From Here</div>
+        <div class="dp-section-subtitle">
+          We are in the final stage. The steps below show how your order moves from the factory to your door.
+        </div>
+      </div>
+
+      <div class="dp-timeline">
+        <div class="dp-timeline-step">
+          <h6>Step 1</h6>
+          <p>Tooling refined and testing complete. We have signed off on the surface finish and fitment.</p>
+        </div>
+        <div class="dp-timeline-step">
+          <h6>Step 2</h6>
+          <p>Design locked. No further changes will be made to the structure or appearance.</p>
+        </div>
+        <div class="dp-timeline-step">
+          <h6>Step 3</h6>
+          <p>Main production run active. Parts are being produced, packed, and lined up against the pre order list.</p>
+        </div>
+        <div class="dp-timeline-step">
+          <h6>Step 4</h6>
+          <p>Shipping strictly in chronological order. We will ship based on the original order date.</p>
+        </div>
+      </div>
+
+      <div class="dp-timeline-note">
+        ETA at our Sydney dispatch warehouse: around 19 January, allowing 3–5 business days either side.
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section" id="dp-gallery">
+    <div class="dp-section-inner dp-fade-up">
+      <div class="dp-section-header">
+        <div class="dp-section-eyebrow">Latest Photos</div>
+        <div class="dp-section-title">Production Samples On A Real Door Card</div>
+        <div class="dp-section-subtitle">
+          These images are all from the final tooling run. No renders and no heavy edits. This is the finished product you can expect to receive.
+        </div>
+      </div>
+
+      <div class="dp-gallery-grid">
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3701_25MP.jpg" alt="Door Pods side by side">
+        </div>
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3709_25MP.jpg" alt="Door Pod installed wide shot">
+        </div>
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3716_25MP.jpg" alt="Door Pod installed angle view">
+        </div>
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3711_25MP.jpg" alt="Door Pod installed close">
+        </div>
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3715_25MP.jpg" alt="Door Pod detail on lower card">
+        </div>
+        <div class="dp-gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3708_25MP.jpg" alt="Door Pod grille close up">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section grey" id="dp-faq">
+    <div class="dp-section-inner dp-fade-up">
+      <div class="dp-section-header">
+        <div class="dp-section-eyebrow">Questions</div>
+        <div class="dp-section-title">Common Questions From Pre Order Customers</div>
+        <div class="dp-section-subtitle">
+          Quick answers to the most common fitment, timing and order questions we receive.
+        </div>
+      </div>
+
+      <div class="dp-faq-list">
+        <details open>
+          <summary>Do I Need To Do Anything To Keep My Pre Order</summary>
+          <div class="dp-faq-body">
+            No. If you are happy to stay in the queue, you do not need to do anything. Your order and your place in line stay as they are.
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I Change My Shipping Address</summary>
+          <div class="dp-faq-body">
+            Yes. Email info@pvsautomotive.com.au with your order number and your new address. We will update it before dispatch.
+          </div>
+        </details>
+
+        <details>
+          <summary>Will You Ship Early Or Partial Versions</summary>
+          <div class="dp-faq-body">
+            No. We will not ship incomplete versions. Everyone in the queue will receive the same final version now that tooling is signed off.
+          </div>
+        </details>
+
+        <details>
+          <summary>What If I Cannot Wait Any Longer</summary>
+          <div class="dp-faq-body">
+            We understand that builds change. If you prefer a refund now that we have reached the final stage, email info@pvsautomotive.com.au with your order number and the subject line Door Pod refund. We will process a refund for you and confirm by email.
+          </div>
+        </details>
+
+        <details>
+          <summary>Will Asking For Updates Move Me Back In The Queue</summary>
+          <div class="dp-faq-body">
+            No. Asking questions, replying to the update email or talking with the team does not affect your place in the queue.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section dark">
+    <div class="dp-section-inner dp-fade-up">
+      <div class="dp-cta">
+        <div class="dp-section-header">
+          <div class="dp-section-eyebrow">Thank You</div>
+          <div class="dp-section-title">A Quick Note From The Team</div>
+        </div>
+
+        <p>
+          These Door Pods have taken longer than any of us planned. The easy move would have been to ship what we had and move on to the next product.
+        </p>
+        <p>
+          We chose the harder option: refining the last details so that when you open the door and see this part on your vehicle, it feels like it was worth the wait.
+        </p>
+
+        <p class="dp-cta-note">
+          If you are happy to stay in the queue, you do not need to do anything. If you would rather exit the project, email info@pvsautomotive.com.au and we will organise a refund.
+        </p>
+
+        <p class="dp-cta-note" style="margin-top:14px;">
+          If you want to see the Door Pod collection again, you can view it here.
+        </p>
+        <button class="dp-btn-primary" onclick="window.location.href='https://www.pvsautomotive.com.au/collections/landcruiser-70-series-pvs-door-pods';">
+          View Door Pod Collection
+        </button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('.dp-nav [data-scroll], .dp-hero [data-scroll]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var targetSelector = this.getAttribute('data-scroll');
+      var target = document.querySelector(targetSelector);
+      if (!target) return;
+      var headerOffset = 90;
+      var rect = target.getBoundingClientRect();
+      var offset = rect.top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    });
+  });
+
+  // Fade up on scroll
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.dp-fade-up').forEach(function (el) {
+    observer.observe(el);
+  });
+
+  // Hero slideshow
+  var heroContainer = document.getElementById('dpHeroSlides');
+  if (heroContainer) {
+    var heroImages = [
+      'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3701_25MP.jpg',
+      'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3711_25MP.jpg',
+      'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3715_25MP.jpg',
+      'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/139A3716_25MP.jpg'
+    ];
+
+    heroImages.forEach(function (src, index) {
+      var slide = document.createElement('div');
+      slide.className = 'dp-hero-slide';
+      slide.style.backgroundImage = "url('" + src + "')";
+      if (index === 0) slide.classList.add('is-active');
+      heroContainer.appendChild(slide);
+    });
+
+    var slides = heroContainer.querySelectorAll('.dp-hero-slide');
+    var i = 0;
+
+    function nextHeroSlide() {
+      if (!slides.length) return;
+      slides[i].classList.remove('is-active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-active');
+    }
+
+    setInterval(nextHeroSlide, 5000);
+  }
+</script>

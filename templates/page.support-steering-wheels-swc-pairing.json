@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Pairing and learning a SWC module with your headunit",
+        "category_label": "Controls & modules",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "SWC learn, steering module pairing, headunit keys, PVS, SWC pairing, learn steering module, clear SWC map, programming steering keys, module firmware SWC, program steering wheel buttons, pair steering controls, learn mode not working, swc wont program, steering buttons map, program volume buttons, pairing swc module, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering, head unit keys",
+        "search_index_extra": "program steering wheel buttons, pair steering controls, learn mode not working, swc wont program, steering buttons map, program volume buttons, pairing swc module",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Include module SKU and headunit brand/model in your email.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=SWC%20pairing",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are pairing or learning a steering-control module to the headunit.</li></ul>",
+            "symptoms": "<ul><li>Some buttons work; others do not.</li><li>Map clears after battery disconnect.</li></ul>",
+            "cause": "<ul><li>Partial learn maps, teaching keys out of supplier order, or power loss before the map saves leaves mixed profiles.</li></ul>",
+            "fix": "<ol><li><strong>Strip conflicting gear</strong> - One SWC interface to one headunit input; unplug trial dongles. Flash module firmware only when the sheet says <em>before</em> learn.</li><li><strong>Clear maps</strong> - Headunit SWC menu: factory reset/clear if offered; ignition cycle once.</li><li><strong>Learn in Park, brake set</strong> - Acc mode on; enter learn mode; press keys in the supplier’s exact order (often Vol+, Vol−, Next, Source - not “whatever feels logical”).</li><li><strong>One press, one acknowledgement</strong> - Wait for beep/LED between keys. <strong>Common mistake:</strong> rushing - partial maps feel “random” forever.</li><li><strong>Save and bail cleanly</strong> - Finish the exit step; ignition off, then on without touching keys during boot.</li><li><strong>Cold validation next day</strong> - Resistor-ladder cars: thermal drift shows up morning-two; bus cars need a full power cycle proof.</li></ol><p><strong>Common mistakes</strong></p><ul><li>Disconnecting a charger mid-learn - corrupt map, no error message.</li><li>Pairing phone Bluetooth on top of a busy CAN pass-through dongle - timeouts mid-sequence.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-steering-wheels-troubleshoot-controls-dead\">Controls dead</a></li><li><a href=\"/pages/support-steering-wheels-troubleshoot-wrong-functions\">Wrong functions</a></li><li><a href=\"/pages/support-steering-wheels\">Steering hub</a></li></ul>",
+            "quick_answer": "Random or half-dead steering keys after programming almost always mean the learn sequence was out of order or power cycled before the map saved - clear the SWC map in the headunit, teach keys exactly per the supplier sheet, then one clean ignition cycle.",
+            "use_this_if": "<ul><li><strong>Learning a SWC module</strong> to an aftermarket headunit (sequence, saves), any brand vehicle.</li><li><strong>MK4 factory LC70 wheel</strong> flow → <a href=\"/pages/support-headunits-mk4-steering\">MK4 steering setup</a>. Still dead → <a href=\"/pages/support-steering-wheels-troubleshoot-controls-dead\">Controls dead</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Wrong functions",
+            "url": "/pages/support-steering-wheels-troubleshoot-wrong-functions"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

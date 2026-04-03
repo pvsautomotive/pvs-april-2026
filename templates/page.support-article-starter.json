@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "New support article - edit title",
+        "category_label": "Installation",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "PVS, support, how to article, support template",
+        "search_index_extra": "",
+        "show_cta_section": true,
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Include your vehicle model/year and what you already tried.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Support%20question",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "quick_answer": "Replace with 1–2 sentences: the likeliest fix or the first check.",
+            "use_this_if": "<ul><li>Optional: who should read this - and links to sibling articles (e.g. MK4 vs general). Shown above Quick answer.</li></ul>",
+            "problem": "<ul><li>One-line summary of what this article fixes.</li></ul>",
+            "symptoms": "<ul><li>Observable signs (what the customer sees or hears).</li></ul>",
+            "cause": "<ul><li><strong>Typical cause</strong> - short bullet.</li><li>Another common reason.</li></ul>",
+            "fix": "<ol><li>Step one - be specific.</li><li>Step two.</li><li>Step three.</li></ol>",
+            "notes": "<ul><li>Internal links to related articles.</li><li>When to stop and contact PVS.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Related article - replace title",
+            "url": "/pages/support"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Second related article",
+            "url": "/pages/support"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

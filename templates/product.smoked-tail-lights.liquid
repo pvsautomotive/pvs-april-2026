@@ -1,0 +1,511 @@
+{% comment %}
+  PVS PRODUCT PAGE: SMOKED LED TAIL LIGHTS (V48 - DJI Centered Hero, White Theme)
+  - Updated: Hero now centred (DJI style)
+  - Updated: Hero has no rounded corners
+  - Kept: White background theme
+  - Kept: Sticky Tab Bar fix + Mobile Gallery Fix + Sticky Bottom Buy Bar + Full Legal Disclaimer
+{% endcomment %}
+
+{% assign product_handle = 'smoked-led-tail-lights-plug-n-play-for-toyota-70-series-landcruiser' %}
+{% assign target_product = all_products[product_handle] %}
+{% assign current_variant = target_product.selected_or_first_available_variant %}
+
+{% assign img_hero_desktop = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_11_Harbour_Lifestyle_Night_Output_Shot_Sandy_Tub_21-9.png?v=1764850426' %}
+{% assign img_hero_mobile  = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_11_Harbour_Lifestyle_Night_Output_Shot_Sandy_Tub_1.png?v=1764833987' %}
+{% assign img_close_up     = 'IMAGE_03_Studio_Tray_Fitment_Rear-off_Smoke.png' | file_url %}
+{% assign img_macro        = 'IMAGE_06_LED_Bar_Macro_Close-Up_2.png' | file_url %}
+{% assign img_hardware     = 'IMAGE_08_Mounting_Bolt_Detail_Smoke.png' | file_url %}
+{% assign img_install      = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_07_Wiring_Harness_Plug_Play_Connector_2.png?v=1764833640' %}
+{% assign img_paypal       = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PayPal_svg.png?v=1764896244' %}
+
+{% assign img_gal_1 = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_13_-_Golden_Hour_Overseas_Passenger_Terminal_Graphite_Tub_21-9.png?v=1764850525' %}
+{% assign img_gal_2 = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_11_Harbour_Lifestyle_Night_Output_Shot_Graphite_Tub.png?v=1764833988' %}
+{% assign img_gal_3 = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_09_Rooftop_Lifestyle_Daytime_Graphite_Dual_Cab_Tub.png?v=1764833753' %}
+{% assign img_gal_4 = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/IMAGE_12_Low_Angle_Ground-Level_Sandy_Tub.png?v=1764833765' %}
+
+<section id="pvs-product-smoked" class="pvs-master-shell">
+  <style>
+    /* =========================
+       BASE THEME (WHITE)
+    ========================= */
+    .pvs-master-shell {
+      --subnav-height: 48px;
+      --content-max-width: 1200px;
+      --pvs-radius: 20px;
+      --pvs-dark: #111111;
+      --pvs-mid: #777777;
+      --pvs-blue: #0071e3;
+      --pvs-bg: #ffffff;
+      --pvs-bg-alt: #f9f9fa;
+
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--pvs-dark);
+      background: var(--pvs-bg);
+      padding-bottom: 0;
+    }
+    .pvs-master-shell * { box-sizing: border-box; }
+    .pvs-master-shell img { display: block; max-width: 100%; border-radius: var(--pvs-radius); }
+
+    /* =========================
+       TYPE
+    ========================= */
+    .pvs-title { font-size: var(--text-hero); font-weight: var(--font-weight-semibold); margin-bottom: 16px; letter-spacing: -0.01em; }
+    .pvs-sub { font-size: var(--text-body); line-height: 1.6; color: var(--pvs-mid); margin-bottom: 30px; }
+    .pvs-center { text-align: center; margin: 0 auto; max-width: 800px; }
+    .pvs-kicker { font-size: var(--text-caption); letter-spacing: 0.18em; text-transform: uppercase; color: var(--pvs-blue); font-weight: var(--font-weight-semibold); margin-bottom: 10px; }
+
+    /* =========================
+       SECTIONS / GRIDS
+    ========================= */
+    .pvs-hero, .pvs-sec { scroll-margin-top: var(--sticky-stack-height); }
+    .pvs-sec { padding: 80px 24px; }
+    .pvs-inner { max-width: var(--content-max-width); margin: 0 auto; }
+    .pvs-bg-alt { background: var(--pvs-bg-alt); }
+
+    .pvs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    .pvs-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 900px) { .pvs-grid-2, .pvs-grid-3 { grid-template-columns: 1fr; } }
+
+    /* =========================
+       HERO (DJI CENTERED, WHITE PAGE)
+       - Content centred
+       - No rounded corners on hero only
+    ========================= */
+    .pvs-hero {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+      border-radius: 0 !important;
+      text-align: center;
+    }
+    @media (min-width: 992px) {
+      .pvs-hero {
+        height: auto;
+        aspect-ratio: 21 / 9;
+        max-height: 88vh;
+        min-height: 560px;
+      }
+    }
+    .pvs-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .pvs-hero-bg picture, .pvs-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      border-radius: 0 !important;
+    }
+    .pvs-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.26) 0%, rgba(0,0,0,0.70) 62%, rgba(0,0,0,0.88) 100%);
+    }
+    .pvs-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      padding: 0 24px;
+      text-shadow: 0 6px 26px rgba(0,0,0,0.55);
+    }
+    .pvs-hero-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.86);
+      font-size: var(--text-caption);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.20);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+    }
+    .pvs-hero-back:hover { background: rgba(0,0,0,0.28); }
+
+    .pvs-hero-h1 {
+      font-size: clamp(44px, 5.6vw, 72px);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.02;
+      margin: 10px 0 16px;
+      color: #fff;
+    }
+    .pvs-hero-p {
+      font-size: var(--text-price);
+      opacity: 0.96;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+      color: #fff;
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* =========================
+       BUTTONS
+    ========================= */
+    .pvs-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: #fff;
+      color: #000;
+      font-size: var(--text-support);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+    .pvs-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+    .pvs-btn.main {
+      background: var(--pvs-blue);
+      color: #fff;
+      width: 100%;
+      justify-content: center;
+      box-shadow: none;
+    }
+    .pvs-btn.main:hover { background: #0077ed; }
+
+    /* =========================
+       CARDS / VISUALS
+    ========================= */
+    .pvs-card { background: #fff; border-radius: var(--pvs-radius); padding: 24px; border: 1px solid rgba(0,0,0,0.05); }
+    .pvs-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: 20px; }
+
+    .pvs-vis-band { width: 100%; height: 520px; margin: 60px 0; overflow: hidden; position: relative; border-radius: 0; }
+    @media (min-width: 992px) { .pvs-vis-band { height: auto; aspect-ratio: 21 / 9; } }
+    .pvs-vis-band img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; }
+
+    /* STICKY NAV – base from sticky-subnav.css */
+    .pvs-nav-wrap { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .pvs-nav-inner { padding: 0 24px; min-height: 48px; overflow-x: auto; scrollbar-width: none; }
+    .pvs-nav-inner::-webkit-scrollbar { display: none; }
+
+    .pvs-nav-title { font-weight: var(--font-weight-semibold); font-size: 14px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; margin-right: 20px; }
+    .pvs-nav-links { margin-left: auto; display: flex; gap: 20px; }
+    .pvs-nav-link { background: none; border: none; font-weight: var(--font-weight-semibold); font-size: var(--text-caption); text-transform: uppercase; cursor: pointer; color: #999; text-decoration: none; display: flex; align-items: center; white-space: nowrap; letter-spacing: 0.05em; }
+    .pvs-nav-link:hover { color: #333; }
+
+    /* =========================
+       BUY SECTION GALLERY
+    ========================= */
+    .pvs-buy-gallery { display: flex; flex-direction: column; gap: 16px; }
+    .pvs-buy-main-img { width: 100%; border-radius: 20px; aspect-ratio: 1/1; object-fit: cover; border: 1px solid rgba(0,0,0,0.05); background: #fff; }
+    .pvs-buy-thumbnails { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pvs-buy-thumbnails img { width: 100%; border-radius: 16px; aspect-ratio: 4/3; object-fit: cover; border: 1px solid rgba(0,0,0,0.05); transition: transform 0.2s; background: #fff; }
+    .pvs-buy-thumbnails img:hover { transform: scale(1.02); }
+
+    .pvs-buy-box { background: #f5f5f7; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .pvs-price { font-size: var(--text-product-title); font-weight: var(--font-weight-semibold); margin-bottom: 20px; }
+
+    /* PayPal Style */
+    .pvs-paypal { font-size: var(--text-support); color: #555; margin-bottom: 20px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pvs-paypal img { height: 20px; width: auto; border-radius: 0; margin: 0; vertical-align: middle; }
+    .pvs-paypal a { color: #0070ba; text-decoration: underline; margin-left: 4px; }
+
+    /* Specs Box */
+    .pvs-buy-specs { margin-top: 24px; background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #e0e0e0; }
+    .pvs-spec-item { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-support); color: #333; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+    .pvs-spec-item:last-child { border-bottom: none; }
+    .pvs-spec-label { font-weight: var(--font-weight-semibold); color: #666; }
+    .pvs-spec-val { font-weight: var(--font-weight-semibold); color: #111; text-align: right; }
+
+    /* Sticky Bottom Buy Bar */
+    .pvs-sticky-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: #fff; border-top: 1px solid #e5e5e5;
+      padding: 12px 24px; z-index: 1000;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+      display: none; animation: slideUp 0.3s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .pvs-sb-inner { max-width: var(--content-max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .pvs-sb-left { display: flex; align-items: center; gap: 16px; }
+    .pvs-sb-thumb { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; background: #f0f0f0; border: 1px solid #eee; }
+    .pvs-sb-info { display: flex; flex-direction: column; }
+    .pvs-sb-title { font-weight: var(--font-weight-semibold); font-size: var(--text-support); color: #111; }
+    .pvs-sb-price { font-size: var(--text-support); color: #666; margin-top: 2px; }
+    .pvs-sb-btn { background: #0071e3; color: #fff; border: none; padding: 10px 24px; border-radius: 999px; font-size: var(--text-support); font-weight: var(--font-weight-semibold); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: background 0.2s; }
+    .pvs-sb-btn:hover { background: #0077ed; }
+    @media (max-width: 768px) { .pvs-sb-title { display: none; } .pvs-sb-price { font-size: var(--text-body); font-weight: var(--font-weight-semibold); color: #111; } }
+
+    /* FAQ Styling */
+    .pvs-faq-item { border-bottom: 1px solid #eee; padding: 24px 0; }
+    .pvs-faq-q { font-weight: var(--font-weight-semibold); font-size: var(--text-body); cursor: pointer; display: flex; justify-content: space-between; list-style: none; }
+    .pvs-faq-q::-webkit-details-marker { display: none; }
+    .pvs-faq-q::after { content: '+'; font-size: var(--text-subheading); font-weight: 300; color: #666; }
+    details[open] .pvs-faq-q::after { content: '-'; }
+    .pvs-faq-a { font-size: var(--text-body); color: var(--pvs-mid); margin-top: 12px; line-height: 1.6; max-width: 90%; }
+
+    /* --- MOBILE GALLERY FIX --- */
+    @media (max-width: 900px) {
+      #s-gallery .pvs-grid-3 img {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 auto 24px auto !important;
+        display: block;
+        border-radius: 18px;
+      }
+    }
+  </style>
+
+  <div class="sticky-subnav pvs-nav-wrap">
+    <div class="sticky-subnav__inner pvs-nav-inner">
+      <div class="pvs-nav-title">Smoked 79 Series Tail Lights</div>
+      <div class="pvs-nav-links">
+        <a href="https://www.pvsautomotive.com.au/pages/toyota-79-series-led-tail-lights" class="pvs-nav-link">View Series</a>
+        <button class="pvs-nav-link" onclick="document.querySelector('#s-overview').scrollIntoView({behavior:'smooth'})">Overview</button>
+        <button class="pvs-nav-link" onclick="document.querySelector('#s-features').scrollIntoView({behavior:'smooth'})">Features</button>
+        <button class="pvs-nav-link" onclick="document.querySelector('#s-gallery').scrollIntoView({behavior:'smooth'})">Gallery</button>
+        <button class="pvs-nav-link" onclick="document.querySelector('#s-buy').scrollIntoView({behavior:'smooth'})" style="color:var(--pvs-blue)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO (Centered, no rounded corners) -->
+  <div class="pvs-hero" id="s-hero">
+    <div class="pvs-hero-bg">
+      <picture>
+        <source media="(min-width: 992px)" srcset="{{ img_hero_desktop }}">
+        <img src="{{ img_hero_mobile }}" alt="Smoked Tail Lights Hero">
+      </picture>
+    </div>
+    <div class="pvs-hero-overlay"></div>
+
+    <div class="pvs-hero-content">
+      <a class="pvs-hero-back" href="https://www.pvsautomotive.com.au/pages/toyota-79-series-led-tail-lights">
+        <span aria-hidden="true">←</span> Back to 79 Series Tail Lights
+      </a>
+
+      <div class="pvs-kicker" style="color:#ffffff;">PVS Lighting</div>
+
+      <h1 class="pvs-hero-h1">Stealth. Style. Visibility.</h1>
+
+      <p class="pvs-hero-p">
+        Smoked LED tail lights engineered for the 70 Series. Dark tinted aesthetic with high-output internals.
+      </p>
+
+     <button
+  class="pvs-btn"
+  onclick="document.getElementById('s-buy').scrollIntoView({ behavior: 'smooth', block: 'start' });">
+  Notify Me
+</button>
+
+
+
+    </div>
+  </div>
+
+  <section class="pvs-sec" id="s-overview">
+    <div class="pvs-inner">
+      <div class="pvs-grid-2">
+        <div>
+          <h2 class="pvs-title">The Dark Aesthetic</h2>
+          <p class="pvs-sub">
+            Designed for builds that demand a cleaner, more aggressive rear end. The PVS smoked tail light replaces the bright red factory plastic with a deep tinted lens that blends seamlessly into black, graphite, and sandy trays.
+          </p>
+          <p class="pvs-sub">
+            Despite the dark lens, the high-output LED internal array ensures brake, indicator, and reverse lights punch through with ADR compliant brightness.
+          </p>
+        </div>
+        <img src="{{ img_close_up }}" alt="Smoked Close Up" style="border-radius:20px;">
+      </div>
+    </div>
+  </section>
+
+  <div class="pvs-vis-band">
+    <img src="{{ img_gal_1 }}" alt="Graphite Golden Hour">
+  </div>
+
+  <section class="pvs-sec pvs-bg-alt" id="s-features">
+    <div class="pvs-inner">
+      <div class="pvs-center">
+        <h2 class="pvs-title">Technical Details</h2>
+      </div>
+      <div class="pvs-grid-3" style="margin-top:40px;">
+        <div class="pvs-card">
+          <img src="{{ img_macro }}" alt="Smoked Optics">
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:8px;">Smoked Optics</h3>
+          <p style="font-size:14px; color:#666;">Tinted outer shell with clear internal diffusers for maximum contrast.</p>
+        </div>
+        <div class="pvs-card">
+          <img src="{{ img_hardware }}" alt="Plug and Play">
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:8px;">Plug & Play</h3>
+          <p style="font-size:14px; color:#666;">Includes <strong>built-in resistors</strong>. No hyperflashing or dashboard errors.</p>
+        </div>
+        <div class="pvs-card">
+          <img src="{{ img_install }}" alt="Factory Loom">
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:8px;">Factory Loom</h3>
+          <p style="font-size:14px; color:#666;">Connects directly to the genuine Toyota plug. Mounts to factory bracket locations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-sec" id="s-gallery">
+    <div class="pvs-inner">
+      <div class="pvs-center"><h2 class="pvs-title"></h2></div>
+      <div class="pvs-grid-3" style="margin-top:30px;">
+        <img src="{{ img_gal_2 }}" style="height:300px; object-fit:cover;" alt="Gallery 1">
+        <img src="{{ img_gal_3 }}" style="height:300px; object-fit:cover;" alt="Gallery 2">
+        <img src="{{ img_gal_4 }}" style="height:300px; object-fit:cover;" alt="Gallery 3">
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-sec pvs-bg-alt" id="s-buy">
+    <div class="pvs-inner">
+      <div class="pvs-grid-2" style="align-items: start;">
+
+        <div class="pvs-buy-gallery">
+          <img src="{{ target_product.images[0] | img_url: '800x' }}" class="pvs-buy-main-img" alt="{{ target_product.title }}">
+          <div class="pvs-buy-thumbnails">
+            {% if target_product.images.size > 1 %}
+              <img src="{{ target_product.images[1] | img_url: '500x' }}" alt="Detail 1">
+            {% endif %}
+            {% if target_product.images.size > 2 %}
+              <img src="{{ target_product.images[2] | img_url: '500x' }}" alt="Detail 2">
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="pvs-buy-box">
+          <div class="pvs-kicker">Ready to Ship</div>
+          <h2 class="pvs-title">Smoked Finish</h2>
+
+          <div class="pvs-price">
+            {% if target_product.compare_at_price > target_product.price %}
+              <span style="text-decoration:line-through; opacity:0.5; margin-right:10px; font-size:18px; font-weight:400;">{{ target_product.compare_at_price | money }}</span>
+            {% endif %}
+            {{ target_product.price | money }}
+          </div>
+
+          <div class="pvs-paypal">
+            <img src="{{ img_paypal }}" alt="PayPal">
+            Pay in 4 interest-free payments of {{ target_product.price | divided_by: 4 | money }}.
+            <a href="#">Learn more</a>
+          </div>
+
+          <div class="pvs-buy-specs">
+            <div class="pvs-spec-item"><span class="pvs-spec-label">Lens Material</span><span class="pvs-spec-val">Polycarbonate</span></div>
+            <div class="pvs-spec-item"><span class="pvs-spec-label">LED Module</span><span class="pvs-spec-val">48-chip bar</span></div>
+            <div class="pvs-spec-item"><span class="pvs-spec-label">Plug Type</span><span class="pvs-spec-val">Toyota 6-pin OEM</span></div>
+            <div class="pvs-spec-item"><span class="pvs-spec-label">Resistors</span><span class="pvs-spec-val">Built-in (no hyperflash)</span></div>
+            <div class="pvs-spec-item"><span class="pvs-spec-label">Weather Rating</span><span class="pvs-spec-val">IP67</span></div>
+            <div class="pvs-spec-item"><span class="pvs-spec-label">ADR Status</span><span class="pvs-spec-val">Compliant</span></div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <div class="pvs-notify-wrap" style="position:relative;">
+
+  {% form 'product', target_product %}
+    <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+    <!-- Real add to cart button (hidden but detectable) -->
+    <button
+      type="submit"
+      name="add"
+      data-add-to-cart
+      style="position:absolute; visibility:hidden; height:0; overflow:hidden;">
+      Add to cart
+    </button>
+  {% endform %}
+
+</div>
+
+
+
+          </div>
+
+          <div style="margin-top:40px; color:#888; font-size:13px; line-height:1.6; text-align:center;">
+            <p style="margin-bottom:4px;">Orders ship from Sydney within 24–48 hours.</p>
+            <p style="margin-bottom:4px;">Express available at checkout.</p>
+            <p style="margin-bottom:16px;">Hassle-free returns for 30 days.</p>
+            <p style="font-size:11px; opacity:0.7;">
+              PVS Automotive is an independent aftermarket parts supplier and is not affiliated with, sponsored by, or approved by Toyota Motor Corporation. The terms “Toyota”, “LandCruiser”, “70 Series”, and all related model names, designs, and trademarks belong exclusively to Toyota Motor Corporation and are used strictly for descriptive reference to indicate vehicle compatibility. Any vehicle images, including AI-generated visuals, are illustrative only and do not imply any partnership, endorsement, or licensing relationship.
+            </p>
+            <p style="margin-top:12px;">Looking for the OEM style? <a href="/products/clear-led-tail-lights-plug-n-play-for-toyota-70-series-landcruiser" style="color:#0071e3;">View Clear Finish</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-sec">
+    <div class="pvs-inner" style="max-width:800px;">
+      <h2 class="pvs-title pvs-center">Let’s Answer Your Questions</h2>
+      <div class="pvs-faq-item">
+        <details>
+          <summary class="pvs-faq-q">Are these ADR compliant?</summary>
+          <div class="pvs-faq-a">Yes, they are ADR compliant when installed as supplied.</div>
+        </details>
+      </div>
+      <div class="pvs-faq-item">
+        <details>
+          <summary class="pvs-faq-q">Do I need extra resistors?</summary>
+          <div class="pvs-faq-a">No. These units come with <strong>built-in resistors</strong> to ensure correct flash rates and prevent dashboard warning lights.</div>
+        </details>
+      </div>
+      <div class="pvs-faq-item">
+        <details>
+          <summary class="pvs-faq-q">Do they fit custom trays?</summary>
+          <div class="pvs-faq-a">They are designed for Genuine Toyota Steel Trays. If you have a custom tray, you may need to modify the bracket mounting.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="pvs-sticky-bar" id="pvs-sticky-bar">
+    <div class="pvs-sb-inner">
+      <div class="pvs-sb-left">
+        <img src="{{ target_product.featured_image | img_url: '100x100', crop: 'center' }}" class="pvs-sb-thumb" alt="Smoked">
+        <div class="pvs-sb-info">
+          <div class="pvs-sb-title">Smoked 79 Series Tail Lights • Sold Out</div>
+
+          <div class="pvs-sb-price">{{ target_product.price | money }}</div>
+        </div>
+      </div>
+      <div class="pvs-sb-right">
+        <button
+  class="pvs-sb-btn"
+  onclick="document.getElementById('s-buy').scrollIntoView({ behavior: 'smooth', block: 'start' });">
+  Notify Me
+</button>
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scroll Logic for Sticky Bar
+    document.addEventListener('scroll', function() {
+      const hero = document.getElementById('s-hero');
+      const bar = document.getElementById('pvs-sticky-bar');
+      const heroBottom = hero.offsetTop + hero.offsetHeight;
+
+      if (window.scrollY > heroBottom) {
+        bar.style.display = 'block';
+      } else {
+        bar.style.display = 'none';
+      }
+    });
+  </script>
+</section>

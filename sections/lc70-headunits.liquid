@@ -1,0 +1,2322 @@
+{% comment %}
+  LC70 Headunits Landing Page Section
+  Matches pvs-sw-apple / liquidation steering wheel visual system (shared snippet + tokens).
+{% endcomment %}
+
+{%- liquid
+  assign lc70_hero_raw = section.settings.hero_title | default: 'Built for the 70 Series | Premium headunit upgrades'
+  assign lc70_title_parts = lc70_hero_raw | split: '|'
+  assign lc70_title_make = lc70_title_parts | first | strip
+  assign lc70_title_wheel = ''
+  if lc70_title_parts.size > 1
+    assign lc70_sep = ''
+    for lc70_seg in lc70_title_parts offset: 1
+      assign lc70_trim = lc70_seg | strip
+      assign lc70_title_wheel = lc70_title_wheel | append: lc70_sep | append: lc70_trim
+      assign lc70_sep = ' | '
+    endfor
+  endif
+
+  assign lc70_hero_product = section.settings.hero_product
+  assign lc70_hero_variant = nil
+  if lc70_hero_product != blank
+    assign lc70_hero_variant = lc70_hero_product.selected_or_first_available_variant
+  endif
+
+  assign lc70_show_hero_meta = false
+  if lc70_hero_product != blank and lc70_hero_variant != blank
+    assign lc70_show_hero_meta = true
+  elsif section.settings.hero_price_fallback != blank
+    assign lc70_show_hero_meta = true
+  endif
+-%}
+
+{% render 'pvs-shared-steering-css' %}
+
+<div class="lc70-headunits pvs-sw-apple" id="lc70-headunits-{{ section.id }}">
+  <style>
+    /* Scoped: same palette + rhythm as main-product-liquidation-steering-wheel + pvs-shared-steering-css */
+    .lc70-headunits.pvs-sw-apple {
+      padding-bottom: clamp(20px, 4vw, 40px);
+    }
+
+    /* Flush under theme header (matches liquidation product hero spacing). */
+    .lc70-headunits.pvs-sw-apple {
+      padding-top: 0;
+    }
+
+    @media (max-width: 768px) {
+      .lc70-headunits .pvs-wrap {
+        padding-top: var(--pvs-space-section, 24px);
+      }
+    }
+
+    .lc70-headunits .pvs-wrap {
+      max-width: 1200px;
+    }
+
+    .lc70-headunits .lc70-section {
+      /* Section rhythm: clear vertical separation between bands (not flush/stacked) */
+      margin-bottom: clamp(88px, 10vw, 168px);
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+
+    .lc70-headunits .lc70-section:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- SCROLL REVEALS (staggered fade-up) ---------- */
+    /* translateY(18px); 1.25s ease + stagger .05/.16/.27/.38 */
+    .lc70-headunits [data-lc70-reveal] > *:not(script) {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 1.25s cubic-bezier(0.2, 0.85, 0.2, 1),
+        transform 1.25s cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(1) {
+      transition-delay: 0.05s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(2) {
+      transition-delay: 0.16s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(3) {
+      transition-delay: 0.27s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(4) {
+      transition-delay: 0.38s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(5) {
+      transition-delay: 0.49s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(6) {
+      transition-delay: 0.6s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(7) {
+      transition-delay: 0.71s;
+    }
+    .lc70-headunits [data-lc70-reveal].is-in > *:not(script):nth-child(8) {
+      transition-delay: 0.82s;
+    }
+
+    /*
+      Sticky image column lives inside .lc70-options-story. Any non-none transform on an
+      ancestor creates a sticky containing block and breaks scroll-linked sticking + IO feel.
+      Reveal this block with opacity only (matches reduced-motion behavior for this subtree).
+    */
+    .lc70-headunits [data-lc70-reveal] > .lc70-options-story {
+      transform: none;
+      transition: opacity 1.25s cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    .lc70-headunits [data-lc70-reveal].is-in > .lc70-options-story {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lc70-headunits [data-lc70-reveal] > *:not(script) {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ---------- HERO: full-bleed bg + staggered reveal ---------- */
+    /* Clips the 100vw hero only; must NOT wrap Headunit Options (ancestor overflow breaks position:sticky). */
+    .lc70-headunits .lc70-hero-bleed-wrap {
+      overflow-x: hidden;
+      /* Visible band of page background between full-bleed hero and next section (not touching) */
+      margin-bottom: clamp(96px, 12vw, 192px);
+    }
+
+    .lc70-headunits .lc70-hero--fullbleed {
+      position: relative;
+      width: 100vw;
+      max-width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      min-height: clamp(520px, 72vh, 880px);
+      overflow: hidden;
+      isolation: isolate;
+      container-type: inline-size;
+      container-name: lc70-hero;
+      background-color: #1a1d21;
+      background-image: url("https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LC70_Headunits_12.1_Hero_Image_1.png");
+      background-size: cover;
+      -webkit-background-size: cover;
+      background-position: 78% center;
+      background-repeat: no-repeat;
+    }
+
+    /* Light left scrim + dark floor (matches liquidation installed-bleed readability). */
+    .lc70-headunits .lc70-hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.4) 38%, transparent 72%),
+        radial-gradient(
+          ellipse 90% 100% at 0% 55%,
+          rgba(12, 12, 14, 0.55) 0%,
+          rgba(12, 12, 14, 0.2) 45%,
+          transparent 70%
+        );
+    }
+
+    .lc70-headunits .lc70-hero__inner {
+      position: relative;
+      z-index: 3;
+      min-height: clamp(520px, 72vh, 880px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-end;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(20px, 3.5vh, 40px) clamp(24px, 4vw, 72px) clamp(28px, 5vh, 64px);
+      box-sizing: border-box;
+      gap: clamp(14px, 2vw, 20px);
+    }
+
+    .lc70-headunits .lc70-hero__content--lq {
+      flex: 0 1 auto;
+      width: fit-content;
+      max-width: min(100%, min(1200px, calc(70vw + 200px)));
+      min-width: 0;
+      padding: clamp(16px, 2vw, 22px) clamp(20px, 2.5vw, 28px) clamp(18px, 2.2vw, 24px);
+      border-radius: 12px;
+      background: rgba(12, 12, 14, 0.42);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .lc70-headunits .lc70-hero__content--lq h1 {
+      margin: 0 0 clamp(10px, 1.4vw, 14px);
+      font-size: clamp(22px, 2.35vw, 34px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .lc70-headunits .lc70-hero__title-line--make {
+      display: block;
+      white-space: nowrap;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .lc70-headunits .lc70-hero__title-line--wheel {
+      display: block;
+      margin-top: 0.2em;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    @container lc70-hero (max-width: 920px) {
+      .lc70-headunits .lc70-hero__title-line--make {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .lc70-headunits .lc70-hero__title-line--make {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .lc70-headunits .lc70-hero__content--lq h1 {
+        font-size: clamp(24px, 1.85vw, 34px);
+      }
+
+      .lc70-headunits .lc70-hero__meta-row .lc70-hero__price {
+        font-size: clamp(18px, 1.35vw, 24px);
+      }
+    }
+
+    @media (min-width: 2200px) {
+      .lc70-headunits .lc70-hero__content--lq h1 {
+        font-size: clamp(26px, 1.5vw, 36px);
+        line-height: 1.2;
+      }
+    }
+
+    .lc70-headunits .lc70-hero__meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 18px;
+      margin: 0;
+    }
+
+    .lc70-headunits .lc70-hero__price {
+      margin: 0;
+      font-size: clamp(17px, 1.65vw, 22px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .lc70-headunits .lc70-hero__price .price,
+    .lc70-headunits .lc70-hero__price .price__default,
+    .lc70-headunits .lc70-hero__price .price__current,
+    .lc70-headunits .lc70-hero__price .price__from {
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    .lc70-headunits .lc70-hero__price .price__was {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.78em;
+      font-weight: 400;
+    }
+
+    .lc70-headunits .lc70-hero-buttons {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px 12px;
+      align-self: flex-start;
+      width: 100%;
+      max-width: min(100%, min(1200px, calc(70vw + 200px)));
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 769px) {
+      .lc70-headunits .lc70-hero-buttons {
+        flex-wrap: nowrap;
+      }
+    }
+
+    /* Hero CTAs: near-black / white / grey - scoped so card + CTA blocks keep existing .lc70-btn look */
+    .lc70-headunits .lc70-hero-buttons .lc70-btn {
+      flex: 1 1 auto;
+      min-height: 52px;
+      padding: 0 28px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      transition:
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        color 0.22s ease;
+    }
+
+    @media (min-width: 769px) {
+      .lc70-headunits .lc70-hero-buttons .lc70-btn {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+
+    .lc70-headunits .lc70-hero-buttons .lc70-btn-primary {
+      background: #141416;
+      color: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.16),
+        0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .lc70-headunits .lc70-hero-buttons .lc70-btn-primary:hover {
+      background: #2c2c30;
+      border-color: rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.22),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .lc70-headunits .lc70-hero-buttons .lc70-btn-secondary {
+      background: #fff;
+      color: #141416;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .lc70-headunits .lc70-hero-buttons .lc70-btn-secondary:hover {
+      background: #f5f5f7;
+      border-color: rgba(0, 0, 0, 0.22);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Light stagger on load only (existing data-lc70-hero behaviour) */
+    .lc70-headunits .lc70-hero--fullbleed .lc70-hero__content--lq h1,
+    .lc70-headunits .lc70-hero--fullbleed .lc70-hero__content--lq .lc70-hero__meta-row,
+    .lc70-headunits .lc70-hero--fullbleed .lc70-hero-buttons {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.85s cubic-bezier(0.2, 0.85, 0.2, 1),
+        transform 0.85s cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    .lc70-headunits .lc70-hero--fullbleed .lc70-hero__content--lq .lc70-hero__meta-row {
+      transition-delay: 0.08s;
+    }
+
+    .lc70-headunits .lc70-hero--fullbleed .lc70-hero-buttons {
+      transition-delay: 0.16s;
+    }
+
+    .lc70-headunits .lc70-hero--fullbleed.is-in .lc70-hero__content--lq h1,
+    .lc70-headunits .lc70-hero--fullbleed.is-in .lc70-hero__content--lq .lc70-hero__meta-row,
+    .lc70-headunits .lc70-hero--fullbleed.is-in .lc70-hero-buttons {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lc70-headunits .lc70-hero--fullbleed .lc70-hero__content--lq h1,
+      .lc70-headunits .lc70-hero--fullbleed .lc70-hero__content--lq .lc70-hero__meta-row,
+      .lc70-headunits .lc70-hero--fullbleed .lc70-hero-buttons {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    .lc70-headunits .lc70-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      font-size: 17px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lc70-headunits .lc70-btn-primary {
+      background: #0071e3;
+      color: #fff;
+      border: none;
+    }
+
+    .lc70-headunits .lc70-btn-primary:hover {
+      background: #0077ed;
+    }
+
+    .lc70-headunits .lc70-btn-secondary {
+      background: var(--pvs-soft, #f5f5f7);
+      color: var(--pvs-text, #1d1d1f);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .lc70-headunits .lc70-btn-secondary:hover {
+      background: #e8e8ed;
+    }
+
+    /* ---------- USAGE ---------- */
+    .lc70-headunits .lc70-usage-section {
+      background: var(--pvs-soft, #f5f5f7);
+      border-radius: 12px;
+      padding: clamp(28px, 4vw, 48px);
+    }
+
+    .lc70-headunits .lc70-usage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--pvs-space-section, 24px);
+      margin-top: var(--pvs-space-section, 24px);
+    }
+
+    .lc70-headunits .lc70-usage-block {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      padding: 20px 18px;
+    }
+
+    .lc70-headunits .lc70-usage-block h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-usage-block p {
+      margin: 0 0 12px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--pvs-muted, #6e6e73);
+    }
+
+    .lc70-headunits .lc70-usage-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(29, 29, 31, 0.88);
+    }
+
+    .lc70-headunits .lc70-usage-block li {
+      margin-bottom: 6px;
+    }
+
+    .lc70-headunits .lc70-usage-positioning {
+      margin: var(--pvs-space-section, 24px) 0 0;
+      padding-top: var(--pvs-space-section, 24px);
+      border-top: 1px solid var(--pvs-border, #d2d2d7);
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    /* ---------- SECTION TITLES ---------- */
+    .lc70-headunits .lc70-section-title {
+      margin: 0 0 var(--pvs-space-section, 24px);
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-align: left;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    /* ---------- PRODUCT CARDS ---------- */
+    .lc70-headunits .lc70-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--pvs-space-section, 24px);
+      margin-top: 8px;
+    }
+
+    .lc70-headunits .lc70-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lc70-headunits .lc70-card-image-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--pvs-soft, #f5f5f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lc70-headunits .lc70-card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lc70-headunits .lc70-card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 8px;
+      background: var(--pvs-text, #1d1d1f);
+      color: #fff;
+    }
+
+    .lc70-headunits .lc70-card-body {
+      padding: clamp(22px, 3vw, 32px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lc70-headunits .lc70-card-body h3 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-card-price {
+      margin: 0 0 16px;
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-card-body .lc70-card-desc {
+      margin: 0 0 16px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--pvs-muted, #6e6e73);
+    }
+
+    .lc70-headunits .lc70-card-body ul {
+      margin: 0 0 20px;
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(29, 29, 31, 0.88);
+    }
+
+    .lc70-headunits .lc70-card-body ul li {
+      margin-bottom: 6px;
+    }
+
+    .lc70-headunits .lc70-card-body .lc70-btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* ---------- HEADUNIT OPTIONS: sticky scroll + image swap (desktop) ---------- */
+    .lc70-headunits .lc70-options-story {
+      margin-top: 8px;
+      border-radius: 12px;
+      transition: background-color 0.85s ease;
+    }
+
+    @media (min-width: 990px) {
+      .lc70-headunits .lc70-options-story {
+        padding-left: clamp(24px, 5vw, 48px);
+        padding-right: clamp(24px, 5vw, 48px);
+        box-sizing: border-box;
+      }
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-desktop {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(20px, 3vw, 40px);
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-left {
+      width: 42%;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-right {
+      width: 58%;
+      position: sticky;
+      top: 24px;
+      height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 24px 0;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-step {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: clamp(32px, 6vh, 56px) 0;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-step .lc70-card-body {
+      flex: 0 1 auto;
+      padding: 0;
+      max-width: 100%;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-step .lc70-btn {
+      max-width: 360px;
+    }
+
+    .lc70-headunits .lc70-options-panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: clamp(24px, 3.5vw, 36px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+      max-width: 100%;
+    }
+
+    .lc70-headunits .lc70-options-panel .lc70-card-body {
+      padding: 0;
+    }
+
+    .lc70-headunits .lc70-options-head {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .lc70-headunits .lc70-options-head h3 {
+      margin: 0 0 6px;
+    }
+
+    .lc70-headunits .lc70-options-head .lc70-card-price {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(29, 29, 31, 0.85);
+    }
+
+    .lc70-headunits .lc70-options-head + .lc70-card-desc {
+      margin-top: 0;
+      margin-bottom: 22px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .lc70-headunits .lc70-options-specs-label {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pvs-muted, #6e6e73);
+    }
+
+    .lc70-headunits .lc70-options-spec-list {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 11px 20px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1100px) {
+      .lc70-headunits .lc70-options-story .lc70-options-spec-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .lc70-headunits .lc70-card-body .lc70-options-spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-card-body .lc70-options-spec-list li::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border-radius: 50%;
+      background-color: #0071e3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10' fill='none'%3E%3Cpath d='M1 5l3.5 3.5L11 1' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 11px 9px;
+    }
+
+    .lc70-headunits .lc70-options-panel .lc70-card-body > .lc70-btn {
+      margin-top: 0;
+      width: 100%;
+      max-width: none;
+    }
+
+    .lc70-headunits .lc70-card .lc70-options-head {
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .lc70-headunits .lc70-card .lc70-options-head h3 {
+      margin: 0 0 6px;
+    }
+
+    .lc70-headunits .lc70-card .lc70-options-head .lc70-card-price {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .lc70-headunits .lc70-card .lc70-options-head + .lc70-card-desc {
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .lc70-headunits .lc70-card .lc70-options-spec-list {
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 989px) {
+      .lc70-headunits .lc70-card .lc70-options-spec-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: #fff;
+      border: none;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-img.is-active {
+      opacity: 1;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-img img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      /* Bleed past baked-in light margins in PNGs so the photo meets the rounded rect */
+      transform: scale(1.06);
+      transform-origin: center center;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-img .lc70-card-tag {
+      z-index: 1;
+      position: absolute;
+    }
+
+    .lc70-headunits .lc70-options-story .lc70-options-mobile {
+      display: none;
+    }
+
+    @media (max-width: 989px) {
+      .lc70-headunits .lc70-options-story .lc70-options-desktop {
+        display: none;
+      }
+
+      .lc70-headunits .lc70-options-story .lc70-options-mobile {
+        display: block;
+      }
+
+      .lc70-headunits .lc70-options-story {
+        background-color: transparent !important;
+      }
+
+      /* Mobile: Headunit options = horizontal carousel (Apple-style) */
+      .lc70-headunits .lc70-options-mobile-carousel {
+        margin-top: 8px;
+      }
+
+      .lc70-headunits .lc70-options-mobile-viewport {
+        container-type: inline-size;
+        container-name: lc70-opt-carousel;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        scrollbar-width: none;
+      }
+
+      .lc70-headunits .lc70-options-mobile-viewport:focus-visible {
+        outline: 2px solid var(--pvs-link, #0071e3);
+        outline-offset: 3px;
+        border-radius: 12px;
+      }
+
+      .lc70-headunits .lc70-options-mobile-viewport::-webkit-scrollbar {
+        display: none;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-cards {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 0;
+        width: max-content;
+        min-width: 100%;
+        grid-template-columns: unset;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-options-mobile-card {
+        flex: 0 0 auto;
+        width: min(420px, 91vw);
+        width: min(420px, 91cqw);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+
+      .lc70-headunits .lc70-options-mobile-nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .lc70-headunits .lc70-options-mobile-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: rgba(29, 29, 31, 0.85);
+        color: #fff;
+        cursor: pointer;
+        transition: opacity 0.2s ease, background 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .lc70-headunits .lc70-options-mobile-arrow:hover:not(:disabled) {
+        background: rgba(29, 29, 31, 0.95);
+      }
+
+      .lc70-headunits .lc70-options-mobile-arrow:focus-visible {
+        outline: 2px solid var(--pvs-link, #0071e3);
+        outline-offset: 2px;
+      }
+
+      .lc70-headunits .lc70-options-mobile-arrow:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      .lc70-headunits .lc70-options-mobile-arrow svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+
+      /*
+        Compact mobile carousel: keep “Headunit Options” + one card + arrows in view.
+        (Desktop / non-carousel cards are unaffected.)
+      */
+      .lc70-headunits .lc70-section:has(.lc70-options-mobile-carousel) > .lc70-section-title {
+        margin-bottom: clamp(6px, 1.5vw, 12px);
+        font-size: clamp(19px, 5vw, 24px);
+        line-height: 1.15;
+      }
+
+      .lc70-headunits .lc70-options-mobile-carousel {
+        margin-top: 0;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-image-wrap {
+        aspect-ratio: 2 / 1;
+        max-height: min(22svh, 136px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        box-sizing: border-box;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-image-wrap img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center center;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-tag {
+        top: 8px;
+        left: 8px;
+        padding: 4px 8px;
+        font-size: 9px;
+        border-radius: 6px;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-body {
+        padding: 10px 12px 12px;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card .lc70-options-head {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card .lc70-options-head h3 {
+        font-size: 17px;
+        margin: 0 0 2px;
+        line-height: 1.2;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card .lc70-options-head .lc70-card-price {
+        font-size: 16px;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card .lc70-options-head + .lc70-card-desc {
+        margin-bottom: 8px;
+        font-size: 13px;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-options-specs-label {
+        margin: 0 0 5px;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card .lc70-options-spec-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 3px 8px;
+        margin-bottom: 10px !important;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-body .lc70-options-spec-list li {
+        font-size: 11px;
+        line-height: 1.25;
+        gap: 5px;
+        align-items: center;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-body .lc70-options-spec-list li::before {
+        width: 14px;
+        height: 14px;
+        background-size: 8px 6px;
+        margin-top: 0;
+      }
+
+      .lc70-headunits .lc70-options-mobile .lc70-card-body .lc70-btn {
+        min-height: 42px;
+        padding: 0 14px;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+
+      .lc70-headunits .lc70-options-mobile-nav {
+        margin-top: 8px;
+      }
+
+      .lc70-headunits .lc70-options-mobile-arrow {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 989px) and (prefers-reduced-motion: reduce) {
+      .lc70-headunits .lc70-options-mobile-viewport {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ---------- COMPARE TABLE ---------- */
+    .lc70-headunits .lc70-compare-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .lc70-headunits .lc70-compare-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    .lc70-headunits .lc70-compare-table th,
+    .lc70-headunits .lc70-compare-table td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--pvs-border, #d2d2d7);
+    }
+
+    .lc70-headunits .lc70-compare-table th {
+      font-weight: 600;
+      background: var(--pvs-soft, #f5f5f7);
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-compare-table td:first-child {
+      font-weight: 500;
+      color: var(--pvs-muted, #6e6e73);
+    }
+
+    .lc70-headunits .lc70-compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lc70-headunits .lc70-compare-table .lc70-compare-image-cell {
+      width: 33.33%;
+      padding: 24px 18px;
+      text-align: center;
+      vertical-align: bottom;
+    }
+
+    .lc70-headunits .lc70-compare-table .lc70-compare-image-cell img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    /* ---------- SUPPORT (pvs-lq-support scale) ---------- */
+    .lc70-headunits .lc70-support {
+      background: var(--pvs-soft, #f5f5f7);
+      padding: 48px var(--pvs-space-section, 24px);
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .lc70-headunits .lc70-support-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .lc70-headunits .lc70-support .lc70-section-title {
+      margin: 0 0 6px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-align: center;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-support .lc70-section-title span {
+      display: block;
+      margin-top: 4px;
+      color: var(--pvs-muted, #6e6e73);
+      font-weight: 600;
+    }
+
+    .lc70-headunits .lc70-support-art {
+      margin: clamp(20px, 3vw, 32px) auto;
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .lc70-headunits .lc70-support-art img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .lc70-headunits .lc70-support p {
+      margin: 0 auto var(--pvs-space-section, 24px);
+      max-width: 640px;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--pvs-muted, #6e6e73);
+    }
+
+    .lc70-headunits .lc70-support-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 0;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--pvs-link, #0071e3);
+      text-decoration: none;
+    }
+
+    .lc70-headunits .lc70-support-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- GALLERY ---------- */
+    .lc70-headunits .lc70-gallery-text {
+      margin: 0 auto var(--pvs-space-section, 24px);
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--pvs-muted, #6e6e73);
+      max-width: 640px;
+      text-align: center;
+    }
+
+    .lc70-headunits .lc70-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--pvs-space-section, 24px);
+      margin-top: 8px;
+    }
+
+    .lc70-headunits .lc70-gallery-item {
+      aspect-ratio: 16 / 9;
+      background: var(--pvs-soft, #f5f5f7);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lc70-headunits .lc70-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- FAQ (liquidation list + chevron) ---------- */
+    .lc70-headunits .lc70-faq {
+      width: 100%;
+      padding: clamp(48px, 7vw, 96px) 0;
+      background: #fff;
+    }
+
+    .lc70-headunits .lc70-faq-title {
+      margin: 0 0 clamp(28px, 4vw, 40px);
+      font-size: clamp(22px, 3.5vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-align: left;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-faq-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid var(--pvs-border, #d2d2d7);
+    }
+
+    .lc70-headunits .lc70-faq-item {
+      border-bottom: 1px solid var(--pvs-border, #d2d2d7);
+      background: transparent;
+      border-radius: 0;
+      margin-bottom: 0;
+      box-shadow: none;
+    }
+
+    .lc70-headunits .lc70-faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: clamp(20px, 3vw, 32px) 0;
+      font-size: clamp(17px, 1.15vw, 21px);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      text-align: left;
+      color: var(--pvs-text, #1d1d1f);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s ease;
+    }
+
+    .lc70-headunits .lc70-faq-q:hover {
+      opacity: 0.85;
+    }
+
+    .lc70-headunits .lc70-faq-q:focus-visible {
+      outline: 2px solid var(--pvs-link, #0071e3);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .lc70-headunits .lc70-faq-q::after {
+      content: "";
+      flex-shrink: 0;
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid rgba(0, 0, 0, 0.35);
+      border-bottom: 1.5px solid rgba(0, 0, 0, 0.35);
+      transform: rotate(45deg);
+      margin-top: -4px;
+      transition: transform 0.2s ease, margin-top 0.2s ease;
+    }
+
+    .lc70-headunits .lc70-faq-item.is-open .lc70-faq-q::after {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+    }
+
+    .lc70-headunits .lc70-faq-a-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .lc70-headunits .lc70-faq-item.is-open .lc70-faq-a-wrap {
+      max-height: 800px;
+    }
+
+    .lc70-headunits .lc70-faq-a {
+      padding: 4px 0 clamp(20px, 3vw, 32px);
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 400;
+      color: rgba(29, 29, 31, 0.88);
+    }
+
+    .lc70-headunits .lc70-faq-a p {
+      margin: 0 0 12px;
+    }
+
+    .lc70-headunits .lc70-faq-a p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lc70-headunits .lc70-faq-a ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .lc70-headunits .lc70-faq-a ul li {
+      margin-bottom: 4px;
+    }
+
+    .lc70-headunits .lc70-faq-a a {
+      color: var(--pvs-link, #0071e3);
+      text-decoration: underline;
+    }
+
+    /* ---------- FINAL CTA ---------- */
+    .lc70-headunits .lc70-cta {
+      text-align: center;
+      padding: clamp(40px, 6vw, 64px) var(--pvs-space-section, 24px);
+      background: var(--pvs-soft, #f5f5f7);
+      border-radius: 12px;
+    }
+
+    .lc70-headunits .lc70-cta h2 {
+      margin: 0 0 var(--pvs-space-section, 24px);
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-cta-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--pvs-space-section, 24px);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .lc70-headunits .lc70-cta-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      background: #fff;
+      padding: 20px 16px;
+    }
+
+    .lc70-headunits .lc70-cta-price {
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--pvs-text, #1d1d1f);
+    }
+
+    .lc70-headunits .lc70-cta-image {
+      width: 100%;
+      max-width: 280px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--pvs-soft, #f5f5f7);
+      aspect-ratio: 4 / 5;
+    }
+
+    .lc70-headunits .lc70-cta-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .lc70-headunits .lc70-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .lc70-headunits .lc70-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lc70-headunits .lc70-usage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /*
+      Mobile hero: one full-bleed scene, copy over a soft top scrim,
+      no split “photo + white panel” banding.
+    */
+    @media (max-width: 768px) {
+      .lc70-headunits .lc70-hero-bleed-wrap {
+        margin-left: calc(-1 * var(--pvs-space-section));
+        margin-right: calc(-1 * var(--pvs-space-section));
+        margin-top: 0;
+        width: calc(100% + 2 * var(--pvs-space-section));
+        max-width: none;
+        overflow-x: hidden;
+      }
+
+      .lc70-headunits .lc70-hero--fullbleed {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        min-height: min(78svh, 720px);
+        min-height: min(78dvh, 720px);
+        display: block;
+        overflow: hidden;
+        background-color: #1a1d21;
+        background-image: url("https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LC70_Headunits_12.1_Hero_Image_1.png");
+        background-size: cover;
+        background-position: center 62%;
+        background-repeat: no-repeat;
+      }
+
+      .lc70-headunits .lc70-hero__overlay {
+        display: block;
+        background:
+          linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.45) 42%, transparent 78%),
+          radial-gradient(ellipse 120% 80% at 50% 100%, rgba(0, 0, 0, 0.35), transparent 55%);
+      }
+
+      .lc70-headunits .lc70-hero__inner {
+        align-items: stretch;
+        justify-content: flex-end;
+        min-height: min(78svh, 720px);
+        min-height: min(78dvh, 720px);
+        width: 100%;
+        max-width: none;
+        margin: 0 auto;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+        box-sizing: border-box;
+        text-align: left;
+        gap: 14px;
+      }
+
+      .lc70-headunits .lc70-hero__content--lq {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        text-align: left;
+      }
+
+      .lc70-headunits .lc70-hero__content--lq h1 {
+        font-size: clamp(1.25rem, 4.2vw + 0.65rem, 1.75rem);
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+
+      .lc70-headunits .lc70-hero__title-line--make {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+
+      .lc70-headunits .lc70-gallery-text {
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--pvs-muted, #6e6e73);
+        margin-bottom: 10px;
+      }
+
+      .lc70-headunits .lc70-hero-buttons {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 10px;
+        max-width: none;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .lc70-headunits .lc70-hero-buttons .lc70-btn {
+        width: 100%;
+        flex: 0 0 auto;
+        min-height: 50px;
+        padding: 0 24px;
+        font-size: 15px;
+        border-radius: 16px;
+      }
+
+      .lc70-headunits .lc70-support p,
+      .lc70-headunits .lc70-support-link {
+        font-size: 17px;
+      }
+
+      .lc70-headunits .lc70-faq-title {
+        font-size: clamp(15px, 4.5vw, 19px);
+        letter-spacing: -0.03em;
+      }
+
+      .lc70-headunits .lc70-compare-table {
+        font-size: 14px;
+      }
+
+      .lc70-headunits .lc70-compare-table th,
+      .lc70-headunits .lc70-compare-table td {
+        padding: 12px 14px;
+      }
+
+      .lc70-headunits .lc70-cta-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .lc70-headunits .lc70-cta-btn-wrap {
+        width: 100%;
+      }
+
+      .lc70-headunits .lc70-cta-buttons .lc70-btn {
+        width: 100%;
+      }
+
+      .lc70-headunits .lc70-cta-image {
+        max-width: 320px;
+      }
+    }
+  </style>
+
+  <!-- SECTION 1: HERO (full-bleed; outside .pvs-wrap) -->
+  <div class="lc70-hero-bleed-wrap">
+    <section
+      class="lc70-section lc70-hero lc70-hero--fullbleed"
+      data-lc70-hero
+      aria-labelledby="lc70-hero-title"
+    >
+      <div class="lc70-hero__overlay" aria-hidden="true"></div>
+      <div class="lc70-hero__inner">
+        <div class="lc70-hero__content lc70-hero__content--lq">
+          <h1 id="lc70-hero-title">
+            {%- if lc70_title_wheel != blank -%}
+              <span class="lc70-hero__title-line lc70-hero__title-line--make">{{ lc70_title_make | escape }}</span>
+              <span class="lc70-hero__title-line lc70-hero__title-line--wheel">{{ lc70_title_wheel | escape }}</span>
+            {%- else -%}
+              {{ lc70_title_make | escape }}
+            {%- endif -%}
+          </h1>
+          {%- if lc70_show_hero_meta -%}
+            <div class="lc70-hero__meta-row">
+              {%- if lc70_hero_product != blank and lc70_hero_variant != blank -%}
+                <div class="lc70-hero__price">
+                  {% render 'price', product: lc70_hero_product, current_variant: lc70_hero_variant, use_variant: true %}
+                </div>
+              {%- elsif section.settings.hero_price_fallback != blank -%}
+                <div class="lc70-hero__price lc70-hero__price--plain">{{ section.settings.hero_price_fallback | escape }}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="lc70-hero-buttons">
+          <a href="https://pvsautomotive.com.au/pages/9-inch-mk4" class="lc70-btn lc70-btn-primary">View 9&Prime; MK4</a>
+          <a href="#mk2" class="lc70-btn lc70-btn-secondary">View 12.1&Prime; MK2</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="pvs-wrap">
+    <!-- SECTION 2: SIMPLE USE OR FULL CAPABILITY -->
+    <section class="lc70-section lc70-usage-section" aria-labelledby="lc70-usage-title" data-lc70-reveal>
+      <h2 id="lc70-usage-title" class="lc70-section-title">Simple Use or Full System Capability</h2>
+      <div class="lc70-usage-grid">
+        <div class="lc70-usage-block">
+          <h3>Use it simply</h3>
+          <p>If you only want CarPlay or Android Auto, you can run it that way from day one.</p>
+          <ul>
+            <li>Ignore apps and advanced features entirely</li>
+            <li>Use maps, calls and music through phone integration only</li>
+            <li>In this mode, it behaves like a traditional head unit</li>
+          </ul>
+        </div>
+        <div class="lc70-usage-block">
+          <h3>Expand when you want more</h3>
+          <p>When your requirements grow, the system can move into full standalone operation.</p>
+          <ul>
+            <li>Apps and offline maps are available when needed</li>
+            <li>Touring-focused workflows are available when needed</li>
+            <li>Added capability is optional, not required</li>
+          </ul>
+        </div>
+      </div>
+      <p class="lc70-usage-positioning">This system is designed to adapt to how you use your LC70, not force you into a specific setup.</p>
+    </section>
+
+    <!-- SECTION 3: HEADUNIT OPTIONS -->
+    <section class="lc70-section" aria-labelledby="lc70-options-title" data-lc70-reveal>
+      <h2 id="lc70-options-title" class="lc70-section-title">Headunit Options</h2>
+      <div class="lc70-options-story" id="lc70-options-story-{{ section.id }}">
+        <div class="lc70-options-desktop">
+          <div class="lc70-options-left">
+            <div class="lc70-options-step" id="mk4" data-step="0" data-bg="#eef2f7">
+              <div class="lc70-options-panel">
+                <div class="lc70-card-body">
+                  <div class="lc70-options-head">
+                    <h3>9" MK4 Headunit</h3>
+                    <p class="lc70-card-price">$2,099.00</p>
+                  </div>
+                  <p class="lc70-card-desc">A clean OEM-style upgrade designed specifically for the LandCruiser 70 Series. The MK4 focuses on performance and speed with modern hardware and a factory-style dashboard layout.</p>
+                  <div class="lc70-options-specs">
+                    <p class="lc70-options-specs-label" id="lc70-specs-mk4-{{ section.id }}">Key specs</p>
+                    <ul class="lc70-options-spec-list" aria-labelledby="lc70-specs-mk4-{{ section.id }}">
+                      <li>9" HD Display</li>
+                      <li>Snapdragon Platform</li>
+                      <li>8GB RAM</li>
+                      <li>256GB Storage</li>
+                      <li>Wireless Apple CarPlay</li>
+                      <li>Wireless Android Auto</li>
+                      <li>Plug &amp; Play Installation</li>
+                    </ul>
+                  </div>
+                  <a href="https://pvsautomotive.com.au/pages/9-inch-mk4" class="lc70-btn lc70-btn-primary">View MK4 Headunit</a>
+                </div>
+              </div>
+            </div>
+            <div class="lc70-options-step" id="mk2" data-step="1" data-bg="#f0f1f8">
+              <div class="lc70-options-panel">
+                <div class="lc70-card-body">
+                  <div class="lc70-options-head">
+                    <h3>12.1" MK2 Headunit</h3>
+                    <p class="lc70-card-price">$2,299.00</p>
+                  </div>
+                  <p class="lc70-card-desc">The MK2 transforms the LC70 interior with a large Tesla-style vertical display. Ideal for drivers who want maximum screen size for navigation and media.</p>
+                  <div class="lc70-options-specs">
+                    <p class="lc70-options-specs-label" id="lc70-specs-mk2-{{ section.id }}">Key specs</p>
+                    <ul class="lc70-options-spec-list" aria-labelledby="lc70-specs-mk2-{{ section.id }}">
+                      <li>12.1" Vertical Display</li>
+                      <li>PX6 Processor</li>
+                      <li>4GB RAM</li>
+                      <li>64GB Storage</li>
+                      <li>Wireless Apple CarPlay</li>
+                      <li>Wireless Android Auto</li>
+                      <li>Plug &amp; Play Installation</li>
+                    </ul>
+                  </div>
+                  <a href="https://www.pvsautomotive.com.au/products/12-1-mk2-headunit-toyota-70-series" class="lc70-btn lc70-btn-primary">View MK2 Headunit</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lc70-options-right" aria-hidden="true">
+            <div class="lc70-options-stage">
+              <div class="lc70-options-img is-active" data-img="0">
+                <span class="lc70-card-tag">Most Popular</span>
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_9MK4.png" alt="" width="560" height="560" loading="lazy" decoding="async">
+              </div>
+              <div class="lc70-options-img" data-img="1">
+                <span class="lc70-card-tag">Largest Screen</span>
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_12MK2.png" alt="" width="560" height="560" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lc70-options-mobile">
+          <div class="lc70-options-mobile-carousel" id="lc70-options-carousel-{{ section.id }}">
+            <div
+              class="lc70-options-mobile-viewport"
+              tabindex="0"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Headunit options"
+            >
+              <div class="lc70-cards">
+                <article class="lc70-card lc70-options-mobile-card">
+              <div class="lc70-card-image-wrap">
+                <span class="lc70-card-tag">Most Popular</span>
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_9MK4.png" alt="9&quot; MK4 Headunit" width="400" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="lc70-card-body">
+                <div class="lc70-options-head">
+                  <h3>9" MK4 Headunit</h3>
+                  <p class="lc70-card-price">$2,099.00</p>
+                </div>
+                <p class="lc70-card-desc">A clean OEM-style upgrade designed specifically for the LandCruiser 70 Series. The MK4 focuses on performance and speed with modern hardware and a factory-style dashboard layout.</p>
+                <div class="lc70-options-specs">
+                  <p class="lc70-options-specs-label" id="lc70-specs-mk4-m-{{ section.id }}">Key specs</p>
+                  <ul class="lc70-options-spec-list" aria-labelledby="lc70-specs-mk4-m-{{ section.id }}">
+                    <li>9" HD Display</li>
+                    <li>Snapdragon Platform</li>
+                    <li>8GB RAM</li>
+                    <li>256GB Storage</li>
+                    <li>Wireless Apple CarPlay</li>
+                    <li>Wireless Android Auto</li>
+                    <li>Plug &amp; Play Installation</li>
+                  </ul>
+                </div>
+                <a href="https://pvsautomotive.com.au/pages/9-inch-mk4" class="lc70-btn lc70-btn-primary">View MK4 Headunit</a>
+              </div>
+                </article>
+                <article class="lc70-card lc70-options-mobile-card">
+              <div class="lc70-card-image-wrap">
+                <span class="lc70-card-tag">Largest Screen</span>
+                <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_12MK2.png" alt="12.1&quot; MK2 Headunit" width="400" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="lc70-card-body">
+                <div class="lc70-options-head">
+                  <h3>12.1" MK2 Headunit</h3>
+                  <p class="lc70-card-price">$2,299.00</p>
+                </div>
+                <p class="lc70-card-desc">The MK2 transforms the LC70 interior with a large Tesla-style vertical display. Ideal for drivers who want maximum screen size for navigation and media.</p>
+                <div class="lc70-options-specs">
+                  <p class="lc70-options-specs-label" id="lc70-specs-mk2-m-{{ section.id }}">Key specs</p>
+                  <ul class="lc70-options-spec-list" aria-labelledby="lc70-specs-mk2-m-{{ section.id }}">
+                    <li>12.1" Vertical Display</li>
+                    <li>PX6 Processor</li>
+                    <li>4GB RAM</li>
+                    <li>64GB Storage</li>
+                    <li>Wireless Apple CarPlay</li>
+                    <li>Wireless Android Auto</li>
+                    <li>Plug &amp; Play Installation</li>
+                  </ul>
+                </div>
+                <a href="https://www.pvsautomotive.com.au/products/12-1-mk2-headunit-toyota-70-series" class="lc70-btn lc70-btn-primary">View MK2 Headunit</a>
+              </div>
+                </article>
+              </div>
+            </div>
+            <div class="lc70-options-mobile-nav">
+              <button
+                type="button"
+                class="lc70-options-mobile-arrow lc70-options-mobile-arrow--prev"
+                aria-label="Previous headunit"
+                disabled
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M8 2.5L4.5 6 8 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="lc70-options-mobile-arrow lc70-options-mobile-arrow--next" aria-label="Next headunit">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M4.5 3L7.5 6l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var root = document.getElementById('lc70-headunits-{{ section.id }}');
+            if (!root) return;
+            var story = root.querySelector('#lc70-options-story-{{ section.id }}');
+            if (!story) return;
+            var steps = story.querySelectorAll('.lc70-options-step');
+            var images = story.querySelectorAll('.lc70-options-img');
+            var mobileCards = story.querySelectorAll('.lc70-options-mobile .lc70-options-mobile-card');
+            if (!steps.length || !images.length) return;
+
+            var carouselViewport = story.querySelector('.lc70-options-mobile-viewport');
+            var prevArrow = story.querySelector('.lc70-options-mobile-arrow--prev');
+            var nextArrow = story.querySelector('.lc70-options-mobile-arrow--next');
+            var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function getCarouselScrollBehavior() {
+              return prefersReducedMotion ? 'auto' : 'smooth';
+            }
+
+            function carouselSlideDistance() {
+              var first = mobileCards[0];
+              if (!first || !carouselViewport) return 0;
+              var gap = 12;
+              var track = first.parentElement;
+              if (track) {
+                var gs = window.getComputedStyle(track).gap;
+                var parsed = parseFloat(gs, 10);
+                if (!isNaN(parsed)) gap = parsed;
+              }
+              return first.getBoundingClientRect().width + gap;
+            }
+
+            function updateCarouselArrows() {
+              if (!carouselViewport || !prevArrow || !nextArrow) return;
+              var maxScroll = Math.max(0, carouselViewport.scrollWidth - carouselViewport.clientWidth);
+              var left = carouselViewport.scrollLeft;
+              var epsilon = 4;
+              prevArrow.disabled = left <= epsilon;
+              nextArrow.disabled = left >= maxScroll - epsilon;
+            }
+
+            function scrollCarouselByDirection(dir) {
+              if (!carouselViewport) return;
+              var delta = carouselSlideDistance() * dir;
+              carouselViewport.scrollBy({ left: delta, behavior: getCarouselScrollBehavior() });
+            }
+
+            function scrollCarouselToIndex(index) {
+              if (!carouselViewport || !mobileCards[index]) return;
+              var card = mobileCards[index];
+              carouselViewport.scrollTo({
+                left: card.offsetLeft,
+                behavior: getCarouselScrollBehavior()
+              });
+            }
+
+            function applyCarouselHash() {
+              if (window.innerWidth > 989 || !carouselViewport) return;
+              var h = (window.location.hash || '').replace(/^#/, '');
+              if (h !== 'mk2' && h !== 'mk4') return;
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  scrollCarouselToIndex(h === 'mk2' ? 1 : 0);
+                  updateCarouselArrows();
+                });
+              });
+            }
+
+            function initMobileCarousel() {
+              if (!carouselViewport || !prevArrow || !nextArrow || mobileCards.length < 2) return;
+              if (carouselViewport.getAttribute('data-lc70-carousel-bound') === '1') return;
+              carouselViewport.setAttribute('data-lc70-carousel-bound', '1');
+
+              prevArrow.addEventListener('click', function () {
+                scrollCarouselByDirection(-1);
+              });
+              nextArrow.addEventListener('click', function () {
+                scrollCarouselByDirection(1);
+              });
+
+              carouselViewport.addEventListener('scroll', updateCarouselArrows, { passive: true });
+
+              carouselViewport.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  scrollCarouselByDirection(-1);
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  scrollCarouselByDirection(1);
+                }
+              });
+
+              window.addEventListener('resize', function () {
+                clearTimeout(initMobileCarousel._t);
+                initMobileCarousel._t = setTimeout(updateCarouselArrows, 100);
+              });
+
+              window.addEventListener('hashchange', function () {
+                syncFragmentIds();
+                applyCarouselHash();
+              });
+
+              updateCarouselArrows();
+            }
+
+            initMobileCarousel();
+
+            function activate(index, bg) {
+              var i = parseInt(index, 10);
+              if (isNaN(i)) return;
+              images.forEach(function (img, idx) {
+                img.classList.toggle('is-active', idx === i);
+              });
+              story.style.backgroundColor = bg || '';
+            }
+
+            function syncFragmentIds() {
+              var wide = window.innerWidth > 989;
+              var stepMk4 = steps[0];
+              var stepMk2 = steps[1];
+              var cardMk4 = mobileCards[0];
+              var cardMk2 = mobileCards[1];
+              if (wide) {
+                if (stepMk4) stepMk4.id = 'mk4';
+                if (stepMk2) stepMk2.id = 'mk2';
+                if (cardMk4) cardMk4.removeAttribute('id');
+                if (cardMk2) cardMk2.removeAttribute('id');
+              } else {
+                if (stepMk4) stepMk4.removeAttribute('id');
+                if (stepMk2) stepMk2.removeAttribute('id');
+                if (cardMk4) cardMk4.id = 'mk4';
+                if (cardMk2) cardMk2.id = 'mk2';
+              }
+            }
+
+            syncFragmentIds();
+            activate(0, steps[0].getAttribute('data-bg') || '');
+            applyCarouselHash();
+
+            var obs = null;
+            function setupStepObserver() {
+              if (obs) {
+                obs.disconnect();
+                obs = null;
+              }
+              if (window.innerWidth <= 989) return;
+              obs = new IntersectionObserver(
+                function (entries) {
+                  entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target;
+                    activate(el.getAttribute('data-step'), el.getAttribute('data-bg'));
+                  });
+                },
+                { threshold: 0.55 }
+              );
+              steps.forEach(function (s) {
+                obs.observe(s);
+              });
+            }
+
+            setupStepObserver();
+
+            var resizeT;
+            window.addEventListener('resize', function () {
+              clearTimeout(resizeT);
+              resizeT = setTimeout(function () {
+                syncFragmentIds();
+                setupStepObserver();
+                applyCarouselHash();
+                updateCarouselArrows();
+              }, 150);
+            });
+          })();
+        </script>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPEC COMPARISON -->
+    <section class="lc70-section" aria-labelledby="lc70-compare-title" data-lc70-reveal>
+      <h2 id="lc70-compare-title" class="lc70-section-title">Compare the Two Headunits</h2>
+      <div class="lc70-compare-wrap">
+        <table class="lc70-compare-table">
+          <thead>
+            <tr>
+              <th class="lc70-compare-image-cell"></th>
+              <th class="lc70-compare-image-cell"><img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Google_Play_Store_9MK4_Studio.png" alt="9&quot; MK4 Headunit" width="280" height="180" loading="lazy" decoding="async"></th>
+              <th class="lc70-compare-image-cell"><img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Google_Play_Store_12MK2_Studio.png" alt="12.1&quot; MK2 Headunit" width="280" height="180" loading="lazy" decoding="async"></th>
+            </tr>
+            <tr>
+              <th>Model</th>
+              <th>9" MK4</th>
+              <th>12.1" MK2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Price</td>
+              <td><strong>$2,099.00</strong></td>
+              <td><strong>$2,299.00</strong></td>
+            </tr>
+            <tr>
+              <td>Screen Size</td>
+              <td>9"</td>
+              <td>12.1"</td>
+            </tr>
+            <tr>
+              <td>Screen Layout</td>
+              <td>Horizontal</td>
+              <td>Vertical Tesla-style</td>
+            </tr>
+            <tr>
+              <td>Processor</td>
+              <td>Snapdragon</td>
+              <td>PX6</td>
+            </tr>
+            <tr>
+              <td>RAM</td>
+              <td>8GB</td>
+              <td>4GB</td>
+            </tr>
+            <tr>
+              <td>Storage</td>
+              <td>256GB</td>
+              <td>64GB</td>
+            </tr>
+            <tr>
+              <td>Apple CarPlay</td>
+              <td>Wireless &amp; Wired via USB</td>
+              <td>Wireless &amp; Wired via USB</td>
+            </tr>
+            <tr>
+              <td>Android Auto</td>
+              <td>Wireless &amp; Wired via USB</td>
+              <td>Wireless &amp; Wired via USB</td>
+            </tr>
+            <tr>
+              <td>Installation</td>
+              <td>Plug &amp; Play</td>
+              <td>Plug &amp; Play</td>
+            </tr>
+            <tr>
+              <td>Factory Reverse Camera Integration</td>
+              <td>Yes</td>
+              <td>Yes (option cable needed)</td>
+            </tr>
+            <tr>
+              <td>Reverse Camera</td>
+              <td>Yes AHD Digital Camera included</td>
+              <td>Yes AHD Digital Camera included</td>
+            </tr>
+            <tr>
+              <td>Front camera input</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Best For</td>
+              <td>Performance &amp; speed</td>
+              <td>Maximum screen size</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SUPPORT: Buy direct from PVS -->
+    <section class="lc70-section lc70-support" aria-labelledby="lc70-support-title">
+      <div class="lc70-support-inner" data-lc70-reveal>
+        <h2 id="lc70-support-title" class="lc70-section-title">Buy direct from PVS.<br><span>Get the support to set it up properly.</span></h2>
+
+        <div class="lc70-support-art">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Get_The_Support_Steering_Wheels.png"
+            alt="PVS support and setup - User Guides, YouTube Tutorials, Chat Support, Setup Tools, Email Support"
+            width="1600"
+            height="900"
+            loading="lazy"
+          >
+        </div>
+
+        <p>When you buy directly from PVS Automotive, you get access to our online fitting tutorials, setup manuals, and direct tech support to help you get the most out of your LC70 headunit upgrade.</p>
+
+        <a href="#lc70-faq" class="lc70-support-link">Learn more about support <span aria-hidden="true">⊕</span></a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERIOR GALLERY -->
+    <section class="lc70-section" aria-labelledby="lc70-gallery-title" data-lc70-reveal>
+      <h2 id="lc70-gallery-title" class="lc70-section-title">Designed for the LandCruiser 70 Series</h2>
+      <p class="lc70-gallery-text">Both headunits are designed specifically for the LC70 platform with plug &amp; play wiring and seamless dashboard integration.</p>
+      <div class="lc70-gallery-grid">
+        <div class="lc70-gallery-item"><img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Modern_Landscape_Layout_9MK4.png" alt="9&quot; MK4 installed interior" width="800" height="450" loading="lazy" decoding="async"></div>
+        <div class="lc70-gallery-item"><img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/12.1_Installed.png" alt="12.1&quot; MK2 installed interior" width="800" height="450" loading="lazy" decoding="async"></div>
+        <div class="lc70-gallery-item"><img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/LC70_Headunits_12.1_Hero_Image_1.png" alt="CarPlay navigation screen" width="800" height="450" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <!-- HEADUNIT FAQ -->
+    <section class="lc70-section lc70-faq" id="lc70-faq" aria-labelledby="lc70-faq-title" data-lc70-reveal>
+      <h2 id="lc70-faq-title" class="lc70-faq-title">Frequently Asked Questions</h2>
+      <div class="lc70-faq-list">
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a0" id="lc70-faq-q0">What support do I get if I buy direct from PVS?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a0" role="region" aria-labelledby="lc70-faq-q0">
+            <div class="lc70-faq-a">
+              <p>Buying direct from PVS means you get support from our Australian team, including compatibility guidance, installation advice, and after-sales assistance if required.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a1" id="lc70-faq-q1">Will these headunits fit my 70 Series LandCruiser?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a1" role="region" aria-labelledby="lc70-faq-q1">
+            <div class="lc70-faq-a">
+              <p>Yes. Both the MK4 and MK2 headunits are designed specifically for the Toyota LandCruiser 70 Series platform.</p>
+              <p>They include plug &amp; play wiring harnesses that connect directly to the factory wiring, allowing the unit to integrate with the dashboard without complex modifications.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a2" id="lc70-faq-q2">Do the headunits support Apple CarPlay and Android Auto?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a2" role="region" aria-labelledby="lc70-faq-q2">
+            <div class="lc70-faq-a">
+              <p>Yes. Both units support Wireless Apple CarPlay and Wireless Android Auto, allowing you to connect your phone without using a cable.</p>
+              <p>This allows access to navigation apps such as Google Maps, Apple Maps, and Waze, as well as music, calls and messages.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a3" id="lc70-faq-q3">What is the difference between the MK4 and MK2 headunits?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a3" role="region" aria-labelledby="lc70-faq-q3">
+            <div class="lc70-faq-a">
+              <p>The main difference is screen layout and hardware performance.</p>
+              <p>The MK4 features a traditional horizontal 9" display with newer Snapdragon hardware, offering faster performance and larger RAM and storage.</p>
+              <p>The MK2 features a large 12.1" Tesla-style vertical display designed to modernise the interior and provide maximum screen space.</p>
+              <p>Both units support wireless smartphone connectivity and plug &amp; play installation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a4" id="lc70-faq-q4">Is installation plug and play?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a4" role="region" aria-labelledby="lc70-faq-q4">
+            <div class="lc70-faq-a">
+              <p>Yes. Both headunits are designed for straightforward installation using plug &amp; play wiring harnesses.</p>
+              <p>Most installations can be completed in around 1–2 hours, and many customers install them themselves.</p>
+              <p>If preferred, any automotive electrician or car audio installer can also perform the installation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a5" id="lc70-faq-q5">Will my factory reverse camera still work?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a5" role="region" aria-labelledby="lc70-faq-q5">
+            <div class="lc70-faq-a">
+              <p>In most cases yes, however it depends on the year model of your LandCruiser.</p>
+              <p>Later 70 Series models with a genuine factory camera will usually connect directly. Some earlier vehicles with dealer-installed cameras may require an adaptor harness.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a6" id="lc70-faq-q6">Do steering wheel controls still work?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a6" role="region" aria-labelledby="lc70-faq-q6">
+            <div class="lc70-faq-a">
+              <p>Yes. Steering wheel controls can be retained when installing these headunits using the appropriate interface module.</p>
+              <p>If your vehicle does not currently have steering wheel controls, we also offer upgrade options to add them.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a7" id="lc70-faq-q7">Can I run navigation and music apps on these headunits?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a7" role="region" aria-labelledby="lc70-faq-q7">
+            <div class="lc70-faq-a">
+              <p>Yes. Both units run Android-based software which allows you to install and run apps such as:</p>
+              <ul>
+                <li>Google Maps</li>
+                <li>Waze</li>
+                <li>Spotify</li>
+                <li>YouTube Music</li>
+                <li>Offline navigation apps</li>
+              </ul>
+              <p>This makes them ideal for both daily driving and touring.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc70-faq-item" data-lc70-faq>
+          <button type="button" class="lc70-faq-q" aria-expanded="false" aria-controls="lc70-faq-a8" id="lc70-faq-q8">Which headunit should I choose?</button>
+          <div class="lc70-faq-a-wrap" id="lc70-faq-a8" role="region" aria-labelledby="lc70-faq-q8">
+            <div class="lc70-faq-a">
+              <p>Choose the MK4 if you want the fastest performance and a clean OEM-style dashboard layout.</p>
+              <p>Choose the MK2 if you want the largest possible screen and a modern Tesla-style display.</p>
+              <p>Both options provide a major upgrade over the factory system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function() {
+          var wrap = document.getElementById('lc70-headunits-{{ section.id }}');
+          if (!wrap) return;
+          var items = wrap.querySelectorAll('[data-lc70-faq]');
+          items.forEach(function(item) {
+            var btn = item.querySelector('.lc70-faq-q');
+            var panel = item.querySelector('.lc70-faq-a-wrap');
+            if (!btn || !panel) return;
+            btn.addEventListener('click', function() {
+              var isOpen = item.classList.contains('is-open');
+              items.forEach(function(other) {
+                other.classList.remove('is-open');
+                var otherBtn = other.querySelector('.lc70-faq-q');
+                var otherPanel = other.querySelector('.lc70-faq-a-wrap');
+                if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+              });
+              if (!isOpen) {
+                item.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+              }
+            });
+          });
+        })();
+      </script>
+    </section>
+
+    <!-- SECTION 5: FINAL CTA -->
+    <section class="lc70-section lc70-cta" aria-labelledby="lc70-cta-title" data-lc70-reveal>
+      <h2 id="lc70-cta-title">Upgrade Your LandCruiser Interior</h2>
+      <div class="lc70-cta-buttons">
+        <div class="lc70-cta-btn-wrap">
+          <div class="lc70-cta-image" aria-hidden="true">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_9MK4.png" alt="9 inch MK4 LC70 headunit" width="600" height="420" loading="lazy" decoding="async">
+          </div>
+          <span class="lc70-cta-price">$2,099.00</span>
+          <a href="https://pvsautomotive.com.au/pages/9-inch-mk4" class="lc70-btn lc70-btn-primary">Shop 9" MK4 Headunit</a>
+        </div>
+        <div class="lc70-cta-btn-wrap">
+          <div class="lc70-cta-image" aria-hidden="true">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_12MK2.png" alt="12.1 inch MK2 LC70 headunit" width="600" height="420" loading="lazy" decoding="async">
+          </div>
+          <span class="lc70-cta-price">$2,299.00</span>
+          <a href="https://www.pvsautomotive.com.au/products/12-1-mk2-headunit-toyota-70-series" class="lc70-btn lc70-btn-primary">Shop 12.1" MK2 Headunit</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('lc70-headunits-{{ section.id }}');
+      if (!root) return;
+
+      var revealObs = null;
+
+      /* Hero: reveal on DOM ready (not IO on hero - avoids mobile quirks). Double rAF + load/pages help WebKit paint before .is-in. */
+      function runHeroReveal(hero) {
+        hero.classList.remove('is-in');
+        void hero.offsetWidth;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            hero.classList.add('is-in');
+          });
+        });
+      }
+
+      function initHeroReveal() {
+        var hero = root.querySelector('[data-lc70-hero]');
+        if (!hero) return;
+        runHeroReveal(hero);
+        if (root.dataset.lc70HeroExtras === '1') return;
+        root.dataset.lc70HeroExtras = '1';
+        function bump() {
+          runHeroReveal(hero);
+        }
+        if (document.readyState === 'complete') {
+          requestAnimationFrame(bump);
+        } else {
+          window.addEventListener('load', bump, { once: true });
+        }
+        window.addEventListener('pageshow', function (ev) {
+          if (ev.persisted) bump();
+        });
+      }
+
+      function initScrollReveals() {
+        if (revealObs) {
+          revealObs.disconnect();
+          revealObs = null;
+        }
+
+        initHeroReveal();
+
+        /* Sections reveal only after scrolling them into view (not while barely peeking in). */
+        var targets = root.querySelectorAll('[data-lc70-reveal]');
+        if (targets.length) {
+          revealObs = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-in');
+                revealObs.unobserve(e.target);
+              });
+            },
+            {
+              threshold: 0.22,
+              rootMargin: '0px 0px -14% 0px'
+            }
+          );
+          targets.forEach(function (el) {
+            el.classList.remove('is-in');
+            revealObs.observe(el);
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initScrollReveals, { once: true });
+      } else {
+        initScrollReveals();
+      }
+      document.addEventListener('shopify:section:load', initScrollReveals);
+      document.addEventListener('shopify:section:select', initScrollReveals);
+    })();
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "LC70 Headunits",
+  "tag": "section",
+  "class": "lc70-headunits-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Title",
+      "default": "Built for the 70 Series | Premium headunit upgrades",
+      "info": "Use | to split the first line (vehicle/series) and the second line (subtitle)."
+    },
+    {
+      "type": "product",
+      "id": "hero_product",
+      "label": "Product for live price",
+      "info": "Optional. When set, the hero shows theme price (and compare-at) from this product."
+    },
+    {
+      "type": "text",
+      "id": "hero_price_fallback",
+      "label": "Price text (if no product)",
+      "default": "From $2,099",
+      "info": "Shown when no product is selected."
+    }
+  ],
+  "presets": [
+    {
+      "name": "LC70 Headunits Landing"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Will the MK4 fit my 70 Series? What’s in the box?",
+        "category_label": "Installation",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4, LC70, 70 Series, fitment, steel dash, 200mm radio, packing list, install prep, LandCruiser, PVS headunit, guide, MK4 fitment, whats in the box, 70 Series dash, LC70 compatibility, 200mm opening, kit checklist, LandCruiser radio, before install, PVS MK4 box, will it fit my cruiser, whats in box mk4, compatibility landcruiser dash, pre install check list, will it fit, dose it fit landcruiser, land cruser radio, whats inb the box, compatability, fit my 70 series, mk4 kit contents, missing parts, wrong dash, narrow steel dash, dose it fit, will it fit my car, missing parts kit, PVS head unit",
+        "search_index_extra": "will it fit my cruiser, whats in box mk4, compatibility landcruiser dash, pre install check list, will it fit, dose it fit landcruiser, land cruser radio, whats inb the box, compatability, fit my 70 series, mk4 kit contents, missing parts, wrong dash, narrow steel dash",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Email support@pvsautomotive.com.au with your order number, vehicle year, and photos of the dash (wide shot) if you’re unsure about fitment.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20fitment%20%2F%20kit%20check",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this before you remove the factory radio - when you need to confirm MK4 fitment, supported dash type, and what should be in the kit. If you are already fitting the panel or routing the Toyota harness, use the <a href=\"/pages/support-headunits-mk4-install-fascia\">fascia</a> or <a href=\"/pages/support-headunits-mk4-install-harness\">harness</a> guide instead.</p>",
+            "problem": "<ul><li>You need to confirm MK4 fitment and kit contents before removing the factory radio.</li></ul>",
+            "symptoms": "<ul><li>Unsure if the dash is the supported 200 mm opening.</li><li>Steel-dash vs later plastic dash confusion.</li><li>Missing harness, fascia, or mic before you start.</li></ul>",
+            "cause": "<ul><li>A prior aftermarket install left non-standard adapters or unknown tap points.</li></ul>",
+            "fix": "<ol><li>Unbox: headunit, fascia, Toyota power/speaker harness, hardware, external mic, quick-start / QR.</li><li>Confirm 200 mm factory radio opening on supported 2008+ 70 Series.</li><li>Not compatible with early narrow steel-dash slot.</li><li>Photo the opening if unsure; do not force trim.</li><li>Use trim tools; bag screws; protect the console.</li></ol>",
+            "notes": "<ul><li>Next: <a href=\"/pages/support-headunits-mk4-install-fascia\">Remove factory radio and fit fascia</a></li><li>Then: <a href=\"/pages/support-headunits-mk4-install-harness\">Harness wiring</a></li><li>After power-up: <a href=\"/pages/support-headunits-mk4-first-boot\">First-time setup (Wi‑Fi, updates, mic)</a></li><li>Power issues: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Won’t turn on / restarts</a></li><li>Phone / CarPlay / Android Auto: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Pairing troubleshooting</a></li></ul>",
+            "quick_answer": "Before removing the factory radio, confirm the 200 mm 2008+ 70 Series opening and unbox harness, fascia, mic, and hardware - the narrow early steel-dash radio slot is not MK4-compatible, so photograph the opening if you are unsure."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "How do I remove the factory radio and fit the MK4 fascia?",
+            "url": "/pages/support-headunits-mk4-install-fascia"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "CarPlay keeps disconnecting",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "CarPlay disconnects, CarPlay dropping, wireless CarPlay, iPhone, MK4, USB cable, LC70, unstable connection, troubleshooting, CarPlay drops, wireless unstable, iPhone CarPlay, stuttering audio, bluetooth interference, low voltage CarPlay, reconnect CarPlay, car play disconnects, apple carplay keeps disconnecting, carplay cuts out, wireless carplay unstable, iphone drops carplay, carplay not staying connected, carplay keeps disconnecting, apple carplay cuts out, phone disconnects carplay, car play drops out, unstable carplay, carplay mid drive stops, phone wont connect, phone won't connect, car play not working, andriod auto, cant get carplay, car play dropping, wireless car play, car play drops, iPhone car play, low voltage car play, reconnect car play, apple car play keeps disconnecting, car play cuts out, wireless car play unstable, iphone drops car play, car play not staying connected, car play keeps disconnecting, apple car play cuts out, phone disconnects car play, unstable car play, car play mid drive stops, cant get car play",
+        "search_index_extra": "car play disconnects, apple carplay keeps disconnecting, carplay cuts out, wireless carplay unstable, iphone drops carplay, carplay not staying connected, carplay keeps disconnecting, apple carplay cuts out, phone disconnects carplay, car play drops out, unstable carplay, carplay mid drive stops",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note iPhone model, iOS version, wireless vs USB, and whether it happens at idle or only on corrugations.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20CarPlay%20disconnects",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>CarPlay is fine then kicks you back to the MK4 home screen mid-drive.</li><li>Audio stutters, then the session ends.</li><li>Reconnects after you park and open the phone.</li></ul>",
+            "cause": "<ul><li>Wireless CarPlay link is marginal - RF congestion, distance, obstructions, or competing Wi‑Fi/BT in the cab.</li><li>iPhone Low Power Mode or aggressive Wi‑Fi power saving drops or stalls the session.</li><li>Stale CarPlay or Bluetooth pairing blocks clean session negotiation after updates.</li><li>Brief low supply voltage or poor ground under headlights, fans, or charging loads.</li></ul>",
+            "fix": "<ol><li>Forget the car under <strong>Settings → General → CarPlay</strong>, delete the MK4 from Bluetooth, reboot phone and headunit, then pair again from the MK4 side.</li><li>Turn off Low Power Mode for the test day.</li><li>Try wired CarPlay with a short Apple‑certified lead - if stable, the issue is wireless‑specific.</li><li>Reduce other Bluetooth devices in the cab for one trip.</li><li>If it matches bumps or high charge load, quick‑check battery voltage and earths using <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">won’t turn on / keeps restarting</a>.</li></ol>",
+            "notes": "<ul><li>Wireless setup: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA guide</a>, <a href=\"/pages/support-headunits-mk4-first-boot\">first-time setup</a></li><li>Starlink / camp Wi‑Fi: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay vs Wi‑Fi routing</a></li><li>Maps / data: <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on the MK4</a></li><li>Won’t pair at all: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a></li><li>Firmware: <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates (PVS)</a></li></ul><p><strong>Firmware &amp; updates (quick)</strong></p><ul><li><strong>Check build:</strong> <strong>Settings</strong> → <strong>System</strong> → <strong>About device</strong> / <strong>About tablet</strong> (see <a href=\"/pages/support-headunits-mk4-firmware-updates\">update guide</a>).</li><li><strong>When it’s relevant:</strong> Drops persist after clean re-pair, wired cable test, and supply check - then PVS may give a build; don’t flash before those.</li><li><strong>Safe rules:</strong> PVS-supplied packages only; engine charging; leave USB in until the unit reboots.</li><li><strong>Stop - contact PVS:</strong> Unofficial image, worse after flash, or burning smell.</li></ul>",
+            "problem": "<ul><li>CarPlay drops mid-drive or audio stutters then the session ends.</li></ul>",
+            "quick_answer": "Wireless CarPlay that drops mid-drive is usually repaired by forgetting the car in iOS CarPlay settings, deleting the MK4 from Bluetooth, rebooting phone and unit, and pairing cleanly - then testing with a short Apple-certified cable.",
+            "use_this_if": "<ul><li><strong>CarPlay</strong> starts then <strong>drops or stutters</strong> (often wireless), not “never connects.”</li><li>Won’t connect at all → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. iPhone Wi‑Fi routing wars → <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay vs Wi‑Fi</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay keeps taking over Wi‑Fi (Starlink issue)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi"
+          }
+        },
+        "r5": {
+          "type": "related",
+          "settings": {
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r5",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

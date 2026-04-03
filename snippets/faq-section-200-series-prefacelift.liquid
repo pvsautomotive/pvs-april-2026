@@ -1,0 +1,162 @@
+{% comment %}
+  200 Series 2007 to 2015 (pre-facelift) steering wheel - FAQ.
+{% endcomment %}
+<style>
+  .pvs-sw-apple .pvs-faq-wrap {
+    border-top: 1px solid var(--pvs-border);
+  }
+
+  .pvs-sw-apple .pvs-faq-item {
+    border-bottom: 1px solid var(--pvs-border);
+  }
+
+  .pvs-sw-apple .pvs-faq-question {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: var(--pvs-space-section) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pvs-space-section);
+    text-align: left;
+    cursor: pointer;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--pvs-text);
+  }
+
+  .pvs-sw-apple .pvs-faq-icon {
+    font-size: var(--text-section-heading);
+    line-height: 1;
+    color: var(--pvs-muted);
+    transition: transform 0.2s ease;
+    flex: 0 0 auto;
+  }
+
+  .pvs-sw-apple .pvs-faq-item.is-open .pvs-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .pvs-sw-apple .pvs-faq-answer {
+    display: none;
+    max-width: 780px;
+    padding: 0 0 var(--pvs-space-section);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    color: var(--pvs-muted);
+  }
+
+  .pvs-sw-apple .pvs-faq-item.is-open .pvs-faq-answer {
+    display: block;
+  }
+
+  .pvs-sw-apple .pvs-faq-answer p {
+    margin: 0 0 0.75em;
+  }
+
+  .pvs-sw-apple .pvs-faq-answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .pvs-sw-apple .pvs-faq-question {
+      font-size: var(--text-body);
+      padding: var(--pvs-space-section) 0;
+    }
+
+    .pvs-sw-apple .pvs-faq-answer {
+      font-size: var(--text-body);
+    }
+  }
+</style>
+<div class="pvs-section" id="pvs-faq-{{ section.id }}">
+  <div class="pvs-section-head">
+    <h2 class="pvs-section-title">Frequently Asked Questions</h2>
+  </div>
+
+  <div class="pvs-faq-wrap" id="pvsFaqWrap-{{ section.id }}">
+    <div class="pvs-faq-item is-open">
+      <button type="button" class="pvs-faq-question">
+        <span>What vehicles is this for?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        This steering wheel upgrade is designed for Toyota LandCruiser 200 Series pre-facelift models built from 2007 to 2015. It is not compatible with facelift 200 Series (2016–2022) or other vehicles.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Why is there no headunit or module selection?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        Pre-facelift 200 Series models use factory wiring for steering wheel controls. This kit plugs directly into your vehicle, no wireless module or aftermarket headunit matching is required. That means a simpler install and fewer parts.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Does this only change the look of the wheel?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        No. You get a premium look and feel with improved materials and OEM style fitment, while keeping full compatibility with your factory steering wheel controls. It is a straightforward upgrade in both appearance and quality.
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>What about cruise control?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        <p>All 200 Series LandCruisers came with factory cruise control. The original cruise control stalk is removed and the cruise control buttons are relocated to the right-hand side of the steering wheel controls, just like on the 300 Series.</p>
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>Why does ADR compliance matter?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        <p>ADR safety is too important to ignore. A steering wheel that isn't ADR certified can put your insurance, warranty, and, most importantly, your safety at risk. Non-compliant wheels from eBay or other sources may not meet Australian design rules for airbag compatibility and crash performance.</p>
+        <p>Our steering wheels are ADR certified by ADR Compliance Services, so you're buying a wheel built to Australian safety standards. We know cheaper options exist, but when it comes to something as critical as your steering wheel, choosing a certified, compliant option is the responsible choice.</p>
+      </div>
+    </div>
+
+    <div class="pvs-faq-item">
+      <button type="button" class="pvs-faq-question">
+        <span>What support do I get if I buy direct from PVS?</span>
+        <span class="pvs-faq-icon">+</span>
+      </button>
+      <div class="pvs-faq-answer">
+        Buying direct from PVS gives you access to our Australian team for installation advice, fitment questions, and after sales support. We also provide fitting resources to help you install with confidence.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const sectionId = "{{ section.id }}";
+    const faqWrap = document.getElementById('pvsFaqWrap-' + sectionId);
+    if (!faqWrap) return;
+
+    const faqItems = Array.from(faqWrap.querySelectorAll('.pvs-faq-item'));
+    faqItems.forEach(item => {
+      const button = item.querySelector('.pvs-faq-question');
+      if (!button) return;
+
+      button.addEventListener('click', function() {
+        const isOpen = item.classList.contains('is-open');
+        faqItems.forEach(faq => faq.classList.remove('is-open'));
+        if (!isOpen) item.classList.add('is-open');
+      });
+    });
+  })();
+</script>

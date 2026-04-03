@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Android Auto not connecting",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "Android Auto, AA not connecting, USB Android Auto, Samsung, Pixel, MK4, wireless Android Auto, troubleshooting, Android Auto USB, AA not starting, wireless AA, Pixel Samsung AA, Play Store Android Auto, battery optimization AA, data cable USB-C, android auto not working, andriod auto, aa wont start, phone projection samsung, google pixel AA usb, wireless aa problems, android auto not connecting, andriod auto wont work, google aa issues, samsung android auto, aa disconnects usb, android car mode, phone wont connect, phone won't connect, car play not working, cant get carplay, cant get car play",
+        "search_index_extra": "android auto not working, andriod auto, aa wont start, phone projection samsung, google pixel AA usb, wireless aa problems, android auto not connecting, andriod auto wont work, google aa issues, samsung android auto, aa disconnects usb, android car mode",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Include phone model, Android version, wireless vs USB, and the exact on-screen message on the MK4.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20Android%20Auto",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Tapping Android Auto never starts - spins or returns to home.</li><li>USB plugged in but “no device” or constant reconnect chirps.</li><li>Wireless AA fails while USB AA works (or opposite).</li></ul>",
+            "cause": "<ul><li>Android Auto app is outdated, corrupted in cache, or mismatched to the MK4 build.</li><li>Charge-only or poor USB cable, or marginal USB‑C port that disconnects under movement.</li><li>Battery optimisation or vendor power rules suspend Bluetooth/USB routing AA expects.</li><li>Stale “car” registration in Android Auto after phone OS update or MK4 change.</li></ul>",
+            "fix": "<ol><li>Update <strong>Android Auto</strong> from Play Store; clear its cache if it misbehaves after updates.</li><li>Use a verified <strong>data</strong> USB‑C cable directly into the MK4.</li><li>On the phone: disable battery optimisation for Android Auto and Bluetooth.</li><li>Delete the MK4 from Bluetooth and forget the car inside Android Auto settings, then start pairing from the headunit wizard again.</li><li>Test another Android handset - proves phone vs unit.</li></ol>",
+            "notes": "<ul><li>Pairing (all phones): <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">My phone won’t pair</a></li><li>Wireless stability: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a></li><li>Bluetooth silent: <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth connects but no audio</a></li><li>Data for maps: <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on the MK4</a></li><li>New unit: <a href=\"/pages/support-headunits-mk4-first-boot\">First-time setup</a></li><li>Firmware: <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates (PVS)</a></li></ul><p><strong>Firmware &amp; updates (quick)</strong></p><ul><li><strong>Check build:</strong> <strong>Settings</strong> → <strong>System</strong> → <strong>About device</strong> / <strong>About tablet</strong>, note build for PVS if asked.</li><li><strong>When it’s relevant:</strong> App + cable + pairing fixes failed, or PVS targeted your build - see <a href=\"/pages/support-headunits-mk4-firmware-updates\">full update guide</a> (not step one).</li><li><strong>Safe rules:</strong> PVS packages only; engine charging; don’t pull USB mid-flash.</li><li><strong>Stop - contact PVS:</strong> Unofficial images, loop after flash, smell/heat.</li></ul>",
+            "problem": "<ul><li>Android Auto will not start over USB or wireless.</li></ul>",
+            "quick_answer": "Android Auto that will not start is usually the app, cable, or stale pairing. Update Android Auto, use a proven data USB-C cable, turn off aggressive battery optimisation for AA/BT, and pair again from the headunit.",
+            "use_this_if": "<ul><li><strong>Android Auto</strong> won’t launch on <strong>MK4</strong> (USB or wireless), not iPhone CarPlay.</li><li>General MK4 phone path → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. Bluetooth silent → <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth no sound</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "First time turning on the MK4: Wi‑Fi, updates, and mic",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r5": {
+          "type": "related",
+          "settings": {
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r5",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

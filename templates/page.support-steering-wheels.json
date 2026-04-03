@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "kb_steering_hub": {
+      "type": "pvs-support-kb-hub",
+      "settings": {
+        "show_logo": true,
+        "heading": "",
+        "intro": "PVS steering wheel knowledge base: fitment, airbag safety, steering controls (SWC), modules, and installation - troubleshooting first. Qualified installers should perform any airbag-related work.",
+        "hub_group_order": "Troubleshooting|Compatibility & safety|Controls & modules|Installation|Aftermarket & retention",
+        "show_jump_nav": true,
+        "jump_nav_label": "Browse steering wheels",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "hub_tags_heading": "Search tags",
+        "hub_tags": "PVS steering wheel, SWC, steering controls, airbag, clock spring, horn, cruise control, Toyota, retrofit, aftermarket wheel, module pairing, troubleshooting, wheel buttons, media controls steering, resistive SWC, CAN bus steering, retrofit LandCruiser, steering buttons not working, wheel controls dead, airbag steering swap, horn not working after wheel, cruise control lost, swc learn, volume buttons dont work, next track button wrong, steering wheel learn mode, controls mixed up, cruise not retained, horn stopped after install, air bag light steering, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering, aftermarket steering wheel help",
+        "hub_search_index_extra": "steering buttons not working, wheel controls dead, airbag steering swap, horn not working after wheel, cruise control lost, swc learn, volume buttons dont work, next track button wrong, steering wheel learn mode, controls mixed up, cruise not retained, horn stopped after install, air bag light steering"
+      },
+      "blocks": {
+        "t1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Steering wheel controls not working after an upgrade",
+            "url": "/pages/support-steering-wheels-troubleshoot-controls-dead",
+            "summary": "Module learn, wiring taps, and headunit SWC menus - in order."
+          }
+        },
+        "t2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Wrong buttons, random volume, or skips tracks",
+            "url": "/pages/support-steering-wheels-troubleshoot-wrong-functions",
+            "summary": "Key maps, resistor ladders vs digital CAN, and double-learning mistakes."
+          }
+        },
+        "t3": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Horn, cruise, or indicators behave oddly after a wheel change",
+            "url": "/pages/support-steering-wheels-troubleshoot-horn-cruise",
+            "summary": "Clock spring alignment, slip ring damage, and connector pins."
+          }
+        },
+        "s1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Compatibility & safety",
+            "title": "Airbag hub, spline, and “will this wheel fit?” checks",
+            "url": "/pages/support-steering-wheels-airbag-fitment",
+            "summary": "Torque, alignment marks, and when to stop and use a pro."
+          }
+        },
+        "s2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Compatibility & safety",
+            "title": "Resistor “dumb” controls vs electronic steering modules",
+            "url": "/pages/support-steering-wheels-resistor-vs-electronic",
+            "summary": "What your vehicle likely has before you order parts."
+          }
+        },
+        "m1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Controls & modules",
+            "title": "Pairing and learning a SWC module with your headunit",
+            "url": "/pages/support-steering-wheels-swc-pairing",
+            "summary": "Clear prior maps, one wire at a time, and verify in Park first."
+          }
+        },
+        "m2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Controls & modules",
+            "title": "Bluetooth vs CAN / vehicle-specific SWC interfaces",
+            "url": "/pages/support-steering-wheels-module-types",
+            "summary": "Range, latency, and firmware - pick the path that matches your build."
+          }
+        },
+        "i1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Installation",
+            "title": "Torque, centre alignment, and post-install checks",
+            "url": "/pages/support-steering-wheels-install-torque-alignment",
+            "summary": "Factory torque specs win; never force a spline."
+          }
+        },
+        "i2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Installation",
+            "title": "Clock spring and ribbon cable - avoiding expensive damage",
+            "url": "/pages/support-steering-wheels-clock-spring-care",
+            "summary": "Rotation limits, keyed centres, and why the wheel comes off straight-ahead."
+          }
+        },
+        "a1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Aftermarket & retention",
+            "title": "Horn, cruise, and trim retention on upgraded wheels",
+            "url": "/pages/support-steering-wheels-horn-cruise-retention",
+            "summary": "What often needs an adapter vs a module vs OEM parts."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "s1",
+        "s2",
+        "m1",
+        "m2",
+        "i1",
+        "i2",
+        "a1"
+      ]
+    }
+  },
+  "order": [
+    "kb_steering_hub"
+  ]
+}

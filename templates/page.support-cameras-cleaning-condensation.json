@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Cleaning, condensation, and lens protection",
+        "category_label": "Care & maintenance",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "camera cleaning, reversing camera fog, IP rating, camera fog, lens dirty, condensation camera, water inside camera, sealed camera, blurry reverse picture, wash reverse camera, blurry reverse camera, mist inside camera, camera foggy, reverse camera blurry, water in camera, lens misted, condensation in backup cam, clean reverse camera, fogged lens",
+        "search_index_extra": "blurry reverse camera, mist inside camera, camera foggy, reverse camera blurry, water in camera, lens misted, condensation in backup cam, clean reverse camera, fogged lens",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Mention your vehicle and headunit model so we can point to the right diagram.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Camera%20maintenance",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Lens is dirty, fogged, or full of condensation after wet trips.</li></ul>",
+            "symptoms": "<ul><li>Blurry reverse view only in damp weather.</li><li>Water inside the camera housing.</li></ul>",
+            "cause": "<ul><li>Moisture ingress, failing seals, or grime on the lens scatter light and soften detail.</li></ul>",
+            "fix": "<ol><li>Clean lens with soft cloth; avoid scratching coatings.</li><li>Check housing seals and torque on number-plate mounts.</li><li>Replace camera if water is inside the sensor pod.</li><li>Re-route washer jets that spray directly at the lens.</li></ol>",
+            "notes": "<ul><li><a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Black / wrong picture</a></li><li><a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "Blurry reverse in damp weather is often grime on the lens or water past housing seals - clean the lens gently first; if moisture sits inside the pod, plan on replacement rather than debugging “video format.”",
+            "use_this_if": "<ul><li>Picture is <strong>soft, foggy, or water inside the housing</strong>, mechanical / environmental - not video encoding.</li><li>Sparkles, rolling bars → <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">Wrong picture</a> or <a href=\"/pages/support-cameras-troubleshoot-flicker-interference\">flicker / interference</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

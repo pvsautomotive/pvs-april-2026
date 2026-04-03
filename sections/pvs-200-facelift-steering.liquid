@@ -1,0 +1,118 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<section class="pvs-sw-apple pvs-gallery-fullbleed-mobile" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+  {% render 'pvs-shared-steering-css' %}
+
+  <div class="pvs-product-summary-bar" id="pvsProductSummaryBar-{{ section.id }}" aria-hidden="true">
+    <div class="pvs-product-summary-bar-inner">
+      <span class="pvs-product-summary-bar-title">{{ product.title }}</span>
+      <span class="pvs-product-summary-bar-price" id="pvsSummaryBarPrice-{{ section.id }}">From {{ current_variant.price | money }}</span>
+    </div>
+  </div>
+
+  <div class="pvs-wrap" id="top-{{ section.id }}">
+    <div class="pvs-mobile-info-box">
+      <div class="pvs-hero-intro">
+        <span class="pvs-hero-new">New</span>
+        <h1><span class="pvs-hero-title-line">200 Series Steering Wheel Upgrade</span><br><span class="pvs-hero-title-accent">2016–2022</span></h1>
+        <p class="pvs-hero-from-price" id="pvsHeroPrice-{{ section.id }}">From {{ current_variant.price | money }}</p>
+        <p class="pvs-hero-available">Shipping May</p>
+      </div>
+    </div>
+
+    <div class="pvs-hero">
+      {% render 'sticky-gallery', section: section, product: product, current_variant: current_variant %}
+      {% render 'variant-selector-facelift', section: section, product: product, current_variant: current_variant %}
+    </div>
+
+    {% render 'feature-blocks-200-series-facelift', section: section %}
+
+    {% assign featured_media = current_variant.featured_media | default: product.featured_media %}
+    <div class="pvs-section pvs-box-section" id="pvs-box-{{ section.id }}">
+      <div class="pvs-section-head is-centre">
+        <h2 class="pvs-section-title">In the box.</h2>
+      </div>
+
+      <div class="pvs-box-inner" id="pvsBoxInner-{{ section.id }}">
+        <div class="pvs-box-grid">
+          <div class="pvs-box-card">
+            <div class="pvs-box-image">
+              <img
+                id="pvsBoxWheelImage-{{ section.id }}"
+                src="{{ featured_media | image_url: width: 1200 }}"
+                alt="{{ featured_media.alt | escape | default: product.title | escape }}"
+                width="1200"
+                height="1200"
+              >
+            </div>
+            <h3>Steering Wheel</h3>
+          </div>
+
+          <div class="pvs-box-card">
+            <div class="pvs-box-image">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/ADR_Compliance_PNG.png"
+                alt="Certificate of Compliance"
+                width="1200"
+                height="1200"
+              >
+            </div>
+            <h3>Certificate of Compliance</h3>
+          </div>
+
+          <div class="pvs-box-card pvs-box-card-air-freshener">
+            <div class="pvs-box-image">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/ADR_Air_Freshener.png"
+                alt="Air Freshener"
+                width="1200"
+                height="1200"
+              >
+            </div>
+            <h3>Air Freshener</h3>
+          </div>
+        </div>
+      </div>
+      <p class="pvs-box-current-label" id="pvsBoxLabel-{{ section.id }}" aria-live="polite">Steering Wheel</p>
+      <div class="pvs-box-dots" id="pvsBoxDots-{{ section.id }}" aria-hidden="true">
+        <span class="pvs-box-dot is-active" data-index="0" aria-current="true"></span>
+        <span class="pvs-box-dot" data-index="1"></span>
+        <span class="pvs-box-dot" data-index="2"></span>
+      </div>
+    </div>
+
+    {% render 'faq-section-200-series-facelift', section: section %}
+
+    <div class="pvs-section pvs-cta-section">
+      <div class="pvs-cta">
+        <div>
+          <h3>Ready to upgrade your 200 Series?</h3>
+          <p>
+            Choose your wheel style and leather colour above, then add to cart. No headunit or module selection, just the wheel and finish that suits your 200 Series.
+          </p>
+        </div>
+        <a href="#top-{{ section.id }}">Build your own</a>
+      </div>
+    </div>
+  </div>
+
+  {% render 'pvs-shared-steering-scripts', section: section, product: product, current_variant: current_variant %}
+</section>
+
+{% schema %}
+{
+  "name": "PVS 200 SW Facelift 16-22",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "support_image",
+      "label": "Support section image"
+    },
+    {
+      "type": "image_picker",
+      "id": "installed_wheel_image",
+      "label": "Installed steering wheel image"
+    }
+  ]
+}
+{% endschema %}

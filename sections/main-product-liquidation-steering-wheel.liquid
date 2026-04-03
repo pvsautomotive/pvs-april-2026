@@ -1,0 +1,2305 @@
+{%- comment -%}theme-check-disable LiquidTag, NestedSnippet, TemplateLength{%- endcomment -%}
+
+{%- if product.media.size > 0 -%}
+  <link rel="stylesheet" href="{{ 'media-gallery.css' | asset_url }}">
+{%- endif -%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+
+  unless product.has_only_default_variant
+    if section.settings.select_first_variant == false and product.variants_count > 1
+      assign current_variant = product.selected_variant | default: false
+      unless current_variant
+        assign featured_media = product.featured_media
+      endunless
+    endif
+  endunless
+
+  assign installed_media = nil
+  for m in product.media
+    if m.media_type == 'image'
+      assign media_url = m | image_url: width: 1600
+      assign media_url_lower = media_url | downcase
+      assign media_alt_lower = m.alt | default: '' | downcase
+      if media_url_lower contains 'installed' or media_alt_lower contains 'installed'
+        assign installed_media = m
+        break
+      endif
+    endif
+  endfor
+
+  assign gallery_exclude_csv = ''
+  if installed_media != blank
+    assign gallery_exclude_csv = gallery_exclude_csv | append: ',' | append: installed_media.id | append: ','
+  endif
+
+  assign show_triple_ad = false
+  for ad_num in (1..20)
+    assign ad_media = nil
+    assign ad_period = 'ad ' | append: ad_num | append: '.'
+    assign ad_us = 'ad_' | append: ad_num | append: '.'
+    assign ad_dash = 'ad-' | append: ad_num | append: '.'
+    assign ad_alt = 'ad ' | append: ad_num
+    for m in product.media
+      if m.media_type != 'image'
+        continue
+      endif
+      assign src_fn = m.preview_image.src | split: '/' | last | split: '?' | first | downcase
+      assign alt_s = m.alt | default: '' | strip | downcase
+      if src_fn contains ad_period or src_fn contains ad_us or src_fn contains ad_dash or alt_s == ad_alt
+        assign ad_media = m
+        break
+      endif
+    endfor
+    if ad_media != blank
+      assign gallery_exclude_csv = gallery_exclude_csv | append: ',' | append: ad_media.id | append: ','
+      assign show_triple_ad = true
+    endif
+  endfor
+
+  assign gallery_featured_media = featured_media
+  if gallery_exclude_csv != blank
+    assign featured_in_excluded = false
+    if featured_media == blank
+      assign featured_in_excluded = true
+    else
+      assign fm_needle = ',' | append: featured_media.id | append: ','
+      if gallery_exclude_csv contains fm_needle
+        assign featured_in_excluded = true
+      endif
+    endif
+    if featured_in_excluded
+      assign gallery_featured_media = nil
+      for m in product.media
+        assign m_needle = ',' | append: m.id | append: ','
+        if gallery_exclude_csv contains m_needle
+          continue
+        endif
+        assign gallery_featured_media = m
+        break
+      endfor
+    endif
+  endif
+
+  assign product_form_id = 'product-form-' | append: section.id
+  assign first_3d_model = product.media | where: 'media_type', 'model' | first
+  assign media_ratio = section.settings.media_ratio
+  assign thumb_ratio = section.settings.thumb_ratio
+
+  if media_ratio == 'natural'
+    assign media_ratio = 99
+    for media in product.media
+      if gallery_exclude_csv != blank
+        assign ratio_needle = ',' | append: media.id | append: ','
+        if gallery_exclude_csv contains ratio_needle
+          continue
+        endif
+      endif
+      if media.preview_image.aspect_ratio < media_ratio
+        assign media_ratio = media.preview_image.aspect_ratio
+      endif
+    endfor
+  endif
+
+  if thumb_ratio == 'natural'
+    assign thumb_ratio = 99
+    for media in product.media
+      if gallery_exclude_csv != blank
+        assign ratio_needle = ',' | append: media.id | append: ','
+        if gallery_exclude_csv contains ratio_needle
+          continue
+        endif
+      endif
+      if media.preview_image.aspect_ratio < thumb_ratio
+        assign thumb_ratio = media.preview_image.aspect_ratio
+      endif
+    endfor
+  endif
+
+  assign variant_picker_block = section.blocks | where: 'type', 'variant-picker' | first
+  assign buy_buttons_block = section.blocks | where: 'type', 'buy-buttons' | first
+
+  assign pvs_title_parts = product.title | split: '|'
+  assign pvs_title_make = pvs_title_parts | first | strip
+  assign pvs_title_wheel = ''
+  if pvs_title_parts.size > 1
+    assign pvs_title_sep = ''
+    for pvs_title_seg in pvs_title_parts offset: 1
+      assign pvs_title_seg_trim = pvs_title_seg | strip
+      assign pvs_title_wheel = pvs_title_wheel | append: pvs_title_sep | append: pvs_title_seg_trim
+      assign pvs_title_sep = ' | '
+    endfor
+  endif
+
+  assign fitment_mf = product.metafields.custom.vehicle_fitment
+  assign fitment_buybox_mf = product.metafields.custom.fitment
+  assign notes_mf = product.metafields.custom.important_notes
+  assign material_mf = product.metafields.custom.material
+  assign design_mf = product.metafields.custom.design
+  assign whats_included_mf = product.metafields.custom.whats_included
+  assign installation_mf = product.metafields.custom.installation
+
+  assign instalments_form_id = 'instalments-form-' | append: section.id
+
+  assign lq_delivery_in_stock = false
+  if current_variant
+    if current_variant.inventory_management != blank
+      if current_variant.inventory_quantity > 0
+        assign lq_delivery_in_stock = true
+      endif
+    elsif current_variant.available
+      assign lq_delivery_in_stock = true
+    endif
+  endif
+
+  assign subtitle_mf = product.metafields.custom.subtitle
+  assign compatibility_mf = product.metafields.custom.compatibility
+  assign trade_item_desc_mf = product.metafields.custom.trade_item_description
+
+  assign installed_brand_mf = product.metafields.custom.brand
+  assign installed_part_mf = product.metafields.custom.part
+  assign installed_model_mf = product.metafields.custom.model
+  assign installed_year_mf = product.metafields.custom.year
+  assign installed_make_mf = product.metafields.custom.make
+
+  assign show_trade_body = false
+  if trade_item_desc_mf != blank
+    assign show_trade_body = true
+  endif
+
+  assign show_specs = false
+  if installed_brand_mf != blank or installed_part_mf != blank or installed_model_mf != blank or installed_year_mf != blank or installed_make_mf != blank
+    assign show_specs = true
+  endif
+
+  assign show_installed = false
+  if installed_media != blank or show_trade_body or subtitle_mf != blank or compatibility_mf != blank or show_specs
+    assign show_installed = true
+  endif
+
+  assign show_description = show_installed
+
+  assign show_fitment = false
+  if fitment_mf != blank
+    assign show_fitment = true
+  endif
+
+  assign show_notes = false
+  if notes_mf != blank
+    assign show_notes = true
+  endif
+
+  assign show_whats_acc = false
+  if whats_included_mf != blank
+    assign show_whats_acc = true
+  endif
+
+  assign show_install_acc = false
+  if installation_mf != blank
+    assign show_install_acc = true
+  endif
+
+  assign show_support = false
+  if section.settings.show_support_section
+    if section.settings.support_heading != blank or section.settings.support_subheading != blank or section.settings.support_body != blank or section.settings.support_image != blank or section.settings.support_image_external_url != blank
+      assign show_support = true
+    endif
+  endif
+
+  assign show_important_info = false
+  if section.settings.show_important_information_section
+    assign show_important_info = true
+  endif
+
+  assign show_faq = false
+  if section.settings.show_faq_section
+    assign show_faq = true
+  endif
+
+  assign lsw_variant_gallery_srcs = product.images | where: 'attached_to_variant?', true | map: 'src'
+  assign lsw_gallery_visible_count = 0
+  assign lsw_gallery_has_first_li = false
+  for media in product.media
+    assign lsw_skip_gallery_count = false
+    if gallery_exclude_csv != blank
+      assign lsw_g_needle = ',' | append: media.id | append: ','
+      if gallery_exclude_csv contains lsw_g_needle
+        assign lsw_skip_gallery_count = true
+      endif
+    endif
+    if lsw_skip_gallery_count
+      continue
+    endif
+    if section.settings.hide_variants and lsw_variant_gallery_srcs contains media.src
+      if lsw_gallery_has_first_li
+        continue
+      endif
+    endif
+    assign lsw_gallery_visible_count = lsw_gallery_visible_count | plus: 1
+    assign lsw_gallery_has_first_li = true
+  endfor
+
+  assign lsw_scroll_sync_gallery = false
+  if section.settings.scroll_sync_gallery and section.settings.media_layout == 'slider' and lsw_gallery_visible_count > 1
+    assign lsw_scroll_sync_gallery = true
+  endif
+
+  assign lsw_hero_render = false
+  assign lsw_hero_desk_asset = nil
+  assign lsw_hero_mob_asset = nil
+  if section.settings.show_marketing_hero
+    if section.settings.hero_desktop_image != blank
+      assign lsw_hero_desk_asset = section.settings.hero_desktop_image
+    elsif product.featured_media != blank
+      assign lsw_hero_desk_asset = product.featured_media.preview_image
+    endif
+    if section.settings.hero_mobile_image != blank
+      assign lsw_hero_mob_asset = section.settings.hero_mobile_image
+    else
+      assign lsw_hero_mob_asset = lsw_hero_desk_asset
+    endif
+    if lsw_hero_desk_asset != blank
+      assign lsw_hero_render = true
+    endif
+  endif
+
+  assign lsw_hero_preload_desk = ''
+  assign lsw_hero_preload_mob = ''
+  if lsw_hero_render
+    assign lsw_hero_preload_desk = lsw_hero_desk_asset | image_url: width: 2400
+    assign lsw_hero_preload_mob = lsw_hero_mob_asset | image_url: width: 1600
+  endif
+-%}
+{%- if lsw_hero_render -%}
+  <link rel="preload" as="image" href="{{ lsw_hero_preload_desk }}" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ lsw_hero_preload_mob }}" media="(max-width: 768px)">
+{%- endif -%}
+{%- if lsw_scroll_sync_gallery -%}
+  <script src="{{ 'lsw-scroll-sync-gallery.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+  <script src="{{ 'lsw-hero-reveal.js' | asset_url }}" defer="defer"></script>
+
+{%- if first_3d_model -%}
+  <link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'model-viewer.css' | asset_url }}" media="print" onload="this.media='all'">
+  <script src="{{ 'product-model.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+<section class="pvs-sw-apple pvs-gallery-fullbleed-mobile pvs-lq-page js-product{% if lsw_scroll_sync_gallery %} lsw-scroll-sync-gallery{% endif %}{% if lsw_hero_render %} lsw-ref-hero-present{% endif %}{% if installed_media and installed_media.preview_image %} pvs-lq-has-installed-bleed{% endif %}" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}" id="product-info-{{ section.id }}"{% if lsw_scroll_sync_gallery %} data-lsw-scroll-sync-gallery="true"{% endif %}>
+  {% render 'pvs-shared-steering-css' %}
+  {{ 'liquidation-steering-wheel.css' | asset_url | stylesheet_tag }}
+  {%- comment -%} Liquidation CSS after shared steering CSS so layout overrides (for example section padding) win. Title: inline styles below still override shared h1. {%- endcomment -%}
+  <style>
+    /* Smaller than default 48px steering hero for long liquidation titles (theme rem is small; use px). */
+    @media (min-width: 769px) {
+      /* Keep hero gallery centered and fluid on laptop/desktop widths (Apple-like scaling). */
+      .pvs-lq-page.pvs-sw-apple .pvs-gallery-col {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-gallery.pvs-lq-gallery-wrap {
+        width: min(100%, clamp(520px, 52vw, 860px));
+        margin-inline: auto;
+      }
+      .pvs-lq-page.pvs-sw-apple #product-media.pvs-lq-media-inner {
+        width: 100%;
+        margin-inline: auto;
+      }
+    }
+    @media (min-width: 769px) and (max-width: 1350px) {
+      .pvs-lq-page.pvs-sw-apple .pvs-gallery.pvs-lq-gallery-wrap {
+        width: min(100%, clamp(460px, 49vw, 720px));
+      }
+    }
+    @media (min-width: 769px) and (max-width: 1280px) {
+      .pvs-lq-page.pvs-sw-apple .pvs-hero.pvs-lq-hero {
+        grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.92fr);
+        gap: clamp(18px, 2.8vw, 34px);
+        align-items: start;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-gallery.pvs-lq-gallery-wrap {
+        width: min(100%, clamp(420px, 45vw, 620px));
+      }
+      .pvs-lq-page.pvs-sw-apple #product-media img.product-image,
+      .pvs-lq-page.pvs-sw-apple #product-media img.zoom-image {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: clamp(420px, 60vh, 620px);
+        margin-inline: auto;
+        object-fit: contain;
+      }
+    }
+    @media (min-width: 769px) and (max-height: 900px) {
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple .pvs-hero.pvs-lq-hero {
+        min-height: 0;
+        align-items: start;
+      }
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple .pvs-gallery-col {
+        top: 72px;
+        margin-top: 0;
+      }
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple .pvs-gallery.pvs-lq-gallery-wrap {
+        /* Tie gallery size to viewport height for short desktop windows. */
+        width: min(100%, clamp(560px, 82vh, 820px));
+      }
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple #product-media img.product-image,
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple #product-media img.zoom-image {
+        max-height: clamp(500px, 78vh, 760px);
+      }
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple .pvs-config-inner.pvs-lq-config-inner {
+        padding-top: 0;
+      }
+    }
+    @media (min-width: 769px) and (max-height: 800px) {
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple .pvs-gallery.pvs-lq-gallery-wrap {
+        width: min(100%, clamp(500px, 76vh, 720px));
+      }
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple #product-media img.product-image,
+      .lsw-liquidation .pvs-lq-page.pvs-sw-apple #product-media img.zoom-image {
+        max-height: clamp(440px, 72vh, 640px);
+      }
+    }
+    @media (min-width: 769px) {
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h1,
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h2.pvs-lq-page-title-fallback {
+        font-size: clamp(28px, 2.2vw + 18px, 36px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+    }
+    .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h1,
+    .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h2.pvs-lq-page-title-fallback {
+      max-width: 100%;
+      min-width: 0;
+      margin: 0 0 var(--pvs-space-section);
+      font-weight: 600;
+    }
+    .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h1 .pvs-hero-title-line,
+    .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h2.pvs-lq-page-title-fallback .pvs-hero-title-line {
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .pvs-lq-page.pvs-sw-apple .pvs-hero-intro .pvs-lq-title--make {
+      display: block;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    .pvs-lq-page.pvs-sw-apple .pvs-hero-intro .pvs-lq-title--wheel {
+      display: block;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 769px) {
+      .pvs-lq-page.pvs-lq-has-installed-bleed .pvs-mobile-info-box .pvs-hero-intro > h1,
+      .pvs-lq-page.pvs-lq-has-installed-bleed .pvs-mobile-info-box .pvs-hero-intro > h2.pvs-lq-page-title-fallback,
+      .pvs-lq-page.pvs-lq-has-installed-bleed .pvs-mobile-info-box .pvs-lq-hero-price-row {
+        display: none !important;
+      }
+    }
+    .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple-wrap--mobile-prebuy {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile {
+        padding-top: 0;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple-wrap--mobile-prebuy {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple-wrap--lower-desktop {
+        display: none;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h1,
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-intro h2.pvs-lq-page-title-fallback {
+        font-size: clamp(1.35rem, 1.05rem + 2vw, 1.85rem);
+        line-height: 1.12;
+      }
+      /* Hero price secondary to title (Apple-style); theme .price__current is semibold + token size - normalize. */
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-from-price.pvs-lq-hero-price {
+        font-size: 17px;
+        font-weight: 400;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-from-price.pvs-lq-hero-price .price,
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-from-price.pvs-lq-hero-price .price__current,
+      .pvs-lq-page.pvs-sw-apple .pvs-hero-from-price.pvs-lq-hero-price .price__from {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile .pvs-mobile-info-box .pvs-hero-intro h1,
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile .pvs-mobile-info-box .pvs-hero-intro h2.pvs-lq-page-title-fallback {
+        font-size: clamp(1.35rem, 1.05rem + 2.4vw, 1.75rem);
+        line-height: 1.2;
+        font-weight: 600;
+      }
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile .pvs-mobile-info-box .pvs-hero-intro h1 .pvs-hero-title-line,
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile .pvs-mobile-info-box .pvs-hero-intro h2.pvs-lq-page-title-fallback .pvs-hero-title-line {
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile .pvs-mobile-info-box .pvs-hero-intro .pvs-lq-title--make {
+        display: block;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      .pvs-lq-page.pvs-sw-apple.pvs-gallery-fullbleed-mobile .pvs-mobile-info-box .pvs-hero-intro .pvs-lq-title--wheel {
+        display: block;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+    }
+    .pvs-lq-buy-now-desktop {
+      max-width: 1240px;
+      margin: clamp(24px, 4vw, 44px) auto 0;
+      padding: 26px 30px;
+      background: #f5f5f7;
+    }
+    .pvs-lq-buy-now-desktop__grid {
+      display: grid;
+      grid-template-columns: 380px minmax(280px, 1fr) 230px;
+      gap: 22px;
+      align-items: start;
+    }
+    .pvs-lq-buy-now-desktop__title {
+      margin: 0;
+      font-size: clamp(30px, 2.1vw, 36px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: #1d1d1f;
+    }
+    .pvs-lq-buy-now-desktop__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+    .pvs-lq-buy-now-desktop__image-wrap {
+      display: block;
+      margin-top: 14px;
+      width: 362px;
+      height: 270px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .pvs-lq-buy-now-desktop__image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .pvs-lq-buy-now-desktop__price {
+      margin: 0;
+      font-size: clamp(18px, 1.4vw, 24px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: #1d1d1f;
+    }
+    .pvs-lq-buy-now-desktop__need {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+      max-width: 35ch;
+    }
+    .pvs-lq-buy-now-desktop__need h3 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: #6e6e73;
+    }
+    .pvs-lq-buy-now-desktop__need p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #6e6e73;
+    }
+    .pvs-lq-buy-now-desktop__checkout-note {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #6e6e73;
+    }
+    .pvs-lq-buy-now-desktop__delivery-heading,
+    .pvs-lq-buy-now-desktop__delivery-text,
+    .pvs-lq-buy-now-desktop__delivery-link {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .pvs-lq-buy-now-desktop__delivery-heading {
+      margin: 0 0 4px;
+      font-weight: 600;
+      color: #1d1d1f;
+    }
+    .pvs-lq-buy-now-desktop__delivery-sub {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #6e6e73;
+    }
+    .pvs-lq-buy-now-desktop__delivery-text {
+      margin: 0 0 6px;
+      color: #1d1d1f;
+    }
+    .pvs-lq-buy-now-desktop__delivery-link {
+      display: inline-block;
+      margin: 0 0 12px;
+      color: #0071e3;
+      text-decoration: none;
+    }
+    .pvs-lq-buy-now-desktop__delivery-link:hover { text-decoration: underline; }
+    .pvs-lq-buy-now-desktop__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 170px;
+      height: 32px;
+      border-radius: 8px;
+      background: #0071e3;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .pvs-lq-buy-now-desktop__cta:hover { background: #0077ed; }
+    @media (max-width: 1024px) { .pvs-lq-buy-now-desktop { display: none; } }
+    @media (min-width: 1025px) and (max-width: 1280px) {
+      .pvs-lq-buy-now-desktop { max-width: 1120px; padding: 22px 24px; }
+      .pvs-lq-buy-now-desktop__grid { grid-template-columns: 320px minmax(260px, 1fr) 210px; gap: 18px; }
+      .pvs-lq-buy-now-desktop__title { font-size: 32px; }
+      .pvs-lq-buy-now-desktop__image-wrap { width: 300px; height: 224px; }
+      .pvs-lq-buy-now-desktop__price { font-size: 22px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .pvs-lq-page.pvs-sw-apple {
+        --pvs-bg: #0b0b0f;
+        --pvs-soft: #151519;
+        --pvs-panel: #1d1d22;
+        --pvs-text: #f5f5f7;
+        --pvs-muted: #b8b8c2;
+        --pvs-border: #34343d;
+      }
+      .pvs-lq-page.pvs-sw-apple,
+      .pvs-lq-page.pvs-sw-apple .pvs-wrap,
+      .pvs-lq-page.pvs-sw-apple .lsw-details.pvs-lq-lower {
+        background: var(--pvs-bg);
+        color: var(--pvs-text);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-mobile-info-box,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buybox,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-fitment-rail,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-specs,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-important,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple-wrap,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop {
+        background: var(--pvs-soft);
+        color: var(--pvs-text);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-support,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-support-inner {
+        background: transparent !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-fitment-model,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-spec-chip,
+      .pvs-lq-page.pvs-sw-apple .pvs-reassurance-item,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-acc {
+        border-color: var(--pvs-border);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-fitment-model {
+        background: #1b1b21;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-fitment-model-name {
+        color: #f5f5f7;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-fitment-model-detail {
+        color: #b8b8c2;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-fitment-model-check {
+        color: #8e8e98;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__price,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__title,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__delivery-heading,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__delivery-text {
+        color: var(--pvs-text);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__need h3,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__need p,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__checkout-note,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__delivery-sub,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-title,
+      .pvs-lq-page.pvs-sw-apple .pvs-intro,
+      .pvs-lq-page.pvs-sw-apple .pvs-price-support,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq-body,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-important__body {
+        color: var(--pvs-muted);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__need,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__checkout-note,
+      .pvs-lq-page.pvs-sw-apple .pvs-product-summary-bar,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buybox .pvs-delivery-block,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buybox .pvs-price-block {
+        border-color: var(--pvs-border);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq-body,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq-body p,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq-body li,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq-body span {
+        color: var(--pvs-muted) !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-faq-body a {
+        color: #6cb4ff !important;
+      }
+      /* Gallery pagination dots: invert for dark surfaces */
+      .pvs-lq-page.pvs-sw-apple .media-gallery--apple .media-gallery__dot,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple__dot {
+        background: rgba(255, 255, 255, 0.35) !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .media-gallery--apple .media-gallery__dot.is-active,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple__dot.is-active {
+        background: rgba(255, 255, 255, 0.95) !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .media-gallery--apple .media-gallery__dots,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-ad-triple__dots {
+        color: #f5f5f7;
+      }
+      /* Payment terms / "More payment options" readability */
+      .pvs-lq-page.pvs-sw-apple .shopify-payment-terms,
+      .pvs-lq-page.pvs-sw-apple .shopify-payment-terms__button,
+      .pvs-lq-page.pvs-sw-apple .shopify-payment-terms * {
+        color: var(--pvs-muted) !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .shopify-payment-terms a,
+      .pvs-lq-page.pvs-sw-apple .shopify-payment-terms__button {
+        text-decoration-color: rgba(184, 184, 194, 0.7);
+      }
+      /* Sold-out states must stay readable in dark mode */
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-status--out,
+      .pvs-lq-page.pvs-sw-apple .pvs-delivery-text.is-sold-out,
+      .pvs-lq-page.pvs-sw-apple .stock--out,
+      .pvs-lq-page.pvs-sw-apple .sold-out,
+      .pvs-lq-page.pvs-sw-apple [data-inventory-status="out"],
+      .pvs-lq-page.pvs-sw-apple .pvs-addtocart[disabled] {
+        color: #d1d1d8 !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-addtocart[disabled] {
+        background: #3a3a42 !important;
+        border-color: #4a4a54 !important;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-product-summary-bar {
+        background: rgba(20, 20, 24, 0.9);
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-addtocart,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__cta {
+        background: #0a84ff;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-addtocart:hover,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-buy-now-desktop__cta:hover {
+        background: #3799ff;
+      }
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-support-visual,
+      .pvs-lq-page.pvs-sw-apple .pvs-lq-support-img {
+        background: transparent !important;
+      }
+    }
+  </style>
+
+  {%- if lsw_hero_render -%}
+    {%- liquid
+      assign lsw_hero_desk_url = lsw_hero_desk_asset | image_url: width: 2400
+      assign lsw_hero_mob_url = lsw_hero_mob_asset | image_url: width: 1600
+    -%}
+    <section
+      class="lsw-ref-hero"
+      data-lsw-ref-hero
+      style="--lsw-hero-desk: url('{{ lsw_hero_desk_url | escape }}'); --lsw-hero-mob: url('{{ lsw_hero_mob_url | escape }}');"
+      aria-label="{{ product.title | escape }}"
+    >
+      <div class="lsw-ref-hero__overlay" aria-hidden="true"></div>
+      <div class="lsw-ref-hero__fx" aria-hidden="true"></div>
+      <div class="lsw-ref-hero__inner">
+        <div class="lsw-ref-hero__content">
+          {%- if section.settings.hero_kicker != blank -%}
+            <p class="lsw-ref-hero__kicker">{{ section.settings.hero_kicker | escape }}</p>
+          {%- endif -%}
+          <h1 class="lsw-ref-hero__title">
+            {%- if section.settings.hero_title != blank -%}
+              {{ section.settings.hero_title | escape }}
+            {%- else -%}
+              {{ product.title | escape }}
+            {%- endif -%}
+          </h1>
+          {%- if section.settings.hero_subtitle != blank -%}
+            <p class="lsw-ref-hero__sub">{{ section.settings.hero_subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <div class="pvs-product-summary-bar" id="pvsProductSummaryBar-{{ section.id }}" aria-hidden="true">
+    <div class="pvs-product-summary-bar-inner">
+      <span class="pvs-product-summary-bar-title">{{ product.title | escape }}</span>
+      <span class="pvs-product-summary-bar-price" id="pvsSummaryBarPrice-{{ section.id }}">
+        <span data-dynamic-variant-content="{{ section.id }}-price">
+          {% render 'price', product: product, current_variant: current_variant, use_variant: true %}
+        </span>
+      </span>
+    </div>
+  </div>
+
+  {%- if settings.show_breadcrumbs_product -%}
+    <div class="pvs-lq-breadcrumbs" data-dynamic-product-content="{{ section.id }}-breadcrumbs">
+      <div class="pvs-wrap">
+        {% render 'breadcrumbs' %}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="pvs-wrap">
+    <div class="pvs-mobile-info-box">
+      <div class="pvs-hero-intro">
+        {%- if lsw_hero_render -%}
+          <h2 class="pvs-lq-page-title-fallback">
+            {%- if pvs_title_wheel != blank -%}
+              <span class="pvs-hero-title-line pvs-lq-title pvs-lq-title--make">{{ pvs_title_make | escape }}</span>
+              <span class="pvs-hero-title-line pvs-lq-title pvs-lq-title--wheel">{{ pvs_title_wheel | escape }}</span>
+            {%- else -%}
+              <span class="pvs-hero-title-line pvs-lq-title">{{ product.title | escape }}</span>
+            {%- endif -%}
+          </h2>
+        {%- else -%}
+          <h1>
+            {%- if pvs_title_wheel != blank -%}
+              <span class="pvs-hero-title-line pvs-lq-title pvs-lq-title--make">{{ pvs_title_make | escape }}</span>
+              <span class="pvs-hero-title-line pvs-lq-title pvs-lq-title--wheel">{{ pvs_title_wheel | escape }}</span>
+            {%- else -%}
+              <span class="pvs-hero-title-line pvs-lq-title">{{ product.title | escape }}</span>
+            {%- endif -%}
+          </h1>
+        {%- endif -%}
+        <div class="pvs-lq-hero-price-row">
+          <span class="pvs-lq-status{% if current_variant and current_variant.available %} pvs-lq-status--in{% else %} pvs-lq-status--out{% endif %}" aria-live="polite">
+            {%- if current_variant and current_variant.available -%}
+              {{ 'products.inventory.in_stock' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </span>
+          <div class="pvs-hero-from-price pvs-lq-hero-price" id="pvsHeroPrice-{{ section.id }}">
+            <span data-dynamic-variant-content="{{ section.id }}-price">
+              {% render 'price', product: product, current_variant: current_variant, use_variant: true %}
+            </span>
+          </div>
+        </div>
+        {%- if section.settings.hero_availability_line != blank -%}
+          <p class="pvs-hero-available">{{ section.settings.hero_availability_line | escape }}</p>
+        {%- endif -%}
+        {%- form 'product', product, class: 'js-instalments-form pvs-lq-instalments', id: instalments_form_id -%}
+          <input type="hidden" name="id" value="{% if current_variant %}{{ current_variant.id }}{% endif %}" data-dynamic-variant-content="{{ section.id }}-instalments-input-id">
+          {{ form | payment_terms }}
+        {%- endform -%}
+      </div>
+    </div>
+
+    {%- if show_description -%}
+      {%- liquid
+        assign show_installed_after = false
+        if subtitle_mf != blank or compatibility_mf != blank or show_trade_body or show_specs
+          assign show_installed_after = true
+        endif
+        assign lsw_installed_sr_section = false
+        if installed_media == blank or installed_media.preview_image == blank
+          if show_installed_after
+            assign lsw_installed_sr_section = true
+          endif
+        endif
+      -%}
+      <section
+        class="lsw-section lsw-installed lsw-installed--adjacent"
+        {% if lsw_installed_sr_section %}data-lsw-scroll-reveal{% endif %}
+        aria-label="{{ section.settings.description_heading | default: 'Installed view' | escape }}"
+      >
+        {%- if installed_media and installed_media.preview_image -%}
+          <div
+            class="lsw-installed-bleed lsw-installed-bleed--ref"
+            data-lsw-installed-hero
+          >
+            <div class="lsw-installed-bleed__media">
+              <img
+                class="lsw-installed-bleed-img"
+                src="{{ installed_media.preview_image | image_url: width: 2400 }}"
+                srcset="{{ installed_media.preview_image | image_url: width: 1200 }} 1200w, {{ installed_media.preview_image | image_url: width: 1800 }} 1800w, {{ installed_media.preview_image | image_url: width: 2400 }} 2400w, {{ installed_media.preview_image | image_url: width: 3840 }} 3840w"
+                alt="{{ installed_media.alt | escape | default: product.title | escape }}"
+                width="{{ installed_media.preview_image.width }}"
+                height="{{ installed_media.preview_image.height }}"
+                loading="lazy"
+                decoding="async"
+                sizes="100vw"
+              >
+            </div>
+            <div class="lsw-installed-bleed__inner">
+              <div class="lsw-installed-bleed__content">
+                <h2 class="lsw-installed-bleed__title">
+                  {%- if pvs_title_wheel != blank -%}
+                    <span class="lsw-installed-bleed__title-line lsw-installed-bleed__title-line--make">{{ pvs_title_make | escape }}</span>
+                    <span class="lsw-installed-bleed__title-line lsw-installed-bleed__title-line--wheel">{{ pvs_title_wheel | escape }}</span>
+                  {%- else -%}
+                    {{ product.title | escape }}
+                  {%- endif -%}
+                </h2>
+                <div class="lsw-installed-bleed__meta-row">
+                  <span class="pvs-lq-status pvs-lq-status--overlay{% if current_variant and current_variant.available %} pvs-lq-status--in{% else %} pvs-lq-status--out{% endif %}" aria-live="polite">
+                    {%- if current_variant and current_variant.available -%}
+                      {{ 'products.inventory.in_stock' | t }}
+                    {%- else -%}
+                      {{ 'products.product.sold_out' | t }}
+                    {%- endif -%}
+                  </span>
+                  <div class="lsw-installed-bleed__price pvs-hero-from-price pvs-lq-hero-price" id="pvsInstalledHeroPrice-{{ section.id }}">
+                    <span data-dynamic-variant-content="{{ section.id }}-price">
+                      {% render 'price', product: product, current_variant: current_variant, use_variant: true %}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if show_installed_after -%}
+          <div
+            class="container reading-width lsw-installed-after"
+            {% if installed_media and installed_media.preview_image %}data-lsw-scroll-reveal{% endif %}
+          >
+            {%- if subtitle_mf != blank -%}
+              <p class="lsw-installed-subtitle">{{ subtitle_mf }}</p>
+            {%- endif -%}
+
+            {%- if compatibility_mf != blank -%}
+              <div class="lsw-installed-compat">
+                <p class="lsw-installed-label">Compatibility</p>
+                <div class="lsw-panel rte">
+                  {{ compatibility_mf }}
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- if show_trade_body -%}
+              <div class="lsw-installed-body">
+                <div class="lsw-panel lsw-rte rte">
+                  {{ trade_item_desc_mf | metafield_tag }}
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- if show_specs -%}
+              <dl class="lsw-spec-grid" aria-label="Installed steering wheel specifications">
+                {%- if installed_brand_mf != blank -%}
+                  <div class="lsw-spec-item"><dt>Brand</dt><dd>{{ installed_brand_mf }}</dd></div>
+                {%- endif -%}
+                {%- if installed_part_mf != blank -%}
+                  <div class="lsw-spec-item"><dt>Part</dt><dd>{{ installed_part_mf }}</dd></div>
+                {%- endif -%}
+                {%- if installed_model_mf != blank -%}
+                  <div class="lsw-spec-item"><dt>Model</dt><dd>{{ installed_model_mf }}</dd></div>
+                {%- endif -%}
+                {%- if installed_year_mf != blank -%}
+                  <div class="lsw-spec-item"><dt>Year</dt><dd>{{ installed_year_mf }}</dd></div>
+                {%- endif -%}
+                {%- if installed_make_mf != blank -%}
+                  <div class="lsw-spec-item"><dt>Make</dt><dd>{{ installed_make_mf }}</dd></div>
+                {%- endif -%}
+              </dl>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </section>
+    {%- endif -%}
+
+    <div class="pvs-hero pvs-lq-hero">
+      <div class="pvs-gallery-col">
+        <div class="pvs-gallery pvs-lq-gallery-wrap">
+          <div id="product-media" class="pvs-lq-media-inner product-media product-media--{{ section.settings.media_layout }}">
+            {%- if product.media.size > 0 -%}
+              <div class="lsw-gallery-shell">
+                {% render 'media-gallery',
+                  product: product,
+                  featured_media: gallery_featured_media,
+                  exclude_media_ids_csv: gallery_exclude_csv,
+                  media_ratio: media_ratio,
+                  media_crop: section.settings.media_crop,
+                  thumb_ratio: thumb_ratio,
+                  thumb_crop: section.settings.thumb_crop,
+                  first_3d_model: first_3d_model,
+                  enable_zoom: false,
+                  enable_lightbox_mobile: false,
+                  zoom_mode: section.settings.zoom_mode,
+                  zoom_level: section.settings.hover_zoom,
+                  apple_gallery: true,
+                  crossfade_gallery: lsw_scroll_sync_gallery
+                %}
+              </div>
+            {%- else -%}
+              <div class="lsw-gallery-shell">
+                <div class="media relative">
+                  {{ 'image' | placeholder_svg_tag: 'media__placeholder' }}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="pvs-config lsw-rail pvs-lq-rail">
+        <div class="pvs-config-inner lsw-rail-inner pvs-lq-config-inner">
+          {%- if variant_picker_block != blank -%}
+            {%- unless product.has_only_default_variant -%}
+              <div class="pvs-lq-variant" data-dynamic-variant-content="{{ section.id }}-variant-picker" {{ variant_picker_block.shopify_attributes }}>
+                {% render 'variant-picker',
+                  product: product,
+                  current_variant: current_variant,
+                  product_form_id: product_form_id,
+                  block: variant_picker_block,
+                  media_ratio: media_ratio,
+                  swatch_crop: section.settings.media_crop,
+                  update_url: true
+                %}
+              </div>
+            {%- endunless -%}
+
+            {%- if variant_picker_block.settings.show_backorder_text -%}
+              <div class="pvs-lq-backorder" data-dynamic-variant-content="{{ section.id }}-backorder">
+                {% render 'backorder', product: product, variant: current_variant %}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if material_mf != blank or design_mf != blank -%}
+            <div class="pvs-lq-specs">
+              <p class="pvs-lq-rail-label">{{ section.settings.specs_rail_label | default: 'Specifications' | escape }}</p>
+              <ul class="pvs-lq-spec-chips" role="list">
+                {%- if material_mf != blank -%}
+                  <li class="pvs-lq-spec-chip"><span class="pvs-lq-spec-key">{{ section.settings.material_label | default: 'Material' | escape }}</span> {{ material_mf | escape }}</li>
+                {%- endif -%}
+                {%- if design_mf != blank -%}
+                  <li class="pvs-lq-spec-chip"><span class="pvs-lq-spec-key">{{ section.settings.design_label | default: 'Design' | escape }}</span> {{ design_mf | escape }}</li>
+                {%- endif -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- if fitment_buybox_mf != blank -%}
+            {%- liquid
+              assign fitment_str = fitment_buybox_mf.value | strip_html | strip
+              assign fitment_br = fitment_str | newline_to_br
+              assign fitment_parts = fitment_br | split: '<br />'
+              if fitment_parts.size == 1 and fitment_str contains '|'
+                assign fitment_parts = fitment_str | split: '|'
+              endif
+            -%}
+            <div class="pvs-lq-fitment-rail">
+              <p class="pvs-lq-fitment-rail-title">
+                <span class="pvs-lq-fitment-rail-title-strong">{{ section.settings.fitment_buybox_label | default: 'Fitment.' | escape }}</span>
+                {%- if section.settings.fitment_buybox_subtitle != blank -%}
+                  <span class="pvs-lq-fitment-rail-title-muted"> {{ section.settings.fitment_buybox_subtitle | escape }}</span>
+                {%- endif -%}
+              </p>
+              <ul class="pvs-lq-fitment-model-list" role="list">
+                {%- for part in fitment_parts -%}
+                  {%- assign chip_text = part | strip -%}
+                  {%- if chip_text != blank -%}
+                    {%- assign ft_primary = chip_text -%}
+                    {%- assign ft_secondary = '' -%}
+                    {%- if chip_text contains '(' -%}
+                      {%- assign ft_primary = chip_text | split: '(' | first | strip -%}
+                      {%- assign ft_secondary = chip_text | split: '(' | last | replace: ')', '' | strip -%}
+                    {%- endif -%}
+                    <li class="pvs-lq-fitment-model">
+                      <div class="pvs-lq-fitment-model-text">
+                        <span class="pvs-lq-fitment-model-name">{{ ft_primary | escape }}</span>
+                        {%- if ft_secondary != blank -%}
+                          <span class="pvs-lq-fitment-model-detail">{{ ft_secondary | escape }}</span>
+                        {%- endif -%}
+                      </div>
+                      <span class="pvs-lq-fitment-model-aside" aria-hidden="true">
+                        <svg class="pvs-lq-fitment-model-check" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                          <path d="M5 10.5L8.5 14L15 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- if show_triple_ad -%}
+            <div class="pvs-lq-ad-triple-wrap pvs-lq-ad-triple-wrap--mobile-prebuy">
+              <div
+                class="pvs-lq-ad-triple"
+                data-pvs-lq-ad-gallery
+                role="region"
+                aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+              >
+                <div class="pvs-lq-ad-triple__track">
+                  {%- for ad_num in (1..20) -%}
+                    {%- assign ad_media = nil -%}
+                    {%- assign ad_period = 'ad ' | append: ad_num | append: '.' -%}
+                    {%- assign ad_us = 'ad_' | append: ad_num | append: '.' -%}
+                    {%- assign ad_dash = 'ad-' | append: ad_num | append: '.' -%}
+                    {%- assign ad_alt = 'ad ' | append: ad_num -%}
+                    {%- for m in product.media -%}
+                      {%- if m.media_type != 'image' -%}
+                        {%- continue -%}
+                      {%- endif -%}
+                      {%- assign src_fn = m.preview_image.src | split: '/' | last | split: '?' | first | downcase -%}
+                      {%- assign alt_s = m.alt | default: '' | strip | downcase -%}
+                      {%- if src_fn contains ad_period or src_fn contains ad_us or src_fn contains ad_dash or alt_s == ad_alt -%}
+                        {%- assign ad_media = m -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- if ad_media != blank -%}
+                      <figure class="pvs-lq-ad-triple__slide">
+                        <div class="pvs-lq-ad-triple__frame">
+                          <img
+                            class="pvs-lq-ad-triple__img"
+                            src="{{ ad_media.preview_image | image_url: width: 1200 }}"
+                            srcset="{{ ad_media.preview_image | image_url: width: 800 }} 800w, {{ ad_media.preview_image | image_url: width: 1200 }} 1200w, {{ ad_media.preview_image | image_url: width: 1600 }} 1600w"
+                            sizes="(min-width: 769px) 33vw, 100vw"
+                            alt="{{ ad_media.alt | default: product.title | escape }}"
+                            width="{{ ad_media.preview_image.width }}"
+                            height="{{ ad_media.preview_image.height }}"
+                            loading="lazy"
+                            decoding="async"
+                          >
+                        </div>
+                      </figure>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                <div class="pvs-lq-ad-triple__dots no-js-hidden" role="tablist" aria-label="{{ 'products.product.media.gallery_viewer' | t }}" hidden></div>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if buy_buttons_block != blank -%}
+            <div class="pvs-buybox pvs-lq-buybox" id="pvsLqBuybox-{{ section.id }}" {% if product.tags contains 'preorder' %}data-preorder="true"{% endif %} data-min-price="{{ product.price_min | money }}" {{ buy_buttons_block.shopify_attributes }}>
+              {%- if section.settings.show_wheel_hero_title -%}
+                <h2 class="pvs-lq-wheel-hero">
+                  <span class="pvs-lq-wheel-hero__line">
+                    {%- if section.settings.wheel_hero_line1 != blank -%}
+                      {{ section.settings.wheel_hero_line1 | escape }}
+                    {%- else -%}
+                      Your new wheel awaits.
+                    {%- endif -%}
+                  </span>
+                  <span class="pvs-lq-wheel-hero__line">
+                    {%- if section.settings.wheel_hero_line2 != blank -%}
+                      {{ section.settings.wheel_hero_line2 | escape }}
+                    {%- else -%}
+                      Make it yours.
+                    {%- endif -%}
+                  </span>
+                </h2>
+              {%- endif -%}
+              <div class="pvs-delivery-block">
+                <h3 class="pvs-delivery-heading">{{ section.settings.delivery_heading | escape }}</h3>
+                {%- if section.settings.delivery_sub != blank -%}
+                  <p class="pvs-delivery-sub">{{ section.settings.delivery_sub | escape }}</p>
+                {%- endif -%}
+                <p class="pvs-delivery-text" id="pvsLqDeliveryText-{{ section.id }}" data-dynamic-variant-content="{{ section.id }}-lq-delivery-text">
+                  {%- if lq_delivery_in_stock -%}
+                    {{ 'products.inventory.in_stock' | t }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </p>
+                <a href="mailto:info@pvsautomotive.com.au?subject={{ product.title | url_encode }}%20question" class="pvs-delivery-link" id="pvsLqDeliveryLink-{{ section.id }}">{{ section.settings.delivery_link_text | escape }}</a>
+              </div>
+
+              <div class="pvs-price-block">
+                <div class="pvs-price pvs-lq-buybox-price" data-dynamic-variant-content="{{ section.id }}-price">
+                  {% render 'price', product: product, current_variant: current_variant, use_variant: true %}
+                </div>
+                <p class="pvs-price-support">{{ section.settings.price_support_text | escape }}</p>
+              </div>
+
+              <div class="pvs-reassurance-block">
+                <h3 class="pvs-reassurance-heading">{{ section.settings.reassurance_adr_heading | escape }}</h3>
+                <ul class="pvs-reassurance-list">
+                  {%- assign adr_lines = section.settings.reassurance_adr_bullets | newline_to_br | split: '<br />' -%}
+                  {%- for line in adr_lines -%}
+                    {%- assign adr_line = line | strip -%}
+                    {%- if adr_line != blank -%}
+                      <li class="pvs-reassurance-item">{{ adr_line | escape }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+                {%- if section.settings.reassurance_adr_link_text != blank and section.settings.reassurance_adr_link_url != blank -%}
+                  <a href="{{ section.settings.reassurance_adr_link_url }}" class="pvs-reassurance-link" target="_blank" rel="noopener noreferrer">{{ section.settings.reassurance_adr_link_text | escape }}</a>
+                {%- endif -%}
+              </div>
+
+              <div class="pvs-reassurance-block">
+                <h3 class="pvs-reassurance-heading">{{ section.settings.reassurance_warranty_heading | escape }}</h3>
+                <ul class="pvs-reassurance-list">
+                  {%- assign war_lines = section.settings.reassurance_warranty_bullets | newline_to_br | split: '<br />' -%}
+                  {%- for line in war_lines -%}
+                    {%- assign war_line = line | strip -%}
+                    {%- if war_line != blank -%}
+                      <li class="pvs-reassurance-item">{{ war_line | escape }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+
+              <div class="pvs-lq-buybox-form-wrap">
+                <product-form>
+                  {%- form 'product', product,
+                    class: 'js-product-form js-product-form-main',
+                    id: product_form_id
+                  -%}
+                    {%- liquid
+                      assign gift_card_recipient_feature_active = false
+                      if buy_buttons_block.settings.show_gift_card_recipient and product.gift_card?
+                        assign gift_card_recipient_feature_active = true
+                      endif
+
+                      assign enable_dynamic_checkout = false
+                      if buy_buttons_block.settings.enable_dynamic_checkout and product.selling_plan_groups == empty and gift_card_recipient_feature_active == false
+                        unless product.template_suffix contains 'preorder'
+                          assign enable_dynamic_checkout = true
+                        endunless
+                      endif
+                    -%}
+
+                    {%- if gift_card_recipient_feature_active -%}
+                      {% render 'gift-card-recipient', section: section %}
+                    {%- endif -%}
+
+                    <div class="pvs-lq-form-error alert bg-error-bg text-error-text js-form-error text-start" role="alert" hidden></div>
+
+                    <input type="hidden" name="id" value="{% if current_variant %}{{ current_variant.id }}{% endif %}" data-dynamic-variant-content="{{ section.id }}-input-id" required>
+                    <div class="pvs-lq-add-row flex{% if enable_dynamic_checkout %} pvs-lq-add-row--dynamic{% endif %}" data-dynamic-variant-content="{{ section.id }}-add-to-cart">
+                      {%- if buy_buttons_block.settings.show_qty_selector -%}
+                        {% render 'quantity-input', layout_style: 'combined' %}
+                      {%- else -%}
+                        <input type="hidden" name="quantity" value="1">
+                      {%- endif -%}
+
+                      <div class="pvs-lq-add-button">
+                        {%- capture add_to_cart_text -%}
+                          {%- if product.template_suffix contains 'preorder' -%}
+                            {{- 'products.product.preorder' | t -}}
+                          {%- else -%}
+                            {{- 'products.product.add_to_cart' | t -}}
+                          {%- endif -%}
+                        {%- endcapture -%}
+
+                        <button
+                          type="submit"
+                          data-add-to-cart-text="{{ add_to_cart_text | escape }}"
+                          class="pvs-addtocart pvs-lq-addtocart"
+                          name="add"
+                          {%- unless product.has_only_default_variant -%}
+                            data-preselection-disabled="true"
+                            data-preselection-text="{{ 'products.variant.not_selected' | t | escape }}"
+                          {%- endunless -%}
+                          {%- unless current_variant and current_variant.available %} disabled{% endunless %}>
+                          {%- if current_variant == false or current_variant.available -%}
+                            {{- add_to_cart_text -}}
+                          {%- else -%}
+                            {{- 'products.variant.no_stock' | t -}}
+                          {%- endif -%}
+                        </button>
+                      </div>
+                    </div>
+
+                    {%- if enable_dynamic_checkout -%}
+                      <div class="pvs-lq-dynamic-checkout">
+                        {{ form | payment_button }}
+                      </div>
+                    {%- endif -%}
+                  {%- endform -%}
+                </product-form>
+
+                {%- if buy_buttons_block.settings.show_pickup_availability -%}
+                  <div data-dynamic-variant-content="{{ section.id }}-pickup-availability"{% if product.available == false or current_variant == blank %} hidden{% endif %}>
+                    {% render 'pickup-availability', current_variant: current_variant %}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- if show_whats_acc or show_fitment or show_install_acc or show_notes or show_support or show_triple_ad or show_important_info or show_faq or section.settings.show_related_products -%}
+  <div class="lsw-details pvs-lq-lower">
+    {%- if show_triple_ad -%}
+      <div class="pvs-lq-ad-triple-wrap pvs-lq-ad-triple-wrap--lower-desktop">
+        <div
+          class="pvs-lq-ad-triple"
+          data-pvs-lq-ad-gallery
+          role="region"
+          aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+        >
+          <div class="pvs-lq-ad-triple__track">
+            {%- for ad_num in (1..20) -%}
+              {%- assign ad_media = nil -%}
+              {%- assign ad_period = 'ad ' | append: ad_num | append: '.' -%}
+              {%- assign ad_us = 'ad_' | append: ad_num | append: '.' -%}
+              {%- assign ad_dash = 'ad-' | append: ad_num | append: '.' -%}
+              {%- assign ad_alt = 'ad ' | append: ad_num -%}
+              {%- for m in product.media -%}
+                {%- if m.media_type != 'image' -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- assign src_fn = m.preview_image.src | split: '/' | last | split: '?' | first | downcase -%}
+                {%- assign alt_s = m.alt | default: '' | strip | downcase -%}
+                {%- if src_fn contains ad_period or src_fn contains ad_us or src_fn contains ad_dash or alt_s == ad_alt -%}
+                  {%- assign ad_media = m -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if ad_media != blank -%}
+                <figure class="pvs-lq-ad-triple__slide">
+                  <div class="pvs-lq-ad-triple__frame">
+                    <img
+                      class="pvs-lq-ad-triple__img"
+                      src="{{ ad_media.preview_image | image_url: width: 1200 }}"
+                      srcset="{{ ad_media.preview_image | image_url: width: 800 }} 800w, {{ ad_media.preview_image | image_url: width: 1200 }} 1200w, {{ ad_media.preview_image | image_url: width: 1600 }} 1600w"
+                      sizes="(min-width: 769px) 33vw, 100vw"
+                      alt="{{ ad_media.alt | default: product.title | escape }}"
+                      width="{{ ad_media.preview_image.width }}"
+                      height="{{ ad_media.preview_image.height }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                </figure>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="pvs-lq-ad-triple__dots no-js-hidden" role="tablist" aria-label="{{ 'products.product.media.gallery_viewer' | t }}" hidden></div>
+        </div>
+      </div>
+      <script src="{{ 'liquidation-ad-gallery.js' | asset_url }}" defer></script>
+    {%- endif -%}
+    {%- if show_important_info -%}
+      <section class="pvs-lq-important" data-lsw-scroll-reveal aria-labelledby="pvs-lq-important-h-{{ section.id }}">
+        <div class="pvs-lq-important__inner">
+          <h2 class="pvs-lq-important__title" id="pvs-lq-important-h-{{ section.id }}">
+            {%- if section.settings.important_information_heading != blank -%}
+              {{ section.settings.important_information_heading | escape }}
+            {%- else -%}
+              Important information.
+            {%- endif -%}
+          </h2>
+          <div class="pvs-lq-important__body rte">
+            {%- if section.settings.important_information_body != blank -%}
+              {{ section.settings.important_information_body }}
+            {%- else -%}
+              <p>These steering wheels are supplied as a core only. Your vehicle's original airbag, steering controls, and rear trim components are transferred over during installation.</p>
+              <p>All wheels are designed for OEM-style fitment and are compatible with factory mounting points when installed correctly.</p>
+              <p>Professional installation is recommended if you are unfamiliar with steering wheel removal or airbag handling.</p>
+              <p>As vehicle specifications may vary between models and years, we recommend confirming compatibility before purchase.</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+    {%- if show_support -%}
+      <section class="pvs-lq-support" data-lsw-scroll-reveal{% if section.settings.support_heading != blank %} aria-labelledby="pvs-lq-support-h-{{ section.id }}"{% else %} aria-label="{{ section.settings.support_subheading | default: 'Support' | escape }}"{% endif %}>
+        <div class="pvs-wrap pvs-lq-support-inner">
+          {%- if section.settings.support_heading != blank -%}
+            <h2 class="pvs-lq-support-title" id="pvs-lq-support-h-{{ section.id }}">{{ section.settings.support_heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.support_subheading != blank -%}
+            <p class="pvs-lq-support-sub">{{ section.settings.support_subheading | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.support_image != blank -%}
+            <div class="pvs-lq-support-visual">
+              <img
+                class="pvs-lq-support-img"
+                src="{{ section.settings.support_image | image_url: width: 1200 }}"
+                srcset="{{ section.settings.support_image | image_url: width: 800 }} 800w, {{ section.settings.support_image | image_url: width: 1200 }} 1200w"
+                sizes="(min-width: 900px) 720px, 90vw"
+                alt="{{ section.settings.support_image.alt | default: section.settings.support_image_alt | default: section.settings.support_heading | default: product.title | escape }}"
+                width="{{ section.settings.support_image.width }}"
+                height="{{ section.settings.support_image.height }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          {%- elsif section.settings.support_image_external_url != blank -%}
+            <div class="pvs-lq-support-visual">
+              <img
+                class="pvs-lq-support-img"
+                src="{{ section.settings.support_image_external_url | strip }}"
+                alt="{{ section.settings.support_image_alt | default: section.settings.support_heading | default: product.title | escape }}"
+                loading="lazy"
+                decoding="async"
+                width="1200"
+                height="675"
+              >
+            </div>
+          {%- else -%}
+            <div class="pvs-lq-support-visual">
+              <picture>
+                <source
+                  media="(prefers-color-scheme: dark)"
+                  srcset="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Get_The_Support_Steering_Wheels_Dark_Mode.png"
+                >
+                <img
+                  class="pvs-lq-support-img"
+                  src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Get_The_Support_Steering_Wheels.png"
+                  alt="{{ section.settings.support_image_alt | default: 'PVS support and setup - steering wheel upgrade' | escape }}"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.support_body != blank -%}
+            <div class="pvs-lq-support-body rte">{{ section.settings.support_body | escape | newline_to_br }}</div>
+          {%- endif -%}
+
+          {%- if section.settings.support_link_text != blank and section.settings.support_link_url != blank -%}
+            <p class="pvs-lq-support-cta">
+              <a class="pvs-lq-support-link" href="{{ section.settings.support_link_url }}">
+                <span>{{ section.settings.support_link_text | escape }}</span>
+                <span class="pvs-lq-support-link-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                    <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.25"/>
+                    <path d="M8 4.5v7M4.5 8h7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </a>
+            </p>
+          {%- endif -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- if show_faq -%}
+      <section class="pvs-lq-faq" data-lsw-scroll-reveal aria-labelledby="pvs-lq-faq-h-{{ section.id }}">
+        <div class="pvs-lq-faq-inner">
+          <h2 class="pvs-lq-faq-heading" id="pvs-lq-faq-h-{{ section.id }}">
+            {%- if section.settings.faq_heading != blank -%}
+              {{ section.settings.faq_heading | escape }}
+            {%- else -%}
+              Frequently Asked Questions
+            {%- endif -%}
+          </h2>
+          <div class="pvs-lq-faq-list">
+            <details class="pvs-lq-faq-item" id="pvs-lq-faq-{{ section.id }}-1">
+              <summary class="pvs-lq-faq-summary">
+                <span class="pvs-lq-faq-q">Do I need to reuse my original airbag and controls?</span>
+              </summary>
+              <div class="pvs-lq-faq-body">
+                <p>Yes. This steering wheel is supplied as a core. Your factory airbag, steering wheel controls, and rear trim are transferred over from your original wheel.</p>
+              </div>
+            </details>
+            <details class="pvs-lq-faq-item" id="pvs-lq-faq-{{ section.id }}-2">
+              <summary class="pvs-lq-faq-summary">
+                <span class="pvs-lq-faq-q">Will this fit my vehicle?</span>
+              </summary>
+              <div class="pvs-lq-faq-body">
+                <p>Fitment is listed on each product page. As specifications can vary between models and years, we recommend confirming compatibility before purchase if you are unsure.</p>
+              </div>
+            </details>
+            <details class="pvs-lq-faq-item" id="pvs-lq-faq-{{ section.id }}-3">
+              <summary class="pvs-lq-faq-summary">
+                <span class="pvs-lq-faq-q">Is this real leather or carbon fibre?</span>
+              </summary>
+              <div class="pvs-lq-faq-body">
+                <p>Yes. All steering wheels are made using real leather and carbon fibre, not hydrodipped or imitation finishes.</p>
+              </div>
+            </details>
+            <details class="pvs-lq-faq-item" id="pvs-lq-faq-{{ section.id }}-4">
+              <summary class="pvs-lq-faq-summary">
+                <span class="pvs-lq-faq-q">Is installation difficult?</span>
+              </summary>
+              <div class="pvs-lq-faq-body">
+                <p>Installation is straightforward for those familiar with steering wheel removal. If you are not experienced working with airbags or electrical components, professional installation is recommended.</p>
+              </div>
+            </details>
+            <details class="pvs-lq-faq-item" id="pvs-lq-faq-{{ section.id }}-5">
+              <summary class="pvs-lq-faq-summary">
+                <span class="pvs-lq-faq-q">Will I lose any factory functions?</span>
+              </summary>
+              <div class="pvs-lq-faq-body">
+                <p>No. When installed correctly, all original steering wheel functions including buttons and controls will continue to operate as normal.</p>
+              </div>
+            </details>
+            <details class="pvs-lq-faq-item" id="pvs-lq-faq-{{ section.id }}-6">
+              <summary class="pvs-lq-faq-summary">
+                <span class="pvs-lq-faq-q">What exactly do I receive?</span>
+              </summary>
+              <div class="pvs-lq-faq-body">
+                <p>You will receive the steering wheel core only. Airbag, controls, and trim components are not included and must be transferred from your original wheel.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- if show_whats_acc or show_fitment or show_install_acc or show_notes or section.settings.show_related_products -%}
+      <div class="pvs-wrap pvs-lq-more">
+        {%- if show_whats_acc or show_fitment or show_install_acc or show_notes -%}
+          <div class="pvs-lq-accordion-stack" data-accordion-group="lq-{{ section.id }}">
+            {%- if show_whats_acc -%}
+              <details class="pvs-lq-acc" id="lq-whats-{{ section.id }}">
+                <summary class="pvs-lq-acc-summary">{{ section.settings.whats_included_heading | default: "What's included" | escape }}</summary>
+                <div class="pvs-lq-acc-body rte">
+                  {{ whats_included_mf | metafield_tag }}
+                </div>
+              </details>
+            {%- endif -%}
+
+            {%- if show_fitment -%}
+              <details class="pvs-lq-acc" id="lq-fit-{{ section.id }}">
+                <summary class="pvs-lq-acc-summary">{{ section.settings.fitment_heading | escape }}</summary>
+                <div class="pvs-lq-acc-body rte">
+                  {{ fitment_mf | metafield_tag }}
+                </div>
+              </details>
+            {%- endif -%}
+
+            {%- if show_install_acc -%}
+              <details class="pvs-lq-acc" id="lq-install-{{ section.id }}">
+                <summary class="pvs-lq-acc-summary">{{ section.settings.installation_heading | default: 'Installation' | escape }}</summary>
+                <div class="pvs-lq-acc-body rte">
+                  {{ installation_mf | metafield_tag }}
+                </div>
+              </details>
+            {%- endif -%}
+
+            {%- if show_notes -%}
+              <details class="pvs-lq-acc" id="lq-notes-{{ section.id }}">
+                <summary class="pvs-lq-acc-summary">{{ section.settings.notes_heading | escape }}</summary>
+                <div class="pvs-lq-acc-body rte">
+                  {{ notes_mf | metafield_tag }}
+                </div>
+              </details>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_related_products -%}
+          <div class="pvs-lq-related">
+            {% render 'recommendations',
+              intent: 'related',
+              products_to_show: section.settings.related_products_count,
+              heading: section.settings.related_heading,
+              heading_align: 'text-start',
+              layout: 'grid',
+              grid_classes: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-theme gap-y-6'
+            %}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+  <div class="pvs-lq-buy-now-desktop" aria-label="Buy now">
+    <div class="pvs-lq-buy-now-desktop__grid">
+      <div class="pvs-lq-buy-now-desktop__visual">
+        <h2 class="pvs-lq-buy-now-desktop__title">
+          <span class="pvs-lq-buy-now-desktop__title-line">Your new wheel</span>
+          <span class="pvs-lq-buy-now-desktop__title-line">awaits. Make it yours.</span>
+        </h2>
+        {%- if gallery_featured_media and gallery_featured_media.preview_image -%}
+          <span class="pvs-lq-buy-now-desktop__image-wrap">
+            <img
+              class="pvs-lq-buy-now-desktop__image"
+              src="{{ gallery_featured_media.preview_image | image_url: width: 800 }}"
+              srcset="{{ gallery_featured_media.preview_image | image_url: width: 500 }} 500w, {{ gallery_featured_media.preview_image | image_url: width: 700 }} 700w, {{ gallery_featured_media.preview_image | image_url: width: 900 }} 900w"
+              sizes="(min-width: 1400px) 360px, 28vw"
+              alt="{{ gallery_featured_media.alt | default: product.title | escape }}"
+              width="{{ gallery_featured_media.preview_image.width }}"
+              height="{{ gallery_featured_media.preview_image.height }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+        {%- endif -%}
+      </div>
+      <div>
+        <p class="pvs-lq-buy-now-desktop__price">{{ product.price_min | money }}</p>
+        <div class="pvs-lq-buy-now-desktop__need">
+          <h3>Need a moment?</h3>
+          <p>Keep your current selection in mind, then continue when you're ready to complete checkout.</p>
+        </div>
+        <p class="pvs-lq-buy-now-desktop__checkout-note">Delivery details for your area will be shown in checkout.</p>
+      </div>
+      <div>
+        <p class="pvs-lq-buy-now-desktop__delivery-heading">{{ section.settings.delivery_heading | escape }}</p>
+        {%- if section.settings.delivery_sub != blank -%}
+          <p class="pvs-lq-buy-now-desktop__delivery-sub">{{ section.settings.delivery_sub | escape }}</p>
+        {%- endif -%}
+        <p class="pvs-lq-buy-now-desktop__delivery-text">
+          {%- if lq_delivery_in_stock -%}
+            {{ 'products.inventory.in_stock' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </p>
+        <a href="mailto:info@pvsautomotive.com.au?subject={{ product.title | url_encode }}%20question" class="pvs-lq-buy-now-desktop__delivery-link">{{ section.settings.delivery_link_text | escape }}</a>
+        <a class="pvs-lq-buy-now-desktop__cta" href="#pvsLqBuybox-{{ section.id }}">Continue</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sectionId = {{ section.id | json }};
+
+      (function initProductSummaryBar() {
+        var summaryBar = document.getElementById('pvsProductSummaryBar-' + sectionId);
+        if (!summaryBar) return;
+
+        var headerEl = document.querySelector('header, .site-header, #shopify-section-header, [data-section-type="header"], .header, #header');
+        if (headerEl) headerEl.classList.add('pvs-site-header-target');
+
+        var scrollThreshold = 80;
+        if (headerEl && headerEl.offsetHeight > 0) {
+          scrollThreshold = headerEl.offsetHeight;
+        }
+
+        var ticking = false;
+        var summaryActive = false;
+
+        function updateSummaryBar() {
+          var scrolledPastHeader = window.scrollY > scrollThreshold;
+          if (scrolledPastHeader !== summaryActive) {
+            summaryActive = scrolledPastHeader;
+            summaryBar.classList.toggle('is-visible', summaryActive);
+            summaryBar.setAttribute('aria-hidden', !summaryActive);
+            document.body.classList.toggle('pvs-product-summary-active', summaryActive);
+          }
+          ticking = false;
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            requestAnimationFrame(updateSummaryBar);
+            ticking = true;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateSummaryBar();
+      })();
+
+      (function initImageContextProtect() {
+        var root = document.getElementById('product-info-' + sectionId);
+        if (!root) return;
+
+        function isProtectedTarget(el) {
+          if (!el || !el.tagName) return false;
+          var tag = el.tagName.toLowerCase();
+          return tag === 'img' || tag === 'canvas';
+        }
+
+        root.addEventListener(
+          'contextmenu',
+          function (e) {
+            if (isProtectedTarget(e.target) || (e.target && e.target.closest && e.target.closest('picture img'))) {
+              e.preventDefault();
+            }
+          },
+          true
+        );
+
+        root.addEventListener(
+          'dragstart',
+          function (e) {
+            if (isProtectedTarget(e.target)) {
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    })();
+  </script>
+</section>
+
+{%- if first_3d_model -%}
+  <script type="application/json" id="product-json-{{ product.id }}">
+    {{ product.media | where: 'media_type', 'model' | json }}
+  </script>
+{%- endif -%}
+
+{% render 'structured-data-product', product: product, current_variant: current_variant %}
+
+{% schema %}
+{
+  "name": "Liq. steering wheel",
+  "tag": "section",
+  "class": "lsw-liquidation",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Installed story (full-bleed image and optional copy) appears after the title/price/lead block and before the gallery and buy box. On mobile it also sits before variant/fitment/add to cart. Installed image: URL or alt contains installed; hidden from gallery. Metafields: trade_item_description, subtitle, compatibility, specs. Support block is below that story when enabled. Buy box: custom.fitment. Accordions: whats_included, vehicle_fitment, installation, important_notes."
+    },
+    {
+      "type": "header",
+      "content": "Marketing hero (full-bleed)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_marketing_hero",
+      "label": "Show full-width marketing hero above the product",
+      "info": "Optional extra strip above the title block (separate from the installed image story). If desktop image is empty, uses the product featured image. Most liquidation pages use the installed image only (full-bleed layout on desktop is applied there).",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_desktop_image",
+      "label": "Hero background (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile_image",
+      "label": "Hero background (mobile)",
+      "info": "Optional; defaults to the desktop image."
+    },
+    {
+      "type": "text",
+      "id": "hero_kicker",
+      "label": "Hero kicker",
+      "info": "Small line above the title. Clear to hide."
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title (optional)",
+      "info": "Leave blank to use the product title."
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "info": "Clear to hide."
+    },
+    {
+      "type": "checkbox",
+      "id": "select_first_variant",
+      "label": "Select the first available variant",
+      "info": "When disabled, the first product media shows by default until a variant is chosen.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hero_availability_line",
+      "label": "Hero availability line",
+      "info": "Optional line under the hero price (for example shipping timing). Clear the field to hide."
+    },
+    {
+      "type": "header",
+      "content": "Buy box (steering wheel style)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wheel_hero_title",
+      "label": "Show wheel hero title (above delivery)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wheel_hero_line1",
+      "label": "Wheel hero line 1",
+      "default": "Your new wheel awaits."
+    },
+    {
+      "type": "text",
+      "id": "wheel_hero_line2",
+      "label": "Wheel hero line 2",
+      "default": "Make it yours."
+    },
+    {
+      "type": "text",
+      "id": "delivery_heading",
+      "label": "Delivery heading",
+      "default": "Delivery"
+    },
+    {
+      "type": "text",
+      "id": "delivery_sub",
+      "label": "Delivery line (muted, under heading)",
+      "default": "Ships from Sydney",
+      "info": "Shown above stock status (for example origin). Clear to hide."
+    },
+    {
+      "type": "text",
+      "id": "delivery_link_text",
+      "label": "Delivery link text",
+      "default": "Got a question?"
+    },
+    {
+      "type": "text",
+      "id": "price_support_text",
+      "label": "Price subtext",
+      "default": "Includes GST. Afterpay available."
+    },
+    {
+      "type": "text",
+      "id": "reassurance_adr_heading",
+      "label": "ADR block heading",
+      "default": "ADR Certified Steering Wheel Upgrade"
+    },
+    {
+      "type": "textarea",
+      "id": "reassurance_adr_bullets",
+      "label": "ADR bullet lines",
+      "default": "Certified to Australian ADR safety standards\nDesigned for safe integration with factory vehicle systems\nCompliant for road use across Australia"
+    },
+    {
+      "type": "text",
+      "id": "reassurance_adr_link_text",
+      "label": "ADR link text",
+      "default": "Learn more about ADR certification"
+    },
+    {
+      "type": "text",
+      "id": "reassurance_adr_link_url",
+      "label": "ADR link URL",
+      "default": "https://www.pvsautomotive.com.au/pages/pvs-automotive-adr-approved-steering-wheels-for-toyota-landcruiser-legal-safe-upgrade"
+    },
+    {
+      "type": "text",
+      "id": "reassurance_warranty_heading",
+      "label": "Warranty block heading",
+      "default": "Warranty Coverage"
+    },
+    {
+      "type": "textarea",
+      "id": "reassurance_warranty_bullets",
+      "label": "Warranty bullet lines",
+      "default": "Lifetime structural warranty on the steering wheel core\n12-month electronics warranty on the control module\nAustralian-based support from PVS Automotive"
+    },
+    {
+      "type": "header",
+      "content": "Important information"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_important_information_section",
+      "label": "Show Important information section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "important_information_heading",
+      "label": "Heading",
+      "default": "Important information."
+    },
+    {
+      "type": "richtext",
+      "id": "important_information_body",
+      "label": "Body",
+      "default": "<p>These steering wheels are supplied as a core only. Your vehicle's original airbag, steering controls, and rear trim components are transferred over during installation.</p><p>All wheels are designed for OEM-style fitment and are compatible with factory mounting points when installed correctly.</p><p>Professional installation is recommended if you are unfamiliar with steering wheel removal or airbag handling.</p><p>As vehicle specifications may vary between models and years, we recommend confirming compatibility before purchase.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Support (after installed image)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_support_section",
+      "label": "Show support section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "Heading",
+      "default": "Buy direct from PVS."
+    },
+    {
+      "type": "text",
+      "id": "support_subheading",
+      "label": "Subheading",
+      "default": "Get the support to fit it with confidence."
+    },
+    {
+      "type": "image_picker",
+      "id": "support_image",
+      "label": "Support illustration",
+      "info": "Optional. If empty and no URL below, the same default support graphic as the steering wheel upgrade pages is shown."
+    },
+    {
+      "type": "text",
+      "id": "support_image_alt",
+      "label": "Image alt text (optional)",
+      "info": "Used when the image has no alt set in the file details."
+    },
+    {
+      "type": "text",
+      "id": "support_image_external_url",
+      "label": "Support illustration URL (fallback)",
+      "info": "If no image is uploaded, use this URL instead of the built-in default graphic."
+    },
+    {
+      "type": "textarea",
+      "id": "support_body",
+      "label": "Body copy",
+      "default": "When you buy directly from PVS Automotive, you get access to our fitting guides and Australian-based support."
+    },
+    {
+      "type": "text",
+      "id": "support_link_text",
+      "label": "Link text",
+      "default": "Learn more about ADR certification"
+    },
+    {
+      "type": "text",
+      "id": "support_link_url",
+      "label": "Link URL",
+      "default": "https://www.pvsautomotive.com.au/pages/pvs-automotive-adr-approved-steering-wheels-for-toyota-landcruiser-legal-safe-upgrade",
+      "info": "Default matches the ADR reassurance block. Change if this link should go elsewhere."
+    },
+    {
+      "type": "header",
+      "content": "FAQ (below support)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faq_section",
+      "label": "Show Frequently Asked Questions",
+      "default": true,
+      "info": "Universal steering wheel core FAQs. Copy is fixed in the section code for consistency across products."
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "Layout on large screens",
+      "options": [
+        { "value": "stacked", "label": "Stacked" },
+        { "value": "slider", "label": "Slider" }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Media aspect ratio",
+      "options": [
+        { "value": "natural", "label": "Natural" },
+        { "value": "1.33", "label": "Landscape (4:3)" },
+        { "value": "1.77", "label": "Landscape (16:9)" },
+        { "value": "1", "label": "Square" },
+        { "value": "0.75", "label": "Portrait" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "media_crop",
+      "label": "Media crop",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "Enable video looping",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_sync_gallery",
+      "label": "Advance gallery with page scroll (desktop)",
+      "info": "Slider layout only. Large screens (769px+): while the hero is on screen, scrolling maps to gallery slides (opacity crossfade). Pauses briefly after the visitor uses arrows, dots, or swipes the gallery. Respects reduced motion.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "Enable zoom / lightbox",
+      "info": "Not used on this template. Gallery images do not open or magnify on click (Apple-style).",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "zoom_mode",
+      "label": "Zoom mode on large screens",
+      "info": "Not used when zoom is off.",
+      "default": "lightbox",
+      "options": [
+        { "value": "lightbox", "label": "Lightbox" },
+        { "value": "click", "label": "Magnify on click" },
+        { "value": "hover", "label": "Magnify on hover" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lightbox_mobile",
+      "label": "Enable lightbox on mobile",
+      "info": "Not used on this template.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "hover_zoom",
+      "label": "Zoom level",
+      "default": "large",
+      "options": [
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "original", "label": "Original image" }
+      ]
+    },
+    {
+      "type": "radio",
+      "id": "stacked_scroll",
+      "label": "Scroll to variant media (stacked layout)",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "change", "label": "When the variant changes" },
+        { "value": "always", "label": "When the variant changes or the page loads" }
+      ],
+      "default": "always"
+    },
+    {
+      "type": "checkbox",
+      "id": "underline_active",
+      "label": "Underline active media",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "media_arrows",
+      "label": "Show slider arrows",
+      "info": "This template uses an Apple-style gallery (dots + arrows, no thumbnails). Arrows stay visible on all breakpoints.",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "mobile", "label": "Mobile only" },
+        { "value": "desktop", "label": "Large screens only" },
+        { "value": "always", "label": "Always" }
+      ],
+      "default": "always"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_slide_count",
+      "label": "Show slide count",
+      "info": "Off by default. The Apple-style gallery uses dots instead.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "media_thumbs",
+      "label": "Thumbnails on slider layout",
+      "info": "This template hides thumbnails in favour of dot pagination.",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "desktop", "label": "Large screens only" },
+        { "value": "always", "label": "Always" }
+      ],
+      "default": "never"
+    },
+    {
+      "type": "checkbox",
+      "id": "lightbox_thumbnails",
+      "label": "Show thumbnails in lightbox",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "thumb_ratio",
+      "label": "Thumbnail shape",
+      "options": [
+        { "value": "natural", "label": "Natural" },
+        { "value": "1.33", "label": "Landscape" },
+        { "value": "1", "label": "Square" },
+        { "value": "0.75", "label": "Portrait" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "thumb_crop",
+      "label": "Thumbnail crop",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Media background",
+      "info": "Default is transparent so the gallery has no grey panel. Set a colour only if you want a fill behind media.",
+      "default": "#00000000"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Media border",
+      "default": "transparent"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_variants",
+      "label": "Hide variant-attached images from the gallery",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_media_grouping",
+      "label": "Show media only for the selected variant",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "media_grouping_option",
+      "label": "Variant option label for media grouping",
+      "default": "Color,Colour,Couleur,Farbe"
+    },
+    {
+      "type": "header",
+      "content": "Details area"
+    },
+    {
+      "type": "text",
+      "id": "description_heading",
+      "label": "Installed section label (screen readers only)",
+      "info": "Not shown on the page. Used as the accessible name for the full-bleed installed block.",
+      "default": "Installed steering wheel"
+    },
+    {
+      "type": "text",
+      "id": "fitment_heading",
+      "label": "Fitment heading",
+      "default": "Vehicle fitment"
+    },
+    {
+      "type": "text",
+      "id": "fitment_buybox_label",
+      "label": "Fitment title (bold, iPhone style)",
+      "default": "Fitment.",
+      "info": "Shown when custom.fitment is set. One vehicle per line or pipe-separated. Text before ( ) becomes the main line; text inside parentheses becomes the secondary line."
+    },
+    {
+      "type": "text",
+      "id": "fitment_buybox_subtitle",
+      "label": "Fitment subtitle (regular, after title)",
+      "default": "Compatible vehicles.",
+      "info": "Optional second part of the heading, like Apple’s “Which is best for you?” Leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "notes_heading",
+      "label": "Important notes heading",
+      "default": "Important notes"
+    },
+    {
+      "type": "text",
+      "id": "whats_included_heading",
+      "label": "What's included (accordion title)",
+      "default": "What's included"
+    },
+    {
+      "type": "text",
+      "id": "installation_heading",
+      "label": "Installation (accordion title)",
+      "default": "Installation"
+    },
+    {
+      "type": "text",
+      "id": "specs_rail_label",
+      "label": "Specifications label (buy box)",
+      "default": "Specifications"
+    },
+    {
+      "type": "text",
+      "id": "material_label",
+      "label": "Material chip label",
+      "default": "Material"
+    },
+    {
+      "type": "text",
+      "id": "design_label",
+      "label": "Design chip label",
+      "default": "Design"
+    },
+    {
+      "type": "header",
+      "content": "Related products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_products",
+      "label": "Show related products",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Related products heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "related_products_count",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "label": "Maximum products",
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "variant-picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "selector_style",
+          "label": "Selector style",
+          "options": [
+            { "value": "buttons", "label": "Buttons" },
+            { "value": "dropdown", "label": "Dropdown" }
+          ],
+          "default": "buttons"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_dynamic_availability",
+          "label": "Dynamic availability",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_backorder_text",
+          "label": "Show backorder text",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Size chart"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_size_chart",
+          "label": "Enable size chart",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "size_chart_variant",
+          "label": "Option name",
+          "default": "Size"
+        },
+        {
+          "type": "page",
+          "id": "size_chart_page",
+          "label": "Size chart page"
+        }
+      ]
+    },
+    {
+      "type": "buy-buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_qty_selector",
+          "label": "Show quantity selector",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_dynamic_checkout",
+          "label": "Show dynamic checkout button",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pickup_availability",
+          "label": "Show pickup availability",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "label": "Show gift card recipient form",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Liq. steering wheel",
+      "blocks": [
+        {
+          "type": "variant-picker",
+          "settings": {
+            "selector_style": "buttons",
+            "enable_dynamic_availability": true,
+            "show_backorder_text": false,
+            "enable_size_chart": false
+          }
+        },
+        {
+          "type": "buy-buttons",
+          "settings": {
+            "show_qty_selector": true,
+            "enable_dynamic_checkout": true,
+            "show_pickup_availability": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

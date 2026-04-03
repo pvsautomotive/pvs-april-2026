@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Flicker, interference, or image cuts in and out",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-cameras",
+        "breadcrumb_hub_label": "Cameras",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "camera interference, ground loop, coax, alternator noise, reverse camera, camera flicker, alternator noise camera, ground loop video, RPM interference, LED tail interference camera, coax routing, camera flashing, picture drops out, fuzzy when engine running, reverse camera flickers, picture flashes, camera cuts in and out, noise when engine on, alternator whine camera, interfering reverse image, reversing camera, backup cam not working, rear camera black, camera no signal",
+        "search_index_extra": "camera flashing, picture drops out, fuzzy when engine running, reverse camera flickers, picture flashes, camera cuts in and out, noise when engine on, alternator whine camera, interfering reverse image",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note if it happens engine off vs on, and whether accessories (LEDs, winch, fridge) are running.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Camera%20flicker%20interference",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Image stable with engine off; worse at idle or when RPM rises.</li><li>Flicker correlates with indicators, high-beam, or accessories.</li><li>Wiggling the harness changes symptom intensity.</li></ul>",
+            "cause": "<ul><li><strong>Power noise</strong> on the same circuit as sensitive electronics.</li><li><strong>Poor ground</strong> or “ground” through tailgate hinges only.</li><li><strong>Unshielded runs</strong> parallel to high-current cables.</li><li><strong>Failing connector</strong> with micro-arcing in damp dust.</li></ul>",
+            "fix": "<ol><li>Reroute coax away from alternator charge leads, winch battery cables, and PWM wiring where possible.</li><li>Verify camera and headunit share a quality chassis/audio ground philosophy per your diagram - star grounds beat daisy chains.</li><li>Re-seat extensions; dielectric grease only where the manufacturer allows.</li><li>If noise follows RPM only, treat as charging-system coupled - inspect alternator health and big-three style grounds on heavy builds.</li></ol>",
+            "notes": "<p>Related: <a href=\"/pages/support-cameras-cable-extension-shielding\">Coax extensions and shielding</a> · <a href=\"/pages/support-audio-troubleshoot-whine\">Alternator whine (audio)</a> (similar ground philosophy).</p>",
+            "problem": "<ul><li>Camera picture flickers, cuts out, or worsens with RPM or accessories.</li></ul>",
+            "quick_answer": "Rolling bars or flicker are commonly from the coax running beside high-current cables. Reroute the video cable away from alternator charge leads, winch feeds, and noisy PWM wiring.",
+            "use_this_if": "<ul><li>Image <strong>flickers, cuts out, or follows RPM</strong> / accessories (noise on the coax or supply), not a fresh format mismatch only.</li><li>Clean black from new install → fix <a href=\"/pages/support-cameras-ahd-vs-cvbs-ntsc\">format</a> and <a href=\"/pages/support-cameras-troubleshoot-black-or-wrong-picture\">picture troubleshoot</a> first.</li><li>Long runs / joins → <a href=\"/pages/support-cameras-cable-extension-shielding\">Coax extensions &amp; shielding</a>. Engine noise in <em>audio</em> → <a href=\"/pages/support-audio-troubleshoot-whine\">alternator whine</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Coax extensions, shielding, and connector care",
+            "url": "/pages/support-cameras-cable-extension-shielding"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Cameras knowledge base",
+            "url": "/pages/support-cameras"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

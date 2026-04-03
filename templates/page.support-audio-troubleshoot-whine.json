@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Alternator whine or buzz that follows engine RPM",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-audio",
+        "breadcrumb_hub_label": "Audio",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "alternator whine ground loop car audio RCA troubleshooting, alternator whine, engine RPM noise, ground loop RCA, charging system noise, big three ground, RCA routing power, engine noise through speakers, whine through speakers, buzzing follows rpm, alternator noise speakers, engine noise stereo, ground loop car audio, wine noise, alternator whine speakers",
+        "search_index_extra": "engine noise through speakers, whine through speakers, buzzing follows rpm, alternator noise speakers, engine noise stereo, ground loop car audio, wine noise",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note big-three upgrades, dual battery, winch feed paths, and RCA routing.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Audio%20whine",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>Pitch rises and falls with RPM.</li><li>Often changes when headlights or fans load the charging system.</li><li>May worsen when phone charges from the same headunit USB.</li></ul>",
+            "cause": "<ul><li><strong>Different ground potentials</strong> between headunit, amp, and chassis.</li><li><strong>RCA running parallel</strong> to alternator charge cable.</li><li><strong>Poor alternator health</strong> or missing engine ground strap.</li></ul>",
+            "fix": "<ol><li>Temporarily re-route RCAs away from power bundles - retest before permanent dressing.</li><li>Confirm amp ground length and point per best practice (short to clean metal).</li><li>On heavy 4WD builds, review charging system health - noise can be a symptom and a sound problem.</li></ol>",
+            "notes": "<p>Camera interference users: similar grounding discipline in <a href=\"/pages/support-cameras-troubleshoot-flicker-interference\">camera flicker guide</a>.</p>",
+            "problem": "<ul><li>Buzz or whine that follows engine RPM through the audio system.</li></ul>",
+            "quick_answer": "Whine that follows engine RPM is usually picked up through power or RCA routing. Reroute audio leads away from alternator and charge cables, then confirm the amp has a short, clean ground."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Line vs speaker-level",
+            "url": "/pages/support-audio-line-vs-speaker-level"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Audio knowledge base",
+            "url": "/pages/support-audio"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

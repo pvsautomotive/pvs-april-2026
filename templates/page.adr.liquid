@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PVS Automotive – ADR Steering Wheels</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {{ 'page-sticky-subnav.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    /* ---------------- VARIABLES (shared width + typography tokens) ---------------- */
+    /* --header-height: from theme.liquid + main.js only; do not override here */
+    :root {
+      --subnav-height: 48px;
+      --sticky-stack-height: calc(var(--header-height) + var(--subnav-height));
+      --z-subnav: 25;
+      --content-max-width: 1200px;
+      --text-caption: 12px;
+      --text-support: 14px;
+      --text-body: 16px;
+      --text-subheading: 20px;
+      --text-section-heading: 28px;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --adr-side-padding: 24px;
+      --adr-section-spacing: 80px;
+
+      /* Colors */
+      --adr-bg-page: #f9fafb;
+      --adr-bg-surface: #ffffff;
+
+      /* Updated Colors: Softer Headings */
+      --adr-text-main: #475569;     /* Body text: Slate-600 */
+      --adr-text-headings: #334155; /* Headings: Slate-700 */
+      --adr-text-muted: #64748b;
+
+      --adr-border: #e2e8f0;
+      --adr-accent: #e00020;        /* PVS Red */
+
+      /* UI Elements */
+      --adr-radius-card: 12px;
+      --adr-radius-hero: 16px;
+      --adr-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --adr-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    }
+
+    /* ---------------- RESET & BASE ---------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--adr-bg-page);
+      color: var(--adr-text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.25;
+      margin: 0;
+      color: var(--adr-text-headings);
+    }
+
+    /* ---------------- LAYOUT CONTAINER ---------------- */
+    main.adr-page {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 40px var(--adr-side-padding) 80px;
+    }
+
+    @media (min-width: 1280px) {
+      main.adr-page { padding-inline: 0; }
+    }
+
+    /* ---------------- HERO SECTION ---------------- */
+    .adr-hero {
+      position: relative;
+      border-radius: var(--adr-radius-hero);
+      overflow: hidden;
+      min-height: 520px;
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .adr-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .adr-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+    }
+
+    .adr-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+        rgba(2,6,23,0.95) 0%,
+        rgba(2,6,23,0.85) 45%,
+        rgba(2,6,23,0.4) 70%,
+        rgba(2,6,23,0.1) 100%);
+      z-index: 1;
+    }
+
+    .adr-hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 64px 56px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .adr-hero-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #ffffff !important;
+    }
+
+    .adr-hero-eyebrow {
+      font-size: var(--text-caption);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .adr-hero-sub {
+      font-size: var(--text-body);
+      color: #e2e8f0;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .adr-hero-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px;
+      font-size: var(--text-support);
+      color: #f1f5f9;
+    }
+
+    .adr-hero-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .adr-hero-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--adr-accent);
+      position: absolute;
+      left: 0;
+      top: 9px;
+    }
+
+    .adr-hero-list strong {
+      color: #ffffff;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .adr-hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .adr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border-radius: 99px;
+      font-size: var(--text-support);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .adr-btn-primary {
+      background: var(--adr-accent);
+      color: #fff;
+      border: 1px solid var(--adr-accent);
+      box-shadow: 0 4px 12px rgba(224, 0, 32, 0.4);
+    }
+
+    .adr-btn-primary:hover {
+      background: #c2001b;
+      border-color: #c2001b;
+      transform: translateY(-1px);
+    }
+
+    .adr-btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .adr-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #fff;
+    }
+
+    .adr-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .adr-stat h3 {
+      font-size: var(--text-support);
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .adr-stat p {
+      font-size: var(--text-caption);
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .adr-hero-image-wrapper {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      aspect-ratio: 4/3;
+    }
+
+    .adr-hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .adr-hero-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: var(--text-caption);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .adr-hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    /* Sticky nav uses shared page-sticky-subnav.css (same style as Urnieta/LC76) */
+    .adr-page .page-sticky-subnav { --page-sticky-accent: var(--adr-accent); --page-sticky-link-active: var(--adr-text-headings); }
+    .adr-page .page-sticky-subnav { margin: 0 calc(-1 * var(--adr-side-padding)); }
+
+    /* ---------------- SECTIONS GENERAL ---------------- */
+    .adr-section {
+      padding: var(--adr-section-spacing) 0;
+      border-bottom: 1px solid var(--adr-border);
+      scroll-margin-top: var(--sticky-stack-height);
+    }
+
+    .adr-section:last-child { border-bottom: none; }
+
+    .adr-section-header {
+      max-width: 760px;
+      margin-bottom: 32px;
+    }
+
+    .adr-section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--adr-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+
+    .adr-section-header h2 {
+      font-size: var(--text-section-heading);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .adr-section-header p {
+      font-size: var(--text-body);
+      color: var(--adr-text-muted);
+      margin: 0;
+    }
+
+    /* ---------------- WHY ADR (CARDS) ---------------- */
+    .adr-whyadr-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .adr-body-text { max-width: 480px; }
+
+    .adr-body-text p {
+      font-size: var(--text-body);
+      color: var(--adr-text-main);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .adr-cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .adr-whyadr-card {
+      background: var(--adr-bg-surface);
+      border: 1px solid var(--adr-border);
+      border-radius: var(--adr-radius-card);
+      padding: 22px 24px;
+      box-shadow: var(--adr-shadow-card);
+      transition: transform 0.2s ease;
+    }
+
+    .adr-whyadr-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--adr-shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .adr-whyadr-card h3 {
+      font-size: var(--text-body);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .adr-whyadr-card p {
+      font-size: var(--text-support);
+      color: var(--adr-text-muted);
+      margin: 0;
+    }
+
+    /* ---------------- ENGINEERING PROCESS ---------------- */
+    .adr-process {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .adr-process li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      padding: 20px;
+      background: var(--adr-bg-surface);
+      border-radius: var(--adr-radius-card);
+      border: 1px solid var(--adr-border);
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .adr-process li:hover { border-color: #cbd5e1; }
+
+    .adr-step-index {
+      width: 36px;
+      height: 36px;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-caption);
+      font-weight: 700;
+    }
+
+    .adr-process h3 {
+      font-size: var(--text-body);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .adr-process p {
+      font-size: var(--text-support);
+      color: var(--adr-text-muted);
+      margin: 0;
+    }
+
+    .adr-process-meta {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .adr-chip {
+      padding: 6px 16px;
+      background: #fff;
+      border: 1px solid var(--adr-border);
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--adr-text-muted);
+    }
+
+    /* ---------------- LAB GALLERY ---------------- */
+    .adr-lab-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .adr-lab-item {
+      position: relative;
+      border-radius: var(--adr-radius-card);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      background: #0f172a;
+    }
+
+    .adr-lab-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      opacity: 0.9;
+    }
+
+    .adr-lab-item:hover img {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .adr-lab-caption {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .adr-lab-caption h3 {
+      color: #fff;
+      font-size: var(--text-body);
+      margin-bottom: 4px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .adr-lab-caption p {
+      color: #e2e8f0;
+      font-size: var(--text-support);
+      margin: 0;
+    }
+
+    /* ---------------- STANDARDS GRID ---------------- */
+    .adr-standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .adr-standard {
+      background: var(--adr-bg-surface);
+      padding: 24px;
+      border: 1px solid var(--adr-border);
+      border-radius: var(--adr-radius-card);
+      height: 100%;
+    }
+
+    .adr-standard-code {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #f1f5f9;
+      color: var(--adr-text-headings);
+      font-size: var(--text-caption);
+      font-weight: 700;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .adr-standard h3 {
+      font-size: var(--text-support);
+      margin-bottom: 6px;
+    }
+
+    .adr-standard p {
+      font-size: var(--text-support);
+      color: var(--adr-text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ---------------- TIMELINE ---------------- */
+    .adr-timeline {
+      position: relative;
+      padding-left: 32px;
+      border-left: 2px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .adr-timeline-item { position: relative; }
+
+    .adr-timeline-dot {
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border: 3px solid var(--adr-accent);
+      border-radius: 50%;
+      position: absolute;
+      left: -39px;
+      top: 3px;
+    }
+
+    .adr-timeline-year {
+      font-size: var(--text-caption);
+      font-weight: 700;
+      color: var(--adr-text-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .adr-timeline-item h3 {
+      font-size: var(--text-body);
+      margin-bottom: 6px;
+    }
+
+    .adr-timeline-item p {
+      font-size: var(--text-support);
+      color: var(--adr-text-muted);
+      margin: 0;
+    }
+
+    /* ---------------- FAQ ---------------- */
+    .adr-faq-list { max-width: 800px; }
+
+    .adr-faq-group-title {
+      font-size: var(--text-caption);
+      font-weight: 700;
+      color: var(--adr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 32px 0 12px;
+    }
+
+    .adr-faq-group-title:first-child { margin-top: 0; }
+
+    details.adr-faq-item {
+      background: var(--adr-bg-surface);
+      border: 1px solid var(--adr-border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.adr-faq-item summary {
+      padding: 16px 20px;
+      cursor: pointer;
+      font-size: var(--text-support);
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--adr-text-headings);
+    }
+
+    details.adr-faq-item summary::-webkit-details-marker { display: none; }
+
+    details.adr-faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--adr-text-muted);
+    }
+
+    details.adr-faq-item[open] summary::after { content: "-"; }
+
+    details.adr-faq-item[open] { box-shadow: var(--adr-shadow-card); }
+
+    .adr-faq-body {
+      padding: 0 20px 20px;
+      font-size: var(--text-support);
+      color: var(--adr-text-muted);
+      line-height: 1.6;
+    }
+
+    /* ---------------- RANGE GRID ---------------- */
+    .adr-range-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .adr-range-card {
+      background: var(--adr-bg-surface);
+      border: 1px solid var(--adr-border);
+      border-radius: var(--adr-radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .adr-range-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--adr-shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .adr-range-img-wrapper {
+      position: relative;
+      background: radial-gradient(circle at center, #334155 0%, #0f172a 100%);
+      aspect-ratio: 1/1;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .adr-range-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .adr-range-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .adr-range-body h3 {
+      font-size: var(--text-support);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .adr-range-meta {
+      font-size: var(--text-caption);
+      color: var(--adr-text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .adr-range-cta { margin-top: auto; }
+
+    .adr-range-cta a {
+      font-size: var(--text-caption);
+      font-weight: 600;
+      color: var(--adr-text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .adr-range-cta a:hover { color: var(--adr-accent); }
+
+    /* ---------------- CONTACT ---------------- */
+    .adr-contact-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .adr-contact-actions { max-width: 480px; }
+
+    .adr-contact-actions p {
+      margin-bottom: 24px;
+      color: var(--adr-text-main);
+    }
+
+    .adr-contact-actions .adr-btn {
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .adr-contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 32px;
+    }
+
+    .adr-btn-outline {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: var(--adr-text-headings);
+    }
+
+    .adr-btn-outline:hover {
+      border-color: var(--adr-text-headings);
+      background: #f1f5f9;
+    }
+
+    .adr-director-note {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 32px;
+      border-radius: var(--adr-radius-card);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .adr-director-note::before {
+      content: "“";
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 120px;
+      color: rgba(255,255,255,0.05);
+      font-family: serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .adr-director-note h3 {
+      font-size: var(--text-caption);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .adr-director-note p {
+      font-size: var(--text-support);
+      line-height: 1.7;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+
+    .adr-director-sign {
+      margin-top: 24px;
+      font-size: var(--text-caption);
+      font-style: italic;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 12px;
+      display: inline-block;
+    }
+
+    /* ---------------- RESPONSIVE MEDIA QUERIES ---------------- */
+    @media (max-width: 1024px) {
+      .adr-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 48px 32px;
+        text-align: left;
+      }
+
+      .adr-hero-text, .adr-hero-sub {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .adr-hero-ctas { justify-content: flex-start; }
+
+      .adr-hero-image-wrapper {
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .adr-whyadr-grid,
+      .adr-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .adr-contact-actions,
+      .adr-body-text { max-width: 100%; }
+
+      .adr-range-grid { grid-template-columns: repeat(2, 1fr); }
+      .adr-standards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      main.adr-page { padding: 24px 20px 60px; }
+
+      .adr-nav-wrap { margin: 0 -20px; }
+
+      .adr-hero-inner { padding: 40px 20px; }
+
+      .adr-hero-text h1 { font-size: 26px; }
+
+      .adr-hero-stats {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 20px;
+      }
+
+      .adr-lab-gallery { grid-template-columns: 1fr; }
+      .adr-standards-grid { grid-template-columns: 1fr; }
+      .adr-contact-buttons .adr-btn { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .adr-range-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="adr-page" id="adr-top">
+
+  <!-- Sticky subnav – shared page-sticky-subnav (same style as Urnieta/LC76) -->
+  {% capture adr_sticky_links %}
+    <button type="button" class="page-sticky-subnav__link is-active" data-scroll="#overview">Overview</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#why-adr">Why ADR</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#design-testing">Testing</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#lab">Lab</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#standards">Standards</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#faq">FAQ</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#range">Range</button>
+    <button type="button" class="page-sticky-subnav__link" data-scroll="#contact">Contact</button>
+  {% endcapture %}
+  {% render 'page-sticky-subnav', title: 'ADR Steering Wheels', link_content: adr_sticky_links %}
+
+  <section class="adr-hero" id="overview">
+    <div class="adr-hero-bg">
+      <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-HERO.png"
+           alt="ADR steering wheel in lab testing environment">
+    </div>
+    <div class="adr-hero-overlay"></div>
+
+    <div class="adr-hero-inner">
+      <div class="adr-hero-text">
+        <span class="adr-hero-eyebrow">PVS ADR Program</span>
+        <h1 class="adr-hero-title">ADR Steering Wheels</h1>
+        <p class="adr-hero-sub">
+          Built and tested with key Toyota platforms in mind including LandCruiser 70 Series, 200 Series,
+          250 Prado and 300 Series so your vehicle stays legal, insurable and safe on Australian roads.
+        </p>
+
+        <ul class="adr-hero-list">
+          <li>
+            <strong>ADR Focused Design.</strong><br>
+            Steering frames and mounting are engineered around Australian Design Rule requirements.
+          </li>
+          <li>
+            <strong>Airbag And Horn Integration.</strong><br>
+            Built around original modules and wiring wherever applicable.
+          </li>
+          <li>
+            <strong>Independent Engineering Assessment.</strong><br>
+            Assessed by a qualified automotive engineer to confirm no compromise to applicable ADR compliance when installed correctly.
+          </li>
+        </ul>
+
+        <div class="adr-hero-ctas">
+          <a href="/collections/steering-wheels" class="adr-btn adr-btn-primary">
+            View ADR Steering Wheels
+          </a>
+          <a href="mailto:info@pvsautomotive.com.au" class="adr-btn adr-btn-secondary">
+            Talk To Our Team
+          </a>
+        </div>
+
+        <div class="adr-hero-stats">
+          <div class="adr-stat">
+            <h3>Multiple Standards</h3>
+            <p>General safety, steering performance &amp; horn integrity.</p>
+          </div>
+          <div class="adr-stat">
+            <h3>Independent Engineer</h3>
+            <p>Assessment documents available on request.</p>
+          </div>
+          <div class="adr-stat">
+            <h3>Since 2017</h3>
+            <p>From first concept through to ongoing refinement.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="adr-hero-image-wrapper">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-HERO.png"
+             alt="ADR steering wheel in test rig">
+        <div class="adr-hero-tag">
+          <span class="adr-hero-tag-dot"></span>
+          <span>ADR Program • Assessed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="adr-section" id="why-adr">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">Why ADR Matters</div>
+      <h2>Keep Your Steering Wheel In Line With Factory Safety Rules</h2>
+    </div>
+
+    <div class="adr-whyadr-grid">
+      <div class="adr-body-text">
+        <p>
+          ADR (Australian Design Rules) are the same standards your vehicle was built to at the factory.
+          An ADR steering wheel upgrade is about keeping it that way.
+        </p>
+        <p>
+          Every vehicle sold in Australia goes through testing for steering, airbag safety and occupant protection.
+          Swapping the factory wheel for an untested part means changing a safety critical component with no data on how it behaves in a crash.
+        </p>
+        <p>
+          A PVS ADR steering wheel is engineered as part of the steering and restraint system. That means design
+          decisions and performance are documented and repeatable instead of guessed from appearance alone.
+        </p>
+      </div>
+
+      <div class="adr-cards-col">
+        <div class="adr-whyadr-card">
+          <h3>Legal Compliance</h3>
+          <p>Designed with applicable ADR requirements in mind and supported by independent engineering assessment.</p>
+        </div>
+        <div class="adr-whyadr-card">
+          <h3>Insurance Confidence</h3>
+          <p>Backed by documented engineering assessment rather than cosmetic changes only.</p>
+        </div>
+        <div class="adr-whyadr-card">
+          <h3>Occupant Safety</h3>
+          <p>Steering and restraint behaviour are considered together from the start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="adr-section" id="design-testing">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">Engineering Path</div>
+      <h2>From CAD To Assessed Hardware</h2>
+      <p>
+        Every ADR steering wheel follows a defined engineering and assessment path from first sketch to production wheel.
+      </p>
+    </div>
+
+    <ul class="adr-process">
+      <li>
+        <div class="adr-step-index">01</div>
+        <div>
+          <h3>Concept And CAD Design</h3>
+          <p>Frame, spokes and mounting are modelled from day one around applicable ADR requirements for each platform.</p>
+        </div>
+      </li>
+      <li>
+        <div class="adr-step-index">02</div>
+        <div>
+          <h3>Prototyping And Bench Testing</h3>
+          <p>Production intent materials are reviewed for load, vibration and long term durability.</p>
+        </div>
+      </li>
+      <li>
+        <div class="adr-step-index">03</div>
+        <div>
+          <h3>Airbag And System Checks</h3>
+          <p>Wheel, column and restraint system are reviewed together to ensure intended operation.</p>
+        </div>
+      </li>
+      <li>
+        <div class="adr-step-index">04</div>
+        <div>
+          <h3>On Vehicle Validation</h3>
+          <p>Validation with real vehicles and real conditions in mind, including rough road use.</p>
+        </div>
+      </li>
+      <li>
+        <div class="adr-step-index">05</div>
+        <div>
+          <h3>Independent Engineering Assessment</h3>
+          <p>Assessment is documented by a qualified automotive engineer before release.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="adr-process-meta">
+      <div class="adr-chip">Structural Review</div>
+      <div class="adr-chip">Airbag Integration</div>
+      <div class="adr-chip">Steering Performance</div>
+      <div class="adr-chip">Independent Assessment</div>
+    </div>
+  </section>
+
+  <section class="adr-section" id="lab">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">Test Environment</div>
+      <h2>Inside The ADR Test Environment</h2>
+      <p>
+        A look at the kind of work that sits behind a steering wheel upgrade built with ADR requirements in mind.
+      </p>
+    </div>
+
+    <div class="adr-lab-gallery">
+      <article class="adr-lab-item">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-LAB-SLED.png"
+             alt="Crash sled style testing for ADR steering wheel assessment">
+        <div class="adr-lab-caption">
+          <h3>Crash Sled Testing</h3>
+          <p>Impact pulses are used to replicate full and offset frontal style crashes.</p>
+        </div>
+      </article>
+
+      <article class="adr-lab-item">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-LAB-AIRBAG.png"
+             alt="Airbag deployment check with ADR steering wheel installed">
+        <div class="adr-lab-caption">
+          <h3>Airbag Deployment</h3>
+          <p>High speed footage confirms deployment timing and clearances around the driver.</p>
+        </div>
+      </article>
+
+      <article class="adr-lab-item">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-LAB-SENSORS.png"
+             alt="Instrumentation on ADR steering wheel assessment">
+        <div class="adr-lab-caption">
+          <h3>Instrumentation</h3>
+          <p>Sensors record steering loads, deformation and movement during testing.</p>
+        </div>
+      </article>
+
+      <article class="adr-lab-item">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-LAB-INSPECTION.png"
+             alt="Engineer inspecting ADR steering wheel after assessment">
+        <div class="adr-lab-caption">
+          <h3>Post Test Inspection</h3>
+          <p>Frames and mounting points are checked against design limits.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="adr-section" id="standards">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">ADR References</div>
+      <h2>ADR Standards Considered</h2>
+      <p>
+        Steering wheels sit in the middle of several ADR requirements. Here are some of the key areas that shape our designs.
+      </p>
+    </div>
+
+    <div class="adr-standards-grid">
+      <article class="adr-standard">
+        <span class="adr-standard-code">ADR 42/05</span>
+        <h3>General Safety Requirements</h3>
+        <p>Covers basic steering safety and installation requirements.</p>
+      </article>
+      <article class="adr-standard">
+        <span class="adr-standard-code">ADR 69/00</span>
+        <h3>Full Frontal Impact</h3>
+        <p>Used as a reference when considering occupant safety in a head on crash.</p>
+      </article>
+      <article class="adr-standard">
+        <span class="adr-standard-code">ADR 73/00</span>
+        <h3>Offset Frontal Impact</h3>
+        <p>Used as a reference when considering off centre impacts and survival space.</p>
+      </article>
+      <article class="adr-standard">
+        <span class="adr-standard-code">ADR 90/00</span>
+        <h3>Steering System Performance</h3>
+        <p>Looks at steering control and performance requirements.</p>
+      </article>
+      <article class="adr-standard">
+        <span class="adr-standard-code">ADR 94/00</span>
+        <h3>Horn System Integrity</h3>
+        <p>Horn wiring and controls need to remain reliable after the upgrade.</p>
+      </article>
+      <article class="adr-standard">
+        <span class="adr-standard-code">ADR 93/00</span>
+        <h3>Forward Field Of View</h3>
+        <p>Ensures visibility is not adversely affected by the steering wheel.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="adr-section" id="timeline">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">Program History</div>
+      <h2>Our ADR Journey</h2>
+      <p>
+        The program has grown over several years from first ideas to a complete steering wheel range.
+      </p>
+    </div>
+
+    <div class="adr-timeline">
+      <div class="adr-timeline-item">
+        <div class="adr-timeline-dot"></div>
+        <span class="adr-timeline-year">2017</span>
+        <h3>Program Begins</h3>
+        <p>Initial concepts, packaging studies and CAD work for key Toyota platforms.</p>
+      </div>
+      <div class="adr-timeline-item">
+        <div class="adr-timeline-dot"></div>
+        <span class="adr-timeline-year">2019</span>
+        <h3>Prototypes</h3>
+        <p>Structural and airbag compatibility work starts on early wheels.</p>
+      </div>
+      <div class="adr-timeline-item">
+        <div class="adr-timeline-dot"></div>
+        <span class="adr-timeline-year">2020</span>
+        <h3>Lab And Road Validation</h3>
+        <p>Assessment work expands across multiple platforms and conditions.</p>
+      </div>
+      <div class="adr-timeline-item">
+        <div class="adr-timeline-dot"></div>
+        <span class="adr-timeline-year">2023</span>
+        <h3>First ADR Steering Wheel Range</h3>
+        <p>Steering wheels for popular Toyota platforms are released with documented assessment behind them.</p>
+      </div>
+      <div class="adr-timeline-item">
+        <div class="adr-timeline-dot"></div>
+        <span class="adr-timeline-year">2025</span>
+        <h3>Expanded Coverage</h3>
+        <p>New wheel styles and more platforms are added as the program grows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="adr-section" id="faq">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">ADR Questions</div>
+      <h2>ADR FAQ</h2>
+      <p>Answers to some of the common questions we get about ADR and steering wheel upgrades.</p>
+    </div>
+
+    <div class="adr-faq-list">
+      <div class="adr-faq-group-title">Legality And Insurance</div>
+
+      <details class="adr-faq-item">
+        <summary>Are ADR Steering Wheels Legal?</summary>
+        <div class="adr-faq-body">
+          <p>
+            ADR steering wheels are designed and independently assessed with Australian Design Rules in mind.
+            Modifications can be treated differently depending on state requirements. If you are unsure, check your local rules and speak with an engineer or registration authority.
+          </p>
+        </div>
+      </details>
+
+      <details class="adr-faq-item">
+        <summary>Do I Need To Tell My Insurer?</summary>
+        <div class="adr-faq-body">
+          <p>
+            Many insurers treat a properly engineered steering wheel as an acceptable modification, but it is safest to update your policy with any significant change to the vehicle.
+          </p>
+        </div>
+      </details>
+
+      <details class="adr-faq-item">
+        <summary>What Does "Independently Assessed" Mean?</summary>
+        <div class="adr-faq-body">
+          <p>
+            It means a qualified automotive engineer has assessed the steering wheel and installation approach to confirm it does not compromise applicable ADR compliance when installed correctly.
+          </p>
+        </div>
+      </details>
+
+      <div class="adr-faq-group-title">Safety And Airbag Systems</div>
+
+      <details class="adr-faq-item">
+        <summary>What About The Airbag?</summary>
+        <div class="adr-faq-body">
+          <p>
+            Airbag integration, clearances and wiring are considered as part of the engineering and assessment approach. Professional installation is always recommended for any safety related component.
+          </p>
+        </div>
+      </details>
+
+      <details class="adr-faq-item">
+        <summary>Why Are Cheap Replica Wheels A Risk?</summary>
+        <div class="adr-faq-body">
+          <p>
+            Replica wheels often copy the look of a factory wheel but not the structure behind the trim. Without design data and assessment documentation, there is no reliable way to know how they will behave or how they may affect the airbag system.
+          </p>
+        </div>
+      </details>
+
+      <div class="adr-faq-group-title">Fitment And Compatibility</div>
+
+      <details class="adr-faq-item">
+        <summary>Do Wheels Need To Be Platform Specific?</summary>
+        <div class="adr-faq-body">
+          <p>
+            Yes. Steering column design, splines, controls and airbag modules vary between platforms. Wheels are designed around specific vehicles, not a one size fits all approach.
+          </p>
+        </div>
+      </details>
+
+      <details class="adr-faq-item">
+        <summary>Will I Get An Airbag Or SRS Light?</summary>
+        <div class="adr-faq-body">
+          <p>
+            When installed correctly using the correct module and clockspring, an ADR steering wheel should not trigger warning lights. Professional installation is recommended.
+          </p>
+        </div>
+      </details>
+
+      <details class="adr-faq-item">
+        <summary>Important Compliance Note</summary>
+        <div class="adr-faq-body">
+          <p>
+            PVS Automotive ADR Steering Wheels are independently assessed by qualified automotive engineers to ensure they do not compromise applicable Australian Design Rules when installed correctly.
+            These products are not issued with federal component approval under the Road Vehicle Standards Act.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="adr-section" id="range">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">Vehicle Coverage</div>
+      <h2>ADR Steering Wheels For Toyota</h2>
+      <p>Steering wheels developed for some of the most popular Toyota platforms.</p>
+    </div>
+
+    <div class="adr-range-grid">
+      <article class="adr-range-card">
+        <div class="adr-range-img-wrapper">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-RANGE-70SERIES.png"
+               alt="ADR steering wheel for 70 Series LandCruiser">
+          <div class="adr-range-tag">ADR Program</div>
+        </div>
+        <div class="adr-range-body">
+          <h3>70 Series LandCruiser</h3>
+          <div class="adr-range-meta">
+            Forged carbon and leather • OEM airbag compatible.
+          </div>
+          <div class="adr-range-cta">
+            <a href="/collections/steering-wheels">
+              View Product <span>→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="adr-range-card">
+        <div class="adr-range-img-wrapper">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-RANGE-200SERIES.png"
+               alt="ADR steering wheel for 200 Series LandCruiser">
+          <div class="adr-range-tag">ADR Program</div>
+        </div>
+        <div class="adr-range-body">
+          <h3>200 Series LandCruiser</h3>
+          <div class="adr-range-meta">
+            Platform specific hub • retains factory controls.
+          </div>
+          <div class="adr-range-cta">
+            <a href="/collections/steering-wheels">
+              View Product <span>→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="adr-range-card">
+        <div class="adr-range-img-wrapper">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-RANGE-250PRADO.png"
+               alt="ADR steering wheel for 250 Prado">
+          <div class="adr-range-tag">ADR Program</div>
+        </div>
+        <div class="adr-range-body">
+          <h3>250 Prado</h3>
+          <div class="adr-range-meta">
+            Wheel options shaped around the new 250 platform.
+          </div>
+          <div class="adr-range-cta">
+            <a href="/collections/steering-wheels">
+              View Product <span>→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="adr-range-card">
+        <div class="adr-range-img-wrapper">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/PLACEHOLDER-ADR-RANGE-300SERIES.png"
+               alt="ADR steering wheel for 300 Series LandCruiser">
+          <div class="adr-range-tag">ADR Program</div>
+        </div>
+        <div class="adr-range-body">
+          <h3>300 Series LandCruiser</h3>
+          <div class="adr-range-meta">
+            Steering wheel solutions developed for supported 300 Series models.
+          </div>
+          <div class="adr-range-cta">
+            <a href="/collections/steering-wheels">
+              View Product <span>→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="adr-section" id="contact">
+    <div class="adr-section-header">
+      <div class="adr-section-kicker">Documentation &amp; Trade Support</div>
+      <h2>Documentation And Trade Support</h2>
+    </div>
+
+    <div class="adr-contact-grid">
+      <div class="adr-contact-actions">
+        <p>
+          Need paperwork for an inspection, engineering report or insurance file? Our team can provide supporting
+          information and guidance.
+        </p>
+        <p>
+          Whether you are a vehicle owner, workshop, dealer or assessor, we can help with ADR summaries, fitment advice
+          and supporting documents where available.
+        </p>
+
+        <div class="adr-contact-buttons">
+          <a href="mailto:info@pvsautomotive.com.au" class="adr-btn adr-btn-primary">
+            Email Our Team
+          </a>
+          <a href="/pages/contact-us" class="adr-btn adr-btn-outline">
+            Contact Form / Workshop Enquiries
+          </a>
+        </div>
+      </div>
+
+      <aside class="adr-director-note">
+        <h3>A Note From Our Director</h3>
+        <p>
+          For us, ADR is not just a tick in a box. It is the baseline we build every safety related product against.
+          The aim is to combine a better driving feel with respect for the engineering that keeps people safe.
+        </p>
+        <p>
+          Every steering wheel in this program represents years of design work, testing and refinement so when you bolt
+          it to your vehicle you know what you are driving behind.
+        </p>
+        <div class="adr-director-sign">
+          Jamie Drivas<br>
+          Director, PVS Automotive
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const scroll = (sel) => {
+    const el = document.querySelector(sel);
+    if (el) {
+      const headerOffset = 130;
+      const elementPosition = el.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+  }
+
+  const navLinks = document.querySelectorAll('.page-sticky-subnav__link');
+  navLinks.forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    scroll(b.dataset.scroll);
+  }));
+
+  const sections = document.querySelectorAll('section[id]');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => link.classList.remove('is-active'));
+        const activeLink = document.querySelector(`.page-sticky-subnav__link[data-scroll="#${id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('is-active');
+          activeLink.parentElement.scrollTo({ left: activeLink.offsetLeft - 20, behavior: 'smooth' });
+        }
+      }
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+
+  sections.forEach(sec => sectionObserver.observe(sec));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "build-lc76",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

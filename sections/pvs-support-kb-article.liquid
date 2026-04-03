@@ -1,0 +1,496 @@
+{%- liquid
+  assign art_title = section.settings.title_override | default: page.title
+  assign support_url = section.settings.breadcrumb_support_url | default: '/pages/support'
+  assign hub_url = section.settings.breadcrumb_hub_url | default: '/pages/support-headunits'
+  assign hub_label = section.settings.breadcrumb_hub_label | default: 'Headunits'
+  assign cat_label = section.settings.category_label
+  assign pvs_logo_url = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/New_PVS_Logo_2025-2026_2053f69e-c599-4ba5-8c82-970a513d858d.svg'
+-%}
+{%- style -%}
+  .pvs-kb-article { --kb-link:#0066cc; --kb-text:#1d1d1f; --kb-muted:#6e6e73; --kb-bg:#fff; --kb-soft:#f5f5f7; --kb-line:#d2d2d7; --kb-callout:#f0f7ff; --kb-trouble:#fff8f0; --kb-radius:12px; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--kb-text); background:var(--kb-bg); font-size:17px; line-height:1.47; }
+  .pvs-kb-article a { color:var(--kb-link); text-decoration:none; }
+  .pvs-kb-article a:hover { text-decoration:underline; }
+  .pvs-kb-article .kb-wrap { max-width:720px; margin:0 auto; padding:0 20px 72px; }
+  .pvs-kb-article .kb-logo { display:flex; justify-content:center; padding:28px 0 8px; }
+  .pvs-kb-article .kb-logo img { max-width:150px; height:auto; }
+  .pvs-kb-article .kb-bc { font-size:13px; color:var(--kb-muted); margin:0 0 20px; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+  .pvs-kb-article .kb-bc li { display:inline; }
+  .pvs-kb-article .kb-bc li:not(:last-child)::after { content:"›"; margin-left:10px; color:var(--kb-line); speak:none; }
+  .pvs-kb-article .kb-cat { font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--kb-muted); margin:0 0 8px; }
+  .pvs-kb-article h1 { margin:0 0 20px; font-size:clamp(24px,4.5vw,34px); font-weight:600; letter-spacing:-0.02em; line-height:1.15; }
+  .pvs-kb-article .kb-section { margin-bottom:28px; scroll-margin-top:20px; }
+  .pvs-kb-article .kb-section h2 { margin:0 0 12px; font-size:20px; font-weight:600; line-height:1.2; }
+  .pvs-kb-article .kb-section .kb-prose { margin:0; }
+  .pvs-kb-article .kb-section .kb-prose p:first-child { margin-top:0; }
+  .pvs-kb-article .kb-section .kb-prose p:last-child { margin-bottom:0; }
+  .pvs-kb-article .kb-section .kb-prose p { margin:0.5em 0; max-width:100%; }
+  .pvs-kb-article .kb-section .kb-prose ul, .pvs-kb-article .kb-section .kb-prose ol { margin:8px 0 0; padding-left:1.2em; }
+  .pvs-kb-article .kb-section .kb-prose li { margin:6px 0; }
+  @media(max-width:734px){ .pvs-kb-article .kb-section { margin-bottom:20px; } .pvs-kb-article .kb-section h2 { font-size:clamp(17px,4.5vw,19px); } .pvs-kb-article .kb-prose li { margin:8px 0; } .pvs-kb-article .kb-prose ol, .pvs-kb-article .kb-prose ul { padding-left:1.1em; } }
+  .pvs-kb-article .kb-section--tip { padding:16px 18px; border-radius:var(--kb-radius); background:var(--kb-callout); border:1px solid #c9e2ff; }
+  .pvs-kb-article .kb-section--trouble { padding:16px 18px; border-radius:var(--kb-radius); background:var(--kb-trouble); border:1px solid #f5e0c8; }
+  .pvs-kb-article .kb-section--trouble h2 { font-size:18px; }
+  .pvs-kb-article .kb-section--scf { padding:0; border-radius:0; background:transparent; border:0; }
+  .pvs-kb-article .kb-scf-h2 { margin:1.35em 0 10px; font-size:clamp(17px,4.2vw,19px); font-weight:600; line-height:1.2; }
+  .pvs-kb-article .kb-section--scf > .kb-use-this-if + .kb-quick-answer + .kb-scf-h2,
+  .pvs-kb-article .kb-section--scf > .kb-quick-answer + .kb-scf-h2,
+  .pvs-kb-article .kb-section--scf > .kb-use-this-if + .kb-scf-h2,
+  .pvs-kb-article .kb-section--scf > .kb-scf-h2:first-child { margin-top:0; }
+  .pvs-kb-article .kb-use-this-if { margin:0 0 20px; padding:14px 16px; border-radius:var(--kb-radius); background:#f4f6fb; border:1px solid #d0d9ed; }
+  .pvs-kb-article .kb-use-this-if__title { margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#3d4c6e; }
+  .pvs-kb-article .kb-use-this-if .kb-prose { margin:0; font-size:16px; line-height:1.45; }
+  .pvs-kb-article .kb-use-this-if .kb-prose p:first-child { margin-top:0; }
+  .pvs-kb-article .kb-use-this-if .kb-prose p:last-child { margin-bottom:0; }
+  .pvs-kb-article .kb-section--scf > .kb-use-this-if:first-child { margin-top:0; }
+  .pvs-kb-article .kb-quick-answer { margin:0 0 22px; padding:16px 18px; border-radius:var(--kb-radius); background:#eefaf3; border:1px solid #b8e0c8; }
+  .pvs-kb-article .kb-quick-answer__title { margin:0 0 8px; font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#1b5e20; }
+  .pvs-kb-article .kb-quick-answer__text { margin:0; font-size:17px; line-height:1.45; color:var(--kb-text); }
+  .pvs-kb-article .kb-heading-hint { font-size:0.88em; font-weight:500; color:var(--kb-muted); letter-spacing:0; text-transform:none; }
+  .pvs-kb-article .kb-prose--fix ol { margin-top:4px; }
+  .pvs-kb-article .kb-section--scf .kb-scf-notes { margin-top:1.25em; padding:14px 16px; border-radius:var(--kb-radius); background:var(--kb-soft); border:1px solid #e8e8ed; }
+  .pvs-kb-article .kb-section--scf .kb-scf-notes .kb-scf-h2 { margin-top:0; }
+  .pvs-kb-article .kb-section--scf .kb-scf-escalation { margin-top:1.35em; padding:16px 18px; border-radius:var(--kb-radius); background:#faf8f5; border:1px solid #e5dfd6; }
+  .pvs-kb-article .kb-section--scf .kb-scf-escalation .kb-scf-h2 { margin-top:0; font-size:clamp(17px,4vw,19px); }
+  .pvs-kb-article .kb-section--scf .kb-scf-escalation .kb-prose { margin:0; font-size:16px; }
+  .pvs-kb-article .kb-related { margin-top:40px; padding:22px 20px; border-radius:var(--kb-radius); background:var(--kb-soft); border:1px solid #e8e8ed; }
+  .pvs-kb-article .kb-related h2 { margin:0 0 14px; font-size:17px; font-weight:600; }
+  .pvs-kb-article .kb-related ul { list-style:none; margin:0; padding:0; }
+  .pvs-kb-article .kb-related li { margin:0 0 10px; }
+  .pvs-kb-article .kb-related li:last-child { margin-bottom:0; }
+  .pvs-kb-article .kb-tags { margin-top:32px; padding-top:20px; border-top:1px solid var(--kb-line); }
+  .pvs-kb-article .kb-tags h3 { font-size:13px; font-weight:600; color:var(--kb-muted); margin:0 0 10px; text-transform:uppercase; letter-spacing:0.04em; }
+  .pvs-kb-article .kb-tags ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .pvs-kb-article .kb-tags li { font-size:13px; padding:6px 12px; background:var(--kb-soft); border-radius:999px; color:var(--kb-muted); }
+  .pvs-kb-article .kb-cta { margin-top:40px; padding:24px 20px; border-radius:var(--kb-radius); background:var(--kb-text); color:#fff; text-align:center; }
+  .pvs-kb-article .kb-cta h2 { margin:0 0 8px; font-size:19px; font-weight:600; color:#fff; }
+  .pvs-kb-article .kb-cta p { margin:0 0 16px; font-size:16px; opacity:0.92; }
+  .pvs-kb-article .kb-cta a.kb-cta-btn { display:inline-block; padding:12px 24px; background:#fff; color:var(--kb-text) !important; border-radius:999px; font-weight:600; text-decoration:none !important; }
+  .pvs-kb-article .kb-cta a.kb-cta-btn:hover { opacity:0.95; }
+  .pvs-kb-article .kb-cta-reassurance { margin:0 0 14px; font-size:15px; line-height:1.45; font-weight:500; opacity:0.95; }
+  .pvs-kb-article .kb-cta .kb-cta-body { margin:0 0 18px; font-size:16px; line-height:1.45; opacity:0.92; }
+  .pvs-kb-article .kb-cta-actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center; margin-top:4px; }
+  .pvs-kb-article .kb-cta-btn--outline { background:transparent !important; color:#fff !important; border:2px solid rgba(255,255,255,0.9); box-sizing:border-box; }
+  .pvs-kb-article .kb-cta-btn--outline:hover { background:rgba(255,255,255,0.14) !important; opacity:1; }
+  .pvs-kb-article .kb-cta-form { margin-top:24px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.28); text-align:left; max-width:440px; margin-left:auto; margin-right:auto; }
+  .pvs-kb-article .kb-cta-form .kb-cta-form-title { margin:0 0 14px; font-size:16px; font-weight:600; color:#fff; text-align:center; }
+  .pvs-kb-article .kb-cta-form label { display:block; font-size:13px; font-weight:500; margin:0 0 6px; color:#fff; opacity:0.92; }
+  .pvs-kb-article .kb-cta-form .kb-cta-field { width:100%; margin:0 0 14px; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.96); color:var(--kb-text); font-size:16px; font-family:inherit; box-sizing:border-box; }
+  .pvs-kb-article .kb-cta-form textarea.kb-cta-field { min-height:120px; resize:vertical; }
+  .pvs-kb-article .kb-cta-form .kb-cta-form-errors { margin:0 0 12px; padding:10px 12px; background:rgba(255,200,200,0.2); border-radius:8px; font-size:14px; color:#fff; }
+  .pvs-kb-article .kb-cta-form .kb-cta-form-success { margin:0; padding:16px 14px; background:rgba(255,255,255,0.18); border-radius:10px; font-size:15px; line-height:1.45; color:#fff; text-align:center; }
+  .pvs-kb-article .kb-cta-form button[type="submit"].kb-cta-btn { border:0; cursor:pointer; width:100%; margin-top:4px; font-size:inherit; font-family:inherit; }
+{%- endstyle -%}
+
+<div
+  class="pvs-kb-article"
+  data-template="support-kb-article"
+  data-pvs-kb-article-handle="{{ page.handle | escape }}"
+  data-pvs-kb-article-title="{{ art_title | escape }}"
+  data-pvs-kb-article-url="{{ request.origin | append: page.url | escape }}"
+  data-pvs-kb-article-category="{{ cat_label | escape }}"
+  data-pvs-kb-hub-label="{{ hub_label | escape }}"
+>
+  {% if section.settings.show_logo %}
+    <div class="kb-logo">
+      <a href="{{ support_url }}" aria-label="{{ section.settings.logo_link_label | escape }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 300 }}" width="150" height="48" alt="" loading="lazy" />
+        {% else %}
+          <img src="{{ pvs_logo_url }}" width="150" height="38" alt="{{ section.settings.logo_alt | escape }}" loading="lazy" />
+        {% endif %}
+      </a>
+    </div>
+  {% endif %}
+
+  <article class="kb-wrap" itemscope itemtype="https://schema.org/TechArticle">
+    <nav aria-label="Breadcrumb">
+      <ol class="kb-bc">
+        <li><a href="{{ shop.url }}">{{ section.settings.bc_store_label | escape }}</a></li>
+        <li><a href="{{ support_url }}">{{ section.settings.breadcrumb_support_label | escape }}</a></li>
+        <li><a href="{{ hub_url }}">{{ hub_label | escape }}</a></li>
+        <li aria-current="page">{{ art_title | escape }}</li>
+      </ol>
+    </nav>
+
+    {% if cat_label != blank %}
+      <p class="kb-cat">{{ cat_label | escape }}</p>
+    {% endif %}
+
+    <header>
+      <h1 itemprop="headline">{{ art_title | escape }}</h1>
+    </header>
+
+    <div itemprop="articleBody">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'content_section' %}
+            <section class="kb-section kb-section--default" id="section-{{ block.id }}" {{ block.shopify_attributes }}>
+              {% if block.settings.heading != blank %}
+                <h2>{{ block.settings.heading | escape }}</h2>
+              {% endif %}
+              {% if block.settings.body != blank %}
+                <div class="kb-prose rte">{{ block.settings.body }}</div>
+              {% endif %}
+            </section>
+          {% when 'tip' %}
+            <section class="kb-section kb-section--tip" id="tip-{{ block.id }}" {{ block.shopify_attributes }}>
+              {% if block.settings.heading != blank %}
+                <h2>{{ block.settings.heading | escape }}</h2>
+              {% endif %}
+              {% if block.settings.body != blank %}
+                <div class="kb-prose rte">{{ block.settings.body }}</div>
+              {% endif %}
+            </section>
+          {% when 'troubleshooting' %}
+            <section class="kb-section kb-section--trouble" id="trouble-{{ block.id }}" {{ block.shopify_attributes }}>
+              <h2>{{ block.settings.heading | default: 'Troubleshooting' | escape }}</h2>
+              {% if block.settings.body != blank %}
+                <div class="kb-prose rte">{{ block.settings.body }}</div>
+              {% endif %}
+            </section>
+          {% when 'symptom_cause_fix' %}
+            {% render 'pvs-support-kb-scf-standard', block: block %}
+        {% endcase %}
+      {% endfor %}
+    </div>
+
+    {% assign related_count = 0 %}
+    {% for block in section.blocks %}
+      {% if block.type == 'related' %}
+        {% assign related_count = related_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if related_count > 0 %}
+      <aside class="kb-related" aria-label="{{ section.settings.related_heading | escape }}">
+        <h2>{{ section.settings.related_heading | escape }}</h2>
+        <ul>
+          {% for block in section.blocks %}
+            {% if block.type == 'related' %}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.url }}">{{ block.settings.title | escape }}{% if block.settings.note != blank %}<span class="visually-hidden"> - {{ block.settings.note | escape }}</span>{% endif %}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </aside>
+    {% endif %}
+
+    {% if section.settings.search_tags != blank %}
+      <div class="kb-tags">
+        <h3>{{ section.settings.tags_heading | escape }}</h3>
+        <ul>
+          {% assign tags_a = section.settings.search_tags | split: ',' %}
+          {% for t in tags_a %}
+            {% assign tt = t | strip %}
+            {% if tt != blank %}
+              <li itemprop="keywords">{{ tt | escape }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if section.settings.search_index_extra != blank %}
+      <p class="visually-hidden" aria-hidden="true">{{ section.settings.search_index_extra | replace: ',', ' ' }}</p>
+    {% endif %}
+
+    {% if section.settings.show_cta_section %}
+      <aside
+        class="kb-cta"
+        role="region"
+        aria-labelledby="kb-still-help-title"
+        data-pvs-kb-article-root
+        data-pvs-kb-article-handle="{{ page.handle | escape }}"
+        data-pvs-kb-article-title="{{ art_title | escape }}"
+        data-pvs-kb-article-url="{{ request.origin | append: page.url | escape }}"
+      >
+        <h2 id="kb-still-help-title">{{ section.settings.cta_heading | escape }}</h2>
+        {% if section.settings.cta_reassurance != blank %}
+          <p class="kb-cta-reassurance">{{ section.settings.cta_reassurance | escape }}</p>
+        {% endif %}
+        {% if section.settings.cta_body != blank %}
+          <p class="kb-cta-body">{{ section.settings.cta_body | escape }}</p>
+        {% endif %}
+
+        {% assign cta_contact = section.settings.cta_contact_page_url %}
+        {% assign cta_mail = section.settings.cta_url %}
+        {% if cta_contact != blank or cta_mail != blank %}
+        <div class="kb-cta-actions">
+          {% if cta_contact != blank %}
+            <a
+              class="kb-cta-btn kb-cta-btn--outline"
+              href="{{ cta_contact }}"
+              data-pvs-kb-contact="contact_page"
+            >{{ section.settings.cta_contact_page_label | escape }}</a>
+          {% endif %}
+          {% if cta_mail != blank %}
+            <a
+              class="kb-cta-btn"
+              href="{{ cta_mail }}"
+              data-pvs-kb-contact="email"
+            >{{ section.settings.cta_label | escape }}</a>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {% if section.settings.show_contact_form %}
+          {%- assign kb_form_id = 'pvs-kb-contact-' | append: section.id -%}
+          {%- capture kb_form_context -%}
+--- Context (please keep): article "{{ art_title }}" | {{ request.origin }}{{ page.url }} ---
+
+{%- endcapture -%}
+          {% form 'contact', id: kb_form_id, class: 'pvs-kb-contact-form kb-cta-form' %}
+            {% if form.posted_successfully? %}
+              <p class="kb-cta-form-success" role="status" tabindex="-1">{{ 'contact.form.post_success' | t }}</p>
+            {% else %}
+              {% if section.settings.contact_form_heading != blank %}
+                <p class="kb-cta-form-title">{{ section.settings.contact_form_heading | escape }}</p>
+              {% endif %}
+              {% if form.errors %}
+                <div class="kb-cta-form-errors" role="alert">
+                  {{ form.errors | default_errors }}
+                </div>
+              {% endif %}
+              <label for="{{ kb_form_id }}-name">{{ 'contact.form.name' | t }}</label>
+              <input
+                type="text"
+                class="kb-cta-field"
+                id="{{ kb_form_id }}-name"
+                name="contact[name]"
+                autocomplete="name"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              >
+              <label for="{{ kb_form_id }}-email">{{ 'contact.form.email' | t }} <span aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                class="kb-cta-field"
+                id="{{ kb_form_id }}-email"
+                name="contact[email]"
+                autocomplete="email"
+                required
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                {% endif %}
+              >
+              <label for="{{ kb_form_id }}-body">{{ 'contact.form.message' | t }} <span aria-hidden="true">*</span></label>
+              <textarea
+                class="kb-cta-field"
+                id="{{ kb_form_id }}-body"
+                name="contact[body]"
+                rows="6"
+                required
+              >{% if form.body != blank %}{{ form.body }}{% else %}{{ kb_form_context | strip }}{% endif %}</textarea>
+              <button type="submit" class="kb-cta-btn">
+                {{ section.settings.contact_form_submit_label | escape }}
+              </button>
+            {% endif %}
+          {% endform %}
+        {% endif %}
+      </aside>
+    {% endif %}
+  </article>
+  <script src="{{ 'pvs-support-analytics.js' | asset_url }}" defer></script>
+</div>
+
+{%- assign desc_parts = page.description | default: art_title -%}
+{%- assign scf_desc_used = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'symptom_cause_fix' and block.settings.quick_answer != blank -%}
+    {%- assign desc_parts = block.settings.quick_answer | strip_html | truncate: 220 -%}
+    {%- assign scf_desc_used = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- unless scf_desc_used -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'symptom_cause_fix' and block.settings.problem != blank -%}
+    {%- assign desc_parts = block.settings.problem | strip_html | truncate: 220 -%}
+    {%- assign scf_desc_used = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endunless -%}
+{%- unless scf_desc_used -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'symptom_cause_fix' and block.settings.symptoms != blank -%}
+    {%- assign desc_parts = block.settings.symptoms | strip_html | truncate: 220 -%}
+    {%- assign scf_desc_used = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endunless -%}
+{%- unless scf_desc_used -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'symptom_cause_fix' and block.settings.cause != blank -%}
+    {%- assign desc_parts = block.settings.cause | strip_html | truncate: 220 -%}
+    {%- assign scf_desc_used = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endunless -%}
+{%- unless scf_desc_used -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'content_section' and block.settings.body != blank -%}
+      {%- assign desc_parts = block.settings.body | strip_html | truncate: 220 -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+{%- assign kb_keywords = section.settings.search_tags -%}
+{%- if section.settings.search_index_extra != blank -%}
+  {%- if kb_keywords != blank -%}
+    {%- assign kb_keywords = kb_keywords | append: ', ' | append: section.settings.search_index_extra -%}
+  {%- else -%}
+    {%- assign kb_keywords = section.settings.search_index_extra -%}
+  {%- endif -%}
+{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ art_title | json }},
+  "description": {{ desc_parts | json }},
+  "url": {{ request.origin | append: page.url | json }},
+  "author": { "@type": "Organization", "name": {{ shop.name | json }} },
+  "publisher": { "@type": "Organization", "name": {{ shop.name | json }} }{% if kb_keywords != blank %},
+  "keywords": {{ kb_keywords | json }}{% endif %}
+}
+</script>
+
+{% schema %}
+{
+  "name": "Support KB article",
+  "tag": "section",
+  "class": "section-pvs-support-kb-article",
+  "settings": [
+    { "type": "checkbox", "id": "show_logo", "label": "Show logo", "default": true },
+    { "type": "image_picker", "id": "logo", "label": "Logo override" },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt", "default": "PVS Automotive" },
+    { "type": "text", "id": "logo_link_label", "label": "Logo link aria label", "default": "Support home" },
+    { "type": "text", "id": "title_override", "label": "Title override", "info": "Blank uses the page title." },
+    { "type": "text", "id": "category_label", "label": "Category label", "info": "Shown above H1 (e.g. Installation)." },
+    { "type": "text", "id": "bc_store_label", "label": "Breadcrumb: store", "default": "Home" },
+    { "type": "url", "id": "breadcrumb_support_url", "label": "Breadcrumb: Support URL", "info": "Blank = /pages/support" },
+    { "type": "text", "id": "breadcrumb_support_label", "label": "Breadcrumb: Support label", "default": "Support" },
+    { "type": "url", "id": "breadcrumb_hub_url", "label": "Breadcrumb: Headunits hub URL", "info": "Blank = /pages/support-headunits" },
+    { "type": "text", "id": "breadcrumb_hub_label", "label": "Breadcrumb: Hub label", "default": "Headunits" },
+    { "type": "text", "id": "related_heading", "label": "Related articles heading", "default": "Related articles" },
+    { "type": "text", "id": "tags_heading", "label": "Tags heading", "default": "Search tags" },
+    { "type": "textarea", "id": "search_tags", "label": "Search / indexing tags", "info": "Comma-separated. Shown as on-page tag chips.", "default": "PVS, MK4, headunit" },
+    { "type": "textarea", "id": "search_index_extra", "label": "Extra search terms (hidden)", "info": "Comma-separated misspellings and alternate phrasing. Not shown as chips; included in page HTML for store search." },
+    { "type": "header", "content": "Still need help?" },
+    { "type": "checkbox", "id": "show_cta_section", "label": "Show bottom conversion block", "default": true },
+    { "type": "text", "id": "cta_heading", "label": "Heading", "default": "Still need help?" },
+    { "type": "text", "id": "cta_reassurance", "label": "Reassurance line", "default": "Most issues are resolved with the steps above." },
+    { "type": "textarea", "id": "cta_body", "label": "Supporting text", "default": "Email support with your vehicle model, year, and photos of wiring if stuck. We will point you to the right steps." },
+    { "type": "url", "id": "cta_contact_page_url", "label": "Contact support page URL", "info": "Optional. Shown as an outline button (e.g. your Contact page). Tracked separately from email." },
+    { "type": "text", "id": "cta_contact_page_label", "label": "Contact page button label", "default": "Contact support" },
+    { "type": "url", "id": "cta_url", "label": "Email / primary action URL", "info": "Usually a mailto: link with a subject line." },
+    { "type": "text", "id": "cta_label", "label": "Email button label", "default": "Email support" },
+    { "type": "checkbox", "id": "show_contact_form", "label": "Show inline Shopify contact form", "default": false, "info": "Submits to your store contact endpoint (same as Contact page form). Message is pre-filled with this article’s title and URL." },
+    { "type": "text", "id": "contact_form_heading", "label": "Form heading (optional)", "default": "Or send a message from here" },
+    { "type": "text", "id": "contact_form_submit_label", "label": "Form submit label", "default": "Send message" },
+    { "type": "paragraph", "content": "Analytics (pvs-support-analytics.js): support_article_view on load; support_article_still_need_help_click in the CTA (still_need_help_target: heading, body, contact_page, email, form_field, …); support_article_contact_click for contact actions; pvs:support-article-view and related DOM events for GTM." }
+  ],
+  "blocks": [
+    {
+      "type": "content_section",
+      "name": "Section",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "body", "label": "Content" }
+      ]
+    },
+    {
+      "type": "tip",
+      "name": "Callout / tip",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "body", "label": "Content" }
+      ]
+    },
+    {
+      "type": "troubleshooting",
+      "name": "Troubleshooting",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Troubleshooting" },
+        { "type": "richtext", "id": "body", "label": "Steps" }
+      ]
+    },
+    {
+      "type": "symptom_cause_fix",
+      "name": "Support article (SCF)",
+      "settings": [
+        { "type": "textarea", "id": "quick_answer", "label": "Quick answer", "info": "1–2 sentences: most likely fix before the full guide. Optional on install/how-to pages." },
+        { "type": "richtext", "id": "use_this_if", "label": "Use this article if…", "info": "Optional routing blurb at top: who should read this, links to MK4 vs general / sibling articles. Shown above Quick answer." },
+        { "type": "richtext", "id": "problem", "label": "Problem", "info": "What this article addresses - short bullet list." },
+        { "type": "richtext", "id": "symptoms", "label": "Symptoms", "info": "What the customer sees or hears - observable signs only." },
+        { "type": "richtext", "id": "cause", "label": "Cause", "info": "Likely causes (bullet list). Shown after Symptoms. Leave blank if merged into Symptoms for legacy pages." },
+        { "type": "richtext", "id": "fix", "label": "Fix", "info": "Step-by-step fix - use a numbered list." },
+        { "type": "richtext", "id": "notes", "label": "Notes", "info": "Related links, safety limits, when to stop and contact support." },
+        { "type": "textarea", "id": "escalation", "label": "Escalation: photos / checks for support", "info": "Optional. Renders after Notes with fixed heading “Still stuck? Send us these photos”. Use a bullet list of exactly what to email - tailored to this article." }
+      ]
+    },
+    {
+      "type": "related",
+      "name": "Related article",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "url", "label": "URL" },
+        { "type": "text", "id": "note", "label": "Screen reader note (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Support KB article" },
+    {
+      "name": "Full article (SCF)",
+      "settings": {
+        "title_override": "Article title",
+        "category_label": "Installation",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "show_cta_section": true,
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Tell us your vehicle and what you already tried - we will point you to the right article.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Support%20question",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": [
+        {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "quick_answer": "Start here: one or two sentences with the most common fix or the key check.",
+            "use_this_if": "",
+            "problem": "<ul><li>Short summary of what this page solves.</li></ul>",
+            "symptoms": "<ul><li>What the customer notices (symptoms only).</li></ul>",
+            "cause": "<ul><li><strong>Typical cause</strong> - explain in a few bullets.</li></ul>",
+            "fix": "<ol><li>First concrete step.</li><li>Second step.</li><li>Third step.</li></ol>",
+            "notes": "<ul><li>Links to related guides and when to stop.</li></ul>",
+            "escalation": ""
+          }
+        },
+        {
+          "type": "related",
+          "settings": {
+            "title": "Related article one",
+            "url": "/pages/support"
+          }
+        },
+        {
+          "type": "related",
+          "settings": {
+            "title": "Related article two",
+            "url": "/pages/support"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

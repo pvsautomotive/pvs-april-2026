@@ -1,0 +1,420 @@
+{% comment %}
+  Reusable steering wheel product section (skeleton).
+  Use section settings to set fitment, FAQ/feature sources, and compatibility notes.
+  Reuses: pvs-shared-steering-css, sticky-gallery, variant-selector-facelift,
+  optional feature-blocks and faq-section snippets via settings.
+{% endcomment %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<section class="pvs-sw-apple pvs-gallery-fullbleed-mobile" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+  {% render 'pvs-shared-steering-css' %}
+
+  <div class="pvs-product-summary-bar" id="pvsProductSummaryBar-{{ section.id }}" aria-hidden="true">
+    <div class="pvs-product-summary-bar-inner">
+      <span class="pvs-product-summary-bar-title">{{ product.title }}</span>
+      <span class="pvs-product-summary-bar-price" id="pvsSummaryBarPrice-{{ section.id }}">From {{ current_variant.price | money }}</span>
+    </div>
+  </div>
+
+  <div class="pvs-wrap" id="top-{{ section.id }}">
+    <div class="pvs-mobile-info-box">
+      <div class="pvs-hero-intro">
+        {% if section.settings.hero_badge_text != blank %}
+          <span class="pvs-hero-new">{{ section.settings.hero_badge_text }}</span>
+        {% endif %}
+        {% if section.settings.fitment_text != blank %}
+          <h1><span class="pvs-hero-title-line">{{ product.title }}</span><br><span class="pvs-hero-title-accent">{{ section.settings.fitment_text }}</span></h1>
+        {% else %}
+          <h1><span class="pvs-hero-title-line">{{ product.title }}</span></h1>
+        {% endif %}
+        <p class="pvs-hero-from-price" id="pvsHeroPrice-{{ section.id }}">From {{ current_variant.price | money }}</p>
+        {% if section.settings.hero_availability_text != blank %}
+          <p class="pvs-hero-available">{{ section.settings.hero_availability_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="pvs-hero">
+      {% render 'sticky-gallery', section: section, product: product, current_variant: current_variant %}
+      {% comment %} Variant selector: driven by steering_mode {% endcomment %}
+      {% case section.settings.steering_mode %}
+        {% when '105-airbag', '105-non-airbag' %}
+          {% render 'variant-selector-105', section: section, product: product, current_variant: current_variant %}
+        {% when '80-airbag', '80-non-airbag' %}
+          {% render 'variant-selector-80', section: section, product: product, current_variant: current_variant %}
+        {% when '200-facelift', '200-prefacelift', 'lc70-facelift', 'prado-2009-2015', 'prado-2016-2023' %}
+          {% render 'variant-selector-facelift', section: section, product: product, current_variant: current_variant %}
+        {% when '200-facelift-with-modules' %}
+          {% render 'variant-selector', section: section, product: product, current_variant: current_variant %}
+        {% when 'lc70-prefacelift' %}
+          {% render 'variant-selector', section: section, product: product, current_variant: current_variant, show_headunit_promo: true %}
+        {% else %}
+          {% render 'variant-selector-facelift', section: section, product: product, current_variant: current_variant %}
+      {% endcase %}
+    </div>
+
+    {% comment %} Feature block + FAQ: from steering_mode when mapped, else from section settings (Urnieta/blank use settings or placeholders) {% endcomment %}
+    {% assign effective_feature_snippet = '' %}
+    {% assign effective_faq_snippet = '' %}
+    {% case section.settings.steering_mode %}
+      {% when '105-airbag' %}
+        {% assign effective_feature_snippet = 'feature-blocks-105' %}
+        {% assign effective_faq_snippet = 'faq-section-105-airbag' %}
+      {% when '105-non-airbag' %}
+        {% assign effective_feature_snippet = 'feature-blocks-105' %}
+        {% assign effective_faq_snippet = 'faq-section-105-non-airbag' %}
+      {% when '80-airbag' %}
+        {% assign effective_feature_snippet = 'feature-blocks-80' %}
+        {% assign effective_faq_snippet = 'faq-section-80-airbag' %}
+      {% when '80-non-airbag' %}
+        {% assign effective_feature_snippet = 'feature-blocks-80' %}
+        {% assign effective_faq_snippet = 'faq-section-80-non-airbag' %}
+      {% when '200-facelift' %}
+        {% assign effective_feature_snippet = 'feature-blocks-200-series-facelift' %}
+        {% assign effective_faq_snippet = 'faq-section-200-series-facelift' %}
+      {% when '200-facelift-with-modules' %}
+        {% assign effective_feature_snippet = 'feature-blocks-200-series-facelift' %}
+        {% assign effective_faq_snippet = 'faq-section-200-series-facelift-with-modules' %}
+      {% when '200-prefacelift' %}
+        {% assign effective_feature_snippet = 'feature-blocks-200-series-prefacelift' %}
+        {% assign effective_faq_snippet = 'faq-section-200-series-prefacelift' %}
+      {% when 'lc70-facelift' %}
+        {% assign effective_feature_snippet = 'feature-blocks-facelift' %}
+        {% assign effective_faq_snippet = 'faq-section-facelift' %}
+      {% when 'lc70-prefacelift' %}
+        {% assign effective_feature_snippet = 'feature-blocks' %}
+        {% assign effective_faq_snippet = 'faq-section' %}
+      {% when 'prado-2009-2015' %}
+        {% assign effective_feature_snippet = 'feature-blocks-prado-150-2009-2015' %}
+        {% assign effective_faq_snippet = 'faq-section-prado-150-2009-2015' %}
+      {% when 'prado-2016-2023' %}
+        {% assign effective_feature_snippet = 'feature-blocks-prado-150-2016-2023' %}
+        {% assign effective_faq_snippet = 'faq-section-prado-150-2016-2023' %}
+      {% else %}
+        {% assign effective_feature_snippet = section.settings.feature_block_snippet %}
+        {% assign effective_faq_snippet = section.settings.faq_snippet %}
+    {% endcase %}
+
+    {% comment %} Feature blocks {% endcomment %}
+    {% case effective_feature_snippet %}
+      {% when 'feature-blocks-105' %}
+        {% render 'feature-blocks-105', section: section %}
+      {% when 'feature-blocks-80' %}
+        {% render 'feature-blocks-80', section: section %}
+      {% when 'feature-blocks-200-series-facelift' %}
+        {% render 'feature-blocks-200-series-facelift', section: section %}
+      {% when 'feature-blocks-200-series-prefacelift' %}
+        {% render 'feature-blocks-200-series-prefacelift', section: section %}
+      {% when 'feature-blocks-facelift' %}
+        {% render 'feature-blocks-facelift', section: section %}
+      {% when 'feature-blocks' %}
+        {% render 'feature-blocks', section: section %}
+      {% when 'feature-blocks-prado-150-2009-2015' %}
+        {% render 'feature-blocks-prado-150-2009-2015', section: section %}
+      {% when 'feature-blocks-prado-150-2016-2023' %}
+        {% render 'feature-blocks-prado-150-2016-2023', section: section %}
+      {% else %}
+        {% if section.settings.feature_block_source_placeholder != blank %}
+          <div class="pvs-section"><p class="pvs-muted">{{ section.settings.feature_block_source_placeholder }}</p></div>
+        {% endif %}
+    {% endcase %}
+
+    {% assign featured_media = current_variant.featured_media | default: product.featured_media %}
+    <div class="pvs-section pvs-box-section" id="pvs-box-{{ section.id }}">
+      <div class="pvs-section-head is-centre">
+        <h2 class="pvs-section-title">In the box.</h2>
+      </div>
+
+      <div class="pvs-box-inner" id="pvsBoxInner-{{ section.id }}">
+        <div class="pvs-box-grid">
+          <div class="pvs-box-card">
+            <div class="pvs-box-image">
+              <img
+                id="pvsBoxWheelImage-{{ section.id }}"
+                src="{{ featured_media | image_url: width: 1200 }}"
+                alt="{{ featured_media.alt | escape | default: product.title | escape }}"
+                width="1200"
+                height="1200"
+              >
+            </div>
+            <h3>Steering Wheel</h3>
+          </div>
+
+          {% if section.settings.show_control_module_in_box %}
+            <div class="pvs-box-card">
+              <div class="pvs-box-image">
+                {% if section.settings.module_kit_image != blank %}
+                  <img src="{{ section.settings.module_kit_image | image_url: width: 1200 }}" alt="Control module kit" width="1200" height="1200">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Modules.png" alt="Control module kit" width="1200" height="1200">
+                {% endif %}
+              </div>
+              <h3>Control Module Kit</h3>
+            </div>
+          {% endif %}
+
+          <div class="pvs-box-card">
+            <div class="pvs-box-image">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/ADR_Compliance_PNG.png" alt="Certificate of Compliance" width="1200" height="1200">
+            </div>
+            <h3>Certificate of Compliance</h3>
+          </div>
+
+          <div class="pvs-box-card pvs-box-card-air-freshener">
+            <div class="pvs-box-image">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/ADR_Air_Freshener.png" alt="Air Freshener" width="1200" height="1200">
+            </div>
+            <h3>Air Freshener</h3>
+          </div>
+        </div>
+      </div>
+      <p class="pvs-box-current-label" id="pvsBoxLabel-{{ section.id }}" aria-live="polite">Steering Wheel</p>
+      <div class="pvs-box-dots" id="pvsBoxDots-{{ section.id }}" aria-hidden="true">
+        <span class="pvs-box-dot is-active" data-index="0" aria-current="true"></span>
+        <span class="pvs-box-dot" data-index="1"></span>
+        <span class="pvs-box-dot" data-index="2"></span>
+        {% if section.settings.show_control_module_in_box %}
+          <span class="pvs-box-dot" data-index="3"></span>
+        {% endif %}
+      </div>
+      {% if section.settings.in_the_box_source_placeholder != blank %}
+        <p class="pvs-muted" style="margin-top: 0.5em;">{{ section.settings.in_the_box_source_placeholder }}</p>
+      {% endif %}
+    </div>
+
+    {% comment %} FAQ {% endcomment %}
+    {% case effective_faq_snippet %}
+      {% when 'faq-section-105-airbag' %}
+        {% render 'faq-section-105-airbag', section: section %}
+      {% when 'faq-section-105-non-airbag' %}
+        {% render 'faq-section-105-non-airbag', section: section %}
+      {% when 'faq-section-80-airbag' %}
+        {% render 'faq-section-80-airbag', section: section %}
+      {% when 'faq-section-80-non-airbag' %}
+        {% render 'faq-section-80-non-airbag', section: section %}
+      {% when 'faq-section-200-series-facelift' %}
+        {% render 'faq-section-200-series-facelift', section: section %}
+      {% when 'faq-section-200-series-facelift-with-modules' %}
+        {% render 'faq-section-200-series-facelift-with-modules', section: section %}
+      {% when 'faq-section-200-series-prefacelift' %}
+        {% render 'faq-section-200-series-prefacelift', section: section %}
+      {% when 'faq-section-facelift' %}
+        {% render 'faq-section-facelift', section: section %}
+      {% when 'faq-section' %}
+        {% render 'faq-section', section: section %}
+      {% when 'faq-section-prado-150-2009-2015' %}
+        {% render 'faq-section-prado-150-2009-2015', section: section %}
+      {% when 'faq-section-prado-150-2016-2023' %}
+        {% render 'faq-section-prado-150-2016-2023', section: section %}
+      {% else %}
+        {% if section.settings.faq_source_placeholder != blank %}
+          <div class="pvs-section"><p class="pvs-muted">{{ section.settings.faq_source_placeholder }}</p></div>
+        {% endif %}
+    {% endcase %}
+
+    <div class="pvs-section pvs-cta-section">
+      <div class="pvs-cta">
+        <div>
+          <h3>{{ section.settings.cta_heading | default: 'Ready to upgrade?' }}</h3>
+          {% if section.settings.steering_controls_compatibility_note != blank %}
+            <p>{{ section.settings.steering_controls_compatibility_note }}</p>
+          {% endif %}
+          {% if section.settings.wireless_module_note != blank %}
+            <p>{{ section.settings.wireless_module_note }}</p>
+          {% endif %}
+          {% if section.settings.steering_controls_compatibility_note == blank and section.settings.wireless_module_note == blank %}
+            <p>Choose your wheel style and leather colour above, then add to cart.</p>
+          {% endif %}
+        </div>
+        <a href="#top-{{ section.id }}">Build your own</a>
+      </div>
+    </div>
+  </div>
+
+  {% render 'pvs-shared-steering-scripts', section: section, product: product, current_variant: current_variant %}
+</section>
+
+{% schema %}
+{
+  "name": "Steering wheel (reusable)",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Fitment & hero"
+    },
+    {
+      "type": "text",
+      "id": "fitment_text",
+      "label": "Fitment text",
+      "info": "Subheading under product title (e.g. “200 Series 2016–2022”, “105 Series Airbag 1998–2007”)."
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_text",
+      "label": "Hero badge text",
+      "info": "Optional badge above title (e.g. “New”). Leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "hero_availability_text",
+      "label": "Hero availability text",
+      "info": "Optional line under price (e.g. “Shipping May”). Leave blank to hide."
+    },
+    {
+      "type": "header",
+      "content": "Variant selector"
+    },
+    {
+      "type": "select",
+      "id": "steering_mode",
+      "label": "Steering mode",
+      "info": "Determines which variant selector snippet is used (105, facelift, with-modules, etc.).",
+      "default": "prado-2016-2023",
+      "options": [
+        { "value": "105-airbag", "label": "105 Series airbag" },
+        { "value": "105-non-airbag", "label": "105 Series non-airbag" },
+        { "value": "80-airbag", "label": "80 Series airbag" },
+        { "value": "80-non-airbag", "label": "80 Series non-airbag" },
+        { "value": "200-facelift", "label": "200 Series facelift" },
+        { "value": "200-facelift-with-modules", "label": "200 Series facelift (with modules)" },
+        { "value": "200-prefacelift", "label": "200 Series pre-facelift" },
+        { "value": "lc70-facelift", "label": "LC70 facelift" },
+        { "value": "lc70-prefacelift", "label": "LC70 pre-facelift" },
+        { "value": "prado-2009-2015", "label": "Prado 150 2009–2015" },
+        { "value": "prado-2016-2023", "label": "Prado 150 2016–2023" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Feature blocks source"
+    },
+    {
+      "type": "select",
+      "id": "feature_block_snippet",
+      "label": "Feature block snippet",
+      "info": "Which feature-blocks snippet to render. Leave empty for none.",
+      "default": "",
+      "options": [
+        { "value": "", "label": "None" },
+        { "value": "feature-blocks-105", "label": "105 Series" },
+        { "value": "feature-blocks-80", "label": "80 Series" },
+        { "value": "feature-blocks-200-series-facelift", "label": "200 Series facelift" },
+        { "value": "feature-blocks-200-series-prefacelift", "label": "200 Series pre-facelift" },
+        { "value": "feature-blocks-facelift", "label": "LC70 facelift" },
+        { "value": "feature-blocks", "label": "LC70 pre-facelift / generic" },
+        { "value": "feature-blocks-prado-150-2009-2015", "label": "Prado 150 2009–2015" },
+        { "value": "feature-blocks-prado-150-2016-2023", "label": "Prado 150 2016–2023" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "feature_block_source_placeholder",
+      "label": "Feature block placeholder (if no snippet)",
+      "info": "Shown when no feature block snippet is selected. Optional."
+    },
+    {
+      "type": "header",
+      "content": "FAQ source"
+    },
+    {
+      "type": "select",
+      "id": "faq_snippet",
+      "label": "FAQ snippet",
+      "info": "Which faq-section snippet to render. Leave empty for none.",
+      "default": "",
+      "options": [
+        { "value": "", "label": "None" },
+        { "value": "faq-section-105-airbag", "label": "105 Series airbag" },
+        { "value": "faq-section-105-non-airbag", "label": "105 Series non-airbag" },
+        { "value": "faq-section-80-airbag", "label": "80 Series airbag" },
+        { "value": "faq-section-80-non-airbag", "label": "80 Series non-airbag" },
+        { "value": "faq-section-200-series-facelift", "label": "200 Series facelift" },
+        { "value": "faq-section-200-series-facelift-with-modules", "label": "200 Series facelift (with modules)" },
+        { "value": "faq-section-200-series-prefacelift", "label": "200 Series pre-facelift" },
+        { "value": "faq-section-facelift", "label": "LC70 facelift" },
+        { "value": "faq-section", "label": "LC70 pre-facelift / generic" },
+        { "value": "faq-section-prado-150-2009-2015", "label": "Prado 150 2009–2015" },
+        { "value": "faq-section-prado-150-2016-2023", "label": "Prado 150 2016–2023" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "faq_source_placeholder",
+      "label": "FAQ placeholder (if no snippet)",
+      "info": "Shown when no FAQ snippet is selected. Optional."
+    },
+    {
+      "type": "header",
+      "content": "In-the-box source"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_control_module_in_box",
+      "label": "Show control module in box",
+      "info": "Add “Control Module Kit” card to In the box.",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "module_kit_image",
+      "label": "Control module kit image",
+      "info": "Optional. Used when “Show control module in box” is on."
+    },
+    {
+      "type": "text",
+      "id": "in_the_box_source_placeholder",
+      "label": "In-the-box note (optional)",
+      "info": "Optional note under In the box section."
+    },
+    {
+      "type": "header",
+      "content": "Steering controls & wireless module"
+    },
+    {
+      "type": "textarea",
+      "id": "steering_controls_compatibility_note",
+      "label": "Steering controls compatibility note",
+      "info": "Shown in CTA. E.g. compatibility with headunit or controls."
+    },
+    {
+      "type": "textarea",
+      "id": "wireless_module_note",
+      "label": "Wireless module note",
+      "info": "Shown in CTA. E.g. “Every order includes the wireless control module.”"
+    },
+    {
+      "type": "header",
+      "content": "Images (for feature blocks / hero)"
+    },
+    {
+      "type": "image_picker",
+      "id": "support_image",
+      "label": "Support section image",
+      "info": "Used by some feature block snippets (e.g. Prado 150)."
+    },
+    {
+      "type": "image_picker",
+      "id": "installed_wheel_image",
+      "label": "Installed steering wheel image",
+      "info": "Optional fallback for feature block hero imagery."
+    },
+    {
+      "type": "header",
+      "content": "CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "CTA heading",
+      "info": "Override the CTA heading (default: “Ready to upgrade?”).",
+      "default": "Ready to upgrade?"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steering wheel"
+    }
+  ]
+}
+{% endschema %}

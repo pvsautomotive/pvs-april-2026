@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-tail-lights",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

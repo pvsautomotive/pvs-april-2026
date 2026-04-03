@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "CarPlay keeps taking over Wi‑Fi (Starlink issue)",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "CarPlay, Starlink, Wi-Fi, iPhone, MK4, wireless CarPlay, internet drops, hotspot, troubleshooting, CarPlay Wi-Fi, Starlink iPhone, camp Wi-Fi CarPlay, auto join network, USB CarPlay data route, headunit hotspot, iPhone routing, car play wifi, apple carplay internet, starlink carplay, campsite wifi carplay, wireless drops on wifi, iphone hotspot carplay, carplay steals wifi, starlink not working with carplay, iphone joins car wifi, carplay internet issues, wifi conflict carplay, phone wont connect, phone won't connect, car play not working, andriod auto, cant get carplay, no wifi in car, internet not working headunit, sim wont work, car play, wifi, wireless car play, CarPlay wifi, car play Wi-Fi, camp wifi CarPlay, camp Wi-Fi car play, USB car play data route, head unit hotspot, apple car play internet, starlink car play, campsite wifi car play, iphone hotspot car play, car play steals wifi, starlink not working with car play, car play internet issues, wifi conflict car play, cant get car play, internet not working head unit",
+        "search_index_extra": "car play wifi, apple carplay internet, starlink carplay, campsite wifi carplay, wireless drops on wifi, iphone hotspot carplay, carplay steals wifi, starlink not working with carplay, iphone joins car wifi, carplay internet issues, wifi conflict carplay",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Describe whether the MK4, the phone, or both show Wi‑Fi connected - and if wired CarPlay behaves.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20CarPlay%20Starlink%20WiFi",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>MK4 is on Starlink (or campsite Wi‑Fi) but the iPhone keeps attaching to the car Wi‑Fi profile instead.</li><li>CarPlay works briefly then you lose Starlink on the headunit - or maps stall.</li><li>iPhone shows “weak security” or jumps networks when you leave camp.</li></ul>",
+            "cause": "<ul><li><strong>Wireless CarPlay</strong> uses a direct Wi‑Fi style link between phone and headunit; the phone may prefer that over the router you want for data.</li><li>Some builds save the headunit as a known hotspot and auto‑join aggressively.</li><li>Conflicting routes: phone thinks the car link is the data path.</li></ul>",
+            "fix": "<ol><li>For a test, use <strong>USB CarPlay</strong> so the phone can stay on Starlink (or your camp router) for data while the cable handles projection.</li><li>On iPhone: <strong>Settings → Wi‑Fi</strong> → tap the ⓘ on the headunit network → disable <strong>Auto‑Join</strong>; forget the network if you don’t need wireless CP that trip.</li><li>Turn off <strong>Wi‑Fi Assist</strong> temporarily to see if the phone stops bouncing paths (Settings → Mobile).</li><li>On the MK4, confirm Starlink/router credentials are saved and reconnect from <a href=\"/pages/support-headunits-mk4-internet-sim\">internet / Wi‑Fi setup</a> after changing phone behaviour.</li><li>If you need wireless CP and Starlink at once, plan around it: many crews use <strong>USB for CarPlay</strong> and leave Wi‑Fi on the headunit for data.</li></ol>",
+            "notes": "<ul><li>Internet setup: <a href=\"/pages/support-headunits-mk4-internet-sim\">Wi‑Fi / SIM / hotspot on the MK4</a></li><li>CarPlay drops: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">CarPlay disconnects</a></li><li>Wireless pairing: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">phone pairing</a></li><li><strong>Note:</strong> iPhone + Wi‑Fi routing only - not camera or speaker faults.</li></ul>",
+            "problem": "<ul><li>iPhone Wi-Fi fights between the MK4, Starlink, and wireless CarPlay.</li></ul>",
+            "quick_answer": "When CarPlay fails because the iPhone keeps jumping Wi-Fi networks, use wired CarPlay for projection and leave the phone on Starlink (or another router) for data - or turn off auto-join on the headunit Wi-Fi.",
+            "use_this_if": "<ul><li>iPhone <strong>Wi‑Fi won’t stay on the network you want</strong>, projection vs campsite / Starlink / router conflicts.</li><li>Generic wireless drop → <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">CarPlay disconnects</a>. No data path → <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet/SIM</a>. Fresh pairing → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "No internet on the MK4 (Wi‑Fi, SIM, or hotspot)",
+            "url": "/pages/support-headunits-mk4-internet-sim"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay keeps disconnecting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-disconnects"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay or Android Auto keeps dropping (wireless)",
+            "url": "/pages/support-headunits-mk4-wireless-cp-aa"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

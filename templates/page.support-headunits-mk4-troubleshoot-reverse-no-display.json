@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "No reverse camera showing when in reverse",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera not showing, no camera in reverse, MK4, LC70, reverse trigger, backup camera, camera input, troubleshooting, no reverse camera, camera not switching, reverse gear no video, trigger wire, input assignment, backup camera blank menu, MK4 reverse input, revers camera not working, backup cam wont come on, no rear camera, reverse gear no picture, camera doesnt switch on, LC76 reverse input, parking camera missing, doesnt switch to camera, reverse screen stays on radio, gear reverse no picture, reversing camera, backup cam not working, rear camera black, camera no signal",
+        "search_index_extra": "revers camera not working, backup cam wont come on, no rear camera, reverse gear no picture, camera doesnt switch on, LC76 reverse input, parking camera missing, reverse camera not showing, no camera in reverse, doesnt switch to camera, reverse screen stays on radio, gear reverse no picture",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send a photo of your camera menu (assigned inputs) and confirm whether any camera works on another input.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20no%20reverse%20camera",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "symptoms": "<ul><li>You select reverse and the headunit stays on radio/maps - no switch to camera at all.</li><li>If the UI <strong>does</strong> switch to the camera page but the image is black or “no signal,” stop here and use <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse camera shows black screen</a>.</li></ul>",
+            "cause": "<ul><li><strong>Reverse trigger</strong> not reaching the MK4 (wrong tap, PWM tail feed, trailer loom issue).</li><li>Camera assigned to wrong <strong>input</strong> in settings.</li><li>Adapter harness not fully latched after install.</li></ul>",
+            "fix": "<ol><li>In a safe, chocked setup, meter the <strong>reverse trigger</strong> wire at the headunit harness while an assistant selects reverse - compare to <a href=\"/pages/support-headunits-mk4-cameras\">your camera wiring plan</a> for “on in reverse.”</li><li>Open camera settings and confirm which physical port is designated <strong>reverse</strong>.</li><li>Reseat every adapter (e.g. 28‑pin conversions) and verify no pin is bent.</li><li>Temporarily feed a known‑good 12&nbsp;V test to the reverse sense input only if your procedure allows - proves the radio responds.</li></ol>",
+            "notes": "<ul><li>Install: <a href=\"/pages/support-headunits-mk4-cameras\">Wire cameras to the MK4</a></li><li>Camera page but black picture: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse black screen</a></li><li>Overview: <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting</a></li><li>No power at camera: <a href=\"/pages/support-cameras-troubleshoot-no-power\">Camera no power</a></li><li>Trigger theory: <a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger wiring</a></li></ul><p><strong>No multimeter?</strong></p><ul><li><strong>Safe checks without a meter:</strong> Vehicle chocked, brakes on - with a helper, shift reverse while you watch the screen: confirm whether the UI ever tries to switch; in MK4 camera settings, assign the correct physical input as <strong>reverse</strong>; re-seat adapters (28‑pin etc.) and recheck tails against <a href=\"/pages/support-headunits-mk4-cameras\">the wiring plan photos</a> - look for loose shells, not “almost clicked.”</li><li><strong>A multimeter</strong> is required to prove the reverse trigger wire at the headunit harness actually changes state in reverse versus your diagram (PWM tails especially).</li><li><strong>If you can’t meter:</strong> Use a qualified installer for a trigger verify, or email PVS a short clip (reverse selected) plus a menu screenshot showing input assignment - do <strong>not</strong> probe live needles without training.</li></ul>",
+            "problem": "<ul><li>Selecting reverse does not open the camera view on the MK4.</li></ul>",
+            "quick_answer": "When reverse never appears at all, check the reverse trigger at the MK4 harness with a meter and confirm the correct physical camera input is assigned as “reverse” in settings.",
+            "use_this_if": "<ul><li><strong>Use this article only on MK4 when</strong> selecting reverse <strong>does not open a camera page at all</strong>, the headunit stays on radio, maps, or whatever source was already active (<strong>no</strong> obvious switch to reverse video).</li><li><strong>If a camera layout appears but the picture is black or “no signal,”</strong> that is <em>not</em> this article - use <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse camera shows black screen</a>.</li><li><strong>Live picture but missing parking lines only</strong> → <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-parking-lines-missing\">Parking guidelines missing</a>.</li><li><strong>Wrong or rolling picture</strong> (video visible, not blank) → <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting overview</a>.</li><li>Trigger theory and tails: <a href=\"/pages/support-cameras-reverse-trigger-wiring\">Reverse trigger wiring</a>.</li></ul>",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Short video:</strong> from a safe, chocked setup - select reverse twice while the screen stays on radio/maps (show no camera switch).</li><li><strong>Screenshot:</strong> MK4 camera / input settings showing which physical RCA is assigned as <strong>reverse</strong>.</li><li><strong>Photos:</strong> adapter harnesses (28‑pin, LC76 conversions, etc.) latched at the radio; reverse trigger tap point only if easily visible without stripping tape unsafely.</li><li><strong>List:</strong> whether <em>any</em> camera ever appears on another input on the same headunit.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse camera shows black screen",
+            "url": "/pages/support-headunits-mk4-troubleshoot-reverse-black-screen"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "How do I wire reverse and extra cameras to the MK4?",
+            "url": "/pages/support-headunits-mk4-cameras"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

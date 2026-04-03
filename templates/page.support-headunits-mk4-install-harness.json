@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Where do the MK4 power and speaker wires go?",
+        "category_label": "Installation",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "harness, wiring diagram, ACC, 12V constant, earth, ground, speakers, Toyota LC70, MK4, RCA, pre-out, install guide, wiring harness, ACC wire, constant 12V, earth ground, speaker wires, Toyota LC70 loom, RCA preout, diagram, harness colours, MK4 power plug, wiring colours toyota, lc70 radio harness, speaker polarity, acc power mk4, no sound after install wiring, which wire where, harness colurs, constant and acc, no ACC, earth not working, spearker wires, wiring schematics, lc70 harness, toyota plug pinout, wireing, wireing harness, which wire is which, radio wiring",
+        "search_index_extra": "wiring colours toyota, lc70 radio harness, speaker polarity, acc power mk4, no sound after install wiring, which wire where, harness colurs, constant and acc, no ACC, earth not working, spearker wires, wiring schematics, lc70 harness, toyota plug pinout, wireing",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "If pin colours or plugs don’t match after a previous install, send a clear photo of the factory connector and your PVS harness labels.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20harness",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<p>Use this when the opening is ready and you are connecting the PVS Toyota loom - constant, ACC, earth, and speakers - to match the supplied diagram. If you have not confirmed dash fitment or boxed parts yet, start with <a href=\"/pages/support-headunits-mk4-install-before\">install before you begin</a>; if the unit is completely dead after wiring, go to <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">power troubleshooting</a> rather than swapping wires at random.</p>",
+            "problem": "<ul><li>You need to connect the PVS Toyota harness to power, earth, and speakers correctly.</li></ul>",
+            "symptoms": "<ul><li>Harness colours do not match a random “universal” diagram.</li><li>No response after plug-in.</li></ul>",
+            "cause": "<ul><li>You are also planning amplifiers or factory amplifier retention, which changes tap points and turn-on wiring.</li></ul>",
+            "fix": "<ol><li>Use only the PVS LC70 loom - follow the PVS diagram in the box (see <a href=\"/pages/support-headunits-mk4-install-fascia\">fascia install</a> if the radio is not out yet).</li><li>Constant 12 V, ACC, earth to clean metal.</li><li>Keep accessory taps fused; do not overload the radio circuit.</li><li>Re-seat plugs; no stray strands.</li><li>Set conservative amp gains while learning the unit.</li><li>No sound from speakers? <a href=\"/pages/support-headunits-mk4-troubleshoot-no-audio-speakers\">No audio troubleshooting</a>.</li></ol>",
+            "notes": "<ul><li>Dead unit: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power troubleshoot</a></li><li>First boot: <a href=\"/pages/support-headunits-mk4-first-boot\">First-time setup</a></li><li>Cameras: <a href=\"/pages/support-headunits-mk4-cameras\">Camera wiring</a></li><li>Steering keys: <a href=\"/pages/support-headunits-mk4-steering\">Steering setup</a></li></ul>",
+            "quick_answer": "Dead screen or dead speakers right after plug-in is most often wrong constant, ACC, or earth versus the PVS LC70 diagram, or a plug not fully latched - follow only that loom sheet and re-seat every terminal before assuming a faulty unit.",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, year, and cab/body variant if it changes the loom.</li><li><strong>Photos (wide + close-up):</strong> vehicle-side factory connector and the PVS harness labels/colours at the radio end; main plug latched home.</li><li><strong>Earth:</strong> photo of the earth point you used (clean metal, ring terminal).</li><li><strong>Extras:</strong> photos of any factory amp retention, line-output, or patch leads - not just the main quadlock area.</li><li><strong>Text:</strong> what works vs fails after power-up (dead screen, no speakers, both, etc.).</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "How do I wire reverse and extra cameras?",
+            "url": "/pages/support-headunits-mk4-cameras"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

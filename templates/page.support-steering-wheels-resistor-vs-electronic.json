@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Resistor “dumb” controls vs electronic steering interfaces",
+        "category_label": "Compatibility & safety",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "resistor steering controls, CAN SWC, electronic steering wheel, guide, resistor ladder SWC, CAN steering controls, analog vs digital SWC, protocol steering buttons, vehicle SWC type, analog steering buttons vs digital, resistor vs can steering, what swc do i have, steering module type, analog buttons wheel, electronic steering controls difference, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "analog steering buttons vs digital, resistor vs can steering, what swc do i have, steering module type, analog buttons wheel, electronic steering controls difference",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Tell us your chassis and whether buttons share a ground reference or use a vehicle network.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Resistor%20vs%20electronic%20SWC",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You need to know whether your car uses resistor-ladder or electronic (CAN) steering keys.</li></ul>",
+            "symptoms": "<ul><li>Wrong steering interface type ordered or installed.</li><li>SWC learning never sticks or keys drift with temperature.</li></ul>",
+            "cause": "<ul><li>Vehicle exposes a CAN or data-bus SWC path while a resistor emulator was assumed (or the reverse).</li><li>Resistor ladder thresholds can move with temperature on some chassis.</li></ul>",
+            "fix": "<ol><li><strong>Confirm architecture from data, not forums</strong> - Workshop info or supplier matrix: resistive ladder on one/two wires vs CAN/LIN SWC from the column module.</li><li><strong>Harness clues (not proof)</strong> - Two thin wires to the clock spring vs shielded pairs to a column ECU - photograph and compare to the application chart.</li><li><strong>Resistor path install</strong> - Clean chassis ground for reference; ghost volume = bad ground before you blame the brain.</li><li><strong>Electronic path install</strong> - Select/flash correct vehicle firmware <em>before</em> first learn. <strong>Common mistake:</strong> closest-looking car in the list - “works sometimes” is worse than dead.</li><li><strong>Temperature drift</strong> - Works cold, skips hot: borderline ladder thresholds or wrong module family for that year split.</li><li><strong>Proof test</strong> - Every button twice, ignition off/on, repeat - bus translators need that cold cycle to stick.</li></ol><p><strong>Buying mistakes</strong></p><ul><li>Resistor box on a CAN-only spoke.</li><li>Mixing 2018 harness tail with a 2021 module pinout - plug latches, logic doesn’t.</li></ul>",
+            "notes": "<ul><li><a href=\"/pages/support-steering-wheels-module-types\">Module types</a></li><li><a href=\"/pages/support-steering-wheels-swc-pairing\">Pairing / learning</a></li><li><a href=\"/pages/support-steering-wheels\">Steering hub</a></li></ul>",
+            "quick_answer": "Learning that never sticks or keys that wander with temperature often means a resistor emulator on a data-bus car (or a CAN module where a ladder was required), confirm vehicle architecture from the supplier matrix, swap module type, then learn once in the documented order.",
+            "use_this_if": "<ul><li>Telling <strong>resistor ladder vs bus/CAN</strong> SWC apart - wrong hardware symptom prevention.</li><li>MK4 context → <a href=\"/pages/support-headunits-mk4-steering\">MK4 steering</a>. Learn procedure → <a href=\"/pages/support-steering-wheels-swc-pairing\">SWC pairing</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "SWC pairing",
+            "url": "/pages/support-steering-wheels-swc-pairing"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

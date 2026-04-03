@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "CarPlay won’t connect the first time (MK4)",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "CarPlay first time, CarPlay initial setup, iPhone CarPlay MK4, wired CarPlay, CarPlay USB, first connect CarPlay, new phone CarPlay, Apple CarPlay LC70, carplay first connect, apple carplay wont connect first time, iphone carplay setup mk4, carplay never connects new install, first time carplay toyota, car play initial pairing, phone wont connect, phone won't connect, car play not working, andriod auto, cant get carplay, car play first time, car play initial setup, iPhone car play MK4, wired car play, car play USB, first connect car play, new phone car play, Apple car play LC70, car play first connect, apple car play wont connect first time, iphone car play setup mk4, car play never connects new install, first time car play toyota, cant get car play",
+        "search_index_extra": "carplay first connect, apple carplay wont connect first time, iphone carplay setup mk4, carplay never connects new install, first time carplay toyota, car play initial pairing",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Note iPhone model, iOS version, whether you are on wired or wireless first attempt, and if a second cable/phone behaves the same.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20CarPlay%20first%20connect",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li>This is your <strong>first</strong> successful CarPlay session on the MK4 (or it has <strong>never</strong> completed initial setup), not mid-drive wireless drops.</li><li>Broad pairing / AA / Bluetooth failures → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. Drops after it worked → <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">CarPlay disconnects</a>.</li></ul>",
+            "problem": "<ul><li>CarPlay never finishes the <strong>first</strong> connection on a new MK4 or new iPhone - wizard stalls or USB is ignored.</li></ul>",
+            "symptoms": "<ul><li>CarPlay stays on “Connecting…” indefinitely on first try.</li><li>USB plugged in; iPhone charges but CarPlay never offers to start.</li><li>MK4 phone menu never lists the iPhone as a CarPlay device.</li><li>Prompt flashes then disappears on first pairing.</li></ul>",
+            "cause": "<ul><li>Charge-only or poor-quality Lightning/USB‑C cable on the critical <strong>first</strong> negotiation.</li><li>CarPlay permission or “car” entry blocked on the phone before the headunit can cache a profile.</li><li>Trying wireless CarPlay before the vehicle profile exists - some setups need one clean wired pass first.</li><li>USB port debris, loose aftermarket extension, or phone case blocking full plug seating.</li><li>Low Power Mode or corporate MDM profiles limiting USB accessories / CarPlay.</li></ul>",
+            "fix": "<ol><li>Finish <a href=\"/pages/support-headunits-mk4-first-boot\">first-boot wizard</a> through language, terms, and any phone-permission prompts before deep CarPlay tests.</li><li>Use a <strong>short Apple‑certified</strong> data cable directly into the MK4 - no passive USB‑A→C adapters in the chain for the first connect.</li><li>On iPhone: <strong>Settings → General → CarPlay</strong>, remove any stale “car” with the same name; reboot phone and MK4.</li><li>Plug in, unlock the phone, tap <strong>Allow</strong> on any USB-trust / CarPlay prompts; keep the phone awake for 60 seconds.</li><li>If wireless is the goal: complete <strong>one</strong> stable wired session, then enable wireless in the MK4 phone menu per quick-start.</li><li>Retry with Low Power <strong>off</strong> and a second Lightning/USB‑C lead to rule out marginal pins.</li></ol>",
+            "notes": "<ul><li>Ongoing pairing issues: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a></li><li>Wireless stability after setup: <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-disconnects\">CarPlay disconnects</a></li><li>iPhone Wi‑Fi vs camp router: <a href=\"/pages/support-headunits-mk4-troubleshoot-carplay-starlink-wifi\">CarPlay vs Wi‑Fi</a></li><li>Maps need data: <a href=\"/pages/support-headunits-mk4-internet-sim\">Internet on MK4</a></li><li>Firmware: <a href=\"/pages/support-headunits-mk4-firmware-updates\">MK4 firmware &amp; updates (PVS)</a></li></ul><p><strong>Firmware &amp; updates (quick)</strong></p><ul><li><strong>Check build:</strong> <strong>Settings</strong> → <strong>System</strong> → <strong>About device</strong> / <strong>About tablet</strong>.</li><li><strong>When it’s relevant:</strong> Wired Apple-certified path + CarPlay list reset still fail, or PVS requests your build - <a href=\"/pages/support-headunits-mk4-firmware-updates\">full guide</a> (not before first-connect basics).</li><li><strong>Safe rules:</strong> PVS packages only; stable power; don’t unplug during update.</li><li><strong>Stop - contact PVS:</strong> Unofficial files, boot loop after flash.</li></ul>",
+            "quick_answer": "First-time CarPlay on MK4 usually needs a clean wired pass: Apple‑certified data cable straight into the unit, iPhone CarPlay list cleared for stale cars, phone unlocked with prompts accepted - then add wireless only after one good wired session."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "CarPlay keeps disconnecting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-carplay-disconnects"
+          }
+        },
+        "r5": {
+          "type": "related",
+          "settings": {
+            "title": "MK4 firmware & software updates (PVS)",
+            "url": "/pages/support-headunits-mk4-firmware-updates"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r5",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,736 @@
+{% comment %}
+  PVS Indicator Combo Kit – Premium DJI Layout (Final V17)
+  - Style: Ultra-Clean Monochrome
+  - Feature: Interactive "What's in the Box" (Click item to swap image)
+  - Content: Updated Fitment, ADR & Box Contents
+  - Logic: Smart Lightbox + Parallax Break + Scroll Spy
+{% endcomment %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign combo_images = product.images %}
+
+<section id="pvs-indicator-combo" class="pvs-master-shell">
+  <style>
+    /* --- UNIFIED CSS VARIABLES --- */
+    .pvs-master-shell {
+      --content-max-width: 1200px;
+      --subnav-height: 48px;
+      --pvs-radius: 24px;
+      --pvs-dark: #111111;
+      --pvs-mid: #777780;
+      --pvs-blue: #1464ff;
+      
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--pvs-dark);
+      background: #ffffff;
+      padding-bottom: 0;
+    }
+    .pvs-master-shell * { box-sizing: border-box; }
+    .pvs-master-shell img { display: block; max-width: 100%; }
+
+    /* --- TYPOGRAPHY --- */
+    .pvs-title {
+      font-size: var(--text-section-heading); letter-spacing: -0.01em; text-transform: none;
+      margin-bottom: 24px; color: #000000; font-weight: var(--font-weight-medium); line-height: 1.1;
+    }
+    .pvs-text {
+      font-size: var(--text-body); line-height: 1.6; color: #55575d; 
+      margin-bottom: 30px; font-weight: var(--font-weight-regular);
+    }
+    
+    /* DJI LEAD TEXT STYLE */
+    .pvs-dji-lead-text {
+      font-size: var(--text-subheading); line-height: 1.5; color: #1d1d1f; font-weight: var(--font-weight-medium); 
+      margin-bottom: 0; text-align: center; max-width: 900px; margin-left: auto; margin-right: auto;
+    }
+    @media (max-width: 768px) { .pvs-dji-lead-text { font-size: var(--text-price); } }
+
+    .pvs-text-center { text-align: center; max-width: 960px; margin-left: auto; margin-right: auto; }
+    
+    /* --- DJI STYLE GRID & CARDS --- */
+    .pvs-dji-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px;
+    }
+    @media (max-width: 1024px) { .pvs-dji-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .pvs-dji-grid { grid-template-columns: 1fr; } }
+
+    .pvs-dji-card {
+        position: relative; border-radius: var(--pvs-radius); overflow: hidden;
+        aspect-ratio: 3/5; background: #000; cursor: pointer;
+    }
+    .pvs-dji-card img {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .pvs-dji-card:hover img { transform: scale(1.06); }
+
+    .pvs-dji-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+        display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; color: #fff;
+    }
+    
+    .pvs-dji-content { transform: translateY(20px); transition: transform 0.4s ease; }
+    .pvs-dji-card:hover .pvs-dji-content { transform: translateY(0); }
+
+    .pvs-dji-head {
+        font-size: var(--text-body); font-weight: var(--font-weight-semibold); text-transform: uppercase;
+        letter-spacing: 0.05em; margin-bottom: 6px; line-height: 1.2;
+    }
+
+    .pvs-dji-sub {
+        font-size: var(--text-support); color: rgba(255,255,255,0.8); line-height: 1.5;
+        max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease;
+    }
+    .pvs-dji-card:hover .pvs-dji-sub { max-height: 80px; opacity: 1; margin-top: 8px; }
+
+    .pvs-dji-plus {
+        position: absolute; bottom: 20px; right: 20px;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(4px); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 22px; font-weight: 300; z-index: 10; transition: all 0.3s ease;
+    }
+    .pvs-dji-card:hover .pvs-dji-plus { background: rgba(255,255,255,0.3); transform: rotate(90deg); border-color: #fff; }
+
+    /* --- PARALLAX BREAK SECTION --- */
+    .pvs-parallax-break {
+        position: relative; width: 100%; height: 60vh; max-height: 600px;
+        overflow: hidden; margin: 80px 0; background: #000;
+        display: flex; align-items: center; justify-content: center;
+    }
+    @media(min-width: 800px) { 
+        .pvs-parallax-break { border-radius: var(--pvs-radius); margin: 100px auto; max-width: var(--content-max-width); } 
+    }
+    .pvs-parallax-img {
+        width: 100%; height: 100%; object-fit: cover;
+        transform: scale(1.15); will-change: transform; transition: transform 0.1s linear;
+    }
+
+    /* Anchor offset for sticky subnav */
+    .pvs-master-shell .pvs-hero,
+    .pvs-master-shell .pvs-sec,
+    .pvs-master-shell .pvs-buy-new { scroll-margin-top: var(--sticky-stack-height); }
+
+    /* --- STICKY NAV – base from sticky-subnav.css --- */
+    .pvs-nav-wrap { background: rgba(255,255,255,0.96); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .pvs-nav-inner {
+      max-width: var(--content-max-width); margin: 0 auto; padding: 8px 18px;
+      display: flex; align-items: center; gap: 18px; overflow-x: auto; scrollbar-width: none;
+    }
+    .pvs-nav-inner::-webkit-scrollbar { display: none; }
+    .pvs-nav-title { 
+      font-size: var(--text-caption); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--pvs-mid); 
+    }
+    .pvs-nav-links { display: flex; gap: 14px; margin-left: auto; }
+    .pvs-nav-link {
+      border: none; background: none; padding: 5px 0; font-size: var(--text-caption); letter-spacing: .16em;
+      text-transform: uppercase; color: #8b8b92; position: relative; white-space: nowrap; cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .pvs-nav-link.is-active { color: var(--pvs-dark); }
+    .pvs-nav-link.is-active::after { 
+        content: ""; position: absolute; left: 0; bottom: 0; 
+        height: 2px; width: 100%; background: var(--pvs-blue); 
+        transition: width 0.3s ease;
+    }
+
+    /* --- HERO --- */
+    .pvs-hero { position: relative; min-height: min(78vh, 720px); color: #ffffff; overflow: hidden; background: #050608; display: flex; align-items: flex-end; }
+    .pvs-hero-bg { position: absolute; inset: 0; z-index: 0; background: #000; }
+    .pvs-hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+    .pvs-hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.9)); }
+    .pvs-hero-inner {
+      position: relative; z-index: 2; max-width: var(--content-max-width); margin: 0 auto; width: 100%;
+      padding: 220px 18px 40px; display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 2.2fr); gap: 32px; align-items: flex-end;
+    }
+    @media (max-width: 960px) { .pvs-hero-inner { grid-template-columns: 1fr; padding-top: 180px; gap: 30px; } }
+
+    .pvs-hero-kicker { font-size: var(--text-caption); letter-spacing: .22em; text-transform: uppercase; opacity: .86; margin-bottom: 8px; }
+    .pvs-hero-title { 
+      font-size: clamp(24px, 3.4vw, 30px); letter-spacing: .15em; text-transform: uppercase; font-weight: var(--font-weight-semibold); margin-bottom: 10px; color: #fff; 
+    }
+    .pvs-hero-sub { font-size: var(--text-support); opacity: .96; max-width: 520px; line-height: 1.7; margin-bottom: 24px; color: #f5f5f5; }
+    
+    .pvs-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pvs-hero-tag {
+      font-size: var(--text-caption); padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.32); background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px); color: #fff; text-transform: uppercase; white-space: nowrap;
+    }
+
+    .pvs-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pvs-btn {
+      border-radius: 999px; padding: 10px 22px; border: none; font-size: var(--text-caption);
+      text-transform: uppercase; letter-spacing: .18em; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 6px; text-decoration: none; transition: all 0.2s;
+      background: #ffffff; color: #111111; box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+    }
+    .pvs-btn:hover { background: #f2f2f2; transform: translateY(-1px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    
+    .pvs-btn-ghost {
+      border-radius: 999px; padding: 9px 16px; border: 1px solid rgba(255,255,255,0.55);
+      font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .18em; background: rgba(7,7,7,0.7);
+      color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: none;
+    }
+
+    .pvs-specs {
+      background: radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 55%), rgba(10,10,12,0.78);
+      backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.18); 
+      border-radius: 18px; padding: 16px 18px 18px; color: #ffffff;
+    }
+    .pvs-specs h6 { font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .16em; margin: 0 0 10px; color: #fff; opacity: 1; }
+    .pvs-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: var(--text-caption); }
+    .pvs-row:last-child { border-bottom: none; }
+    .pvs-row span:first-child { opacity: 0.78; }
+    .pvs-row span:last-child { font-weight: var(--font-weight-medium); }
+    
+    .pvs-hero-price { margin-top: 12px; font-size: var(--text-price); font-weight: var(--font-weight-semibold); }
+    .pvs-hero-price small { display: block; font-size: var(--text-caption); font-weight: 400; opacity: .8; margin-top: 4px; }
+
+    /* --- SECTIONS --- */
+    .pvs-sec { padding: 80px 18px 60px; }
+    .pvs-inner { max-width: var(--content-max-width); margin: 0 auto; }
+    
+    /* FAQ REDESIGN */
+    .pvs-faq-split { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; max-width: 900px; margin: 0 auto; }
+    @media (max-width: 800px) { .pvs-faq-split { grid-template-columns: 1fr; gap: 20px; } }
+
+    .pvs-faq-item { border-bottom: 1px solid #e5e5e5; }
+    .pvs-faq-item details { margin: 0; padding: 20px 0; background: transparent; border: none; border-radius: 0; }
+    .pvs-faq-item summary { 
+        cursor: pointer; font-weight: var(--font-weight-medium); font-size: var(--text-body); color: #111; 
+        list-style: none; display: flex; justify-content: space-between; align-items: center; 
+    }
+    .pvs-faq-item summary::-webkit-details-marker { display: none; }
+    .pvs-faq-item summary::after { content: "+"; font-size: var(--text-price); font-weight: 300; color: #666; }
+    .pvs-faq-item details[open] summary::after { content: "−"; }
+    .pvs-faq-answer { margin-top: 12px; font-size: var(--text-support); color: #555; line-height: 1.6; max-width: 90%; }
+
+    /* BUY SECTION REBUILD (Combo Style) */
+    .pvs-buy-new { background: #ffffff; color: #111; padding: 100px 18px 120px; text-align: center; }
+    .pvs-buy-img-wrap { 
+        margin: 40px auto; max-width: 300px; 
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1)); 
+    }
+    .pvs-buy-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .pvs-buy-pill { 
+        border: 1px solid #e0e0e0; border-radius: 4px; padding: 8px 16px; 
+        font-size: var(--text-caption); color: #555; background: #fff; white-space: nowrap;
+    }
+    
+    .pvs-buy-btn-final {
+        display: inline-block; 
+        background: linear-gradient(180deg, #4a4a4a 0%, #333333 100%);
+        color: #fff; text-decoration: none; padding: 14px 44px; 
+        border-radius: 4px; font-size: var(--text-body); font-weight: 400; letter-spacing: 0.5px;
+        transition: all 0.2s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .pvs-buy-btn-final:hover { 
+        background: linear-gradient(180deg, #555 0%, #444 100%);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    }
+
+    /* INTERACTIVE BOX LIST */
+    .pvs-box-wrapper {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+        margin-top: 60px; padding: 40px; background: #fff; border-radius: 18px; border: 1px solid #eee;
+    }
+    @media(max-width: 768px) { .pvs-box-wrapper { grid-template-columns: 1fr; gap: 20px; padding: 20px; } }
+
+    .pvs-box-img {
+        width: 100%; aspect-ratio: 16/10; object-fit: contain;
+        border-radius: 12px; background: #f9f9f9; padding: 20px;
+        transition: opacity 0.3s ease;
+    }
+    .pvs-box-list { margin: 0; padding: 0; }
+    .pvs-box-item {
+        list-style: none; padding: 14px 18px; margin-bottom: 8px;
+        border-radius: 8px; cursor: pointer; transition: all 0.2s;
+        border: 1px solid transparent; display: flex; align-items: center; gap: 12px;
+        font-size: var(--text-support); color: #444;
+    }
+    .pvs-box-item:hover { background: #f5f5f7; }
+    .pvs-box-item.is-selected { background: #f0f0f2; border-color: #e0e0e0; color: #000; font-weight: var(--font-weight-medium); }
+    .pvs-box-item::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: #ccc; transition: background 0.2s;
+    }
+    .pvs-box-item.is-selected::before { background: var(--pvs-blue); }
+
+    /* STICKY BAR */
+    .pvs-sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.97);
+      border-top: 1px solid #e5e5e5; padding: 8px 14px; display: none; backdrop-filter: blur(10px);
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.12);
+    }
+    .pvs-sticky-inner { max-width: var(--content-max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pvs-sticky-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .pvs-sticky-thumb { width: 50px; height: 50px; border-radius: 8px; overflow: hidden; background: #eee; flex-shrink: 0; border: 1px solid #eee; }
+    .pvs-sticky-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pvs-sticky-info h4 { font-size: 13px; font-weight: var(--font-weight-semibold); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; }
+    .pvs-sticky-info span { font-size: var(--text-caption); color: #666; }
+    .pvs-sticky-btn {
+      background: var(--pvs-blue); color: #fff; border: none; padding: 10px 24px; border-radius: 999px;
+      font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .14em; cursor: pointer; font-weight: var(--font-weight-semibold); text-decoration: none;
+    }
+    @media (max-width: 600px) { .pvs-sticky-info span { display: none; } .pvs-sticky-btn { padding: 8px 16px; font-size: var(--text-caption); } }
+
+    .pvs-fade { opacity: 0; transform: translateY(20px); transition: 0.6s ease; }
+    .pvs-fade.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Lightbox */
+    .airram-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; z-index: 9999; }
+    .airram-lightbox-img { max-width: 90%; max-height: 85%; border-radius: 8px; box-shadow: 0 0 50px rgba(0,0,0,0.5); transition: opacity 0.3s ease; }
+    .airram-lightbox-close { position: absolute; top: 20px; right: 20px; font-size: var(--text-hero); color: #fff; cursor: pointer; background: none; border: none; opacity: 0.8; z-index: 10002; }
+    .airram-lightbox-close:hover { opacity: 1; }
+    .airram-lightbox-prev, .airram-lightbox-next {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: rgba(255,255,255,0.1); border: none; color: white;
+        font-size: var(--text-product-title); width: 50px; height: 50px; border-radius: 50%;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s; z-index: 10001;
+    }
+    .airram-lightbox-prev:hover, .airram-lightbox-next:hover { background: rgba(255,255,255,0.25); }
+    .airram-lightbox-prev { left: 20px; }
+    .airram-lightbox-next { right: 20px; }
+    @media (max-width: 768px) {
+        .airram-lightbox-prev, .airram-lightbox-next { width: 40px; height: 40px; font-size: var(--text-price); background: rgba(0,0,0,0.5); }
+        .airram-lightbox-prev { left: 10px; }
+        .airram-lightbox-next { right: 10px; }
+    }
+  </style>
+
+  <div class="sticky-subnav pvs-nav-wrap">
+    <div class="sticky-subnav__inner pvs-nav-inner">
+      <div class="pvs-nav-title">PVS Indicator Kit</div>
+      <div class="pvs-nav-links">
+        <button class="pvs-nav-link is-active" data-scroll="#combo-overview">Overview</button>
+        <button class="pvs-nav-link" data-scroll="#combo-features">Features</button>
+        <button class="pvs-nav-link" data-scroll="#combo-upgrade">Upgrade</button>
+        <button class="pvs-nav-link" data-scroll="#combo-gallery">Gallery</button>
+        <button class="pvs-nav-link" data-scroll="#combo-faq">FAQ</button>
+        <button class="pvs-nav-link" data-scroll="#combo-buy">Buy</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="pvs-hero pvs-fade" id="combo-hero">
+    <div class="pvs-hero-bg">
+      {% if combo_images[0] %}
+        <img src="{{ combo_images[0] | img_url: 'master' }}" alt="Hero">
+      {% endif %}
+    </div>
+    <div class="pvs-hero-overlay"></div>
+    <div class="pvs-hero-inner">
+      <div>
+        <div class="pvs-hero-kicker">70 Series LED Upgrade</div>
+        <h1 class="pvs-hero-title">{{ product.title }}</h1>
+        <div class="pvs-hero-sub">Complete front-end LED transformation including front corner indicators, side markers, and turn signals.</div>
+        
+        <div class="pvs-hero-tags">
+          <span class="pvs-hero-tag">SEQUENTIAL LED</span>
+          <span class="pvs-hero-tag">PLUG & PLAY</span>
+          <span class="pvs-hero-tag">HIGH OUTPUT</span>
+        </div>
+
+        <div class="pvs-hero-ctas">
+          {% if current_variant %}
+            <a href="/cart/add?id={{ current_variant.id }}&quantity=1" class="pvs-btn pvs-btn-white">Buy now - {{ current_variant.price | money }}</a>
+          {% endif %}
+          <button class="pvs-btn pvs-btn-ghost" data-scroll="#combo-features">Explore</button>
+        </div>
+      </div>
+      <aside class="pvs-specs">
+        <h6>SPECIFICATIONS</h6>
+        <div class="pvs-row"><span>Voltage</span><span>12V DC</span></div>
+        <div class="pvs-row"><span>Fitment</span><span>70 Series 09/23+</span></div>
+        <div class="pvs-row"><span>Type</span><span>LED Dynamic</span></div>
+        <div class="pvs-row"><span>Warranty</span><span>12 Months</span></div>
+        
+        <div class="pvs-hero-price">
+          {{ current_variant.price | money }}
+          <small>Australian stock - ships from Sydney.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- OVERVIEW (Clean Lead Text) -->
+  <section class="pvs-sec pvs-fade" id="combo-overview">
+    <div class="pvs-text-center">
+      <p class="pvs-dji-lead-text">Upgrade your LandCruiser’s look with our Smoked Lens Indicator Combo, designed as a direct OEM replacement for the standard orange indicators. Fully ADR compliant and marked with E13 certification, these smoked indicators provide a sleek, modern finish while ensuring road legality and factory-style fitment. Built tough for both urban streets and off-road tracks, they deliver improved visibility, durability, and a much cleaner appearance.</p>
+    </div>
+  </section>
+
+  <!-- FEATURES GRID (Using Gallery Images) -->
+  <section class="pvs-sec pvs-fade" id="combo-features" style="background:#0a0a0a; color:#fff;">
+    <div class="pvs-inner">
+      <h2 class="pvs-title" style="color:#fff;">Complete LED Suite</h2>
+      <div class="pvs-text" style="color:#ccc;">Everything you need for a total front-end lighting overhaul.</div>
+
+      <div class="pvs-dji-grid">
+        <!-- Card 1 -->
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="features" data-src="{{ combo_images[1] | img_url: 'master' }}">
+            <img src="{{ combo_images[1] | default: combo_images[0] | img_url: '600x' }}">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Front Corner</div>
+                    <div class="pvs-dji-sub">Replaces the dated corner units with bright, crisp LED running lights.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="features" data-src="{{ combo_images[2] | img_url: 'master' }}">
+            <img src="{{ combo_images[2] | default: combo_images[0] | img_url: '600x' }}">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Side Markers</div>
+                    <div class="pvs-dji-sub">High visibility fender markers for improved safety and style.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="features" data-src="{{ combo_images[3] | img_url: 'master' }}">
+            <img src="{{ combo_images[3] | default: combo_images[0] | img_url: '600x' }}">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Turn Signals</div>
+                    <div class="pvs-dji-sub">Dynamic sequential amber indicators that demand attention.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="pvs-dji-card airram-lb-trigger" data-gallery="features" data-src="{{ combo_images[0] | img_url: 'master' }}">
+            <img src="{{ combo_images[0] | img_url: '600x' }}">
+            <div class="pvs-dji-overlay">
+                <div class="pvs-dji-content">
+                    <div class="pvs-dji-head">Modern Look</div>
+                    <div class="pvs-dji-sub">Available in Clear or Smoked finishes to suit your build.</div>
+                </div>
+                <div class="pvs-dji-plus">+</div>
+            </div>
+        </div>
+        
+        <!-- Hidden gallery loader for lightbox -->
+        <div style="display:none;">
+             {% for img in combo_images %}
+                <img class="airram-cond-img" data-gallery="features" data-src="{{ img | img_url: 'master' }}">
+             {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY BENEFITS / WHAT'S IN THE BOX (INTERACTIVE) -->
+  <section class="pvs-sec pvs-fade" id="combo-upgrade" style="background:#f5f5f7;">
+    <div class="pvs-inner">
+      <div class="pvs-text-center">
+        <h2 class="pvs-title">Why Upgrade?</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:30px; margin-top:40px;">
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">Smoked Lens Design</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">A cleaner, more modern look compared to standard orange indicators.</p>
+          </div>
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">ADR Compliant with E13 Markings</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">Approved for road use in Australia and other regulated regions.</p>
+          </div>
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">OEM Fit & Finish</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">Direct replacement for a seamless factory-style upgrade.</p>
+          </div>
+          <div>
+            <h5 style="font-size:16px; font-weight:700; margin-bottom:10px;">Enhanced Visibility</h5>
+            <p style="font-size:14px; color:#666; line-height:1.6;">Clear illumination improves safety and signalling.</p>
+          </div>
+      </div>
+
+      <div class="pvs-box-wrapper">
+        <div class="pvs-box-preview">
+            <img id="pvs-box-img" src="{{ combo_images[0] | img_url: '800x' }}" class="pvs-box-img" alt="Box Content">
+        </div>
+        <div>
+            <h3 style="font-size:20px; margin-bottom:20px; font-weight:600;">What's in the Box</h3>
+            <ul class="pvs-box-list">
+                <li class="pvs-box-item is-selected" data-img="{{ combo_images[0] | img_url: '800x' }}">Complete Kit Overview</li>
+                <li class="pvs-box-item" data-img="{{ combo_images[1] | img_url: '800x' }}">2x Front Corner Indicator Lenses</li>
+                <li class="pvs-box-item" data-img="{{ combo_images[2] | img_url: '800x' }}">2x Side Indicator Lenses</li>
+                <li class="pvs-box-item" data-img="{{ combo_images[3] | img_url: '800x' }}">4x LED Bulbs (BA15S)</li>
+                <li class="pvs-box-item" data-img="{{ combo_images[0] | img_url: '800x' }}">2x Resistor Wiring Harness</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADR COMPLIANCE SECTION -->
+  <section class="pvs-sec pvs-fade">
+    <div class="pvs-inner pvs-text-center">
+      <h2 class="pvs-title">ADR Compliance & E13 Markings Explained</h2>
+      <p class="pvs-text">These indicators meet Australian Design Rules (ADR) standards and feature E13 markings, certifying compliance with international ECE regulations. E13 certification is issued from Luxembourg and recognised in Australia, where ADR or ECE-approved lighting is required for road legality. Choosing compliant lighting ensures your LandCruiser remains road-legal, reliable, and safe.</p>
+    </div>
+  </section>
+
+  <!-- FITMENT -->
+  <section class="pvs-sec pvs-fade" style="background:#f9f9f9;">
+    <div class="pvs-inner pvs-text-center">
+      <h2 class="pvs-title">Vehicle Fitment</h2>
+      <p class="pvs-text" style="margin-bottom:20px;">Designed specifically for 2023–2025 models only.</p>
+      <ul class="pvs-list" style="text-align:left; display:inline-block; max-width:600px;">
+        <li>Toyota 76 Series LandCruiser Wagon (09/2023–2025)</li>
+        <li>Toyota 78 Series LandCruiser Troop Carrier (09/2023–2025)</li>
+        <li>Toyota 79 Series LandCruiser Dual Cab Ute (09/2023–2025)</li>
+        <li>Toyota 79 Series LandCruiser Single Cab Ute (09/2023–2025)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARALLAX BREAK SECTION -->
+  <section class="pvs-parallax-break pvs-fade">
+    {% if combo_images[2] %}
+      <img src="{{ combo_images[2] | img_url: 'master' }}" class="pvs-parallax-img" id="parallax-img">
+    {% else %}
+      <img src="{{ product.featured_image | img_url: 'master' }}" class="pvs-parallax-img" id="parallax-img">
+    {% endif %}
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="pvs-sec pvs-fade" id="combo-gallery">
+    <div class="pvs-inner">
+        <h2 class="pvs-title">Gallery</h2>
+        <div class="pvs-dji-grid">
+            {% for image in combo_images limit: 4 offset: 1 %}
+            <div class="pvs-dji-card airram-lb-trigger" data-gallery="main" data-src="{{ image | img_url: 'master' }}">
+                <img src="{{ image | img_url: '600x' }}">
+                <div class="pvs-dji-overlay"><div class="pvs-dji-plus">+</div></div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="display:none;">
+             {% for img in combo_images %}
+                <img class="airram-cond-img" data-gallery="main" data-src="{{ img | img_url: 'master' }}">
+             {% endfor %}
+        </div>
+    </div>
+  </section>
+
+  <!-- FAQ (CENTERED NO HEADING) -->
+  <section class="pvs-sec pvs-fade" id="combo-faq">
+    <div class="pvs-inner">
+      <div class="pvs-faq-list">
+        <div class="pvs-faq-item"><details><summary>Do I need resistors?</summary><div class="pvs-faq-answer">Most late model 70 Series work plug & play. However, if you experience hyper-flashing, an LED flasher relay or resistors may be required (2x Resistor Wiring included in box).</div></details></div>
+        <div class="pvs-faq-item"><details><summary>Is it waterproof?</summary><div class="pvs-faq-answer">Yes, the units are sealed against weather, dust, and vibrations typical of 4WD use.</div></details></div>
+        <div class="pvs-faq-item"><details><summary>Will it fit my year model?</summary><div class="pvs-faq-answer">This specific kit suits Toyota LandCruiser 70 Series models from 09/2023 to 2025 only.</div></details></div>
+        <div class="pvs-faq-item"><details><summary>Are they road legal?</summary><div class="pvs-faq-answer">Yes, these are ADR compliant and marked with E13 certification, ensuring full road legality in Australia.</div></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUY SECTION (DJI VERTICAL STACK) -->
+  <section class="pvs-buy-new pvs-fade" id="combo-buy">
+    <h2 class="pvs-title" style="font-size:36px; font-weight:700; margin-bottom:8px;">{{ product.title }}</h2>
+    <div style="font-size:18px; color:#666; margin-bottom:30px;">Modern LED Upgrade</div>
+    
+    <div class="pvs-buy-img-wrap">
+        <img src="{{ product.featured_image | img_url: '600x' }}" style="width:100%;">
+    </div>
+
+    <div class="pvs-buy-pills">
+        <div class="pvs-buy-pill">Plug & Play</div>
+        <div class="pvs-buy-pill">Sequential LED</div>
+        <div class="pvs-buy-pill">ADR Compliant</div>
+        <div class="pvs-buy-pill">E13 Certified</div>
+        <div class="pvs-buy-pill">12 Month Warranty</div>
+    </div>
+
+    <div style="margin-bottom:24px; font-size: var(--text-price);">
+        {% if current_variant.compare_at_price > current_variant.price %}
+          <span style="text-decoration: line-through; color: #999; margin-right: 10px;">{{ current_variant.compare_at_price | money }}</span>
+        {% endif %}
+        <span style="font-size:24px; font-weight:600; color: #000;">{{ current_variant.price | money }}</span>
+    </div>
+
+    {% if current_variant %}
+        <a href="/cart/add?id={{ current_variant.id }}&quantity=1" class="pvs-buy-btn-final">Buy Now</a>
+    {% endif %}
+  </section>
+
+  <div class="pvs-sticky" id="airram-sticky">
+    <div class="pvs-sticky-inner">
+      <div class="pvs-sticky-left">
+        <div class="pvs-sticky-thumb"><img src="{{ product.featured_image | img_url: '100x' }}"></div>
+        <div class="pvs-sticky-info"><h4>{{ product.title }}</h4><span>{{ current_variant.price | money }}</span></div>
+      </div>
+      <div class="pvs-sticky-right">
+        <form action="/cart/add" method="post">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <button type="submit" class="pvs-sticky-btn">Add to Cart</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="airram-lightbox" id="airram-lightbox">
+    <button class="airram-lightbox-close">&times;</button>
+    <button class="airram-lightbox-prev">‹</button>
+    <img class="airram-lightbox-img">
+    <button class="airram-lightbox-next">›</button>
+  </div>
+
+  <script>
+    (function(){
+      // Smooth Scroll
+      const scroll = (sel) => { const el = document.querySelector(sel); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); scroll(b.dataset.scroll); }));
+
+      // Sticky Bar Logic
+      const bar = document.getElementById('airram-sticky');
+      const hero = document.getElementById('combo-hero');
+      window.addEventListener('scroll', () => {
+        if(bar && hero) bar.style.display = window.scrollY > (hero.offsetTop + hero.offsetHeight) ? 'block' : 'none';
+      });
+
+      // Fade Up
+      const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-visible'); }), {threshold:0.1});
+      document.querySelectorAll('.pvs-fade').forEach(e => obs.observe(e));
+
+      // Parallax Logic
+      const parallaxImg = document.getElementById('parallax-img');
+      if(parallaxImg) {
+        window.addEventListener('scroll', () => {
+             const rect = parallaxImg.parentElement.getBoundingClientRect();
+             if(rect.top < window.innerHeight && rect.bottom > 0) {
+                 const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                 const constrained = Math.max(0, Math.min(1, progress));
+                 const scale = 1.15 - (constrained * 0.15);
+                 parallaxImg.style.transform = `scale(${scale})`;
+             }
+        });
+      }
+
+      // Interactive Box List
+      const boxItems = document.querySelectorAll('.pvs-box-item');
+      const boxPreview = document.getElementById('pvs-box-img');
+      
+      boxItems.forEach(item => {
+        item.addEventListener('click', () => {
+            // Remove active class from all
+            boxItems.forEach(i => i.classList.remove('is-selected'));
+            // Add active class to clicked
+            item.classList.add('is-selected');
+            // Swap Image
+            const newSrc = item.getAttribute('data-img');
+            if(newSrc && boxPreview) {
+                boxPreview.style.opacity = 0;
+                setTimeout(() => {
+                    boxPreview.src = newSrc;
+                    boxPreview.style.opacity = 1;
+                }, 200);
+            }
+        });
+      });
+
+      // Scroll Spy Logic
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.pvs-nav-link');
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => link.classList.remove('is-active'));
+            const activeLink = document.querySelector(`.pvs-nav-link[data-scroll="#${id}"]`);
+            if(activeLink) {
+              activeLink.classList.add('is-active');
+              activeLink.parentElement.scrollTo({ left: activeLink.offsetLeft - 20, behavior: 'smooth' });
+            }
+          }
+        });
+      }, { rootMargin: "-20% 0px -60% 0px" });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+
+      // Gallery Lightbox
+      const lb = document.getElementById('airram-lightbox');
+      const lbImg = lb.querySelector('.airram-lightbox-img');
+      const lbClose = lb.querySelector('.airram-lightbox-close');
+      const lbPrev = lb.querySelector('.airram-lightbox-prev');
+      const lbNext = lb.querySelector('.airram-lightbox-next');
+      let currentImages = [];
+      let currentIndex = 0;
+
+      function openLb(imgs, idx) {
+          currentImages = imgs; currentIndex = idx;
+          updateLb();
+          lb.style.display = 'flex';
+      }
+      function updateLb() {
+          lbImg.src = currentImages[currentIndex];
+          if(currentImages.length > 1) { lbPrev.style.display='flex'; lbNext.style.display='flex'; } 
+          else { lbPrev.style.display='none'; lbNext.style.display='none'; }
+      }
+
+      document.addEventListener('click', (e) => {
+          const trigger = e.target.closest('.airram-lb-trigger');
+          if(!trigger) return;
+          let imgs = [];
+          
+          if(trigger.dataset.gallery) {
+              const group = document.querySelectorAll(`.airram-cond-img[data-gallery="${trigger.dataset.gallery}"]`);
+              group.forEach(el => imgs.push(el.dataset.src || el.src));
+          } else if (trigger.dataset.src) {
+             // For single item click (like box list items if they trigger lightbox)
+             imgs.push(trigger.dataset.src);
+          } else {
+              imgs.push(trigger.src);
+          }
+          
+          const clickedSrc = trigger.dataset.src || trigger.src;
+          const startIdx = imgs.findIndex(src => src === clickedSrc);
+          openLb(imgs, startIdx !== -1 ? startIdx : 0);
+      });
+
+      lbClose.addEventListener('click', () => lb.style.display = 'none');
+      
+      lbPrev.addEventListener('click', () => { 
+        if(currentIndex > 0) {
+            currentIndex--; 
+            updateLb(); 
+        }
+      });
+
+      lbNext.addEventListener('click', () => { 
+          findNextValid(currentIndex + 1);
+      });
+
+      function findNextValid(indexToCheck) {
+        if (indexToCheck >= currentImages.length) {
+            lb.style.display = 'none'; 
+            return;
+        }
+        const tempImg = new Image();
+        tempImg.src = currentImages[indexToCheck];
+        tempImg.onload = function() {
+            currentIndex = indexToCheck;
+            updateLb();
+        };
+        tempImg.onerror = function() {
+            findNextValid(indexToCheck + 1);
+        };
+      }
+      
+      document.querySelectorAll('.airram-cond-img[data-src]').forEach(img => img.src = img.dataset.src);
+    })();
+  </script>
+
+  {% schema %} { "name": "PVS Indicator Combo (V17)", "presets": [{"name": "PVS Indicator Combo (V17)"}] } {% endschema %}
+</section>

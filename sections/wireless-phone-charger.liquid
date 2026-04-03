@@ -1,0 +1,844 @@
+<section class="pvs-wireless">
+  <style>
+    .pvs-wireless {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, #1e2334 0, #05060a 55%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .pvs-wireless * {
+      box-sizing: border-box;
+    }
+
+    /* Force readable text inside this section only */
+    .pvs-wireless h1,
+    .pvs-wireless h2,
+    .pvs-wireless h3,
+    .pvs-wireless h4,
+    .pvs-wireless h5,
+    .pvs-wireless h6,
+    .pvs-wireless p,
+    .pvs-wireless li,
+    .pvs-wireless span,
+    .pvs-wireless button,
+    .pvs-wireless a {
+      color: #f5f5f7 !important;
+      opacity: 1 !important;
+      text-shadow: none;
+    }
+
+    .pvs-shell {
+      max-width: var(--content-max-width, 1200px);
+      margin: 0 auto;
+      padding: 80px 20px 96px;
+      font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-shell {
+        padding: 60px 16px 72px;
+      }
+    }
+
+    /* HERO */
+
+    .pvs-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: center;
+      padding-bottom: 80px;
+    }
+
+    .pvs-hero-eyebrow {
+      font-size: var(--text-support);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a4a7b4 !important;
+      margin-bottom: 14px;
+    }
+
+    .pvs-hero-title {
+      font-size: var(--text-display);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .pvs-hero-subtitle {
+      font-size: var(--text-price);
+      color: #d0d3de !important;
+      margin-bottom: 18px;
+    }
+
+    .pvs-hero-text {
+      font-size: var(--text-body);
+      color: #c2c5d0 !important;
+      max-width: 460px;
+      margin-bottom: 26px;
+      line-height: 1.7;
+    }
+
+    .pvs-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: var(--text-support);
+      font-weight: 600;
+      background: linear-gradient(135deg, #2d77ff, #36d0ff);
+      color: #ffffff !important;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(19, 92, 255, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pvs-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 60px rgba(19, 92, 255, 0.7);
+    }
+
+    .pvs-hero-media {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      background: radial-gradient(circle at top, #2c3142 0, #05060a 60%);
+      min-height: 320px;
+    }
+
+    .pvs-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+        padding-bottom: 56px;
+      }
+
+      .pvs-hero-media {
+        order: -1;
+        border-radius: 24px;
+      }
+
+      .pvs-hero-title {
+        font-size: var(--text-section-heading);
+      }
+
+      .pvs-hero-subtitle {
+        font-size: var(--text-body);
+      }
+    }
+
+    /* GENERIC SECTION */
+
+    .pvs-section {
+      padding: 56px 0;
+    }
+
+    .pvs-section-header {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .pvs-eyebrow {
+      font-size: var(--text-caption);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a4a7b4 !important;
+      margin-bottom: 12px;
+    }
+
+    .pvs-title {
+      font-size: var(--text-section-heading);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pvs-body {
+      font-size: var(--text-support);
+      color: #d3d5df !important;
+    }
+
+    /* HIGHLIGHTS */
+
+    .pvs-highlights {
+      background: radial-gradient(circle at top, #151827 0, #05060a 65%);
+      padding-bottom: 70px;
+      margin: 0 -20px;
+    }
+
+    .pvs-highlights-inner {
+      max-width: var(--content-max-width, 1200px);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .pvs-highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .pvs-highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .pvs-highlights-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pvs-card {
+      background: rgba(14, 18, 30, 0.96);
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pvs-card-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: #ffffff !important;
+    }
+
+    .pvs-card-text {
+      font-size: var(--text-support);
+      color: #d4d7e0 !important;
+    }
+
+    .pvs-card img {
+      border-radius: 14px;
+      margin-top: 6px;
+    }
+
+    /* SPLIT SECTIONS */
+
+    .pvs-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pvs-split h6 {
+      font-size: var(--text-product-title);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .pvs-split p {
+      font-size: var(--text-support);
+      color: #d2d4de !important;
+      margin-bottom: 10px;
+    }
+
+    .pvs-split-list {
+      margin-top: 8px;
+    }
+
+    .pvs-split-list-item {
+      font-size: var(--text-support);
+      color: #e3e5ee !important;
+      margin-bottom: 6px;
+    }
+
+    .pvs-split-media {
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .pvs-split-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SCENARIOS */
+
+    .pvs-scenarios {
+      background: #05060a;
+      margin: 0 -20px;
+      padding-bottom: 80px;
+    }
+
+    .pvs-scenarios-inner-wrap {
+      max-width: var(--content-max-width, 1200px);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .pvs-tab-row {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px;
+      background: #11131d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 26px;
+    }
+
+    .pvs-tab-btn {
+      border: none;
+      outline: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: var(--text-support);
+      background: transparent;
+      color: #c2c5d1 !important;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pvs-tab-btn.is-active {
+      background: #f5f5f7;
+      color: #05060a !important;
+      font-weight: 600;
+    }
+
+    .pvs-scenarios-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-scenarios-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pvs-scenario-panel h6 {
+      font-size: var(--text-subheading);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .pvs-scenario-panel p {
+      font-size: var(--text-support);
+      color: #d6d8e2 !important;
+      margin-bottom: 16px;
+    }
+
+    .pvs-scenario-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .pvs-scenario-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pvs-metric-title {
+      font-size: var(--text-support);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pvs-scenarios-media {
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .pvs-scenarios-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ZOOM BLOCK */
+
+    .pvs-zoom-section {
+      padding: 80px 0 90px;
+      background: #000000;
+      margin: 0 -20px;
+    }
+
+    .pvs-zoom-header {
+      max-width: 720px;
+      margin: 0 auto 26px;
+      text-align: center;
+    }
+
+    .pvs-zoom-header h6 {
+      font-size: var(--text-product-title);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pvs-zoom-header p {
+      font-size: var(--text-support);
+      color: #d7d9e1 !important;
+    }
+
+    .pvs-zoom-block {
+      max-width: 980px;
+      margin: 0 auto;
+      height: 520px;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
+      background: #05060a;
+    }
+
+    .pvs-zoom-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: transform 0.12s linear, transform-origin 0.12s linear;
+    }
+
+    .pvs-zoom-label {
+      position: absolute;
+      left: 22px;
+      top: 20px;
+      font-size: var(--text-caption);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d0d3de !important;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-zoom-block {
+        height: 380px;
+        border-radius: 28px;
+      }
+    }
+
+    /* BUY SECTION */
+
+    .pvs-buy {
+      padding: 80px 0 30px;
+      background: radial-gradient(circle at top, #151827 0, #05060a 65%);
+      margin: 0 -20px -10px;
+    }
+
+    .pvs-buy-inner-wrap {
+      max-width: var(--content-max-width, 1200px);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .pvs-buy-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-buy-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pvs-buy-copy h6 {
+      font-size: var(--text-product-title);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .pvs-buy-copy p {
+      font-size: var(--text-support);
+      color: #d4d7e1 !important;
+      margin-bottom: 12px;
+    }
+
+    .pvs-buy-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      font-size: var(--text-support);
+      color: #e2e4ee !important;
+    }
+
+    .pvs-buy-list li {
+      margin-bottom: 4px;
+    }
+
+    .pvs-buy-card {
+      background: rgba(7, 9, 18, 0.98);
+      border-radius: 24px;
+      padding: 22px 22px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .pvs-buy-name {
+      font-size: var(--text-price);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pvs-buy-price {
+      font-size: var(--text-subheading);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .pvs-buy-sub {
+      font-size: var(--text-caption);
+      color: #a8abbb !important;
+      margin-bottom: 16px;
+    }
+
+    .pvs-buy-note {
+      font-size: var(--text-caption);
+      color: #9a9eb0 !important;
+      margin-top: 14px;
+    }
+
+    .pvs-buy-hero {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .pvs-buy-hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* FOOTER */
+
+    .pvs-footer {
+      text-align: center;
+      padding: 36px 20px 22px;
+      font-size: var(--text-caption);
+      color: #8d91a1 !important;
+      background: #05060a;
+    }
+  </style>
+
+  <div class="pvs-shell">
+
+    <!-- HERO -->
+    <section class="pvs-hero">
+      <div>
+        <div class="pvs-hero-eyebrow">Toyota 70 Series Charging + Controls</div>
+        <h1 class="pvs-hero-title">Wireless Charging Switch Panel</h1>
+        <div class="pvs-hero-subtitle">Clean, modern and functional. Built for 2008–2025 LandCruiser.</div>
+        <p class="pvs-hero-text">
+          Upgrade your 70 Series interior with a factory-style panel featuring wireless phone charging,
+          five Toyota-style switch locations and a relocated clock position – perfect for GXL models running
+          PVS or Alpine headunits that delete the factory clock.
+        </p>
+        <a href="/products/wireless-charging-switch-panel" class="pvs-btn-primary">Shop Now</a>
+      </div>
+
+      <div class="pvs-hero-media">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_004.jpg" alt="PVS Wireless Charging Switch Panel installed">
+      </div>
+    </section>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <section class="pvs-section pvs-highlights">
+    <div class="pvs-highlights-inner">
+      <div class="pvs-section-header">
+        <div class="pvs-eyebrow">Modern Functionality</div>
+        <h2 class="pvs-title">A Clean Upgrade Where You Need It Most</h2>
+        <p class="pvs-body">Built specifically for the 70 Series cabin – simple, practical and factory-feel.</p>
+      </div>
+
+      <div class="pvs-highlights-grid">
+
+        <div class="pvs-card">
+          <div class="pvs-card-title">15W Wireless Charging</div>
+          <div class="pvs-card-text">Fast, stable charging with an anti-slip surface. Ideal for corrugated roads and touring.</div>
+        </div>
+
+        <div class="pvs-card">
+          <div class="pvs-card-title">Clock Relocation</div>
+          <div class="pvs-card-text">Retain visibility of your factory clock when upgrading to PVS or Alpine headunits.</div>
+        </div>
+
+        <div class="pvs-card">
+          <div class="pvs-card-title">5 OEM Switch Slots</div>
+          <div class="pvs-card-text">Toyota-style horizontal switch locations for lighting, lockers, cameras and more.</div>
+        </div>
+
+        <div class="pvs-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Close_Up_001.jpg" alt="Wireless switch panel close up">
+        </div>
+
+        <div class="pvs-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Close_Up_002.jpg" alt="Factory clock relocated">
+        </div>
+
+        <div class="pvs-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Close_Up_003.jpg" alt="Front camera switch example">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT 1 -->
+  <div class="pvs-shell">
+    <section class="pvs-section">
+      <div class="pvs-split">
+        <div>
+          <h6>Wireless Charging + Clock Relocation</h6>
+          <p>The simplest way to modernise your 70 Series cabin without losing essential OEM features. Wireless charging keeps your phone powered on long trips, while the relocated clock stays in clear view for GXL models.</p>
+          <div class="pvs-split-list">
+            <div class="pvs-split-list-item">• 15W fast wireless charging tray</div>
+            <div class="pvs-split-list-item">• Secure anti-slip surface</div>
+            <div class="pvs-split-list-item">• Clock relocation for GXL models</div>
+            <div class="pvs-split-list-item">• Compatible with PVS & Alpine headunits</div>
+          </div>
+        </div>
+        <div class="pvs-split-media">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Close_Up_005.jpg" alt="Wireless charging tray and clock relocation">
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT 2 -->
+    <section class="pvs-section">
+      <div class="pvs-split">
+        <div class="pvs-split-media">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_002.jpg" alt="Wireless switch panel factory fitment">
+        </div>
+        <div>
+          <h6>Factory-Style Fitment</h6>
+          <p>Built around the 2008–2025 70 Series dash. The panel uses the same mounting points as your factory centre switch panel, so the fitment is perfect – shape, angle, spacing and texture all match the original interior.</p>
+          <div class="pvs-split-list">
+            <div class="pvs-split-list-item">• Fits all 70 Series variants (2008–2025)</div>
+            <div class="pvs-split-list-item">• No trimming or cutting required</div>
+            <div class="pvs-split-list-item">• Matches factory dash grain and finish</div>
+            <div class="pvs-split-list-item">• Retains OEM function while adding modern convenience</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SCENARIOS -->
+  <section class="pvs-section pvs-scenarios">
+    <div class="pvs-scenarios-inner-wrap">
+      <div class="pvs-section-header">
+        <div class="pvs-eyebrow">Built for Every Situation</div>
+        <h2 class="pvs-title">Designed for Real-World Use</h2>
+      </div>
+
+      <div class="pvs-tab-row">
+        <button class="pvs-tab-btn is-active" data-tab="touring">Touring</button>
+        <button class="pvs-tab-btn" data-tab="daily">Daily Use</button>
+        <button class="pvs-tab-btn" data-tab="night">Night Driving</button>
+        <button class="pvs-tab-btn" data-tab="work">Work Ute</button>
+      </div>
+
+      <div class="pvs-scenarios-inner">
+
+        <div class="pvs-scenario-panel" id="scenario-copy">
+          <h6 id="scenario-title">Touring</h6>
+          <p id="scenario-body">Keep your navigation device charged and your switches organised during long-distance touring across Australia.</p>
+          <div class="pvs-scenario-metrics">
+            <div class="pvs-metric">
+              <div class="pvs-metric-title">Power</div>
+              <div id="scenario-power">15W wireless charging keeps your phone alive on corrugations and remote tracks.</div>
+            </div>
+            <div class="pvs-metric">
+              <div class="pvs-metric-title">Convenience</div>
+              <div id="scenario-convenience">Five switches ready for camp lights, fridge power and accessory circuits.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pvs-scenarios-media">
+          <img id="scenarioImgTag" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_001.jpg" alt="Wireless panel touring scenario">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ZOOM BLOCK -->
+  <section class="pvs-zoom-section">
+    <div class="pvs-zoom-header">
+      <h6>Precision Engineered</h6>
+      <p>An exploded technical view showing the internal structure, charging coil and switch panel geometry.</p>
+    </div>
+
+    <div class="pvs-zoom-block" id="zoomContainer">
+      <div class="pvs-zoom-label">Technical View</div>
+      <img id="zoomImg" class="pvs-zoom-img" src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/wireless_25mp.png" alt="Technical render of wireless charging switch panel">
+    </div>
+  </section>
+
+  <!-- BUY SECTION -->
+  <section class="pvs-buy">
+    <div class="pvs-buy-inner-wrap">
+      <div class="pvs-buy-inner">
+        <div class="pvs-buy-copy">
+          <h6>Upgrade Your 70 Series Interior</h6>
+          <p>The Wireless Charging Switch Panel is the perfect OEM+ upgrade for owners running PVS or Alpine headunits who want to keep the cabin clean, functional and modern.</p>
+          <ul class="pvs-buy-list">
+            <li>• 15W Wireless Charging Tray</li>
+            <li>• Clock Relocation Module (GXL models)</li>
+            <li>• Five Toyota-style Horizontal Switch Locations</li>
+            <li>• Factory Fitment – No Cutting or Trimming</li>
+            <li>• Plug & Play Harness</li>
+          </ul>
+        </div>
+
+        <div class="pvs-buy-card">
+          <div class="pvs-buy-name">Wireless Charging Switch Panel</div>
+          <div class="pvs-buy-price">$___</div>
+          <div class="pvs-buy-sub">Fits Toyota 70 Series (2008–2025)</div>
+          <a href="/products/wireless-charging-switch-panel" class="pvs-btn-primary">Buy Now</a>
+          <div class="pvs-buy-note">
+            Freight quoted at checkout.<br>
+            Installation available in Sydney.
+          </div>
+        </div>
+      </div>
+
+      <div class="pvs-buy-hero">
+        <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_003.jpg" alt="Wireless charging switch panel hero">
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="pvs-footer">
+    © PVS Automotive – Designed & Tested in Australia.
+  </div>
+
+  <script>
+    // Scenario tabs
+    (function() {
+      const tabBtns = document.querySelectorAll('.pvs-wireless .pvs-tab-btn');
+      const imgTag = document.getElementById('scenarioImgTag');
+      const titleEl = document.getElementById('scenario-title');
+      const bodyEl = document.getElementById('scenario-body');
+      const powerEl = document.getElementById('scenario-power');
+      const convEl = document.getElementById('scenario-convenience');
+
+      if (!tabBtns.length || !imgTag) return;
+
+      const data = {
+        touring: {
+          title: 'Touring',
+          img: 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_001.jpg',
+          body: 'Keep your navigation device charged and switches organised during long-distance touring across Australia.',
+          power: '15W wireless charging keeps your phone powered when you are hours from the nearest town.',
+          conv: 'Use the five switches for camp lights, fridge power and accessory circuits.'
+        },
+        daily: {
+          title: 'Daily Use',
+          img: 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Close_Up_003.jpg',
+          body: 'Everyday driving is easier with a dedicated charging tray and clearly labelled switches.',
+          power: 'Drop your phone in the tray and it charges automatically on the run.',
+          conv: 'Assign switches to front camera, reverse lights, work lights or any accessory you use daily.'
+        },
+        night: {
+          title: 'Night Driving',
+          img: 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_004.jpg',
+          body: 'Keep your controls organised when running multiple lighting circuits at night.',
+          power: 'Wireless charging keeps your navigation and comms devices alive after dark.',
+          conv: 'Switches for light bars, fog lights and rear work lights all in one factory-style panel.'
+        },
+        work: {
+          title: 'Work Ute',
+          img: 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_Switch_Panel_Widesreen_Shots_002.jpg',
+          body: 'Ideal for tradies and fleet vehicles where reliability and layout matter.',
+          power: 'Charging tray keeps your phone ready for calls, maps and job management apps.',
+          conv: 'Use the switches to control beacons, work lights, compressors or PTO systems.'
+        }
+      };
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const active = document.querySelector('.pvs-wireless .pvs-tab-btn.is-active');
+          if (active && active !== btn) active.classList.remove('is-active');
+          btn.classList.add('is-active');
+
+          const key = btn.dataset.tab;
+          const item = data[key];
+          if (!item) return;
+
+          imgTag.src = item.img;
+          titleEl.textContent = item.title;
+          bodyEl.textContent = item.body;
+          powerEl.textContent = item.power;
+          convEl.textContent = item.conv;
+        });
+      });
+    })();
+
+    // Zoom effect
+    (function() {
+      const container = document.getElementById('zoomContainer');
+      const img = document.getElementById('zoomImg');
+      if (!container || !img) return;
+
+      container.addEventListener('mousemove', function(e) {
+        const rect = container.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        img.style.transformOrigin = x + '% ' + y + '%';
+        img.style.transform = 'scale(2.1)';
+      });
+
+      container.addEventListener('mouseleave', function() {
+        img.style.transformOrigin = 'center center';
+        img.style.transform = 'scale(1)';
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Wireless Charger",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Wireless Charger"
+    }
+  ]
+}
+{% endschema %}

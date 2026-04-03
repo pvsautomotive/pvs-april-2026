@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product-liquidation-steering-wheel",
+      "settings": {},
+      "blocks": {
+        "variant_picker": {
+          "type": "variant-picker",
+          "settings": {
+            "selector_style": "buttons",
+            "enable_dynamic_availability": true,
+            "show_backorder_text": false,
+            "enable_size_chart": false
+          }
+        },
+        "buy_buttons": {
+          "type": "buy-buttons",
+          "settings": {
+            "show_qty_selector": true,
+            "enable_dynamic_checkout": true,
+            "show_pickup_availability": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": ["variant_picker", "buy_buttons"]
+    }
+  },
+  "order": ["main"]
+}

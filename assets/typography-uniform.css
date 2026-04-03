@@ -1,0 +1,68 @@
+/**
+ * PVS typography exceptions only
+ * Base typography lives in main.css. This file handles:
+ * - PVS custom sections (custom structure)
+ * - Mobile responsive overrides for headings
+ * - Components that need token overrides due to specificity
+ */
+
+/* Mobile: section headings scale down */
+@media (max-width: 768.98px) {
+  .section__heading,
+  .section__block--heading,
+  .collection-header__title,
+  .main-collection-products__title {
+    font-size: var(--text-product-title);
+  }
+  .image-banner__heading,
+  .hero__heading,
+  .slideshow__heading,
+  .text-overlay__heading {
+    font-size: var(--text-section-heading);
+  }
+}
+
+/* PVS custom sections – custom structure, needs token application */
+.pvs-master-shell,
+.pvs-eyebrow,
+.pvs-title,
+.pvs-text,
+.pvs-dji-lead-text {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+}
+.pvs-eyebrow {
+  font-size: var(--text-caption);
+}
+.pvs-title,
+.pvs-section-header h2,
+.pvs-section-header h3 {
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+}
+.pvs-prod-price-main,
+.pvs-merch-price-main,
+.pvs-sticky-info span,
+.pvs-bottom-cta-price {
+  font-size: var(--text-price);
+  font-weight: var(--font-weight-semibold);
+}
+.pvs-prod-nav-link,
+.pvs-prod-sticky-sub,
+.pvs-idea-body p,
+.pvs-lifestyle-copy p {
+  font-size: var(--text-support);
+}
+.pvs-btn,
+.pvs-btn-white {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+}
+
+/* PVS section inline font-size overrides */
+.wireless-phone-charger [class*="font-size"],
+.door-pod-progress [style*="font-size"],
+.tail-lights-landing [style*="font-size"],
+.lc70-headunits [style*="font-size"] {
+  font-size: var(--text-body) !important;
+}

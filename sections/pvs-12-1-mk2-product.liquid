@@ -1,0 +1,3070 @@
+<section class="pvs-prod-page" id="top">
+  <style>
+    :root {
+      --pvs-grey-bg: #f5f5f7;
+      --pvs-grey-soft: #f0f0f2;
+      --pvs-grey-border: #e1e1e4;
+      --pvs-dark: #111111;
+      --pvs-mid: #777777;
+      --pvs-accent: #1464ff;
+      --pvs-radius-card: 18px;
+      --content-max-width: 1180px;
+    }
+
+    .pvs-prod-page {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: var(--pvs-dark);
+      padding-bottom: 0px;
+    }
+
+    /* Utility to hide sections but keep code */
+    .pvs-hidden-section {
+      display: none !important;
+    }
+
+    /* Sticky nav */
+.shopify-section-header,
+header {
+  position: relative;
+  z-index: 10;
+}
+
+    .pvs-prod-nav-wrap {
+      position: sticky;
+      top: var(--header-height);
+      z-index: var(--z-subnav);
+      background: rgba(245,245,247,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e4e4e8;
+      margin-bottom: 24px;
+    }
+
+    .pvs-prod-nav {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pvs-prod-nav::-webkit-scrollbar { display: none; }
+
+    .pvs-prod-nav-link {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #888;
+      padding: 6px 0;
+      position: relative;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pvs-prod-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--pvs-accent);
+      transition: width .2s ease;
+    }
+
+    .pvs-prod-nav-link.is-active { color: var(--pvs-dark); }
+    .pvs-prod-nav-link.is-active::after { width: 100%; }
+
+    @media (max-width: 1200px) {
+      .pvs-prod-nav-link { font-size: 10px; letter-spacing: .14em; }
+      .pvs-prod-nav { gap: 12px; }
+    }
+
+    @media (max-width: 900px) {
+      .pvs-prod-nav-link { font-size: 9px; letter-spacing: .12em; }
+      .pvs-prod-nav { gap: 10px; }
+    }
+
+    /* Anchor offset for sticky subnav */
+    .pvs-prod-page section,
+    .pvs-section,
+    .pvs-prod-hero,
+    .pvs-hero-wide { scroll-margin-top: var(--sticky-stack-height); }
+    :root { --subnav-height: 48px; }
+
+    /* Hero */
+
+    .pvs-prod-hero {
+      background: var(--pvs-grey-bg);
+      border-bottom: 1px solid var(--pvs-grey-border);
+      padding-bottom: 24px;
+    }
+
+    .pvs-prod-hero-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 20px 18px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 2.6fr) minmax(0, 2.4fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-prod-hero-inner { grid-template-columns: 1fr; padding-top: 12px; }
+    }
+
+    .pvs-prod-hero-media {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #ffffff;
+      position: relative;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.16);
+      justify-self: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .pvs-prod-hero-main { position: relative; background: #000; }
+
+    .pvs-prod-hero-main img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      transition: opacity .5s ease;
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    .pvs-prod-hero-index {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17,17,17,0.7);
+      color: #ffffff;
+    }
+
+    .pvs-prod-hero-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 8px;
+      padding: 10px 10px 12px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.28), transparent 55%), #1b1b1f;
+    }
+/* Key Features: force 3 + 3 layout on desktop */
+@media (min-width: 1024px) {
+  .pvs-features .pvs-visual-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Apps & Connectivity: force 3 + 3 layout on desktop */
+@media (min-width: 1024px) {
+  .pvs-apps .pvs-visual-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+    .pvs-prod-hero-thumb {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity .18s ease, transform .18s ease, border-color .18s ease;
+      padding: 0;
+      background: transparent;
+    }
+
+    .pvs-prod-hero-thumb img {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-prod-hero-thumb.is-active {
+      opacity: 1;
+      border-color: var(--pvs-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero right */
+
+    .pvs-prod-hero-summary-kicker {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .pvs-prod-hero-title {
+      font-size: 20px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pvs-prod-hero-subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+
+    .pvs-prod-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pvs-prod-tag {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #444;
+    }
+
+    .pvs-prod-price-card {
+      background: #ffffff;
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.06);
+      padding: 16px 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pvs-prod-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pvs-prod-price-main { font-size: 22px; font-weight: 700; }
+
+    .pvs-prod-price-compare {
+      font-size: 13px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .pvs-prod-stock {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #3b7b35;
+    }
+
+    .pvs-prod-price-benefits {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .pvs-prod-benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .pvs-prod-benefits-list li { margin-bottom: 4px; }
+
+    /* Small spec chips */
+
+    .pvs-icon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+.pvs-prod-mini-specs {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pvs-grey-border);
+  font-size: 12px;
+  color: #555;
+}
+
+.pvs-prod-mini-specs-title {
+  margin-bottom: 6px;
+  color: #111;
+}
+
+.pvs-prod-mini-specs-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.pvs-prod-mini-specs-list li {
+  margin-bottom: 4px;
+}
+
+.pvs-prod-mini-specs-cta {
+  margin-top: 8px;
+}
+
+.pvs-prod-mini-specs-link {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pvs-accent);
+  text-decoration: none;
+}
+
+    .pvs-icon-chip {
+      border-radius: 999px;
+      background: #eff0f4;
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .pvs-prod-buy-form { margin-top: 8px; }
+
+    .pvs-prod-variant-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d4d4d4;
+      font-size: 13px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .pvs-prod-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pvs-prod-qty-row input[type="number"] {
+      width: 70px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid #d4d4d4;
+      font-size: 13px;
+    }
+
+    .pvs-prod-atc-btn {
+      width: 100%;
+      border-radius: 999px;
+      padding: 10px 20px;
+      border: none;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      background: var(--pvs-accent);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background .18s ease, transform .14s ease, box-shadow .18s ease;
+    }
+
+    .pvs-prod-atc-btn:hover {
+      background: #0f55d4;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(20,100,255,0.45);
+    }
+
+    .pvs-prod-atc-btn:disabled {
+      background: #cccccc;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .pvs-prod-note {
+      font-size: 11px;
+      color: #777;
+      margin-top: 8px;
+    }
+
+    /* Sticky mobile bar */
+
+    .pvs-prod-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255,255,255,0.96);
+      border-top: 1px solid #dadada;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.12);
+      padding: 6px 12px;
+      display: none;
+    }
+
+    .pvs-prod-sticky-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pvs-prod-sticky-price { font-size: 15px; font-weight: 600; }
+    .pvs-prod-sticky-sub { font-size: 11px; color: #777; }
+
+    .pvs-prod-sticky-btn {
+      margin-left: auto;
+      border-radius: 999px;
+      padding: 7px 16px;
+      border: none;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      background: var(--pvs-accent);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-prod-sticky-bar { display: block; }
+    }
+/* iOS safe-area fix for sticky mobile bar */
+.pvs-prod-sticky-bar {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+.pvs-prod-sticky-bar {
+  padding-top: 10px;
+  min-height: calc(64px + env(safe-area-inset-bottom));
+}
+
+    /* Sections */
+
+    .pvs-section { padding: 40px 18px 0; }
+
+    .pvs-section-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+    }
+
+    .pvs-section-header { margin-bottom: 18px; }
+
+    .pvs-section-header h2 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 6px;
+    }
+
+    .pvs-section-header p { font-size: 13px; color: #777; }
+
+    /* Mobile: reduce vertical padding so the page feels tighter */
+    @media (max-width: 640px) {
+      .pvs-section { padding: 24px 16px 0; }
+      .pvs-section-header { margin-bottom: 12px; }
+    }
+
+    /* Vehicle compatibility */
+
+    .pvs-compat {
+      background: #ffffff;
+      padding-bottom: 32px;
+    }
+
+    .pvs-compat-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .pvs-compat-visual-card {
+      background: #ffffff;
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      padding: 12px 12px 14px;
+      font-size: 13px;
+    }
+
+    .pvs-compat-visual-tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      background: #f0f0f2;
+      color: #555;
+    }
+
+    .pvs-compat-visual-tag.is-yes { background: #e3f7ea; color: #1f7a3e; }
+    .pvs-compat-visual-tag.is-no { background: #fde8ea; color: #c11b1b; }
+
+    .pvs-compat-visual-img {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 8px;
+    }
+
+    .pvs-compat-visual-img img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-compat-visual-caption { font-size: 12px; color: #777; }
+
+    /* DJI-style image tiles (Features + Apps) */
+
+    .pvs-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+/* ===== Grid overrides: Key Features + Apps & Connectivity ===== */
+
+/* Desktop: 3 x 3 */
+@media (min-width: 1024px) {
+  .pvs-features .pvs-visual-grid,
+  .pvs-apps .pvs-visual-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Hide long descriptions on mobile for Key Features + Apps & Connectivity */
+@media (max-width: 767px) {
+  .pvs-features .pvs-visual-desc,
+  .pvs-apps .pvs-visual-desc {
+    display: none;
+  }
+}
+
+/* Tablet + Mobile: 2 x 2 x 2 */
+@media (max-width: 1023px) {
+  .pvs-features .pvs-visual-grid,
+  .pvs-apps .pvs-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+    .pvs-visual-card {
+      position: relative;
+      border-radius: var(--pvs-radius-card);
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--pvs-grey-border);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.08);
+      min-height: 220px;
+    }
+
+    .pvs-visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+
+    /* Inline art cards (no external image required) */
+
+    .pvs-visual-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.16), transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(20,100,255,0.18), transparent 55%),
+        linear-gradient(135deg, #06060a, #1a1a26);
+    }
+
+    .pvs-visual-art svg {
+      width: 70%;
+      max-width: 320px;
+      height: auto;
+      opacity: 0.95;
+      filter: drop-shadow(0 14px 28px rgba(0,0,0,0.55));
+    }
+
+
+    .pvs-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.35) 45%,
+        rgba(0,0,0,0.15)
+      );
+    }
+
+    .pvs-visual-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 16px 14px;
+      color: #ffffff;
+    }
+
+    .pvs-visual-eyebrow {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .pvs-visual-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pvs-visual-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.45;
+    }
+
+    /* Explore by use */
+
+    /* Explore By Use carousel (DJI-style) */
+    .pvs-ideas-carousel { position: relative; }
+    .pvs-carousel-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 10px;
+      margin: 0;
+    }
+    .pvs-carousel-track::-webkit-scrollbar { display: none; }
+    .pvs-carousel-track { scrollbar-width: none; }
+
+    .pvs-carousel-slide {
+      scroll-snap-align: start;
+      flex: 0 0 calc((100% - 32px) / 3);
+      min-width: 260px;
+    }
+
+    @media (max-width: 980px) {
+      .pvs-carousel-slide { flex-basis: calc((100% - 16px) / 2); min-width: 240px; }
+    }
+
+    @media (max-width: 640px) {
+      .pvs-carousel-track { padding-bottom: 12px; }
+      .pvs-carousel-slide { flex-basis: 82%; min-width: 82%; }
+    }
+
+    .pvs-carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      user-select: none;
+    }
+
+    .pvs-carousel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--pvs-grey-border);
+      background: #fff;
+      color: #111;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .pvs-carousel-btn:hover { box-shadow: 0 10px 24px rgba(0,0,0,0.08); transform: translateY(-1px); }
+    .pvs-carousel-btn:active { transform: translateY(0px); box-shadow: none; }
+    .pvs-carousel-btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+
+    .pvs-carousel-btn svg { width: 18px; height: 18px; }
+
+    .pvs-carousel-dots {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      min-height: 14px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    .pvs-carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #d7d7dc;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, width .15s ease;
+    }
+    .pvs-carousel-dot.is-active { background: #111; width: 18px; }
+
+
+    .pvs-ideas { background: #ffffff; padding-bottom: 32px; }
+
+    .pvs-ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-idea-card {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+    }
+
+    .pvs-idea-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .pvs-idea-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-idea-body { padding: 12px 14px 12px; }
+
+    .pvs-idea-body h3 { font-size: 13px; margin-bottom: 6px; }
+    .pvs-idea-body p { font-size: 12px; color: #777; margin-bottom: 4px; }
+
+    /* Mobile: Explore becomes a swipe carousel by default */
+    @media (max-width: 640px) {
+      .pvs-ideas .pvs-ideas-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 12px;
+        padding-bottom: 8px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .pvs-ideas .pvs-idea-card {
+        min-width: 78%;
+        max-width: 360px;
+        scroll-snap-align: start;
+      }
+
+      .pvs-ideas .pvs-idea-media { aspect-ratio: 16 / 10; }
+
+      /* Expanded: switch to a tidy 2-up grid */
+      .pvs-ideas.is-expanded .pvs-ideas-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible;
+      }
+
+      .pvs-ideas.is-expanded .pvs-idea-card {
+        min-width: 0;
+        max-width: none;
+      }
+
+      .pvs-ideas.is-expanded .pvs-idea-media { aspect-ratio: 1 / 1; }
+    }
+
+    /* Lifestyle */
+
+    .pvs-lifestyle {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 32px;
+    }
+
+    .pvs-lifestyle-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .pvs-lifestyle-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.32);
+    }
+
+    .pvs-lifestyle-img-wrap img,
+    .pvs-lifestyle-img-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-lifestyle-copy h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 8px;
+    }
+
+    .pvs-lifestyle-copy p { font-size: 13px; color: #777; margin-bottom: 6px; }
+
+    .pvs-lifestyle-block:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    .pvs-lifestyle-block:nth-child(even) .pvs-lifestyle-img-wrap { order: 2; }
+    .pvs-lifestyle-block:nth-child(even) .pvs-lifestyle-copy { order: 1; }
+
+    @media (max-width: 960px) {
+      .pvs-lifestyle-block,
+      .pvs-lifestyle-block:nth-child(even) { grid-template-columns: 1fr; }
+      .pvs-lifestyle-block .pvs-lifestyle-img-wrap,
+      .pvs-lifestyle-block .pvs-lifestyle-copy { order: initial; }
+    }
+
+    /* Gallery */
+
+    .pvs-gallery {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pvs-gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .pvs-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .5s ease, opacity .3s ease;
+      opacity: 0.96;
+    }
+
+    .pvs-gallery-item:hover img {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .pvs-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Technical specs */
+
+    .pvs-specs { background: #ffffff; padding-bottom: 32px; }
+
+    .pvs-spec-highlight-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pvs-spec-highlight-chip {
+      border-radius: 999px;
+      background: #eff0f4;
+      padding: 6px 12px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .pvs-spec-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .pvs-spec-tile {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.03);
+      overflow: hidden;
+    }
+
+    .pvs-spec-tile-header {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pvs-spec-tile-title { font-size: 13px; font-weight: 600; }
+    .pvs-spec-tile-summary { font-size: 11px; color: #777; margin-top: 2px; }
+
+    .pvs-spec-tile-toggle {
+      font-size: 18px;
+      line-height: 1;
+      color: #999;
+      transition: transform .18s ease;
+    }
+
+    .pvs-spec-tile-body {
+      display: none;
+      padding: 0 14px 10px;
+      font-size: 12px;
+      color: #777;
+      border-top: 1px solid var(--pvs-grey-border);
+    }
+
+    .pvs-spec-tile-body ul { margin: 10px 0 4px; padding-left: 18px; }
+    .pvs-spec-tile-body li { margin-bottom: 4px; }
+
+    .pvs-spec-tile.is-open .pvs-spec-tile-body { display: block; }
+    .pvs-spec-tile.is-open .pvs-spec-tile-toggle { transform: rotate(45deg); }
+
+    /* In the box */
+
+    .pvs-inbox {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-inbox-item {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      padding: 12px 12px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.03);
+    }
+
+    .pvs-inbox-img {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      height: 120px;
+      margin-bottom: 4px;
+    }
+
+    .pvs-inbox-img img,
+    .pvs-inbox-img svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-inbox-item-title { font-weight: 600; font-size: 13px; }
+    .pvs-inbox-item-qty { font-size: 12px; color: #777; }
+    .pvs-inbox-item-desc { font-size: 12px; color: #777; }
+
+    /* Mobile: In The Box becomes a compact list and uses 2-up where it makes sense */
+    @media (max-width: 900px) {
+      .pvs-inbox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+/* PVS Headunit Evolution */
+
+.pvs-evolution-table-wrap {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+.pvs-evolution-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid var(--pvs-grey-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pvs-evolution-table th,
+.pvs-evolution-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid var(--pvs-grey-border);
+  vertical-align: top;
+}
+
+.pvs-evolution-table th {
+  background: #fafafa;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.pvs-evolution-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pvs-evolution-table tr.is-current {
+  background: #f6f9ff;
+}
+
+.pvs-evolution-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #777;
+  max-width: 720px;
+}
+
+/* Mobile tweaks */
+@media (max-width: 767px) {
+  .pvs-evolution-table th,
+  .pvs-evolution-table td {
+    font-size: 12px;
+    padding: 12px;
+  }
+}
+/* Fix year column wrapping in evolution table */
+.pvs-evolution-table th:nth-child(2),
+.pvs-evolution-table td:nth-child(2) {
+  width: 90px;
+  white-space: nowrap;
+  text-align: left;
+}
+/* ===== Evolution table: keep table on mobile, fix wrapping ===== */
+
+/* Stop words and letters breaking */
+.pvs-evolution-table th,
+.pvs-evolution-table td {
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+/* Generation column */
+.pvs-evolution-table th:nth-child(1),
+.pvs-evolution-table td:nth-child(1) {
+  width: 90px;
+  white-space: nowrap;
+}
+
+/* Year column */
+.pvs-evolution-table th:nth-child(2),
+.pvs-evolution-table td:nth-child(2) {
+  width: 70px;
+  white-space: nowrap;
+}
+
+/* Mobile-specific tightening */
+@media (max-width: 767px) {
+  .pvs-evolution-table th {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .pvs-evolution-table td {
+    font-size: 12px;
+  }
+
+  .pvs-evolution-table td:nth-child(3) {
+    line-height: 1.4;
+  }
+}
+
+    @media (max-width: 640px) {
+      .pvs-inbox-item {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .pvs-inbox-img {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .pvs-inbox-body { padding-top: 2px; min-width: 0; }
+
+      .pvs-inbox-item-title { font-size: 12px; }
+      .pvs-inbox-item-qty { font-size: 11px; }
+      .pvs-inbox-item-desc {
+        font-size: 11px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .pvs-inbox-grid { grid-template-columns: 1fr; }
+    }
+
+    /* FAQ */
+
+    .pvs-faq { background: #ffffff; padding-bottom: 40px; }
+
+    .pvs-faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .pvs-faq-item {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      padding: 10px 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.03);
+    }
+
+    .pvs-faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .pvs-faq-toggle {
+      font-size: 18px;
+      line-height: 1;
+      color: #999;
+      transition: transform .18s ease;
+      flex-shrink: 0;
+    }
+
+    .pvs-faq-a {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .pvs-faq-a p { margin-bottom: 6px; }
+
+    .pvs-faq-item.is-open .pvs-faq-a { display: block; }
+    .pvs-faq-item.is-open .pvs-faq-toggle { transform: rotate(45deg); }
+
+    /* FAQ collapse (show 5 then expand on ALL devices) */
+    .pvs-faq-actions { margin-top: 12px; }
+    .pvs-faq-more-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      color: var(--pvs-dark);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+    }
+    .pvs-faq-more-btn:hover { border-color: #cfcfd6; }
+
+    /* New Comparison Logic */
+
+    .pvs-compare {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    
+
+    /* Show more / show less buttons */
+
+    .pvs-limit-wrap { margin-top: 12px; }
+
+    .pvs-limit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      color: var(--pvs-dark);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+    }
+
+    .pvs-limit-btn:hover { border-color: #cfcfd6; }
+
+    .pvs-is-hidden { display: none !important; }
+
+    /* Floating quick pills (Top / Buy) */
+
+   /* Floating Top / Buy pills – iOS safe positioning */
+.pvs-quick-pills {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  z-index: 46;
+}
+
+
+    .pvs-quick-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(225,225,228,0.9);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      color: var(--pvs-dark);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+      white-space: nowrap;
+    }
+
+    .pvs-quick-pill.is-primary {
+      background: rgba(20,100,255,0.95);
+      border-color: rgba(20,100,255,0.95);
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-quick-pills { display: flex; }
+    }
+
+    @media (max-width: 420px) {
+      .pvs-quick-pills { right: 10px; bottom: 70px; }
+      .pvs-quick-pill { padding: 8px 10px; font-size: 10px; }
+    }
+  @media (min-width: 1024px) {
+  .pvs-compare-colimg {
+    width: 132px;
+    height: 100px;
+  }
+}
+/* Hide floating Top / Buy pills on desktop */
+@media (min-width: 961px) {
+  .pvs-quick-pills {
+    display: none !important;
+  }
+}
+
+    /* Bottom buy now */
+.pvs-bottom-waitlist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #2f2f2f;
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.pvs-bottom-waitlist-btn:hover {
+  opacity: 0.9;
+}
+
+    .pvs-bottom-cta {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-bottom-cta-card {
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--pvs-grey-border);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+      padding: 18px 18px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .pvs-bottom-cta-main-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 6px;
+    }
+
+    .pvs-bottom-cta-price {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pvs-bottom-cta-sub {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .pvs-bottom-cta-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      background: var(--pvs-accent);
+      color: #ffffff;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background .18s ease, transform .14s ease, box-shadow .18s ease;
+    }
+
+    .pvs-bottom-cta-btn:hover {
+      background: #0f55d4;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(20,100,255,0.35);
+    }
+
+    .pvs-bottom-cta-btn:disabled {
+      background: #cccccc;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .pvs-bottom-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+    .pvs-bottom-tab-btn {
+      border-radius: 999px;
+      border: 1px solid var(--pvs-grey-border);
+      background: #f5f5f7;
+      font-size: 11px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+
+    .pvs-bottom-tab-btn.is-active {
+      background: var(--pvs-dark);
+      color: #ffffff;
+      border-color: var(--pvs-dark);
+    }
+
+    .pvs-bottom-tab-panel { display: none; font-size: 12px; color: #777; }
+    .pvs-bottom-tab-panel.is-active { display: block; }
+    .pvs-bottom-tab-panel p { margin-bottom: 6px; }
+
+    @media (max-width: 960px) {
+      .pvs-bottom-cta-card { grid-template-columns: 1fr; }
+    }
+
+    /* Lightbox */
+
+    .pvs-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .pvs-lightbox-img {
+      max-width: 92%;
+      max-height: 92%;
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    .pvs-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      font-size: 32px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .pvs-lightbox-img { max-width: 100%; max-height: 80%; }
+    }
+    .pvs-hero-wide {
+  margin: 60px 0;
+}
+/* =====================================
+   FORCE SQUARE HERO SECTIONS (Starlink + Kayo)
+   ===================================== */
+
+.pvs-hero-wide,
+.pvs-hero-wide-inner,
+.pvs-hero-wide img {
+  border-radius: 0 !important;
+  overflow: hidden;
+}
+
+/* Mobile: full-bleed */
+@media (max-width: 767px) {
+  .pvs-hero-wide {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .pvs-hero-wide img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+}
+
+.pvs-hero-wide-inner {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.pvs-hero-wide-inner img {
+  width: 100%;
+  display: block;
+}
+
+.pvs-hero-wide-content {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  max-width: 520px;
+  color: #ffffff;
+}
+
+.pvs-hero-wide-content h2 {
+  margin: 6px 0;
+}
+
+.pvs-hero-wide-content p {
+  opacity: 0.9;
+}
+/* Force white text for Starlink & Kayo hero headings */
+#starlink .pvs-hero-wide-content,
+#kayo .pvs-hero-wide-content {
+  color: #ffffff;
+}
+
+#starlink .pvs-hero-wide-content h2,
+#kayo .pvs-hero-wide-content h2 {
+  color: #ffffff !important;
+}
+
+#starlink .pvs-hero-wide-content span,
+#kayo .pvs-hero-wide-content span,
+#starlink .pvs-hero-wide-content p,
+#kayo .pvs-hero-wide-content p {
+  color: #ffffff;
+}
+
+/* =====================================
+   LIFESTYLE / ON-VEHICLE IMAGES
+   Square edges (editorial sections)
+   ===================================== */
+
+.pvs-lifestyle-img-wrap,
+.pvs-lifestyle-img-wrap img {
+  border-radius: 0;
+}
+
+/* Fix price + stock wrapping on mobile */
+@media (max-width: 767px) {
+  .pvs-prod-price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .pvs-prod-price-main,
+  .pvs-prod-price {
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .pvs-prod-stock {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+/* === Fix price + sold-out proof wrapping === */
+
+/* Prevent price splitting like $1,899. / 0 */
+.pvs-prod-price,
+.pvs-prod-price-main {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+/* Desktop: price and proof on one line */
+@media (min-width: 768px) {
+  .pvs-prod-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: nowrap;
+  }
+
+  .pvs-prod-stock {
+    white-space: nowrap;
+  }
+}
+.pvs-mini-specs {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pvs-grey-border);
+}
+
+.pvs-mini-specs summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #111;
+  list-style: none;
+}
+
+.pvs-mini-specs summary::-webkit-details-marker { display: none; }
+
+.pvs-mini-specs-body {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.pvs-mini-specs-body p { margin: 0 0 6px; }
+
+.pvs-mini-specs-link {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pvs-accent);
+  text-decoration: none;
+}
+
+/* Mobile: stack price and proof cleanly */
+@media (max-width: 767px) {
+  .pvs-prod-price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .pvs-prod-stock {
+    white-space: normal;
+    line-height: 1.4;
+    font-size: 12px;
+  }
+}
+/* Desktop: separate price and sold-out proof cleanly */
+@media (min-width: 768px) {
+  .pvs-prod-price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .pvs-prod-stock {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    opacity: 0.8;
+    white-space: normal;
+  }
+}
+/* Secondary images directly under hero image */
+.pvs-prod-hero-secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: #1b1b1f;
+}
+
+.pvs-prod-hero-secondary img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+  object-fit: cover;
+}
+/* Fascia Upgrade hero – force white text for contrast */
+#fascia-upgrade .pvs-hero-wide-content,
+#fascia-upgrade .pvs-hero-wide-content h2,
+#fascia-upgrade .pvs-hero-wide-content p,
+#fascia-upgrade .pvs-hero-wide-content span {
+  color: #ffffff !important;
+}
+
+/* Keep secondary images side-by-side on mobile */
+@media (max-width: 960px) {
+  .pvs-prod-hero-secondary {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .pvs-prod-hero-secondary img {
+    height: 120px;
+    object-fit: cover;
+  }
+}
+
+
+</style>
+
+  <div class="pvs-prod-nav-wrap">
+    <nav class="pvs-prod-nav">
+      <div class="pvs-prod-nav-link is-active" data-scroll="#overview">Overview</div>
+      <div class="pvs-prod-nav-link" data-scroll="#compatibility">Compatibility</div>
+      <div class="pvs-prod-nav-link" data-scroll="#features">Features</div>
+      <div class="pvs-prod-nav-link" data-scroll="#apps">Apps &amp; Connectivity</div>
+      <div class="pvs-prod-nav-link" data-scroll="#ideas">Explore By Use</div>
+      <div class="pvs-prod-nav-link" data-scroll="#lifestyle">Story</div>
+      <div class="pvs-prod-nav-link" data-scroll="#gallery" style="display:none;">Gallery</div>
+      <div class="pvs-prod-nav-link" data-scroll="#specs">Tech Specs</div>
+      <div class="pvs-prod-nav-link" data-scroll="#box" style="display:none;">In The Box</div>
+      <div class="pvs-prod-nav-link" data-scroll="#faq">FAQ</div>
+      <div class="pvs-prod-nav-link" data-scroll="#compare">Compare</div>
+      <div class="pvs-prod-nav-link" data-scroll="#buy">Buy Now</div>
+    </nav>
+  </div>
+
+  <section class="pvs-prod-hero" id="overview">
+    <div class="pvs-prod-hero-inner">
+
+      <div class="pvs-prod-hero-media">
+        <div class="pvs-prod-hero-main" id="pvs-hero-main">
+          
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | img_url: '1200x' }}" alt="{{ product.featured_image.alt | escape }}">
+          {% endif %}
+          <div class="pvs-prod-hero-index" id="pvs-hero-index">
+            1 / {{ product.images.size }}
+          </div>
+        </div>
+<div class="pvs-prod-hero-secondary">
+  <img
+    src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Waze_App_Close_Up_9MK4.png"
+    alt="Navigation close up on MK2 headunit"
+    loading="lazy"
+  >
+  <img
+    src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Country_Music_Spotify_App_Close_Up_9MK4.png"
+    alt="Music playback close up on MK2 headunit"
+    loading="lazy"
+  >
+</div>
+
+        {% if product.images.size > 1 %}
+          <div class="pvs-prod-hero-thumbs" id="pvs-hero-thumbs">
+            {% for image in product.images %}
+              <button
+                type="button"
+                class="pvs-prod-hero-thumb{% if forloop.first %} is-active{% endif %}"
+                data-hero-full="{{ image | img_url: '1200x' }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img src="{{ image | img_url: '360x' }}" alt="{{ image.alt | escape }}">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="pvs-prod-hero-summary-kicker">PVS Automotive</div>
+        <h1 class="pvs-prod-hero-title">{{ product.title }}</h1>
+        <div class="pvs-prod-hero-subtitle">
+          A proven touring upgrade. A PVS-built 12.1&quot; HD headunit platform powered by a PX6 processor with 4GB RAM + 64GB storage for reliable everyday performance.
+        </div>
+
+        <div class="pvs-prod-hero-tags">
+          <span class="pvs-prod-tag">Wireless Apple CarPlay &amp; Android Auto</span>
+          <span class="pvs-prod-tag">PX6 Processor</span>
+          <span class="pvs-prod-tag">Android OS</span>
+          <span class="pvs-prod-tag">AM/FM Radio</span>
+
+        </div>
+
+        <div class="pvs-prod-price-card">
+          <div class="pvs-prod-price-row">
+            <div>
+              <div class="pvs-prod-price-main">{{ product.price | money }}</div>
+              {% if product.compare_at_price_max > product.price %}
+                <div class="pvs-prod-price-compare">{{ product.compare_at_price_max | money }}</div>
+              {% endif %}
+            </div>
+            <div class="pvs-prod-stock">
+  {% if product.available %}
+    Pre-order open. Estimated dispatch mid-late March 2026.
+  {% else %}
+    Sold out. Join the waitlist for the next allocation.
+  {% endif %}
+</div>
+
+          </div>
+
+        
+
+         <ul class="pvs-prod-benefits-list">
+           <li><strong>Proven Performance:</strong> PX6 processor tuned for stable touring use.</li>
+           <li><strong>Balanced Memory:</strong> 4GB RAM + 64GB storage.</li>
+           <li><strong>Phone Integration:</strong> Wireless Apple CarPlay and Wireless Android Auto.</li>
+           <li><strong>Camera Included:</strong> Supplied AHD camera can be installed as a reverse camera or as a front camera.</li>
+           <li><strong>OBD2 Included:</strong> Supplied OBD2 reader for live engine data and diagnostics.</li>
+         </ul>
+
+          <div class="pvs-icon-strip">
+  <div class="pvs-icon-chip">12.1&quot; 1280x720p</div>
+  <div class="pvs-icon-chip">60Hz Refresh</div>
+  <div class="pvs-icon-chip">Android OS</div>
+  <div class="pvs-icon-chip">HDMI + SPDIF</div>
+</div>
+
+<div class="pvs-mini-specs">
+  <summary><strong>Quick Specs</strong></summary>
+  <div class="pvs-mini-specs-body">
+    <p><strong>Connectivity:</strong> Dual-band WiFi, 4G SIM slot, Bluetooth 5.0.</p>
+    <p><strong>Ports:</strong> HDMI out, SPDIF out, RCA pre-outs, 3 camera inputs.</p>
+    <p><strong>USB:</strong> Includes USB extension leads for glovebox or dash routing.</p>
+    <p><a href="#specs" class="pvs-mini-specs-link">View full tech specs</a></p>
+  </div>
+</div>
+
+          <div class="pvs-prod-buy-form">
+            {% form 'product', product %}
+              {% unless product.has_only_default_variant %}
+                <select name="id" class="pvs-prod-variant-select" id="pvs-variant-select">
+                  {% for variant in product.variants %}
+                    <option
+                      value="{{ variant.id }}"
+                      {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                      {% unless variant.available %}disabled{% endunless %}
+                    >
+                      {{ variant.title }}{% if variant.available == false %} - Sold Out{% endif %}
+                    </option>
+                  {% endfor %}
+                </select>
+              {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endunless %}
+
+              <div class="pvs-prod-qty-row">
+                <label for="pvs-qty" style="font-size:12px; color:#555;">Qty</label>
+                <input id="pvs-qty" type="number" name="quantity" value="1" min="1">
+              </div>
+
+              <button type="submit" class="pvs-prod-atc-btn" {% unless product.available %}disabled{% endunless %}>
+  {% if product.available %}Pre-Order for March{% else %}Sold Out{% endif %}
+</button>
+
+            {% endform %}
+          </div>
+
+          <div class="pvs-prod-note">
+            The MK2 is built around proven hardware and a large 12.1&quot; display. Perfect for maps, music and touring apps with a clean factory-style finish.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="pvs-section pvs-compat" id="compatibility">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Vehicle Compatibility</h2>
+        <p>Designed for the 70 Series LandCruiser (2008+) with the standard 200mm radio aperture.</p>
+      </div>
+
+      <div class="pvs-compat-visual-grid">
+        <article class="pvs-compat-visual-card">
+          <div class="pvs-compat-visual-tag is-no">Does Not Suit</div>
+          <div class="pvs-compat-visual-img">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Steel_Dash_Image.jpg" alt="Early LC70 steel dash with narrow radio slot" loading="lazy">
+          </div>
+          <p class="pvs-compat-visual-caption">
+            Early steel dash 70 Series with the narrow radio slot. The MK2 does not fit this dash.
+          </p>
+        </article>
+
+        <article class="pvs-compat-visual-card">
+          <div class="pvs-compat-visual-tag is-yes">Suits This Dash</div>
+          <div class="pvs-compat-visual-img">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Pre-Facelift_Dash_Image.jpg" alt="LC70 pre-facelift dash 2008 to 2023" loading="lazy">
+          </div>
+          <p class="pvs-compat-visual-caption">
+            2008 to 2023 70 Series dash. The 12.1&quot; MK2 drops into the factory radio position seamlessly.
+          </p>
+        </article>
+
+        <article class="pvs-compat-visual-card">
+          <div class="pvs-compat-visual-tag is-yes">Suits This Dash</div>
+          <div class="pvs-compat-visual-img">
+            <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Facelift_Dash_Image.jpg" alt="LC70 facelift dash 2023+" loading="lazy">
+          </div>
+          <p class="pvs-compat-visual-caption">
+            2023+ facelift 70 Series dash. Fits the updated interior for a modern factory look.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<section class="pvs-hero-wide" id="fascia-upgrade">
+  <div class="pvs-hero-wide-inner">
+    <img
+      src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/WEBSITE_SLIDE_3_RUGGED_USE_CONTEXT_NO_VEHICLE_2.png"
+      alt="MK2 headunit replacing factory Toyota headunit and fascia"
+      loading="lazy"
+    >
+
+    <div class="pvs-hero-wide-content">
+      <span class="pvs-eyebrow">Fascia Upgrade</span>
+      <h2>More Than Just a Headunit</h2>
+      <p>
+        The MK2 replaces the entire factory radio and fascia, including the original
+        Toyota headunit, clock and hazard button.
+        The result is a clean, integrated OEM-style finish that modernises the 70 Series dash.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section class="pvs-section pvs-features" id="features">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Key Features</h2>
+        <p>Proven hardware, visually explained.</p>
+      </div>
+
+      <div class="pvs-visual-grid">
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Snapdragon_Octacore_9MK4.png" alt="Processor render" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Performance</div>
+            <div class="pvs-visual-title">PX6 Processor</div>
+            <div class="pvs-visual-desc">A proven PX6 platform focused on stability for maps, music and touring apps.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/8GB_RAM_256GB_Storage_9MK4.png" alt="RAM and storage visualisation" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Memory</div>
+            <div class="pvs-visual-title">4GB RAM + 64GB Storage</div>
+            <div class="pvs-visual-desc">Optimised for navigation, music and touring apps with reliable day-to-day performance.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Physical_Button_Row_9MK4.png" alt="Physical buttons close up" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Control</div>
+            <div class="pvs-visual-title">Physical Button Row</div>
+            <div class="pvs-visual-desc">Dedicated Home, Back, Volume and Media controls designed for corrugations and gloves.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/HD_9MK4.png" alt="HD display render" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Display</div>
+            <div class="pvs-visual-title">12.1&quot; HD 1280x720</div>
+            <div class="pvs-visual-desc">Large-format IPS panel with smooth 60Hz refresh for maps, menus and split-screen apps.</div>
+          </div>
+        </article>
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Steering_Wheel_Controls_9MK4.png" alt="Steering wheel controls integration" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Integration</div>
+            <div class="pvs-visual-title">Steering Wheel Controls</div>
+            <div class="pvs-visual-desc">Retain factory controls for volume, track and mode switching for a seamless OEM feel.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Reverse_Camera_9MK4.png" alt="Reverse camera and multi-camera support" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Cameras</div>
+            <div class="pvs-visual-title">Reverse + 3-Camera Support</div>
+            <div class="pvs-visual-desc">Run reverse, front and trailer cameras with fast switching and clean integration.</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+   <section class="pvs-hero-wide" id="starlink">
+  <div class="pvs-hero-wide-inner">
+    <img
+      src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Starlink_Hero_16-9_Image_9MK4.png"
+      alt="Starlink Ready Connectivity"
+      loading="lazy"
+    >
+    <div class="pvs-hero-wide-content">
+      <span class="pvs-eyebrow">Connectivity</span>
+      <h2>Starlink Ready</h2>
+      <p>
+  Connect the MK2 to Starlink or any WiFi network for streaming, updates and downloads.
+  Starlink hardware is not included, it connects via WiFi like any router.
+</p>
+
+    </div>
+  </div>
+</section>
+
+  <section class="pvs-section pvs-apps" id="apps">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Apps &amp; Connectivity</h2>
+        <p>Your digital ecosystem, visualised.</p>
+      </div>
+
+      <div class="pvs-visual-grid">
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Wireless_CarPlay_Android_Auto_9MK4.png" alt="Wireless CarPlay and Android Auto" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Phone Integration</div>
+            <div class="pvs-visual-title">Wireless CarPlay &amp; Android Auto</div>
+            <div class="pvs-visual-desc">Apple Maps, Google Maps, Waze, music and calls without plugging your phone in.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img
+    src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/4G_Sim_Card_9MK4.png"
+    alt="4G SIM Card Slot"
+    loading="lazy"
+  >
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Connectivity</div>
+            <div class="pvs-visual-title">4G SIM Card Slot</div>
+            <div class="pvs-visual-desc">Add a SIM for always-on data. Stream, update apps and run maps without tethering your phone.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Maps_Off-Road_Apps_Side_9MK4.png" alt="Touring and mapping apps" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Touring</div>
+            <div class="pvs-visual-title">Maps &amp; Off-Road Apps</div>
+            <div class="pvs-visual-desc">Newtracs, GAIA and WikiCamps on a large high-resolution landscape screen.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img
+    src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Starlink_Key_Feature_1-1_Image_9MK4.png"
+    alt="Starlink Ready Wi-Fi"
+    loading="lazy"
+  >
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Connectivity</div>
+            <div class="pvs-visual-title">Starlink-Ready Wi-Fi</div>
+            <div class="pvs-visual-desc">Connect the MK2 directly to Starlink (or any Wi-Fi network) for updates, downloads and streaming, no phone hotspot required.</div>
+          </div>
+        </article>
+
+        <article class="pvs-visual-card">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Google_Play_Store_9MK4.png" alt="Google Play Store on MK2" loading="lazy">
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Android OS</div>
+            <div class="pvs-visual-title">Google Play Store</div>
+            <div class="pvs-visual-desc">Download apps directly to the unit. No phone required. Updates via Wi-Fi.</div>
+          </div>
+        </article>
+         
+        
+        <article class="pvs-visual-card">
+          <img
+    src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/External_Displays_Audio_9MK4.png"
+    alt="HDMI and SPDIF Outputs"
+    loading="lazy"
+  >
+          <div class="pvs-visual-overlay"></div>
+          <div class="pvs-visual-content">
+            <div class="pvs-visual-eyebrow">Outputs</div>
+            <div class="pvs-visual-title">HDMI Out + SPDIF Digital Out</div>
+            <div class="pvs-visual-desc">Run an external screen or feed a clean digital audio signal into your sound setup.</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  
+<section class="pvs-hero-wide" id="kayo">
+  <div class="pvs-hero-wide-inner">
+    <img
+      src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Kayo_Sport_9MK4.png"
+      alt="Kayo Sports Support"
+      loading="lazy"
+    >
+    <div class="pvs-hero-wide-content">
+      <span class="pvs-eyebrow">Entertainment</span>
+      <h2>Live Sport On The Road</h2>
+      <p>
+        Watch Kayo Sports while parked, touring or at camp using Wi-Fi or 4G data.
+      </p>
+    </div>
+  </div>
+</section>
+  <section class="pvs-section pvs-ideas" id="ideas">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Explore By Use</h2>
+        <p>See how the MK2 adapts to your lifestyle.</p>
+      </div>
+
+      <div class="pvs-ideas-carousel" data-carousel aria-label="Explore By Use carousel">
+        <div class="pvs-carousel-track" data-carousel-track>
+          <article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Big_Audio_Music_9MK4.png" alt="Hi-res audio and music apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Hi-Res Audio</h3>
+              <p>Store your favourite playlists, offline podcasts and music directly on the unit for touring.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Offline_Touring_Maps_9MK4.png" alt="Offline touring maps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Offline Touring</h3>
+              <p>Download offline maps for use without signal and keep essential touring apps ready to go.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Campsites_Trip_Planning_9MK4.png" alt="Campsites and trip planning apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Campsites &amp; Trip Planning</h3>
+              <p>Find campsites, reviews and facilities while you are already in the car on the way.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Family_Kids_Entertainment_9MK4.png" alt="Family and kids entertainment apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Family &amp; Kids Entertainment</h3>
+              <p>Keep kids or passengers amused while parked up or waiting, without handing over your phone.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Engine_Data_Gauges_9MK4.png" alt="Engine data and gauges apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Engine Data &amp; Gauges</h3>
+              <p>Run Torque Pro or OBD apps for real-time gauge updates and touring peace of mind.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Diagnostics_Fault_Codes_9MK4.png" alt="Diagnostics and fault code apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Diagnostics &amp; Fault Codes</h3>
+              <p>Quickly read and clear basic fault codes when a warning pops up on the dash.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Work_On_The_Road_9MK4.png" alt="Work apps on the road" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Work On The Road</h3>
+              <p>Manage emails, calendar and messages in the work ute without dragging out the laptop at every stop.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Tradie_Job_Management_9MK4.png" alt="Tradie job management apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Tradie &amp; Job Management</h3>
+              <p>See job details, addresses and photos on the big screen instead of squinting at a cracked phone.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Daily_Commute_City_Driving_9MK4.png" alt="Daily commute and city driving apps" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Daily Commute &amp; City Driving</h3>
+              <p>Make the 70 feel more like a modern daily with decent maps and audio, without losing the character.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Photo_Content_Capture_9MK4.png" alt="Photo and content capture" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Photo &amp; Content Capture</h3>
+              <p>Review footage from dash cams or action cameras on a decent-sized screen at camp or on the side of the track.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Off-Grid_Touring_Setups_9MK4.png" alt="Off-grid touring setups" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Off-Grid &amp; Touring Setups</h3>
+              <p>Monitor power systems, fridges or other hardware that has companion apps, all from the driver's seat.</p>
+            </div>
+          </article>
+<article class="pvs-idea-card pvs-carousel-slide">
+            <div class="pvs-idea-media">
+              <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Future_Apps_Ideas_9MK4.png" alt="Future apps and ideas" loading="lazy">
+            </div>
+            <div class="pvs-idea-body">
+              <h3>Future Apps &amp; Ideas</h3>
+              <p>Because it runs Android, the MK2 can grow with new apps and accessories instead of feeling dated in a few years.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pvs-carousel-controls" aria-label="Carousel controls">
+          <button class="pvs-carousel-btn" type="button" data-carousel-prev aria-label="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="pvs-carousel-dots" data-carousel-dots aria-label="Carousel pagination"></div>
+
+          <button class="pvs-carousel-btn" type="button" data-carousel-next aria-label="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="pvs-section pvs-lifestyle" id="lifestyle">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>On-Vehicle Perspective</h2>
+        <p>The 12.1&quot; landscape form factor offers a large modern widescreen experience while retaining factory ergonomics.</p>
+      </div>
+
+      <div class="pvs-lifestyle-block">
+        <div class="pvs-lifestyle-img-wrap">
+           <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Modern_Landscape_Layout_9MK4.png?v=1765771407" alt="Modern landscape layout" loading="lazy">
+        </div>
+        <div class="pvs-lifestyle-copy">
+          <h3>Modern Landscape Layout</h3>
+          <p>The 12.1-inch wide screen gives you a massive view for maps and split-screen apps (like Maps + Music) while keeping a clean factory-style look in the dash.</p>
+        </div>
+      </div>
+
+      <div class="pvs-lifestyle-block">
+        <div class="pvs-lifestyle-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Built_For_Corrugations_9MK4.png?v=1765771407" alt="Built for corrugations" loading="lazy">
+        </div>
+        <div class="pvs-lifestyle-copy">
+          <h3>Built For Corrugations</h3>
+          <p>Solid state storage, no moving parts, and secure mounting points ensure the MK2 handles the punishment of Australian outback tracks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pvs-section pvs-gallery pvs-hidden-section" id="gallery">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Gallery</h2>
+        <p>Studio and on-vehicle photography of the PVS 12.1&quot; MK2 headunit.</p>
+      </div>
+
+      <div class="pvs-limit-wrap" data-limit="6" data-scope="gallery">
+        <div class="pvs-gallery-grid" data-limit-grid>
+          {% for image in product.images %}
+            <div class="pvs-gallery-item" data-limit-item data-lightbox-src="{{ image | img_url: '1400x' }}">
+              <img src="{{ image | img_url: '600x' }}" alt="{{ image.alt | escape }}" loading="lazy">
+            </div>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="pvs-limit-btn" data-limit-btn>Show more</button>
+      </div>
+    </div>
+  </section>
+  <section class="pvs-section pvs-evolution" id="evolution">
+  <div class="pvs-section-inner">
+    <div class="pvs-section-header">
+      <h2>PVS Headunit Evolution</h2>
+      <p>
+        Each generation of our headunits has been refined based on real-world use,
+        customer feedback and ongoing improvements. Here’s how the MK platform has evolved.
+      </p>
+    </div>
+
+    <div class="pvs-evolution-table-wrap">
+      <table class="pvs-evolution-table">
+        <thead>
+          <tr>
+            <th>Generation</th>
+            <th>Year</th>
+            <th>What Changed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MK1</td>
+            <td>2019</td>
+            <td>First Android-based headunit. Introduced touchscreen navigation, music apps and basic smartphone-style functionality.</td>
+          </tr>
+          <tr class="is-current">
+            <td><strong>MK2</strong></td>
+            <td><strong>2020</strong></td>
+            <td>
+              A major step forward in day-to-day usability. Faster performance, smoother operation and improved stability for touring and daily use.
+            </td>
+          </tr>
+          <tr>
+            <td>MK2.5</td>
+            <td>2021</td>
+            <td>Improved system stability and reliability based on customer feedback. Fewer crashes and better overall performance.</td>
+          </tr>
+          <tr>
+            <td>MK3</td>
+            <td>2023</td>
+            <td>Major upgrade to the screen and fascia design, delivering a cleaner factory-style look and improved display quality. Added wireless Apple CarPlay support.</td>
+          </tr>
+          <tr>
+            <td>MK4</td>
+            <td>2025</td>
+            <td>
+              The latest high-performance platform. Faster performance, more memory for multitasking,
+              quicker app loading, smoother navigation, and the ability to run multiple apps at once.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="pvs-evolution-note">
+  MK2 remains a proven, stable platform built for real-world touring and everyday use.
+  The MK platform is developed, released and supported by PVS Automotive Pty Ltd across multiple generations.
+</p>
+
+  </div>
+</section>
+
+  <section class="pvs-section pvs-specs" id="specs">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Technical Specs</h2>
+        <p>A high-level look at the MK2 hardware and connectivity capabilities.</p>
+      </div>
+
+      <div class="pvs-spec-highlight-row">
+        <div class="pvs-spec-highlight-chip">12.1&quot; HD 1280x720</div>
+        <div class="pvs-spec-highlight-chip">PX6 Processor</div>
+        <div class="pvs-spec-highlight-chip">4GB RAM</div>
+        <div class="pvs-spec-highlight-chip">64GB Storage</div>
+        <div class="pvs-spec-highlight-chip">60Hz Refresh Rate</div>
+        <div class="pvs-spec-highlight-chip">Physical Buttons</div>
+        <div class="pvs-spec-highlight-chip">DSP Audio</div>
+        <div class="pvs-spec-highlight-chip">Dual Wi-Fi</div>
+        <div class="pvs-spec-highlight-chip">Starlink Ready</div>
+        <div class="pvs-spec-highlight-chip">4G SIM Slot</div>
+        <div class="pvs-spec-highlight-chip">HDMI Out</div>
+        <div class="pvs-spec-highlight-chip">SPDIF Out</div>
+      </div>
+
+      <div class="pvs-spec-tiles">
+        <article class="pvs-spec-tile">
+          <button type="button" class="pvs-spec-tile-header">
+            <div>
+              <div class="pvs-spec-tile-title">Display &amp; Performance</div>
+              <div class="pvs-spec-tile-summary">Screen, resolution and core hardware.</div>
+            </div>
+            <span class="pvs-spec-tile-toggle">+</span>
+          </button>
+          <div class="pvs-spec-tile-body">
+            <ul>
+              <li>12.1&quot; QLED / IPS WXGA display with 1280x720p native resolution.</li>
+              <li>Capacitive multi-touch panel with 60Hz refresh rate.</li>
+              <li>PX6 processor platform optimised for stable Android performance.</li>
+              <li>4GB RAM for smooth everyday multitasking.</li>
+              <li>64GB internal flash storage for maps, media and apps.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pvs-spec-tile">
+          <button type="button" class="pvs-spec-tile-header">
+            <div>
+              <div class="pvs-spec-tile-title">Audio &amp; Sound Tuning</div>
+              <div class="pvs-spec-tile-summary">Amplifier, equaliser and outputs.</div>
+            </div>
+            <span class="pvs-spec-tile-toggle">+</span>
+          </button>
+          <div class="pvs-spec-tile-body">
+            <ul>
+              <li>Built-in Class-D amplifier (4x50W max) with DSP tuning.</li>
+              <li>Built-in DSP with extensive EQ control.</li>
+              <li>RCA pre-outs (Front, Rear, Subwoofer) for external amplifiers.</li>
+              <li>SPDIF digital audio output (optical) for external DSPs and amplifiers.</li>
+              <li>Subwoofer control with adjustable crossover and levels.</li>
+              <li>Support for high-res audio formats like FLAC and WAV.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pvs-spec-tile">
+          <button type="button" class="pvs-spec-tile-header">
+            <div>
+              <div class="pvs-spec-tile-title">Connectivity &amp; Apps</div>
+              <div class="pvs-spec-tile-summary">How you connect phones, media and data.</div>
+            </div>
+            <span class="pvs-spec-tile-toggle">+</span>
+          </button>
+          <div class="pvs-spec-tile-body">
+            <ul>
+              <li>Wireless Apple CarPlay &amp; Android Auto.</li>
+              <li>Dual-band Wi-Fi (2.4GHz / 5GHz) for fast updates and downloads.</li>
+              <li>Connect directly to Starlink (or any Wi-Fi network) for internet without relying on your phone hotspot.</li>
+              <li>Built-in 4G SIM card slot for always-on mobile data (SIM required).</li>
+              <li>HDMI output for connecting an external monitor (when installed).</li>
+              <li>Bluetooth 5.0 for clear hands-free calling and music streaming.</li>
+              <li>Upgraded hands-free microphone setup with improved hardware and updated call tuning. External microphone included.</li>
+              <li>Android OS with full Google Play Store access.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pvs-spec-tile">
+          <button type="button" class="pvs-spec-tile-header">
+            <div>
+              <div class="pvs-spec-tile-title">Camera Inputs &amp; Integration</div>
+              <div class="pvs-spec-tile-summary">Reverse and auxiliary cameras.</div>
+            </div>
+            <span class="pvs-spec-tile-toggle">+</span>
+          </button>
+          <div class="pvs-spec-tile-body">
+            <ul>
+              <li>Up to 3 camera inputs supported (reverse + additional cameras).</li>
+              <li>Automatic reverse switching with trigger wire.</li>
+              <li>Supports AHD and CVBS when configured correctly in settings.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pvs-spec-tile">
+          <button type="button" class="pvs-spec-tile-header">
+            <div>
+              <div class="pvs-spec-tile-title">System, Updates &amp; Warranty</div>
+              <div class="pvs-spec-tile-summary">Software platform and backing.</div>
+            </div>
+            <span class="pvs-spec-tile-toggle">+</span>
+          </button>
+          <div class="pvs-spec-tile-body">
+            <ul>
+              <li>Runs Android OS optimised for the MK2 hardware.</li>
+              <li>Supports OTA updates via Wi-Fi.</li>
+              <li>36-month warranty provided directly by PVS Automotive Pty Ltd.</li>
+              <li>Ongoing platform support, updates and technical backing from PVS.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+ <section class="pvs-section pvs-faq" id="faq">
+  <div class="pvs-section-inner">
+    <div class="pvs-section-header">
+      <h2>FAQ</h2>
+    </div>
+
+    <div class="pvs-faq-wrap" data-faq-limit="5">
+      <div class="pvs-faq-list" id="pvs-faq-list">
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>1) Will the MK2 fit my 70 Series dash?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes</strong>, if your Toyota 70 Series has the <strong>standard 200mm factory radio aperture</strong> (2008 to 2025 models).</p>
+            <p><strong>Important:</strong> The MK2 <strong>does not suit early steel dash models</strong> with the narrow radio slot. These dashboards are not supported.</p>
+            <p>If you are unsure which dash you have, <strong>send us a photo</strong> and we will confirm fitment before you order.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>2) Is the MK2 plug and play?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> The MK2 is supplied as a <strong>vehicle specific plug and play kit</strong> when the correct option is selected.</p>
+            <p>The kit includes the <strong>12.1 inch MK2 headunit</strong>, <strong>fascia and mounting kit</strong>, <strong>plug and play wiring harness</strong>, GPS antenna, WiFi and 4G antennas, external microphone, USB extensions, and mounting hardware.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>3) Does the MK2 support wireless Apple CarPlay and Android Auto?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> The MK2 supports <strong>wireless Apple CarPlay</strong> and <strong>wireless Android Auto</strong> for compatible phones, allowing cable free connectivity for everyday driving and touring.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+  <button type="button" class="pvs-faq-q">
+    <span>4) Has hands-free call quality been improved on the MK2?</span><span class="pvs-faq-toggle">+</span>
+  </button>
+  <div class="pvs-faq-a">
+    <p><strong>Yes.</strong> The MK2 has an <strong>upgraded microphone setup</strong> with both <strong>hardware improvements</strong> and <strong>updated software tuning</strong> to help improve voice clarity in noisy 70 Series cabins.</p>
+    <p>For best results, we recommend using the <strong>supplied external microphone</strong> and mounting it close to the driver.</p>
+  </div>
+</div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>5) Can I run apps directly on the MK2 without using my phone?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> The MK2 runs on <strong>Android with full Google Play Store access</strong>, allowing apps to run directly on the headunit.</p>
+            <p>You can install and use apps such as <strong>Newtracs</strong>, <strong>GAIA</strong>, <strong>WikiCamps</strong>, <strong>Spotify</strong>, <strong>YouTube</strong>, and more without relying on phone mirroring.</p>
+            <p>With a <strong>PX6 processor</strong>, <strong>4GB RAM</strong>, and <strong>64GB internal storage</strong>, the MK2 is built for stable performance and smooth everyday use.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>6) How does the MK2 connect to the internet?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p>The MK2 offers <strong>multiple internet connection options</strong>:</p>
+            <ul>
+              <li><strong>WiFi connection</strong>, including Starlink and mobile routers</li>
+              <li><strong>Built in 4G SIM slot</strong> (SIM card and data plan required)</li>
+              <li><strong>Phone hotspot</strong> when needed</li>
+            </ul>
+            <p>This flexibility allows <strong>streaming, app downloads, updates, and navigation</strong> wherever you travel.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>7) Can I use navigation and touring apps without mobile reception?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> Many touring and navigation apps support <strong>offline map downloads</strong>.</p>
+            <p>With <strong>64GB of internal storage</strong>, the MK2 is ideal for storing map areas and media for remote travel.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>8) Can I watch Kayo Sports or YouTube on the MK2?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> Because apps run directly on the MK2, supported streaming apps such as <strong>Kayo Sports</strong> and <strong>YouTube</strong> can be installed and used when connected to WiFi or 4G data.</p>
+            <p>Video playback is intended for <strong>when parked, at camp, or passenger use</strong>. Always follow local road rules.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>9) Can the MK2 run split screen apps like maps and music?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> The MK2 supports split-screen for navigation and music side by side.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>10) Does the MK2 support reverse and auxiliary cameras?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> The MK2 supports <strong>up to three camera inputs</strong> and works with <strong>AHD and CVBS cameras</strong> when configured correctly.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>11) Is the MK2 suitable for upgraded sound systems?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> The MK2 features a <strong>built in Class D amplifier</strong> with DSP tuning.</p>
+            <p>It also includes <strong>RCA pre outs</strong> and a <strong>digital SPDIF output</strong> for external amplifiers and DSP systems.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>12) Does the MK2 support steering wheel controls?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+            <p><strong>Yes.</strong> Steering wheel controls are retained when the correct interface is selected.</p>
+            <p>The MK2 also includes <strong>physical buttons</strong> for volume, home, and media control, ideal for real world four wheel drive use.</p>
+          </div>
+        </div>
+
+        <div class="pvs-faq-item" data-faq-item>
+          <button type="button" class="pvs-faq-q">
+            <span>13) What warranty and support is included?</span><span class="pvs-faq-toggle">+</span>
+          </button>
+          <div class="pvs-faq-a">
+           <p>
+  The MK2 includes a <strong>36 month warranty provided directly by PVS Automotive Pty Ltd</strong>.
+</p>
+<p>
+  Because the MK platform is developed and released by PVS, firmware updates,
+  support and long-term parts availability are managed in-house.
+</p>
+
+            <p>Setup guides, updates, and troubleshooting resources are available separately so this page remains focused on purchase confidence.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pvs-faq-actions">
+        <button type="button" class="pvs-faq-more-btn" data-faq-more-btn>Show more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="pvs-section pvs-bottom-cta" id="buy">
+  <div class="pvs-section-inner">
+    <div class="pvs-bottom-cta-card">
+      <div>
+        <div class="pvs-bottom-cta-main-title">Don't Miss Out Again!</div>
+        <div class="pvs-bottom-cta-price">{{ product.price | money }}</div>
+        <div class="pvs-bottom-cta-sub">
+          A proven 12.1&quot; headunit platform built for touring and everyday reliability.
+        </div>
+
+        {% if product.available %}
+  <button type="button" class="pvs-bottom-cta-btn">
+    Pre-Order for March
+  </button>
+{% else %}
+
+          <a href="#overview" class="pvs-bottom-waitlist-btn">
+            Join the waitlist for first access
+          </a>
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="pvs-bottom-tabs">
+          <button type="button" class="pvs-bottom-tab-btn is-active" data-tab="fitment">
+            Specs
+          </button>
+          <button type="button" class="pvs-bottom-tab-btn" data-tab="audio">
+            Fitment
+          </button>
+        </div>
+
+        <div class="pvs-bottom-tab-panel is-active" data-tab="fitment">
+  <p>
+    PX6 processor, 4GB RAM, 64GB storage,
+    12.1&quot; 1280×720p 60Hz display.
+  </p>
+  <p>
+  Includes AHD camera and Bluetooth OBD2 reader for live engine data and diagnostics.
+</p>
+
+</div>
+
+        <div class="pvs-bottom-tab-panel" data-tab="audio">
+          <p>
+            Suits Toyota 70 Series (2008+) standard radio aperture.
+            Includes vehicle specific harness.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div class="pvs-quick-pills" aria-hidden="false">
+    <button type="button" class="pvs-quick-pill" data-scroll="#top">Top</button>
+    <button type="button" class="pvs-quick-pill is-primary" data-scroll="#buy">Buy</button>
+  </div>
+
+  <div class="pvs-lightbox" id="pvs-lightbox">
+    <div class="pvs-lightbox-close" id="pvs-lightbox-close">&times;</div>
+    <img src="" alt="" class="pvs-lightbox-img" id="pvs-lightbox-img">
+  </div>
+
+  <script>
+    (function() {
+      function isMobile() {
+        return window.innerWidth <= 640;
+      }
+
+      function bindScrollTriggers(selector) {
+        document.querySelectorAll(selector).forEach(function(link) {
+          link.addEventListener('click', function() {
+            var targetSel = this.getAttribute('data-scroll') || this.getAttribute('href');
+            if (!targetSel) return;
+            var target = document.querySelector(targetSel);
+            if (!target) return;
+
+            var offset = 80;
+            var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          });
+        });
+      }
+
+      bindScrollTriggers('.pvs-prod-nav-link');
+      bindScrollTriggers('.pvs-quick-pill');
+      bindScrollTriggers('.pvs-compare-btn[data-scroll]');
+
+      var navLinks = document.querySelectorAll('.pvs-prod-nav-link');
+      var sections = [
+        { id: '#overview', el: document.querySelector('#overview') },
+        { id: '#compatibility', el: document.querySelector('#compatibility') },
+        { id: '#features', el: document.querySelector('#features') },
+        { id: '#apps', el: document.querySelector('#apps') },
+        { id: '#ideas', el: document.querySelector('#ideas') },
+        { id: '#lifestyle', el: document.querySelector('#lifestyle') },
+        { id: '#gallery', el: document.querySelector('#gallery') },
+        { id: '#specs', el: document.querySelector('#specs') },
+        { id: '#box', el: document.querySelector('#box') },
+        { id: '#faq', el: document.querySelector('#faq') },
+        { id: '#compare', el: document.querySelector('#compare') },
+        { id: '#buy', el: document.querySelector('#buy') }
+      ];
+
+      function onScroll() {
+        var scrollPos = window.pageYOffset + 120;
+        var activeId = null;
+        sections.forEach(function(sec) {
+          if (sec.el && scrollPos >= sec.el.offsetTop) activeId = sec.id;
+        });
+        if (!activeId) return;
+
+        navLinks.forEach(function(link) {
+          if (link.getAttribute('data-scroll') === activeId) link.classList.add('is-active');
+          else link.classList.remove('is-active');
+        });
+      }
+      window.addEventListener('scroll', onScroll);
+
+      var mainImg = document.querySelector('#pvs-hero-main img');
+      var thumbs = document.querySelectorAll('.pvs-prod-hero-thumb');
+      var indexLabel = document.getElementById('pvs-hero-index');
+      var currentIndex = 0;
+      var heroTimer = null;
+
+      function setSlide(idx) {
+        if (!mainImg || !thumbs.length) return;
+        var btn = thumbs[idx];
+        if (!btn) return;
+        var full = btn.getAttribute('data-hero-full');
+        if (!full) return;
+
+        currentIndex = idx;
+        mainImg.style.opacity = 0;
+
+        setTimeout(function() {
+          mainImg.src = full;
+          thumbs.forEach(function(t) { t.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          if (indexLabel) indexLabel.textContent = (idx + 1) + ' / ' + thumbs.length;
+          mainImg.style.opacity = 1;
+        }, 250);
+      }
+
+      function startHeroAuto() {
+        if (!thumbs.length) return;
+        stopHeroAuto();
+        if (isMobile()) return;
+        heroTimer = setInterval(function() {
+          currentIndex = (currentIndex + 1) % thumbs.length;
+          setSlide(currentIndex);
+        }, 5000);
+      }
+
+      function stopHeroAuto() {
+        if (heroTimer) {
+          clearInterval(heroTimer);
+          heroTimer = null;
+        }
+      }
+
+      if (mainImg && thumbs.length) {
+        thumbs.forEach(function(btn, idx) {
+          btn.addEventListener('click', function() { setSlide(idx); });
+        });
+        startHeroAuto();
+        window.addEventListener('resize', startHeroAuto);
+      }
+
+      var lightbox = document.getElementById('pvs-lightbox');
+      var lightboxImg = document.getElementById('pvs-lightbox-img');
+      var lightboxClose = document.getElementById('pvs-lightbox-close');
+
+      function openLightbox(src) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightbox.style.display = 'flex';
+      }
+
+      if (mainImg) {
+        mainImg.addEventListener('click', function() { openLightbox(this.src); });
+      }
+
+      document.querySelectorAll('.pvs-gallery-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+          var src = this.getAttribute('data-lightbox-src');
+          if (src) openLightbox(src);
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', function() { lightbox.style.display = 'none'; });
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function(e) {
+          if (e.target === lightbox) lightbox.style.display = 'none';
+        });
+      }
+
+      var productAvailable = {{ product.available | json }};
+      var stickyBar = document.createElement('div');
+      stickyBar.className = 'pvs-prod-sticky-bar';
+      stickyBar.innerHTML = ''
+        + '<div class="pvs-prod-sticky-inner">'
+        + '  <div>'
+        + '    <div class="pvs-prod-sticky-price">{{ product.price | money }}</div>'
+        + '    <div class="pvs-prod-sticky-sub">{% if product.available %}Pre-Order Now.<br> Estimated dispatch mid-late March 2026{% else %}Sold Out{% endif %}</div>'
+        + '  </div>'
+        + '  <button type="button" class="pvs-prod-sticky-btn"{% unless product.available %} disabled{% endunless %}>'
+        + '    {% if product.available %}Pre-Order for March{% else %}Sold Out{% endif %}'
+        + '  </button>'
+        + '</div>';
+
+      document.body.appendChild(stickyBar);
+
+      var stickyBtn = stickyBar.querySelector('.pvs-prod-sticky-btn');
+      var mainForm = document.querySelector('.pvs-prod-buy-form form');
+
+      if (stickyBtn && mainForm && productAvailable) {
+        stickyBtn.addEventListener('click', function() { mainForm.submit(); });
+      }
+
+      function handleSticky() {
+        var hero = document.querySelector('.pvs-prod-hero');
+        if (!hero) return;
+        var trigger = hero.offsetTop + hero.offsetHeight;
+        if (window.pageYOffset > trigger && window.innerWidth < 960) stickyBar.style.display = 'block';
+        else stickyBar.style.display = 'none';
+      }
+      window.addEventListener('scroll', handleSticky);
+      handleSticky();
+
+      var bottomBtn = document.querySelector('.pvs-bottom-cta-btn');
+      if (bottomBtn && mainForm && productAvailable) {
+        bottomBtn.addEventListener('click', function() { mainForm.submit(); });
+      }
+
+      var tabButtons = document.querySelectorAll('.pvs-bottom-tab-btn');
+      var tabPanels = document.querySelectorAll('.pvs-bottom-tab-panel');
+      tabButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var target = btn.getAttribute('data-tab');
+          tabButtons.forEach(function(b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          tabPanels.forEach(function(panel) {
+            panel.classList.toggle('is-active', panel.getAttribute('data-tab') === target);
+          });
+        });
+      });
+
+      var faqItems = document.querySelectorAll('.pvs-faq-item');
+      faqItems.forEach(function(item) {
+        var btn = item.querySelector('.pvs-faq-q');
+        if (!btn) return;
+        btn.addEventListener('click', function() {
+          item.classList.toggle('is-open');
+        });
+      });
+
+      function initFaqLimiter() {
+        var wrap = document.querySelector('.pvs-faq-wrap');
+        if (!wrap) return;
+
+        var limit = parseInt(wrap.getAttribute('data-faq-limit') || '5', 10);
+        var items = wrap.querySelectorAll('[data-faq-item]');
+        var btn = wrap.querySelector('[data-faq-more-btn]');
+        if (!btn) return;
+
+        function apply() {
+          var expanded = wrap.classList.contains('is-expanded');
+
+          items.forEach(function(it, idx) {
+            it.classList.remove('pvs-is-hidden');
+            if (!expanded && idx >= limit) {
+              it.classList.add('pvs-is-hidden');
+              it.classList.remove('is-open');
+            }
+          });
+
+          if (items.length <= limit) {
+            btn.style.display = 'none';
+            return;
+          }
+
+          btn.style.display = 'inline-flex';
+          btn.textContent = expanded ? 'Show less' : 'Show more';
+        }
+
+        btn.addEventListener('click', function() {
+          wrap.classList.toggle('is-expanded');
+          apply();
+        });
+
+        apply();
+      }
+      initFaqLimiter();
+
+      var specTiles = document.querySelectorAll('.pvs-spec-tile');
+      specTiles.forEach(function(tile) {
+        var header = tile.querySelector('.pvs-spec-tile-header');
+        if (!header) return;
+        header.addEventListener('click', function() {
+          var open = tile.classList.contains('is-open');
+          specTiles.forEach(function(t) { t.classList.remove('is-open'); });
+          if (!open) tile.classList.add('is-open');
+        });
+      });
+
+      function applyLimits() {
+        document.querySelectorAll('.pvs-limit-wrap').forEach(function(wrap) {
+          var limit = parseInt(wrap.getAttribute('data-limit') || '0', 10);
+          var scope = wrap.getAttribute('data-scope') || '';
+          var items = wrap.querySelectorAll('[data-limit-item]');
+          var btn = wrap.querySelector('[data-limit-btn]');
+
+          items.forEach(function(it) { it.classList.remove('pvs-is-hidden'); });
+
+          if (!isMobile()) {
+            if (btn) btn.style.display = 'none';
+            if (scope === 'ideas') {
+              var ideasSection = wrap.closest('.pvs-ideas');
+              if (ideasSection) ideasSection.classList.remove('is-expanded');
+              if (btn) btn.textContent = 'Show more';
+              wrap.classList.remove('is-expanded');
+            }
+            return;
+          }
+
+          if (!limit || items.length <= limit) {
+            if (btn) btn.style.display = 'none';
+            return;
+          }
+
+          if (!wrap.classList.contains('is-expanded')) {
+            items.forEach(function(it, idx) {
+              if (idx >= limit) it.classList.add('pvs-is-hidden');
+            });
+            if (btn) btn.textContent = 'Show more';
+          } else {
+            if (btn) btn.textContent = 'Show less';
+          }
+
+          if (btn) btn.style.display = 'inline-flex';
+        });
+      }
+
+      function bindLimitButtons() {
+        document.querySelectorAll('.pvs-limit-wrap').forEach(function(wrap) {
+          var btn = wrap.querySelector('[data-limit-btn]');
+          if (!btn) return;
+
+          btn.addEventListener('click', function() {
+            wrap.classList.toggle('is-expanded');
+
+            var scope = wrap.getAttribute('data-scope') || '';
+            if (scope === 'ideas') {
+              var ideasSection = wrap.closest('.pvs-ideas');
+              if (ideasSection) ideasSection.classList.toggle('is-expanded');
+            }
+
+            applyLimits();
+
+            if (scope === 'ideas' && !wrap.classList.contains('is-expanded')) {
+              var grid = wrap.querySelector('[data-limit-grid]');
+              if (grid && grid.scrollTo) grid.scrollTo({ left: 0, behavior: 'smooth' });
+            }
+          }, { passive: true });
+        });
+      }
+
+      bindLimitButtons();
+      applyLimits();
+      window.addEventListener('resize', applyLimits);
+
+    })();
+  </script>
+</section>
+
+<script>
+(function () {
+  function initCarousel(carousel) {
+    var track = carousel.querySelector('[data-carousel-track]');
+    var prevBtn = carousel.querySelector('[data-carousel-prev]');
+    var nextBtn = carousel.querySelector('[data-carousel-next]');
+    var dotsWrap = carousel.querySelector('[data-carousel-dots]');
+    var slides = carousel.querySelectorAll('.pvs-carousel-slide');
+
+    if (!track || slides.length === 0) return;
+
+    var gap = parseInt(getComputedStyle(track).gap || 16, 10);
+
+    function slideWidth() {
+      return slides[0].offsetWidth + gap;
+    }
+
+    function index() {
+      return Math.round(track.scrollLeft / slideWidth());
+    }
+
+    function scrollTo(i) {
+      track.scrollTo({
+        left: i * slideWidth(),
+        behavior: 'smooth'
+      });
+      updateDots(i);
+    }
+
+    function updateDots(active) {
+      if (!dotsWrap) return;
+      dotsWrap.querySelectorAll('.pvs-carousel-dot').forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === active);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        scrollTo(Math.max(0, index() - 1));
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        scrollTo(Math.min(slides.length - 1, index() + 1));
+      });
+    }
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = '';
+      slides.forEach(function (_, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'pvs-carousel-dot' + (i === 0 ? ' is-active' : '');
+        dot.addEventListener('click', function () {
+          scrollTo(i);
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    track.addEventListener('scroll', function () {
+      updateDots(index());
+    }, { passive: true });
+  }
+
+  document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "PVS 12.1 MK2",
+  "settings": [],
+  "presets": [
+    { "name": "PVS 12.1 MK2" }
+  ]
+}
+{% endschema %}

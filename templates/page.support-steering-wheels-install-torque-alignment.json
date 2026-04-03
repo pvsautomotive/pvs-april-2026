@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Torque, centre alignment, and post-install checks",
+        "category_label": "Installation",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-steering-wheels",
+        "breadcrumb_hub_label": "Steering wheels",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "steering wheel torque, centre mark, install, guide, wheel torque, spline alignment, steering wheel install, clock spring center, horn pad alignment, wheel nut spec, steering wheel nut torque, steering wheel torque spec, wheel not straight, spline marks align, tighten steering wheel, installation torque landcruiser wheel, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "steering wheel nut torque, steering wheel torque spec, wheel not straight, spline marks align, tighten steering wheel, installation torque landcruiser wheel",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "We cannot substitute factory service manual torque - you must use OEM data for your vehicle.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=Steering%20install%20torque",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are fitting a wheel and need correct spline alignment and torque.</li></ul>",
+            "symptoms": "<ul><li>Wheel looks off-centre or horn is flaky at certain angles.</li></ul>",
+            "cause": "<ul><li>Clock spring misalignment or over-rotation during refit can trigger SRS warnings and odd horn behaviour.</li></ul>",
+            "fix": "<ol><li>Use factory alignment marks; do not force the wheel on the spline.</li><li>Torque wheel nut to workshop manual spec.</li><li>Route clock-spring and plugs without pinch points.</li><li>If SRS lamp is on, book a qualified diagnostic.</li></ol>",
+            "notes": "<ul><li><a href=\"/pages/support-steering-wheels-clock-spring-care\">Clock spring care</a></li><li><a href=\"/pages/support-steering-wheels-airbag-fitment\">Airbag fitment</a></li><li><a href=\"/pages/support-steering-wheels\">Steering hub</a></li></ul>",
+            "quick_answer": "A wheel that sits visually off or a horn that works only in one position after refit points to spline alignment or clock spring position - use OEM reference marks, torque to the workshop manual, and book SRS diagnostics if the airbag lamp stays on."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Clock spring care",
+            "url": "/pages/support-steering-wheels-clock-spring-care"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Steering wheels knowledge base",
+            "url": "/pages/support-steering-wheels"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

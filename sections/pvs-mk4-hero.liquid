@@ -1,0 +1,150 @@
+<style>
+.pvs-mk4-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eee;
+}
+
+.pvs-mk4-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+}
+
+.pvs-mk4-nav button {
+  background: none;
+  border: none;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #777;
+  cursor: pointer;
+}
+
+.pvs-mk4-hero-inner {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+}
+
+.pvs-mk4-hero-media img {
+  width: 100%;
+  border-radius: 24px;
+  background: #000;
+}
+
+.pvs-title {
+  font-size: 22px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.pvs-tags span {
+  display: inline-block;
+  border: 1px solid #ddd;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  margin-right: 6px;
+}
+
+.pvs-price-card {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #eee;
+}
+
+.pvs-atc {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 999px;
+  background: #1464ff;
+  color: #fff;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+</style>
+
+<section class="pvs-mk4-hero" id="overview">
+
+  <div class="pvs-mk4-nav">
+    <div class="pvs-mk4-nav-inner">
+      <button data-scroll="#overview">Overview</button>
+      <button data-scroll="#compatibility">Compatibility</button>
+      <button data-scroll="#features">Features</button>
+      <button data-scroll="#apps">Apps & Connectivity</button>
+      <button data-scroll="#ideas">Explore By Use</button>
+      <button data-scroll="#lifestyle">Story</button>
+      <button data-scroll="#specs">Tech Specs</button>
+      <button data-scroll="#faq">FAQ</button>
+      <button data-scroll="#compare">Compare</button>
+      <button data-scroll="#buy">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="pvs-mk4-hero-inner">
+
+    <div class="pvs-mk4-hero-media">
+      {% if product.featured_image %}
+        <img
+          src="{{ product.featured_image | img_url: '1200x' }}"
+          alt="{{ product.title }}"
+          loading="eager"
+        >
+      {% endif %}
+    </div>
+
+    <div class="pvs-mk4-hero-buy">
+
+      <div class="pvs-eyebrow">PVS 9&quot; MK4 Headunit</div>
+
+      <h1 class="pvs-title">{{ product.title }}</h1>
+
+      <p class="pvs-subtitle">
+        The ultimate performance upgrade. A razor-sharp 9&quot; HD display powered by a Qualcomm Snapdragon Octa-Core processor with 8GB RAM for instant response.
+      </p>
+
+      <div class="pvs-tags">
+        <span>Wireless Apple CarPlay & Android Auto</span>
+        <span>Snapdragon Octa-Core</span>
+        <span>Android OS</span>
+      </div>
+
+      <div class="pvs-price-card">
+        <div class="pvs-price">{{ product.price | money }}</div>
+
+        {% form 'product', product %}
+          <button type="submit" class="pvs-atc">
+            Add to cart
+          </button>
+        {% endform %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PVS MK4 – Hero",
+  "settings": [],
+  "presets": [
+    {
+      "name": "PVS MK4 Hero"
+    }
+  ]
+}
+{% endschema %}

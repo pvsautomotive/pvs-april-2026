@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "kb_audio_hub": {
+      "type": "pvs-support-kb-hub",
+      "settings": {
+        "show_logo": true,
+        "heading": "",
+        "intro": "PVS audio knowledge base: speakers, amps, factory integration, noise, and subs - troubleshooting first. Pair with your headunit guide when the radio is new.",
+        "hub_group_order": "Troubleshooting|Speakers & wiring|Amplifiers & processing|Factory integration|Subwoofers & line output",
+        "show_jump_nav": true,
+        "jump_nav_label": "Browse audio",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "hub_tags_heading": "Search tags",
+        "hub_tags": "PVS audio, car speakers, amplifier, DSP, RCA, ground loop, alternator whine, factory amp, subwoofer, line output, gain setting, troubleshooting, car stereo sound, OEM integration, speaker upgrade, sub amp install, LOC wiring, signal noise, no sound speakers, static noise stereo, amp whine, distortion subs, high level vs rca, speaker polarity, no bass, sub not working, amp stays off, speakers buzz, humming when accelerating, rca hum, factory radio to subwoofer, tweater hiss, amp install help, subwoofer wiring, whine alternator stereo",
+        "hub_search_index_extra": "no sound speakers, static noise stereo, amp whine, distortion subs, high level vs rca, speaker polarity, no bass, sub not working, amp stays off, speakers buzz, humming when accelerating, rca hum, factory radio to subwoofer, tweater hiss"
+      },
+      "blocks": {
+        "t1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "No sound after wiring or headunit swap",
+            "url": "/pages/support-audio-troubleshoot-no-sound",
+            "summary": "Mute, source, harness orientation, and amp turn-on - in sequence."
+          }
+        },
+        "t2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Distortion, clipping, or “fuzzy” audio when turned up",
+            "url": "/pages/support-audio-troubleshoot-distortion",
+            "summary": "Gain too high, undervoltage, and blown driver symptoms."
+          }
+        },
+        "t3": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Troubleshooting",
+            "title": "Alternator whine or buzz that follows engine RPM",
+            "url": "/pages/support-audio-troubleshoot-whine",
+            "summary": "Ground loops, RCA routing, and alternator/load interactions."
+          }
+        },
+        "sp1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Speakers & wiring",
+            "title": "Speaker polarity, phase, and impedance gotchas",
+            "url": "/pages/support-audio-polarity-impedance",
+            "summary": "Why one door can sound “thin” after a DIY swap."
+          }
+        },
+        "sp2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Speakers & wiring",
+            "title": "Running new speaker cable in 4WDs and utes",
+            "url": "/pages/support-audio-speaker-wire-runs",
+            "summary": "Grommets, flex points, and corrosion near sills and tailgates."
+          }
+        },
+        "a1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Amplifiers & processing",
+            "title": "Line-level (RCA) vs speaker-level inputs",
+            "url": "/pages/support-audio-line-vs-speaker-level",
+            "summary": "When a LOC or DSP is mandatory for clean sound."
+          }
+        },
+        "a2": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Amplifiers & processing",
+            "title": "Setting amplifier gains without guessing the knob",
+            "url": "/pages/support-audio-amp-gain-setting",
+            "summary": "Oscilloscope optional; ear-safe methods and test tones."
+          }
+        },
+        "f1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Factory integration",
+            "title": "Keeping a factory amplifier or premium branded system happy",
+            "url": "/pages/support-audio-factory-amp-retention",
+            "summary": "Retention harnesses, turn-on, and full-range vs filtered feeds."
+          }
+        },
+        "su1": {
+          "type": "guide_link",
+          "settings": {
+            "group": "Subwoofers & line output",
+            "title": "Subwoofer RCA, remote turn-on, and ground in real vehicles",
+            "url": "/pages/support-audio-subwoofer-rca-remote",
+            "summary": "Minimise noise and protect the sub when the ute gets dusty and wet."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "sp1",
+        "sp2",
+        "a1",
+        "a2",
+        "f1",
+        "su1"
+      ]
+    }
+  },
+  "order": [
+    "kb_audio_hub"
+  ]
+}

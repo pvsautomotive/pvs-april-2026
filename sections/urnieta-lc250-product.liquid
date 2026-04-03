@@ -1,0 +1,1338 @@
+{% comment %}
+  DJI-style Urnieta LC250 Product Layout
+  - Sticky nav
+  - Hero gallery + price block
+  - Feature highlights
+  - Lifestyle full-bleed blocks (16:9 LC250 images)
+  - Gallery
+  - Specs
+  - In the Box
+  - Upsell from landcruiser-250-prado-urnieta collection
+{% endcomment %}
+
+<section class="pvs-prod-page" id="top">
+  <style>
+    :root {
+      --pvs-grey-bg: #f5f5f7;
+      --pvs-grey-soft: #f0f0f2;
+      --pvs-grey-border: #e1e1e4;
+      --pvs-dark: #111111;
+      --pvs-mid: #777777;
+      --pvs-red: #C11B1B;
+      --pvs-accent: #1464ff;
+      --pvs-radius-card: 18px;
+      --content-max-width: 1180px;
+    }
+
+    .pvs-prod-page {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: var(--pvs-dark);
+      padding-bottom: 80px;
+    }
+
+    .pvs-prod-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 20px 18px 0;
+    }
+
+    /* Sticky nav */
+
+    .pvs-prod-nav-wrap {
+      position: sticky;
+      top: var(--header-height);
+      z-index: var(--z-subnav);
+      background: rgba(245,245,247,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e4e4e8;
+      margin-bottom: 24px;
+    }
+
+    .pvs-prod-nav {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pvs-prod-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pvs-prod-nav-link {
+      font-size: var(--text-caption);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #888;
+      padding: 6px 0;
+      position: relative;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pvs-prod-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--pvs-accent);
+      transition: width .2s ease;
+    }
+
+    .pvs-prod-nav-link.is-active {
+      color: var(--pvs-dark);
+    }
+
+    .pvs-prod-nav-link.is-active::after {
+      width: 100%;
+    }
+
+    /* Hero */
+
+    .pvs-prod-hero {
+      background: var(--pvs-grey-bg);
+      border-bottom: 1px solid var(--pvs-grey-border);
+      padding-bottom: 24px;
+    }
+
+    .pvs-prod-hero-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 20px 18px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-prod-hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 12px;
+      }
+    }
+
+    .pvs-prod-hero-media {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+    }
+
+    .pvs-prod-hero-main {
+      position: relative;
+      width: 100%;
+      padding-top: 60%;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .pvs-prod-hero-main img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity .5s ease;
+      opacity: 1;
+    }
+
+    .pvs-prod-hero-index {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      font-size: var(--text-caption);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17,17,17,0.7);
+      color: #ffffff;
+    }
+
+    .pvs-prod-hero-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 8px;
+      padding: 10px 10px 12px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.28), transparent 55%), #1b1b1f;
+    }
+
+    .pvs-prod-hero-thumb {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity .18s ease, transform .18s ease, border-color .18s ease;
+    }
+
+    .pvs-prod-hero-thumb img {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-prod-hero-thumb.is-active {
+      opacity: 1;
+      border-color: var(--pvs-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero right */
+
+    .pvs-prod-hero-summary-kicker {
+      font-size: var(--text-caption);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .pvs-prod-hero-title {
+      font-size: var(--text-subheading);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pvs-prod-hero-subtitle {
+      font-size: var(--text-support);
+      color: #666;
+      margin-bottom: 14px;
+    }
+
+    .pvs-prod-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pvs-prod-tag {
+      font-size: var(--text-caption);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #444;
+    }
+
+    .pvs-prod-price-card {
+      background: #ffffff;
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.06);
+      padding: 16px 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pvs-prod-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pvs-prod-price-main {
+      font-size: var(--text-subheading);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .pvs-prod-price-compare {
+      font-size: var(--text-support);
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .pvs-prod-stock {
+      font-size: var(--text-caption);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #3b7b35;
+    }
+
+    .pvs-prod-price-benefits {
+      font-size: var(--text-caption);
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .pvs-prod-benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+      font-size: var(--text-caption);
+      color: #555;
+    }
+
+    .pvs-prod-benefits-list li {
+      margin-bottom: 4px;
+    }
+
+    .pvs-prod-buy-form {
+      margin-top: 8px;
+    }
+
+    .pvs-prod-variant-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d4d4d4;
+      font-size: var(--text-support);
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .pvs-prod-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pvs-prod-qty-row input[type="number"] {
+      width: 70px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid #d4d4d4;
+      font-size: var(--text-support);
+    }
+
+    .pvs-prod-atc-btn {
+      width: 100%;
+      border-radius: 999px;
+      padding: 10px 20px;
+      border: none;
+      font-size: var(--text-support);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      background: var(--pvs-accent);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background .18s ease, transform .14s ease, box-shadow .18s ease;
+    }
+
+    .pvs-prod-atc-btn:hover {
+      background: #0f55d4;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(20,100,255,0.45);
+    }
+
+    .pvs-prod-atc-btn:disabled {
+      background: #cccccc;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .pvs-prod-note {
+      font-size: var(--text-caption);
+      color: #777;
+      margin-top: 8px;
+    }
+
+    /* Sticky mobile bar */
+
+    .pvs-prod-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255,255,255,0.96);
+      border-top: 1px solid #dadada;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.12);
+      padding: 8px 14px;
+      display: none;
+    }
+
+    .pvs-prod-sticky-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pvs-prod-sticky-price {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .pvs-prod-sticky-sub {
+      font-size: var(--text-caption);
+      color: #777;
+    }
+
+    .pvs-prod-sticky-btn {
+      margin-left: auto;
+      border-radius: 999px;
+      padding: 8px 18px;
+      border: none;
+      font-size: var(--text-caption);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      background: var(--pvs-accent);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-prod-sticky-bar {
+        display: block;
+      }
+    }
+
+    /* Sections – anchor offset for sticky subnav */
+    .pvs-prod-page section,
+    .pvs-section,
+    .pvs-prod-hero { scroll-margin-top: var(--sticky-stack-height); }
+    :root { --subnav-height: 48px; }
+
+    .pvs-section {
+      padding: 40px 18px 0;
+    }
+
+    .pvs-section-inner {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+    }
+
+    .pvs-section-header {
+      margin-bottom: 18px;
+    }
+
+    .pvs-section-header h2 {
+      font-size: var(--text-body);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 6px;
+    }
+
+    .pvs-section-header p {
+      font-size: var(--text-support);
+      color: #777;
+    }
+
+    /* Feature grid */
+
+    .pvs-features {
+      background: #ffffff;
+      padding-bottom: 32px;
+    }
+
+    .pvs-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-feature-card {
+      background: #ffffff;
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      padding: 16px 16px 14px;
+      font-size: var(--text-support);
+    }
+
+    .pvs-feature-card h3 {
+      font-size: var(--text-support);
+      margin-bottom: 6px;
+    }
+
+    .pvs-feature-card p {
+      font-size: var(--text-caption);
+      color: #777;
+    }
+
+    /* Lifestyle full-bleed blocks */
+
+    .pvs-lifestyle {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 32px;
+    }
+
+    .pvs-lifestyle-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .pvs-lifestyle-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.32);
+    }
+
+    .pvs-lifestyle-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pvs-lifestyle-copy h3 {
+      font-size: var(--text-support);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      margin-bottom: 8px;
+    }
+
+    .pvs-lifestyle-copy p {
+      font-size: var(--text-support);
+      color: #777;
+      margin-bottom: 6px;
+    }
+
+    .pvs-lifestyle-block:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    .pvs-lifestyle-block:nth-child(even) .pvs-lifestyle-img-wrap {
+      order: 2;
+    }
+
+    .pvs-lifestyle-block:nth-child(even) .pvs-lifestyle-copy {
+      order: 1;
+    }
+
+    @media (max-width: 960px) {
+      .pvs-lifestyle-block,
+      .pvs-lifestyle-block:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+      .pvs-lifestyle-block .pvs-lifestyle-img-wrap,
+      .pvs-lifestyle-block .pvs-lifestyle-copy {
+        order: initial;
+      }
+    }
+
+    /* Gallery */
+
+    .pvs-gallery {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pvs-gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .pvs-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .5s ease, opacity .3s ease;
+      opacity: 0.96;
+    }
+
+    .pvs-gallery-item:hover img {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .pvs-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pvs-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Specs */
+
+    .pvs-specs {
+      background: #ffffff;
+      padding-bottom: 32px;
+    }
+
+    .pvs-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-spec-card {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      padding: 16px 17px 14px;
+      font-size: var(--text-support);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.03);
+    }
+
+    .pvs-spec-card h3 {
+      font-size: var(--text-support);
+      margin-bottom: 6px;
+    }
+
+    .pvs-spec-card p {
+      font-size: var(--text-caption);
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    /* In the box */
+
+    .pvs-inbox {
+      background: var(--pvs-grey-bg);
+      padding-bottom: 40px;
+    }
+
+    .pvs-inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-inbox-item {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      padding: 14px 14px 12px;
+      font-size: var(--text-support);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.03);
+    }
+
+    .pvs-inbox-item-title {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--text-support);
+    }
+
+    .pvs-inbox-item-qty {
+      font-size: var(--text-caption);
+      color: #777;
+    }
+
+    /* Related / upsell */
+
+    .pvs-related {
+      background: #ffffff;
+      padding-bottom: 40px;
+    }
+
+    .pvs-related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pvs-related-card {
+      border-radius: var(--pvs-radius-card);
+      border: 1px solid var(--pvs-grey-border);
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.03);
+      padding: 12px 14px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pvs-related-left {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pvs-related-left:hover .pvs-related-title {
+      text-decoration: underline;
+    }
+
+    .pvs-related-img {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      height: 70px;
+    }
+
+    .pvs-related-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pvs-related-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pvs-related-title {
+      font-size: var(--text-support);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 3px;
+    }
+
+    .pvs-related-price {
+      font-size: var(--text-caption);
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .pvs-related-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .pvs-related-qty {
+      width: 48px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid #d4d4d4;
+      font-size: var(--text-caption);
+    }
+
+    .pvs-related-add {
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid var(--pvs-accent);
+      background: #ffffff;
+      font-size: var(--text-caption);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--pvs-accent);
+      cursor: pointer;
+    }
+
+    .pvs-related-add:hover {
+      background: var(--pvs-accent);
+      color: #ffffff;
+    }
+
+    .pvs-related-note {
+      font-size: var(--text-caption);
+      color: #777;
+      margin-top: 10px;
+    }
+
+    /* Lightbox */
+
+    .pvs-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .pvs-lightbox-img {
+      max-width: 92%;
+      max-height: 92%;
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    .pvs-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      font-size: var(--text-section-heading);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .pvs-lightbox-img {
+        max-width: 100%;
+        max-height: 80%;
+      }
+    }
+  </style>
+
+  <!-- Sticky nav -->
+  <div class="pvs-prod-nav-wrap">
+    <nav class="pvs-prod-nav">
+      <div class="pvs-prod-nav-link is-active" data-scroll="#overview">Overview</div>
+      <div class="pvs-prod-nav-link" data-scroll="#features">Features</div>
+      <div class="pvs-prod-nav-link" data-scroll="#lifestyle">Story</div>
+      <div class="pvs-prod-nav-link" data-scroll="#gallery">Gallery</div>
+      <div class="pvs-prod-nav-link" data-scroll="#specs">Specs</div>
+      <div class="pvs-prod-nav-link" data-scroll="#box">In the Box</div>
+      <div class="pvs-prod-nav-link" data-scroll="#related">Urnieta Parts</div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="pvs-prod-hero" id="overview">
+    <div class="pvs-prod-hero-inner">
+
+      <!-- Left: hero gallery -->
+      <div class="pvs-prod-hero-media">
+        <div class="pvs-prod-hero-main" id="pvs-hero-main">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | img_url: '1200x' }}" alt="{{ product.featured_image.alt | escape }}">
+          {% endif %}
+          <div class="pvs-prod-hero-index" id="pvs-hero-index">
+            1 / {{ product.images.size }}
+          </div>
+        </div>
+
+        {% if product.images.size > 1 %}
+          <div class="pvs-prod-hero-thumbs" id="pvs-hero-thumbs">
+            {% for image in product.images %}
+              <button
+                type="button"
+                class="pvs-prod-hero-thumb{% if forloop.first %} is-active{% endif %}"
+                data-hero-full="{{ image | img_url: '1200x' }}"
+              >
+                <img src="{{ image | img_url: '360x' }}" alt="{{ image.alt | escape }}">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Right: summary / buy -->
+      <div>
+        <div class="pvs-prod-hero-summary-kicker">Urnieta LC250 Prado Styling</div>
+        <h1 class="pvs-prod-hero-title">{{ product.title }}</h1>
+        <div class="pvs-prod-hero-subtitle">
+          Genuine Urnieta component tested and supplied by PVS Automotive for the Toyota LandCruiser LC250 Prado.
+        </div>
+
+        <div class="pvs-prod-hero-tags">
+          <span class="pvs-prod-tag">Official Urnieta AU / NZ Distributor</span>
+          <span class="pvs-prod-tag">LC250 Prado Platform</span>
+          <span class="pvs-prod-tag">Made to Order</span>
+        </div>
+
+        <div class="pvs-prod-price-card">
+          <div class="pvs-prod-price-row">
+            <div>
+              <div class="pvs-prod-price-main">{{ product.price | money }}</div>
+              {% if product.compare_at_price_max > product.price %}
+                <div class="pvs-prod-price-compare">{{ product.compare_at_price_max | money }}</div>
+              {% endif %}
+            </div>
+            <div class="pvs-prod-stock">
+              Made to order
+            </div>
+          </div>
+
+          <div class="pvs-prod-price-benefits">
+            Made to order, approx. 3 to 4 week lead time. Pricing excludes installation. Freight is automatically quoted at checkout.
+          </div>
+
+          <ul class="pvs-prod-benefits-list">
+            <li>Australian stock and local Urnieta support</li>
+            <li>Designed around the LC250 Prado platform</li>
+            <li>Pairs with other Urnieta exterior components</li>
+          </ul>
+
+          <div class="pvs-prod-buy-form">
+            {% form 'product', product %}
+              {% unless product.has_only_default_variant %}
+                <select
+                  name="id"
+                  class="pvs-prod-variant-select"
+                  id="pvs-variant-select"
+                >
+                  {% for variant in product.variants %}
+                    <option
+                      value="{{ variant.id }}"
+                      {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                      {% unless variant.available %}disabled{% endunless %}
+                    >
+                      {{ variant.title }}
+                      {% if variant.available == false %} - Sold out{% endif %}
+                    </option>
+                  {% endfor %}
+                </select>
+              {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endunless %}
+
+              <div class="pvs-prod-qty-row">
+                <label for="pvs-qty" style="font-size:12px; color:#555;">Qty</label>
+                <input id="pvs-qty" type="number" name="quantity" value="1" min="1">
+              </div>
+
+              <button
+                type="submit"
+                class="pvs-prod-atc-btn"
+                {% unless product.available %}disabled{% endunless %}
+              >
+                {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+              </button>
+            {% endform %}
+          </div>
+
+          <div class="pvs-prod-note">
+            For installation bookings or bundled Urnieta packages, contact the PVS Automotive team. Freight is automatically quoted at checkout.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="pvs-section pvs-features" id="features">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Key Features</h2>
+        <p>
+          A styling component designed to integrate neatly with the LC250 body and match the wider Urnieta kit.
+        </p>
+      </div>
+
+      <div class="pvs-feature-grid">
+        <article class="pvs-feature-card">
+          <h3>LC250 Specific Design</h3>
+          <p>
+            Geometry, mounting points and clearances are developed around the LC250 Prado platform to reduce
+            guesswork and rework during installation.
+          </p>
+        </article>
+
+        <article class="pvs-feature-card">
+          <h3>Premium Materials</h3>
+          <p>
+            Built from high quality materials selected for exterior durability, finish quality and weight balance
+            on the vehicle.
+          </p>
+        </article>
+
+        <article class="pvs-feature-card">
+          <h3>Matched Urnieta Styling</h3>
+          <p>
+            Visual lines and surfaces are aligned with other Urnieta components so the final vehicle looks cohesive
+            from every angle.
+          </p>
+        </article>
+
+        <article class="pvs-feature-card">
+          <h3>PVS Install Support</h3>
+          <p>
+            Installed and tested in Sydney by PVS Automotive, with advice available for interstate workshops and customers.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE STORY BLOCKS (using 16:9 Urnieta LC250 images) -->
+  <section class="pvs-section pvs-lifestyle" id="lifestyle">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>On-Vehicle Perspective</h2>
+        <p>
+          Lifestyle imagery from Urnieta showing the LC250 Prado styling suite in real conditions.
+        </p>
+      </div>
+
+      <!-- NOTE: update these filenames if you want different images -->
+      <div class="pvs-lifestyle-block">
+        <div class="pvs-lifestyle-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urneita_LC250_16_9_00001.jpg" alt="Urnieta LC250 front angle">
+        </div>
+        <div class="pvs-lifestyle-copy">
+          <h3>Refined LC250 Presence</h3>
+          <p>
+            The Urnieta styling suite sharpens the factory LC250 silhouette while keeping it practical for daily use
+            and long distance touring.
+          </p>
+          <p>
+            From front angles to side profile, each component is designed to complement the LandCruiser's proportions,
+            not overpower them.
+          </p>
+        </div>
+      </div>
+
+      <div class="pvs-lifestyle-block">
+        <div class="pvs-lifestyle-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urneita_LC250_16_9_00024.jpg" alt="Urnieta LC250 rig on track">
+        </div>
+        <div class="pvs-lifestyle-copy">
+          <h3>Built For Real Roads And Tracks</h3>
+          <p>
+            Urnieta components are developed with ground clearance, approach angles and realistic touring use in mind.
+          </p>
+          <p>
+            The LC250 remains capable on gravel, dirt and highway while gaining a more modern, intentional exterior.
+          </p>
+        </div>
+      </div>
+
+      <div class="pvs-lifestyle-block">
+        <div class="pvs-lifestyle-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0309/4370/7180/files/Urneita_LC250_16_9_00044.jpg" alt="Urnieta LC250 rear and rack">
+        </div>
+        <div class="pvs-lifestyle-copy">
+          <h3>Integrated Roof Rack And Rear Styling</h3>
+          <p>
+            Roof rack and rear styling components follow the shapes of the LC250 body and glass, helping the vehicle
+            look finished from every direction.
+          </p>
+          <p>
+            The end result is a LandCruiser that looks deliberate and complete from delivery day.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="pvs-section pvs-gallery" id="gallery">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Gallery</h2>
+        <p>Studio and on-vehicle photography of this Urnieta component on the LC250 Prado.</p>
+      </div>
+
+      <div class="pvs-gallery-grid">
+        {% for image in product.images %}
+          <div class="pvs-gallery-item" data-lightbox-src="{{ image | img_url: '1400x' }}">
+            <img src="{{ image | img_url: '600x' }}" alt="{{ image.alt | escape }}">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="pvs-section pvs-specs" id="specs">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>Specifications</h2>
+        <p>Core details to help with ordering, planning installation and matching other Urnieta components.</p>
+      </div>
+
+      <div class="pvs-specs-grid">
+        <article class="pvs-spec-card">
+          <h3>Vehicle Platform</h3>
+          <p>Primary fitment: Toyota LandCruiser LC250 Prado.</p>
+          <p>Developed around Australian delivered LC250 variants. Confirm model and grade before ordering if unsure.</p>
+        </article>
+
+        <article class="pvs-spec-card">
+          <h3>Finish & Materials</h3>
+          <p>Material and finish are specific to the Urnieta component type (for example: forged wheel, aero piece, rack or trim).</p>
+          <p>Surface finishes are selected to match the wider Urnieta styling line and typical touring use.</p>
+        </article>
+
+        <article class="pvs-spec-card">
+          <h3>Installation</h3>
+          <p>Professional installation at PVS Automotive in Sydney is recommended for best results.</p>
+          <p>Guidance can be provided for reputable workshops and interstate customers on request.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN THE BOX -->
+  <section class="pvs-section pvs-inbox" id="box">
+    <div class="pvs-section-inner">
+      <div class="pvs-section-header">
+        <h2>In The Box</h2>
+        <p>What is supplied when you order this Urnieta component from PVS Automotive.</p>
+      </div>
+
+      <div class="pvs-inbox-grid">
+        <div class="pvs-inbox-item">
+          <div class="pvs-inbox-item-title">{{ product.title }}</div>
+          <div class="pvs-inbox-item-qty">1 × main Urnieta component</div>
+          <div style="font-size:12px; color:#777;">
+            Any included brackets, hardware or badges supplied by Urnieta for this part.
+            For detailed itemisation, refer to the product description or contact the PVS team.
+          </div>
+        </div>
+
+        <div class="pvs-inbox-item">
+          <div class="pvs-inbox-item-title">Support From PVS</div>
+          <div class="pvs-inbox-item-qty">Included</div>
+          <div style="font-size:12px; color:#777;">
+            Basic fitment guidance and after sales support from PVS Automotive.
+            Installation and colour coding can be quoted separately. Freight is automatically quoted at checkout.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED / UPSELL URNIETA PARTS -->
+  {% assign related_collection = collections['landcruiser-250-prado-urnieta'] %}
+  {% if related_collection != blank and related_collection.products_count > 1 %}
+    <section class="pvs-section pvs-related" id="related">
+      <div class="pvs-section-inner">
+        <div class="pvs-section-header">
+          <h2>Urnieta LC250 Components</h2>
+          <p>
+            Add matching Urnieta exterior parts to build a complete LC250 styling package.
+            Tap a card to view the product, or use the Add buttons to drop them straight into your cart.
+          </p>
+        </div>
+
+        <div class="pvs-related-grid" id="pvs-related-grid">
+          {% for p in related_collection.products %}
+            {% if p.id != product.id %}
+              <div class="pvs-related-card" data-related-product-id="{{ p.variants.first.id }}">
+                <a href="{{ p.url }}" class="pvs-related-left">
+                  <div class="pvs-related-img">
+                    {% if p.featured_image %}
+                      <img src="{{ p.featured_image | img_url: '360x' }}" alt="{{ p.featured_image.alt | escape }}">
+                    {% endif %}
+                  </div>
+                  <div class="pvs-related-info">
+                    <div class="pvs-related-title">{{ p.title }}</div>
+                    {% if p.price %}
+                      <div class="pvs-related-price">From {{ p.price | money }}</div>
+                    {% endif %}
+                  </div>
+                </a>
+
+                <div class="pvs-related-controls">
+                  <input type="number" class="pvs-related-qty" value="1" min="1">
+                  <button type="button" class="pvs-related-add">Add</button>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="pvs-related-note">
+          Selecting these Urnieta components adds them to your cart as separate line items.
+          Installation for complete packages can be discussed with the PVS team. Freight is automatically quoted at checkout.
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- LIGHTBOX -->
+  <div class="pvs-lightbox" id="pvs-lightbox">
+    <div class="pvs-lightbox-close" id="pvs-lightbox-close">&times;</div>
+    <img src="" alt="" class="pvs-lightbox-img" id="pvs-lightbox-img">
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    (function() {
+      // Smooth scroll for nav
+      var navLinks = document.querySelectorAll('.pvs-prod-nav-link');
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          var target = document.querySelector(this.getAttribute('data-scroll'));
+          if (!target) return;
+          var offset = 80;
+          var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      });
+
+      // Active nav on scroll
+      var sections = [
+        { id: '#overview', el: document.querySelector('#overview') },
+        { id: '#features', el: document.querySelector('#features') },
+        { id: '#lifestyle', el: document.querySelector('#lifestyle') },
+        { id: '#gallery', el: document.querySelector('#gallery') },
+        { id: '#specs', el: document.querySelector('#specs') },
+        { id: '#box', el: document.querySelector('#box') },
+        { id: '#related', el: document.querySelector('#related') }
+      ];
+
+      function onScroll() {
+        var scrollPos = window.pageYOffset + 120;
+        var activeId = null;
+        sections.forEach(function(sec) {
+          if (sec.el && scrollPos >= sec.el.offsetTop) {
+            activeId = sec.id;
+          }
+        });
+        if (activeId) {
+          navLinks.forEach(function(link) {
+            if (link.getAttribute('data-scroll') === activeId) {
+              link.classList.add('is-active');
+            } else {
+              link.classList.remove('is-active');
+            }
+          });
+        }
+      }
+      window.addEventListener('scroll', onScroll);
+
+      // Hero thumb swap + auto slideshow with fade
+      var mainImg = document.querySelector('#pvs-hero-main img');
+      var thumbs = document.querySelectorAll('.pvs-prod-hero-thumb');
+      var indexLabel = document.getElementById('pvs-hero-index');
+      var currentIndex = 0;
+
+      function setSlide(idx) {
+        if (!mainImg || !thumbs.length) return;
+        var btn = thumbs[idx];
+        if (!btn) return;
+        var full = btn.getAttribute('data-hero-full');
+        if (!full) return;
+
+        currentIndex = idx;
+        mainImg.style.opacity = 0;
+
+        setTimeout(function() {
+          mainImg.src = full;
+          thumbs.forEach(function(t) { t.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          if (indexLabel) {
+            indexLabel.textContent = (idx + 1) + ' / ' + thumbs.length;
+          }
+          mainImg.style.opacity = 1;
+        }, 250);
+      }
+
+      if (mainImg && thumbs.length) {
+        thumbs.forEach(function(btn, idx) {
+          btn.addEventListener('click', function() {
+            setSlide(idx);
+          });
+        });
+
+        // Auto-advance every 5 seconds
+        setInterval(function() {
+          currentIndex = (currentIndex + 1) % thumbs.length;
+          setSlide(currentIndex);
+        }, 5000);
+      }
+
+      // Lightbox
+      var lightbox = document.getElementById('pvs-lightbox');
+      var lightboxImg = document.getElementById('pvs-lightbox-img');
+      var lightboxClose = document.getElementById('pvs-lightbox-close');
+
+      function openLightbox(src) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightbox.style.display = 'flex';
+      }
+
+      if (mainImg) {
+        mainImg.addEventListener('click', function() {
+          openLightbox(this.src);
+        });
+      }
+
+      document.querySelectorAll('.pvs-gallery-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+          var src = this.getAttribute('data-lightbox-src');
+          if (src) openLightbox(src);
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', function() {
+          lightbox.style.display = 'none';
+        });
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', function(e) {
+          if (e.target === lightbox) {
+            lightbox.style.display = 'none';
+          }
+        });
+      }
+
+      // Sticky bar
+      var stickyBar = document.createElement('div');
+      stickyBar.className = 'pvs-prod-sticky-bar';
+      stickyBar.innerHTML = ''
+        + '<div class="pvs-prod-sticky-inner">'
+        + '  <div>'
+        + '    <div class="pvs-prod-sticky-price">{{ product.price | money }}</div>'
+        + '    <div class="pvs-prod-sticky-sub">Made to order, 3 to 4 weeks</div>'
+        + '  </div>'
+        + '  <button type="button" class="pvs-prod-sticky-btn">Add to cart</button>'
+        + '</div>';
+
+      document.body.appendChild(stickyBar);
+      var stickyBtn = stickyBar.querySelector('.pvs-prod-sticky-btn');
+      var mainForm = document.querySelector('.pvs-prod-buy-form form');
+
+      if (stickyBtn && mainForm) {
+        stickyBtn.addEventListener('click', function() {
+          mainForm.submit();
+        });
+      }
+
+      function handleSticky() {
+        var hero = document.querySelector('.pvs-prod-hero');
+        if (!hero) return;
+        var trigger = hero.offsetTop + hero.offsetHeight;
+        if (window.pageYOffset > trigger && window.innerWidth < 960) {
+          stickyBar.style.display = 'block';
+        } else {
+          stickyBar.style.display = 'none';
+        }
+      }
+      window.addEventListener('scroll', handleSticky);
+      handleSticky();
+
+      // Upsell add buttons
+      var relatedCards = document.querySelectorAll('.pvs-related-card');
+      relatedCards.forEach(function(card) {
+        var addBtn = card.querySelector('.pvs-related-add');
+        var qtyInput = card.querySelector('.pvs-related-qty');
+        var variantId = card.getAttribute('data-related-product-id');
+        if (!addBtn || !qtyInput || !variantId) return;
+
+        addBtn.addEventListener('click', function() {
+          var qty = parseInt(qtyInput.value, 10);
+          if (!qty || qty < 1) qty = 1;
+
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              items: [{ id: parseInt(variantId, 10), quantity: qty }]
+            })
+          }).then(function() {
+            addBtn.textContent = 'Added';
+            setTimeout(function() {
+              addBtn.textContent = 'Add';
+            }, 1200);
+          }).catch(function() {
+            console.error('Upsell add to cart failed');
+          });
+        });
+      });
+    })();
+  </script>
+</section>

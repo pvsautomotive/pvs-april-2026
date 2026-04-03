@@ -1,0 +1,1738 @@
+{% comment %}
+  PVS LC70 LED headlight funnel, sister layout to sections/pvs-mk4-funnel.liquid (mobile-first, Apple/DJI pacing).
+{% endcomment %}
+
+{%- liquid
+  # Product template: current product is used; optional section override if no context product.
+  assign funnel_product = product
+  if funnel_product == blank
+    assign funnel_product = section.settings.headlights_product
+  endif
+  assign fallback_handle = 'toyota-70-series-facelift-style-led-headlights-pre-facelift-2007-2023-plug-play'
+  if funnel_product == blank and all_products[fallback_handle] != blank
+    assign funnel_product = all_products[fallback_handle]
+  endif
+  if funnel_product != blank
+    assign funnel_url = funnel_product.url
+    assign funnel_title = funnel_product.title
+  else
+    assign funnel_url = section.settings.cta_fallback_url
+    if funnel_url == blank
+      assign funnel_url = '/products/' | append: fallback_handle
+    endif
+    assign funnel_title = section.settings.product_title_fallback | default: '70 Series LED headlights'
+  endif
+  assign nav_title = section.settings.nav_short_title | strip
+  if nav_title == blank
+    assign nav_title = 'LED headlights'
+  endif
+  assign sticky_bar_title = section.settings.sticky_bar_title | strip
+  if sticky_bar_title == blank and funnel_product != blank
+    assign sticky_bar_title = funnel_product.title | truncate: 28, ''
+  endif
+  if sticky_bar_title == blank
+    assign sticky_bar_title = nav_title
+  endif
+  assign funnel_variant = nil
+  assign hl70_form_id = ''
+  if funnel_product != blank
+    assign funnel_variant = funnel_product.selected_or_first_available_variant
+    assign hl70_form_id = 'hl70-product-form-' | append: section.id
+  endif
+-%}
+
+{%- assign cdn = 'https://cdn.shopify.com/s/files/1/0309/4370/7180/files/' -%}
+{%- comment -%}
+  Transform: single before/after - 9x16 mobile, 16x9 desktop (picture element).
+  Gallery: full-bleed carousel (night, beam 9×16, install, detail).
+{%- endcomment -%}
+{%- assign img_in_07_169 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-front-07-16x9.jpg' -%}
+{%- assign img_in_07_916 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-front-07-9x16.jpg' -%}
+{%- assign img_in_07_45 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-front-07-4x5.jpg' -%}
+{%- assign img_in_08_169 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-front-08-16x9.jpg' -%}
+{%- assign img_in_08_45 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-front-08-4x5.jpg' -%}
+{%- assign img_studio_front = cdn | append: 'lc70-prefacelift-facelift-style-headlights-studio-front-02-1x1.jpg' -%}
+{%- assign img_detail_proj = cdn | append: 'lc70-prefacelift-facelift-style-headlights-detail-projector-03-1x1.jpg' -%}
+{%- assign img_det_09 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-detail-09-4x5.jpg' -%}
+{%- assign img_det_08 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-installed-detail-08-4x5.jpg' -%}
+{%- assign img_ba_07_169 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-before-after-07-16x9.jpg' -%}
+{%- assign img_ba_07_916 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-before-after-07-9x16.jpg' -%}
+{%- assign img_beam_916 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-beam-pattern-09-9x16.jpg' -%}
+{%- assign img_night_169 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-night-shot-11-16x9.jpg' -%}
+{%- assign img_night_916 = cdn | append: 'lc70-prefacelift-facelift-style-headlights-night-shot-11-9x16.jpg' -%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer></script>
+<section
+  class="pvs-lc70-hl-funnel"
+  id="lc70-hl-funnel-{{ section.id }}"
+  data-lc70-hl-funnel
+  aria-label="{{ funnel_title | escape }}"
+  data-hl70-cta="{{ section.settings.cta_label | default: 'Add to cart' | escape }}"
+>
+  <style>
+    .pvs-lc70-hl-funnel {
+      --hl70-black: #000000;
+      --hl70-card: #1d1d1f;
+      --hl70-card-elevated: #2b2b2d;
+      --hl70-amber: #fbbf24;
+      --hl70-amber-solid: #c27803;
+      --hl70-ice: #fff7ed;
+      --hl70-text: #f5f5f7;
+      --hl70-text-dim: #d2d2d7;
+      --hl70-text-mid: #aeaeb2;
+      --hl70-line-dark: rgba(255,255,255,0.12);
+      --hl70-max: 980px;
+      --hl70-radius-card: 28px;
+      --hl70-topnav-h: 56px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: var(--hl70-text);
+      background: var(--hl70-black);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      padding-top: 0;
+      overflow-x: clip;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .pvs-lc70-hl-funnel * { box-sizing: border-box; }
+    .pvs-lc70-hl-funnel img { max-width: 100%; height: auto; display: block; }
+    .pvs-lc70-hl-funnel [data-hl70-reveal] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(24px);
+      transition:
+        opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pvs-lc70-hl-funnel [data-hl70-reveal].is-hl70-revealed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pvs-lc70-hl-funnel [data-hl70-reveal] {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: none;
+      }
+    }
+    .pvs-lc70-hl-funnel a { color: inherit; }
+    .pvs-lc70-hl-funnel .hl70-wrap { max-width: var(--hl70-max); margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+    .pvs-lc70-hl-funnel .hl70-section-kicker {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hl70-amber); margin: 0 0 16px;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .pvs-lc70-hl-funnel .hl70-title-xl {
+      margin: 0 0 20px;
+      font-size: clamp(34px, 7.4vw, 56px);
+      line-height: 1.03;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--hl70-text);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-title-xl { margin-bottom: 22px; }
+    }
+    .pvs-lc70-hl-funnel .hl70-title-lg {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 4.5vw, 36px);
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--hl70-text);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .pvs-lc70-hl-funnel h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; color: var(--hl70-text); }
+    .pvs-lc70-hl-funnel .hl70-prose {
+      font-size: 16px;
+      line-height: 1.42;
+      color: var(--hl70-text-dim);
+      margin: 0;
+      max-width: min(40rem, 100%);
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-prose { font-size: 15px; line-height: 1.45; }
+    }
+    .pvs-lc70-hl-funnel .hl70-prose-stack {
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--hl70-text-dim);
+      max-width: min(36rem, 100%);
+      margin: 0;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-prose-stack { font-size: 15px; }
+    }
+    .pvs-lc70-hl-funnel .hl70-prose-stack p { margin: 0 0 0.5em; }
+    .pvs-lc70-hl-funnel .hl70-prose-stack p:last-child { margin-bottom: 0; }
+    .pvs-lc70-hl-funnel .hl70-prose-stack--center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      max-width: min(28rem, 100%);
+    }
+    .pvs-lc70-hl-funnel .hl70-body--center { margin-left: auto; margin-right: auto; text-align: center; }
+    .pvs-lc70-hl-funnel a.hl70-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+      border-radius: 980px; font-size: 17px; font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .pvs-lc70-hl-funnel a.hl70-btn--primary { background: var(--hl70-amber-solid); color: #fff !important; }
+    .pvs-lc70-hl-funnel a.hl70-btn--primary:hover { opacity: 0.92; transform: scale(1.02); }
+    .pvs-lc70-hl-funnel button.hl70-btn--primary:hover:not(:disabled) { opacity: 0.92; transform: scale(1.02); }
+    .pvs-lc70-hl-funnel a.hl70-btn--ghost {
+      background: transparent; color: var(--hl70-text) !important; border: 1px solid var(--hl70-line-dark);
+    }
+    .pvs-lc70-hl-funnel .hl70-pill-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 0 14px;
+      border-radius: 980px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--hl70-amber-solid);
+      color: #fff !important;
+      transition: opacity 0.2s ease;
+      flex-shrink: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-pill-buy:hover:not(:disabled) { opacity: 0.92; }
+    .pvs-lc70-hl-funnel .hl70-topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      box-sizing: border-box;
+      min-height: calc(var(--hl70-topnav-h) + env(safe-area-inset-top, 0px));
+      padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+      padding-bottom: 10px;
+      background: rgba(0,0,0,0.82); backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hl70-line-dark);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transform: translateY(-100%);
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .pvs-lc70-hl-funnel .hl70-topnav-inner {
+      width: 100%;
+      max-width: var(--hl70-max);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--hl70-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-price { font-size: 13px; font-weight: 500; color: var(--hl70-text-dim); white-space: nowrap; }
+    .pvs-lc70-hl-funnel .hl70-topnav-price-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-price-compare {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--hl70-text-mid);
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-price-col {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-price-main {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hl70-text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pvs-lc70-hl-funnel .hl70-topnav-preorder {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hl70-amber);
+      line-height: 1.2;
+      flex-shrink: 1;
+      min-width: 0;
+      max-width: 9.5rem;
+      text-align: right;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    .pvs-lc70-hl-funnel button.hl70-pill-buy {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pvs-lc70-hl-funnel button.hl70-pill-buy:disabled {
+      opacity: 1;
+      cursor: not-allowed;
+      background: var(--hl70-amber-solid) !important;
+      color: #fff !important;
+    }
+    .pvs-lc70-hl-funnel section[id], .pvs-lc70-hl-funnel header[id] {
+      scroll-margin-top: calc(var(--hl70-topnav-h) + env(safe-area-inset-top, 0px) + 28px);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero { background: var(--hl70-black); color: var(--hl70-text); text-align: center; }
+    .pvs-lc70-hl-funnel .hl70-hero-lockup { padding: 8px 22px 18px; max-width: 680px; margin: 0 auto; }
+    .pvs-lc70-hl-funnel .hl70-hero-headline {
+      margin: 0;
+      font-size: clamp(30px, 7.5vw, 48px);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      color: var(--hl70-text);
+      text-wrap: balance;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-sub {
+      margin: 14px auto 0;
+      font-size: clamp(15px, 3.8vw, 18px);
+      line-height: 1.38;
+      color: var(--hl70-text-dim);
+      max-width: min(32rem, 100%);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 640px) {
+      .pvs-lc70-hl-funnel .hl70-hero-sub {
+        max-width: 100%;
+      }
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-media {
+      position: relative;
+      width: 100vw;
+      max-width: 100vw;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 0;
+      height: clamp(56vh, 68vh, 76vh);
+      min-height: 420px;
+      overflow: hidden;
+      background: #000;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-image-title {
+      position: absolute;
+      top: clamp(16px, 3.6vh, 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      width: min(92vw, 640px);
+      max-width: calc(100% - 24px);
+      text-align: center;
+      line-height: 0.88;
+      pointer-events: none;
+      text-shadow: none;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-image-title-small {
+      display: block;
+      margin: 0;
+      font-size: clamp(18px, 4.8vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fb923c;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-image-title-big {
+      display: block;
+      margin: -4px 0 0;
+      font-size: clamp(92px, 24vw, 220px);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      background: linear-gradient(90deg, #ffffff 0%, #fff4e8 10%, #ffc078 28%, #fb923c 56%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-media picture {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-media img {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center 22px;
+      margin: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero.is-lazy-sequence .hl70-hero-media img {
+      opacity: 0;
+      filter: blur(4px);
+      transform: scale(1.02);
+      transition: opacity 1.2s ease, filter 1.4s ease, transform 1.4s ease;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero.is-lazy-sequence .hl70-hero-image-title {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero.is-lazy-sequence .hl70-hero-lockup {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero.is-lazy-sequence.is-image-visible .hl70-hero-media img {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero.is-lazy-sequence.is-title-visible .hl70-hero-image-title {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero.is-lazy-sequence.is-copy-visible .hl70-hero-lockup {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-cta-block { padding: 10px 0 0; }
+    .pvs-lc70-hl-funnel .hl70-hero-cta-block a.hl70-btn--primary {
+      min-height: 54px;
+      width: min(100%, 320px);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-preorder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      text-align: center;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-preorder-pill {
+      display: inline-block;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--hl70-amber);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-preorder-dispatch {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+      color: var(--hl70-text-dim);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 12px;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-price-current {
+      margin: 0;
+      font-size: clamp(20px, 4.2vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--hl70-text);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-price-compare {
+      margin: 0;
+      font-size: clamp(17px, 3.6vw, 21px);
+      font-weight: 500;
+      color: var(--hl70-text-mid);
+      text-decoration: line-through;
+    }
+    .pvs-lc70-hl-funnel product-form {
+      display: block !important;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .pvs-lc70-hl-funnel .hl70-product-form {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .pvs-lc70-hl-funnel .hl70-variant-select {
+      width: 100%;
+      max-width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--hl70-line-dark);
+      background: var(--hl70-card);
+      color: var(--hl70-text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .pvs-lc70-hl-funnel button.hl70-btn--primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 980px;
+      cursor: pointer;
+      font-family: inherit;
+      width: min(100%, 320px);
+      min-height: 54px;
+      padding: 0 24px;
+      font-size: 18px;
+      font-weight: 600;
+      background: var(--hl70-amber-solid);
+      color: #fff;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .pvs-lc70-hl-funnel button.hl70-btn--primary:disabled {
+      cursor: not-allowed;
+      opacity: 1;
+      background: var(--hl70-amber-solid);
+      color: #fff;
+    }
+    .pvs-lc70-hl-funnel .hl70-sold-out {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 24px;
+      margin: 0 auto;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff !important;
+      background: var(--hl70-amber-solid);
+      border: none;
+      border-radius: 980px;
+      width: min(100%, 320px);
+      box-sizing: border-box;
+      cursor: default;
+      pointer-events: none;
+    }
+    .pvs-lc70-hl-funnel .hl70-pill-buy--soldout {
+      cursor: default;
+      pointer-events: none;
+      opacity: 1 !important;
+      background: var(--hl70-amber-solid) !important;
+      color: #fff !important;
+      border: none;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-more {
+      margin: 8px 0 0;
+      font-size: 14px;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-more a {
+      color: var(--hl70-text-mid);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-more a:hover {
+      color: var(--hl70-text);
+    }
+    .pvs-lc70-hl-funnel .hl70-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-hero-media {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-media img {
+        object-fit: cover;
+        object-position: center center;
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-lockup { padding-top: 20px; padding-bottom: 24px; }
+    }
+    @media (max-width: 899px) {
+      .pvs-lc70-hl-funnel .hl70-hero-media {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 9 / 16;
+        max-height: min(88vh, 860px);
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-media img {
+        object-fit: cover;
+        object-position: center center;
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-image-title {
+        top: 18px;
+        width: 340px;
+        max-width: calc(100% - 24px);
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-image-title-small {
+        font-size: 20px;
+        line-height: 1;
+        color: #000000;
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-image-title-big {
+        font-size: 156px;
+        line-height: 0.86;
+        background: none;
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
+        -webkit-text-fill-color: #000000;
+        color: #000000;
+      }
+      .pvs-lc70-hl-funnel .hl70-hero-cta-block a.hl70-btn--primary {
+        min-height: 56px;
+        width: min(330px, 100%);
+        font-size: 18px;
+      }
+    }
+    .pvs-lc70-hl-funnel .hl70-band { padding: 68px 0; background: var(--hl70-black); }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-band { padding: 80px 0; }
+    }
+    .pvs-lc70-hl-funnel .hl70-band--tight-top { padding-top: 40px; }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-band--tight-top { padding-top: 48px; }
+    }
+    .pvs-lc70-hl-funnel .hl70-band--lift { background: #070708; }
+    .pvs-lc70-hl-funnel p.hl70-lead { margin: 16px 0 0; font-size: 17px; line-height: 1.42; color: var(--hl70-text-dim); }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel p.hl70-lead { font-size: 16px; }
+    }
+    .pvs-lc70-hl-funnel .text-center { text-align: center; }
+    .pvs-lc70-hl-funnel .visually-hidden {
+      position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+      overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+    }
+    .pvs-lc70-hl-funnel .hl70-trust {
+      border-top: 1px solid var(--hl70-line-dark);
+      border-bottom: 1px solid var(--hl70-line-dark);
+      background: rgba(255,255,255,0.04);
+      padding: 28px 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 14px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    @media (min-width: 720px) {
+      .pvs-lc70-hl-funnel .hl70-trust-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    .pvs-lc70-hl-funnel .hl70-trust-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--hl70-text);
+      margin-bottom: 4px;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    .pvs-lc70-hl-funnel .hl70-trust-item span {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--hl70-text-mid);
+    }
+    .pvs-lc70-hl-funnel .hl70-transform-ba {
+      margin-top: 32px;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: min(100%, 420px);
+      aspect-ratio: 9 / 16;
+      max-height: min(88vh, 860px);
+      border-radius: var(--hl70-radius-card);
+      overflow: hidden;
+      border: 1px solid var(--hl70-line-dark);
+      background: #0a0a0a;
+    }
+    .pvs-lc70-hl-funnel .hl70-transform-ba picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .pvs-lc70-hl-funnel .hl70-transform-ba img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-transform-ba {
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: none;
+      }
+    }
+    .pvs-lc70-hl-funnel .hl70-story-stack { margin-top: 28px; display: grid; gap: 36px; }
+    .pvs-lc70-hl-funnel .hl70-story-label {
+      margin: 0 0 10px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--hl70-text-mid);
+    }
+    .pvs-lc70-hl-funnel .hl70-story-media {
+      width: 100%;
+      overflow: hidden;
+      background: #0a0a0a;
+      border-radius: var(--hl70-radius-card);
+      border: 1px solid var(--hl70-line-dark);
+    }
+    .pvs-lc70-hl-funnel .hl70-story-media img { width: 100%; height: auto; display: block; object-fit: cover; }
+    @media (max-width: 899px) {
+      .pvs-lc70-hl-funnel .hl70-story-media {
+        width: 100vw;
+        max-width: 100vw;
+        left: 50%;
+        transform: translateX(-50%);
+        position: relative;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+    }
+    .pvs-lc70-hl-funnel .hl70-story-caption {
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--hl70-text-mid);
+      max-width: min(34rem, 100%);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .pvs-lc70-hl-funnel .hl70-split-copy-media {
+      margin-top: 24px;
+      display: grid;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .pvs-lc70-hl-funnel .hl70-split-copy-media { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    .pvs-lc70-hl-funnel .hl70-split-media {
+      border-radius: var(--hl70-radius-card);
+      overflow: hidden;
+      border: 1px solid var(--hl70-line-dark);
+      background: #0a0a0a;
+    }
+    .pvs-lc70-hl-funnel .hl70-split-media img { width: 100%; height: auto; display: block; }
+    .pvs-lc70-hl-funnel .hl70-fit-know {
+      margin-top: 28px;
+      display: grid;
+      gap: 0;
+      max-width: min(46rem, 100%);
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-know-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4.5vw, 30px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--hl70-text);
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-know-item {
+      padding: 16px 0;
+      border-top: 1px solid var(--hl70-line-dark);
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-know-item h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--hl70-text);
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-know-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--hl70-text-dim);
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-list {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      max-width: none;
+      width: 100%;
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-list li {
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--hl70-text);
+      padding: 14px 0;
+      border-top: 1px solid var(--hl70-line-dark);
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    .pvs-lc70-hl-funnel .hl70-fit-list li:first-child { border-top: none; padding-top: 0; }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-fit-list li { font-size: 18px; padding: 16px 0; }
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-band {
+      overflow-x: hidden;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-bleed {
+      position: relative;
+      width: 100vw;
+      left: 50%;
+      margin-left: -50vw;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel {
+      margin-top: 24px;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage {
+      position: relative;
+      width: 100%;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      outline: none;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__viewport:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--hl70-amber);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pvs-lc70-hl-funnel .hl70-gallery-carousel__viewport {
+        scroll-behavior: auto;
+      }
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__track {
+      display: flex;
+      flex-direction: row;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-height: 1px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: min(92vh, 980px);
+      margin: 0 auto;
+      background: #0a0a0a;
+    }
+    @media (min-width: 768px) {
+      .pvs-lc70-hl-funnel .hl70-gallery-carousel__frame {
+        aspect-ratio: 16 / 9;
+        max-height: none;
+        min-height: min(52vw, 720px);
+      }
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__frame picture {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__frame picture img,
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__frame > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      margin: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow:hover {
+      background: rgba(0, 0, 0, 0.72);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow--prev {
+      left: max(10px, env(safe-area-inset-left, 0px));
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow--next {
+      right: max(10px, env(safe-area-inset-right, 0px));
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow svg {
+      display: block;
+      flex-shrink: 0;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__stage .hl70-gallery-carousel__arrow:focus-visible {
+      outline: 2px solid var(--hl70-amber);
+      outline-offset: 2px;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 22px calc(20px + env(safe-area-inset-bottom, 0px));
+      margin: 0;
+      background: #0a0a0a;
+      border-top: 1px solid var(--hl70-line-dark);
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__dot.is-active {
+      background: var(--hl70-amber);
+      transform: scale(1.15);
+    }
+    .pvs-lc70-hl-funnel .hl70-gallery-carousel__dot:focus-visible {
+      outline: 2px solid var(--hl70-amber);
+      outline-offset: 2px;
+    }
+    .pvs-lc70-hl-funnel .hl70-close {
+      text-align: center;
+      padding: 72px 22px 56px;
+    }
+    @media (min-width: 900px) {
+      .pvs-lc70-hl-funnel .hl70-close { padding: 88px 22px 64px; }
+    }
+    .pvs-lc70-hl-funnel .hl70-close .hl70-title-xl {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 100%;
+    }
+    .pvs-lc70-hl-funnel .hl70-close-meta {
+      max-width: min(40rem, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+    .pvs-lc70-hl-funnel .hl70-close-meta .hl70-prose {
+      text-wrap: balance;
+    }
+    .pvs-lc70-hl-funnel .hl70-close-price-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+    .pvs-lc70-hl-funnel .hl70-close-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      margin-top: 24px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .pvs-lc70-hl-funnel .hl70-close-actions > .hl70-btn {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  </style>
+
+  {%- comment -%} Sticky sub-nav (same behaviour as MK4 funnel: shows when hero scrolls out of view) {%- endcomment -%}
+  <div class="hl70-topnav" id="hl70-topnav-{{ section.id }}" aria-hidden="true">
+    <div class="hl70-topnav-inner">
+      <span class="hl70-topnav-title">{{ sticky_bar_title | escape }}</span>
+      <div class="hl70-topnav-actions">
+        {% if funnel_product != blank %}
+          <div class="hl70-topnav-price-col">
+            {% if section.settings.preorder_heading != blank %}
+              <span class="hl70-topnav-preorder">{{ section.settings.preorder_heading | escape }}</span>
+            {% endif %}
+            <div class="hl70-topnav-price-stack">
+              {% if funnel_product.compare_at_price_max > funnel_product.price_min %}
+                <span class="hl70-topnav-price-compare">{{ funnel_product.compare_at_price_max | money }}</span>
+              {% endif %}
+              <span class="hl70-topnav-price-main">
+                {% if funnel_product.variants.size > 1 %}
+                  From {{ funnel_product.price_min | money }}
+                {% else %}
+                  {{ funnel_variant.price | money }}
+                {% endif %}
+              </span>
+            </div>
+          </div>
+          {% if funnel_product.available %}
+            <button
+              type="submit"
+              id="hl70-stick-add-{{ section.id }}"
+              class="hl70-pill-buy"
+              name="add"
+              form="{{ hl70_form_id }}"
+              {% unless funnel_variant.available %}disabled{% endunless %}
+            >
+              {% if funnel_variant.available %}
+                {{ section.settings.sticky_cta_label | default: 'Add to cart' }}
+              {% else %}
+                Sold out
+              {% endif %}
+            </button>
+          {% else %}
+            <span class="hl70-pill-buy hl70-pill-buy--soldout" role="status">Sold out</span>
+          {% endif %}
+        {% else %}
+          <span class="hl70-topnav-price">{{ section.settings.sticky_price_placeholder | default: '-' | escape }}</span>
+          <a class="hl70-pill-buy" href="{{ funnel_url }}">{{ section.settings.sticky_cta_label | default: 'Add to cart' }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <header class="hl70-hero" id="hl70-funnel-top-{{ section.id }}">
+    <div class="hl70-hero-media">
+      <div class="hl70-hero-image-title" aria-hidden="true">
+        <span class="hl70-hero-image-title-small">70 Series</span>
+        <span class="hl70-hero-image-title-big">LED</span>
+      </div>
+      <picture>
+        <source media="(min-width: 900px)" srcset="{{ img_in_07_169 }}">
+        <img
+          src="{{ img_in_07_916 }}"
+          alt="Toyota 70 Series, LED headlights, front view"
+          width="1080"
+          height="1920"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </picture>
+    </div>
+    <div class="hl70-hero-lockup">
+      {% if section.settings.preorder_heading != blank or section.settings.preorder_dispatch_line != blank %}
+        <div class="hl70-hero-preorder">
+          {% if section.settings.preorder_heading != blank %}
+            <p class="hl70-hero-preorder-pill">{{ section.settings.preorder_heading | escape }}</p>
+          {% endif %}
+          {% if section.settings.preorder_dispatch_line != blank %}
+            <p class="hl70-hero-preorder-dispatch">{{ section.settings.preorder_dispatch_line | escape }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+      <h1 class="hl70-hero-headline">Bi-LED Headlights</h1>
+      <p class="hl70-hero-sub">
+        76 · 78 · 79 · 2007–2023. Harness&nbsp;included.
+      </p>
+      {% if funnel_product != blank %}
+        <div class="hl70-hero-cta-block">
+          <div class="hl70-hero-price-row">
+            <p class="hl70-hero-price-current">{{ funnel_variant.price | money }}</p>
+            {% if funnel_variant.compare_at_price > funnel_variant.price %}
+              <p class="hl70-hero-price-compare">{{ funnel_variant.compare_at_price | money }}</p>
+            {% endif %}
+          </div>
+          {% if funnel_product.available %}
+            <product-form>
+              {% form 'product', funnel_product, id: hl70_form_id, class: 'hl70-product-form js-product-form' %}
+                <input type="hidden" name="quantity" value="1">
+                {% if funnel_product.has_only_default_variant %}
+                  <input type="hidden" name="id" value="{{ funnel_variant.id }}">
+                {% else %}
+                  <label class="visually-hidden" for="hl70-variant-{{ section.id }}">Variant</label>
+                  <select name="id" id="hl70-variant-{{ section.id }}" class="hl70-variant-select">
+                    {% for variant in funnel_product.variants %}
+                      <option
+                        value="{{ variant.id }}"
+                        {% if variant == funnel_variant %}selected{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                        {{ variant.title }} - {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}
+                      </option>
+                    {% endfor %}
+                  </select>
+                {% endif %}
+                <button type="submit" class="hl70-btn hl70-btn--primary" id="hl70-add-{{ section.id }}" name="add" {% unless funnel_variant.available %}disabled{% endunless %}>
+                  {% if funnel_variant.available %}
+                    {{ section.settings.cta_label | default: 'Add to cart' }}
+                  {% else %}
+                    Sold out
+                  {% endif %}
+                </button>
+              {% endform %}
+            </product-form>
+          {% else %}
+            <div class="hl70-sold-out" role="status">Sold out</div>
+          {% endif %}
+          <p class="hl70-hero-more"><a href="{{ funnel_url }}">Details</a></p>
+        </div>
+      {% endif %}
+      <div class="hl70-hero-actions">
+        <a class="hl70-btn hl70-btn--ghost" href="#hl70-fitment-{{ section.id }}">Fitment</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hl70-trust" aria-label="Product trust points">
+    <div class="hl70-trust-grid">
+      <div class="hl70-trust-item">
+        <strong>Plug &amp; play</strong>
+        <span>Harness included.</span>
+      </div>
+      <div class="hl70-trust-item">
+        <strong>76 · 78 · 79</strong>
+        <span>2007–2023</span>
+      </div>
+      <div class="hl70-trust-item">
+        <strong>Projector</strong>
+        <span>Real cutoff.</span>
+      </div>
+      <div class="hl70-trust-item">
+        <strong>PVS</strong>
+        <span>Australia.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl70-band hl70-band--tight-top" id="hl70-transform-{{ section.id }}" aria-labelledby="hl70-transform-h-{{ section.id }}">
+    <div class="hl70-wrap">
+      <h2 class="hl70-title-xl" id="hl70-transform-h-{{ section.id }}" data-hl70-reveal>Before. After.</h2>
+      <div class="hl70-transform-ba" data-hl70-reveal>
+        <picture>
+          <source media="(min-width: 900px)" srcset="{{ img_ba_07_169 }}">
+          <img
+            src="{{ img_ba_07_916 }}"
+            alt="Toyota 70 Series, before and after headlights"
+            width="1080"
+            height="1920"
+            loading="lazy"
+            decoding="async"
+          >
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl70-band hl70-band--lift" aria-labelledby="hl70-design-h-{{ section.id }}">
+    <div class="hl70-wrap">
+      <p class="hl70-section-kicker" data-hl70-reveal>Form</p>
+      <h2 class="hl70-title-xl" id="hl70-design-h-{{ section.id }}" data-hl70-reveal>Bright DRL. Sequential Indicators</h2>
+      <div class="hl70-story-stack">
+        <article data-hl70-reveal>
+          <p class="hl70-story-label">Pair</p>
+          <div class="hl70-story-media">
+            <img src="{{ img_studio_front }}" alt="LED headlight pair, studio front" width="1080" height="1080" loading="lazy" decoding="async">
+          </div>
+          <p class="hl70-story-caption">Matched. Even.</p>
+        </article>
+        <article data-hl70-reveal>
+          <p class="hl70-story-label">Lens</p>
+          <div class="hl70-story-media">
+            <img src="{{ img_detail_proj }}" alt="Projector and DRL detail" width="1080" height="1080" loading="lazy" decoding="async">
+          </div>
+          <p class="hl70-story-caption">Projector. Ring.</p>
+        </article>
+        <article data-hl70-reveal>
+          <p class="hl70-story-label">Mounted</p>
+          <div class="hl70-story-media">
+            <img src="{{ img_det_09 }}" alt="Installed headlight close-up on vehicle" width="1600" height="2000" loading="lazy" decoding="async">
+          </div>
+          <p class="hl70-story-caption">Flush.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl70-band hl70-band--lift" aria-labelledby="hl70-plug-h-{{ section.id }}">
+    <div class="hl70-wrap">
+      <p class="hl70-section-kicker" data-hl70-reveal>Install</p>
+      <h2 class="hl70-title-xl" id="hl70-plug-h-{{ section.id }}" data-hl70-reveal>Pair included.</h2>
+      <div class="hl70-split-copy-media">
+        <div data-hl70-reveal>
+          <div class="hl70-prose-stack" style="margin-top: 0;">
+            <p>2007–2023 · 76 · 78 · 79</p>
+          </div>
+        </div>
+        <div class="hl70-split-media" data-hl70-reveal>
+          <img src="{{ img_studio_front }}" alt="Headlight assemblies with harness" width="1080" height="1080" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl70-band hl70-gallery-band" aria-labelledby="hl70-gallery-h-{{ section.id }}">
+    <div class="hl70-wrap">
+      <p class="hl70-section-kicker" data-hl70-reveal>Out there</p>
+      <h2 class="hl70-title-xl" id="hl70-gallery-h-{{ section.id }}" data-hl70-reveal>Off the road.</h2>
+    </div>
+    <div
+      class="hl70-gallery-bleed hl70-gallery-carousel"
+      data-hl70-reveal
+      data-hl70-gallery-carousel
+      id="hl70-gallery-carousel-{{ section.id }}"
+    >
+      <div class="hl70-gallery-carousel__stage">
+      <div
+        class="hl70-gallery-carousel__viewport"
+        id="hl70-gallery-viewport-{{ section.id }}"
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Off the road photo gallery"
+      >
+        <div class="hl70-gallery-carousel__track">
+          <div class="hl70-gallery-carousel__slide">
+            <div class="hl70-gallery-carousel__frame">
+              <picture>
+                <source media="(min-width: 768px)" srcset="{{ img_night_169 }}">
+                <img
+                  src="{{ img_night_916 }}"
+                  alt="Toyota 70 Series with LED headlights at night"
+                  width="1080"
+                  height="1920"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          </div>
+          <div class="hl70-gallery-carousel__slide">
+            <div class="hl70-gallery-carousel__frame">
+              <img
+                src="{{ img_beam_916 }}"
+                alt="Headlight beam pattern on track at night"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+          <div class="hl70-gallery-carousel__slide">
+            <div class="hl70-gallery-carousel__frame">
+              <picture>
+                <source media="(min-width: 768px)" srcset="{{ img_in_08_169 }}">
+                <img
+                  src="{{ img_in_08_45 }}"
+                  alt="70 Series front with LED headlights"
+                  width="1600"
+                  height="2000"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          </div>
+          <div class="hl70-gallery-carousel__slide">
+            <div class="hl70-gallery-carousel__frame">
+              <img
+                src="{{ img_det_08 }}"
+                alt="Installed headlight detail"
+                width="1600"
+                height="2000"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="hl70-gallery-carousel__arrow hl70-gallery-carousel__arrow--prev"
+        aria-controls="hl70-gallery-viewport-{{ section.id }}"
+        data-hl70-gallery-prev
+        aria-label="Previous photo"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-7 6 7 6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="hl70-gallery-carousel__arrow hl70-gallery-carousel__arrow--next"
+        aria-controls="hl70-gallery-viewport-{{ section.id }}"
+        data-hl70-gallery-next
+        aria-label="Next photo"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l7 6-7 6" />
+        </svg>
+      </button>
+      </div>
+      <div class="hl70-gallery-carousel__dots" role="tablist" aria-label="Gallery photos">
+        <button type="button" class="hl70-gallery-carousel__dot is-active" data-hl70-gallery-dot="0" role="tab" aria-selected="true" aria-label="Photo 1"></button>
+        <button type="button" class="hl70-gallery-carousel__dot" data-hl70-gallery-dot="1" role="tab" aria-selected="false" aria-label="Photo 2"></button>
+        <button type="button" class="hl70-gallery-carousel__dot" data-hl70-gallery-dot="2" role="tab" aria-selected="false" aria-label="Photo 3"></button>
+        <button type="button" class="hl70-gallery-carousel__dot" data-hl70-gallery-dot="3" role="tab" aria-selected="false" aria-label="Photo 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl70-band hl70-band--lift" id="hl70-fitment-{{ section.id }}" aria-labelledby="hl70-fitment-h-{{ section.id }}">
+    <div class="hl70-wrap">
+      <p class="hl70-section-kicker" data-hl70-reveal>Models</p>
+      <h2 class="hl70-title-xl" id="hl70-fitment-h-{{ section.id }}" data-hl70-reveal>70 Series</h2>
+      <ul class="hl70-fit-list" data-hl70-reveal>
+        <li>LandCruiser 70 · 2007–2023</li>
+        <li>76 Series</li>
+        <li>78 Series</li>
+        <li>79 Series</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hl70-close hl70-band--lift" id="hl70-final-{{ section.id }}" aria-labelledby="hl70-final-h-{{ section.id }}">
+    <div class="hl70-wrap">
+      <p class="hl70-section-kicker" data-hl70-reveal>Order</p>
+      <h2 class="hl70-title-xl" id="hl70-final-h-{{ section.id }}" data-hl70-reveal>Ready to see.</h2>
+      <div class="hl70-close-actions" data-hl70-reveal>
+        {% if funnel_product != blank %}
+          {% if funnel_product.available %}
+            <button
+              type="submit"
+              id="hl70-close-add-{{ section.id }}"
+              class="hl70-btn hl70-btn--primary"
+              name="add"
+              form="{{ hl70_form_id }}"
+              {% unless funnel_variant.available %}disabled{% endunless %}
+            >
+              {% if funnel_variant.available %}
+                {{ section.settings.cta_label_close | default: 'Add to cart' }}
+              {% else %}
+                Sold out
+              {% endif %}
+            </button>
+          {% else %}
+            <span class="hl70-btn hl70-sold-out" role="status">Sold out</span>
+          {% endif %}
+        {% else %}
+          <a class="hl70-btn hl70-btn--primary" href="{{ funnel_url }}">{{ section.settings.cta_label_close | default: 'Add to cart' }}</a>
+        {% endif %}
+        <a class="hl70-btn hl70-btn--ghost" href="#hl70-funnel-top-{{ section.id }}">Back to top</a>
+      </div>
+      {% if funnel_product != blank %}
+        <div class="hl70-close-meta" data-hl70-reveal>
+          {% if section.settings.preorder_dispatch_line != blank %}
+            <p class="hl70-hero-preorder-dispatch hl70-body--center" style="margin: 16px 0 0;">{{ section.settings.preorder_dispatch_line | escape }}</p>
+          {% endif %}
+          <p class="hl70-prose hl70-body--center hl70-close-price-line" style="margin-top: 10px; font-size: 15px;">
+            <span class="hl70-hero-price-current" style="font-size: inherit;">{{ funnel_variant.price | money }}</span>
+            {% if funnel_variant.compare_at_price > funnel_variant.price %}
+              <span class="hl70-hero-price-compare" style="font-size: inherit;">{{ funnel_variant.compare_at_price | money }}</span>
+            {% endif %}
+          </p>
+          <p class="hl70-prose hl70-body--center" style="margin-top: 6px; font-size: 14px; color: var(--hl70-text-mid);">{{ funnel_title | escape }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.getElementById('lc70-hl-funnel-{{ section.id }}');
+      if (!root) return;
+
+      var ctaLabel = root.getAttribute('data-hl70-cta') || 'Add to cart';
+      var stickyLabel = {{ section.settings.sticky_cta_label | default: 'Add to cart' | json }};
+      var closeLabel = {{ section.settings.cta_label_close | default: 'Add to cart' | json }};
+      {% if funnel_product != blank and funnel_product.available and funnel_product.variants.size > 1 %}
+      var hl70Variants = {{ funnel_product.variants | json }};
+      var variantSel = root.querySelector('#hl70-variant-{{ section.id }}');
+      function hl70SyncVariantButtons() {
+        if (!variantSel || !hl70Variants || !hl70Variants.length) return;
+        var id = parseInt(variantSel.value, 10);
+        var v = hl70Variants.find(function (x) {
+          return x.id === id;
+        });
+        if (!v) return;
+        var ok = !!v.available;
+        var add = root.querySelector('#hl70-add-{{ section.id }}');
+        var stick = root.querySelector('#hl70-stick-add-{{ section.id }}');
+        var close = root.querySelector('#hl70-close-add-{{ section.id }}');
+        [add, stick, close].forEach(function (btn) {
+          if (!btn) return;
+          btn.disabled = !ok;
+          if (btn.id === 'hl70-stick-add-{{ section.id }}') {
+            btn.textContent = ok ? stickyLabel : 'Sold out';
+          } else if (btn.id === 'hl70-close-add-{{ section.id }}') {
+            btn.textContent = ok ? closeLabel : 'Sold out';
+          } else {
+            btn.textContent = ok ? ctaLabel : 'Sold out';
+          }
+        });
+      }
+      if (variantSel) {
+        variantSel.addEventListener('change', hl70SyncVariantButtons);
+        hl70SyncVariantButtons();
+      }
+      {% endif %}
+
+      var hero = document.getElementById('hl70-funnel-top-{{ section.id }}');
+      var heroImage = hero ? hero.querySelector('.hl70-hero-media img') : null;
+      var topnav = document.getElementById('hl70-topnav-{{ section.id }}');
+      if (hero && heroImage) {
+        hero.classList.add('is-lazy-sequence');
+        var revealHeroSequence = function () {
+          window.setTimeout(function () {
+            hero.classList.add('is-image-visible');
+          }, 280);
+          window.setTimeout(function () {
+            hero.classList.add('is-title-visible');
+          }, 1350);
+          window.setTimeout(function () {
+            hero.classList.add('is-copy-visible');
+          }, 2250);
+        };
+        if (heroImage.complete && heroImage.naturalWidth > 0) {
+          revealHeroSequence();
+        } else {
+          heroImage.addEventListener('load', revealHeroSequence, { once: true });
+          heroImage.addEventListener('error', revealHeroSequence, { once: true });
+        }
+      }
+      if (hero && topnav && 'IntersectionObserver' in window) {
+        var ioNav = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              var show = !e.isIntersecting;
+              topnav.classList.toggle('is-visible', show);
+              topnav.setAttribute('aria-hidden', show ? 'false' : 'true');
+            });
+          },
+          { root: null, threshold: 0, rootMargin: '0px' }
+        );
+        ioNav.observe(hero);
+      }
+
+      var revealBlocks = root.querySelectorAll('[data-hl70-reveal]');
+      if (revealBlocks.length) {
+        if ('IntersectionObserver' in window) {
+          var ioReveal = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-hl70-revealed');
+                  ioReveal.unobserve(entry.target);
+                }
+              });
+            },
+            { root: null, threshold: 0, rootMargin: '-72% 0px -10% 0px' }
+          );
+          revealBlocks.forEach(function (el) {
+            ioReveal.observe(el);
+          });
+        } else {
+          revealBlocks.forEach(function (el) {
+            el.classList.add('is-hl70-revealed');
+          });
+        }
+      }
+
+      var galleryRoot = root.querySelector('[data-hl70-gallery-carousel]');
+      if (galleryRoot) {
+        var vp = galleryRoot.querySelector('.hl70-gallery-carousel__viewport');
+        var prevBtn = galleryRoot.querySelector('[data-hl70-gallery-prev]');
+        var nextBtn = galleryRoot.querySelector('[data-hl70-gallery-next]');
+        var dotNodes = galleryRoot.querySelectorAll('[data-hl70-gallery-dot]');
+        var slideCount = galleryRoot.querySelectorAll('.hl70-gallery-carousel__slide').length;
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var scrollRaf = null;
+        var apTimer = null;
+        var resumeTimer = null;
+
+        function slideW() {
+          return vp && vp.clientWidth ? vp.clientWidth : 1;
+        }
+        function idxNow() {
+          if (!vp || slideCount < 1) return 0;
+          var w = slideW();
+          var i = Math.round(vp.scrollLeft / w);
+          if (i < 0) i = 0;
+          if (i >= slideCount) i = slideCount - 1;
+          return i;
+        }
+        function goTo(index, smooth) {
+          if (!vp || slideCount < 1) return;
+          var w = slideW();
+          var i = index % slideCount;
+          if (i < 0) i += slideCount;
+          var beh = smooth !== false && !reducedMotion ? 'smooth' : 'auto';
+          vp.scrollTo({ left: i * w, behavior: beh });
+        }
+        function syncDots() {
+          if (!vp) return;
+          var i = idxNow();
+          dotNodes.forEach(function (d, n) {
+            var on = n === i;
+            d.classList.toggle('is-active', on);
+            d.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          vp.setAttribute(
+            'aria-label',
+            'Off the road photo gallery, photo ' + (i + 1) + ' of ' + slideCount
+          );
+        }
+        function stopAutoplay() {
+          if (apTimer) {
+            window.clearInterval(apTimer);
+            apTimer = null;
+          }
+        }
+        function scheduleResumeAutoplay() {
+          if (resumeTimer) window.clearTimeout(resumeTimer);
+          if (reducedMotion) return;
+          resumeTimer = window.setTimeout(function () {
+            if (document.hidden) return;
+            var r = galleryRoot.getBoundingClientRect();
+            if (r.bottom > 32 && r.top < window.innerHeight - 32) startAutoplay();
+          }, 10000);
+        }
+        function startAutoplay() {
+          stopAutoplay();
+          if (reducedMotion || slideCount < 2 || document.hidden) return;
+          apTimer = window.setInterval(function () {
+            if (document.hidden) return;
+            goTo(idxNow() + 1, true);
+          }, 6500);
+        }
+        function onUserInteract() {
+          stopAutoplay();
+          scheduleResumeAutoplay();
+        }
+
+        if (vp) {
+          vp.addEventListener(
+            'scroll',
+            function () {
+              if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+              scrollRaf = window.requestAnimationFrame(syncDots);
+            },
+            { passive: true }
+          );
+          vp.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              onUserInteract();
+              goTo(idxNow() - 1, true);
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              onUserInteract();
+              goTo(idxNow() + 1, true);
+            }
+          });
+        }
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            onUserInteract();
+            goTo(idxNow() - 1, true);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            onUserInteract();
+            goTo(idxNow() + 1, true);
+          });
+        }
+        dotNodes.forEach(function (d) {
+          d.addEventListener('click', function () {
+            onUserInteract();
+            var raw = d.getAttribute('data-hl70-gallery-dot');
+            var n = parseInt(raw, 10);
+            if (!isNaN(n)) goTo(n, true);
+          });
+        });
+        galleryRoot.addEventListener('pointerdown', onUserInteract);
+        window.addEventListener(
+          'resize',
+          function () {
+            var i = idxNow();
+            goTo(i, false);
+            syncDots();
+          },
+          { passive: true }
+        );
+        syncDots();
+        if ('IntersectionObserver' in window) {
+          var ioG = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+                  startAutoplay();
+                } else {
+                  stopAutoplay();
+                  if (resumeTimer) {
+                    window.clearTimeout(resumeTimer);
+                    resumeTimer = null;
+                  }
+                }
+              });
+            },
+            { threshold: [0, 0.2, 0.5] }
+          );
+          ioG.observe(galleryRoot);
+        } else {
+          startAutoplay();
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            stopAutoplay();
+          } else if (!reducedMotion && galleryRoot) {
+            var r = galleryRoot.getBoundingClientRect();
+            if (r.bottom > 32 && r.top < window.innerHeight - 32) startAutoplay();
+          }
+        });
+      }
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "LC70 headlight funnel",
+  "tag": "section",
+  "class": "pvs-lc70-hl-funnel-section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "product",
+      "id": "headlights_product",
+      "label": "Product override (optional)",
+      "info": "On a product page, CTAs and prices use that product automatically. Pick a product here only to preview in the theme editor, or if this section is placed where no product is in context. Otherwise leave empty."
+    },
+    {
+      "type": "url",
+      "id": "cta_fallback_url",
+      "label": "Fallback product URL",
+      "info": "Used when no product is selected and the fallback handle is not in the catalogue."
+    },
+    {
+      "type": "text",
+      "id": "product_title_fallback",
+      "label": "Short product label (accessibility)",
+      "default": "70 Series LED headlights"
+    },
+    {
+      "type": "text",
+      "id": "preorder_heading",
+      "label": "Pre-order badge",
+      "default": "Pre-order"
+    },
+    {
+      "type": "text",
+      "id": "preorder_dispatch_line",
+      "label": "Dispatch line",
+      "default": "May dispatch",
+      "info": "Shown under the hero and in the closing block (e.g. estimated dispatch window)."
+    },
+    {
+      "type": "text",
+      "id": "nav_short_title",
+      "label": "Sticky top nav title (fallback)",
+      "info": "Used if Sticky bar title is empty.",
+      "default": "LED headlights"
+    },
+    {
+      "type": "text",
+      "id": "sticky_bar_title",
+      "label": "Sticky bar: shortened product name",
+      "default": "LC70 LED headlights",
+      "info": "Shown in the scroll-reveal bar (left). Keep short for mobile."
+    },
+    {
+      "type": "text",
+      "id": "sticky_price_placeholder",
+      "label": "Sticky bar: price if no product selected",
+      "default": "-",
+      "info": "When a product is linked, price shows as “From …” like the MK4 funnel."
+    },
+    {
+      "type": "text",
+      "id": "sticky_cta_label",
+      "label": "Sticky bar: add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Hero add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "cta_label_close",
+      "label": "Closing section add to cart label",
+      "default": "Add to cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LC70 headlight funnel"
+    }
+  ]
+}
+{% endschema %}

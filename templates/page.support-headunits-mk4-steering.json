@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Steering wheel buttons don’t work with my MK4",
+        "category_label": "Steering Controls",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "steering wheel controls, SWC, volume buttons, MK4, LC70, Toyota, steering module, aftermarket wheel, setup guide, SWC setup, LC70 steering, wireless SWC module, learn steering keys, Toyota buttons, steering buttons not mapped, swc learn, wireless steering adaptor, landcruiser steering audio, steering buttons dont work setup, wheel controls pair, swc module pvs, landcruiser steering volume, map steering keys, learn mode steering, stearing controls, steering wheel buttons dont work, steering wheel buttons don't work, volume on wheel dead, cant change track steering",
+        "search_index_extra": "steering buttons not mapped, swc learn, wireless steering adaptor, landcruiser steering audio, steering buttons dont work setup, wheel controls pair, swc module pvs, landcruiser steering volume, map steering keys, learn mode steering, stearing controls",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Say if the wheel is factory Toyota, PVS, or another brand, and whether buttons ever worked after the MK4 went in.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20steering%20buttons",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>Steering buttons should control the MK4; you need the correct setup path.</li></ul>",
+            "symptoms": "<ul><li>Steering buttons dead, wrong, or unclear which setup path applies.</li></ul>",
+            "cause": "<ul><li>Factory LC70 wheel path differs from aftermarket wheel + adapter chains.</li><li>The PVS wireless SWC receiver ships with PVS wheel kits - not with a bare MK4 on its own.</li></ul>",
+            "fix": "<ol><li>Factory Toyota buttons: use factory path - no separate PVS wireless receiver.</li><li>Bezel keys still do volume / home / media.</li><li>Third-party wheels: use supported adapters; PVS cannot guarantee all brands.</li><li>Re-run steering learning in Android settings if offered.</li><li>PVS wheel kits: follow receiver learn + button pairing sheet.</li></ol>",
+            "notes": "<ul><li>Dead buttons: <a href=\"/pages/support-headunits-mk4-troubleshoot-steering-not-responding\">Not responding (troubleshoot)</a></li><li>Vol/phone audio odd: <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth no audio</a>, <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a></li><li>Harness: <a href=\"/pages/support-headunits-mk4-install-harness\">Wiring</a></li><li>First boot: <a href=\"/pages/support-headunits-mk4-first-boot\">Setup</a></li><li>General SWC: <a href=\"/pages/support-steering-wheels\">Steering wheels hub</a></li></ul>",
+            "quick_answer": "Factory LC70 wheel audio keys use the OEM Android steering-learn path; PVS aftermarket wheel kits need the bundled wireless receiver and its learn sheet - a bare MK4 does not ship that receiver, so match your wheel type before chasing settings.",
+            "use_this_if": "<ul><li><strong>MK4 steering setup</strong>, factory LC70 path vs PVS wheel kits / receivers (how-to before “it’s broken”).</li><li>Buttons dead after you thought setup was done → <a href=\"/pages/support-headunits-mk4-troubleshoot-steering-not-responding\">MK4 steering not responding</a>. Other cars + SWC modules → <a href=\"/pages/support-steering-wheels-swc-pairing\">SWC pairing</a> · <a href=\"/pages/support-steering-wheels\">Steering hub</a>.</li></ul>",
+            "escalation": "<ul><li><strong>Wheel + kit:</strong> factory Toyota audio keys vs PVS wheel kit vs third-party wheel (state which).</li><li><strong>Vehicle:</strong> model, series, and year.</li><li><strong>Photos:</strong> SWC harness plugged at the MK4; PVS wireless receiver (if fitted) plus LED/blink state during learn if the sheet references it.</li><li><strong>Where you are stuck:</strong> which step number on the supplier sheet fails, and what the MK4 screen shows at that moment.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Will the MK4 fit my 70 Series? What’s in the box?",
+            "url": "/pages/support-headunits-mk4-install-before"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-steering-wheel",
+      "settings": {
+        "fitment_text": "Toyota 80 Series LandCruiser · Non-airbag models (1990–2007)",
+        "hero_badge_text": "",
+        "hero_availability_text": "",
+        "steering_mode": "80-non-airbag",
+        "feature_block_snippet": "",
+        "feature_block_source_placeholder": "",
+        "faq_snippet": "",
+        "faq_source_placeholder": "",
+        "show_control_module_in_box": false,
+        "in_the_box_source_placeholder": "",
+        "steering_controls_compatibility_note": "",
+        "wireless_module_note": "",
+        "cta_heading": "Ready to upgrade?"
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "External microphone issues (calls or voice on MK4)",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4 microphone, external mic LC70, Bluetooth mic CarPlay, voice assistant headunit, mic gain Android, handsfree quality, car stereo mic not working, bluetooth call cant hear me, android auto microphone, voice commands not hearing, external mic headunit pvs, hands free muffled, mic test failed, people cant hear me, bluetooth mic bad, Bluetooth mic car play, voice assistant head unit, andriod auto, external mic head unit pvs",
+        "search_index_extra": "car stereo mic not working, bluetooth call cant hear me, android auto microphone, voice commands not hearing, external mic headunit pvs, hands free muffled",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Specify wired vs Bluetooth call, whether CarPlay/Android Auto is active, mic part number from the kit, and approximate routing (pillar vs headliner).",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20microphone",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li><strong>Call quality, voice assistant, or voice search</strong> is bad/absent - and an external mic is fitted or supplied with the kit.</li><li>General phone link failure → <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>. Bluetooth media silent → <a href=\"/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound\">Bluetooth no sound</a>.</li></ul>",
+            "problem": "<ul><li>The PVS external microphone or hands-free path on the MK4 is quiet, noisy, or ignored during calls and voice features.</li></ul>",
+            "symptoms": "<ul><li>Caller hears you only on phone mic when the phone is in your pocket.</li><li>Whistling wind on highway tests.</li><li>Voice assistant “didn’t catch that” every time.</li><li>Bluetooth call works parked; unusable when moving - pointer to placement gain/noise.</li></ul>",
+            "cause": "<ul><li>Mic plug not fully seated on the dedicated 3.5 mm / mini-jack header - or routed through a pinch point.</li><li>Android input still set to internal BT phone mic while you expect the external capsule.</li><li>Mic aimed at HVAC outlet or open window - turbulence dominates.</li><li>Permission blocked for microphone in projection or assistant services after an OS update.</li><li>Damage from trim removal kinking the cable.</li></ul>",
+            "fix": "<ol><li>Follow <a href=\"/pages/support-headunits-mk4-first-boot\">first-boot mic placement</a>: clip toward driver mouth height, clear of A-pillar tweeter rattle, no tight 90° kinks.</li><li>Unplug and re-seat the mic jack with the MK4 powered down if the harness allows; listen for the faint click.</li><li>Test with Android sound recorder (where safe/legal parked) cycling internal vs wired input if the menu exposes it.</li><li>During CarPlay/AA calls, unlock phone and confirm mic permission popups are allowed - not “once” denied forever.</li><li>Reroute cable behind dash bracing; zip-tie service loop away from steering universal and heater hoses.</li><li>If wind noise dominates, move mic slightly inward or add soft shield per PVS placement notes - never seal the capsule in foam.</li></ol>",
+            "notes": "<ul><li>Mic in wizard: <a href=\"/pages/support-headunits-mk4-first-boot\">First time on</a></li><li>Phone / projection: <a href=\"/pages/support-headunits-mk4-troubleshoot-phone\">Phone pairing</a>, <a href=\"/pages/support-headunits-mk4-wireless-cp-aa\">Wireless CP/AA</a></li><li>Audio output path: <a href=\"/pages/support-headunits-mk4-troubleshoot-no-audio-speakers\">No sound from speakers</a></li></ul>",
+            "quick_answer": "External mic issues on MK4 are usually placement and wind, a half-seated mic jack, or Android/CarPlay refusing mic permission - reseat the plug, reposition per first-boot guidance, retest with a voice memo parked, then re-allow microphone for phone projection apps."
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "First time on: Wi‑Fi, updates, and microphone",
+            "url": "/pages/support-headunits-mk4-first-boot"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "My phone won’t pair (Bluetooth, CarPlay, or Android Auto)",
+            "url": "/pages/support-headunits-mk4-troubleshoot-phone"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Bluetooth connects but no audio",
+            "url": "/pages/support-headunits-mk4-troubleshoot-bluetooth-pairs-no-sound"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "How do I wire reverse and extra cameras to the MK4?",
+        "category_label": "Cameras",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related Articles",
+        "tags_heading": "Search tags",
+        "search_tags": "reverse camera, front camera, AHD, CVBS, MK4, LC76, reverse trigger, multi-camera, wiring, AutoChimp, guide, reverse camera wiring, AHD CVBS, LC76 camera, multi camera, 28 pin adapter, camera inputs MK4, backup camera wiring, rear camera setup, reverse cam ahd cvbs toyota, camera adapter 28 pin, black screen reverse see troubleshoot, backup cam wiring, rear camera hookup, wire reverse cam, camera not assigned, which input reverse, toyota reverse wire, dual camera, extra camera, camerra",
+        "search_index_extra": "backup camera wiring, rear camera setup, reverse cam ahd cvbs toyota, camera adapter 28 pin, black screen reverse see troubleshoot, backup cam wiring, rear camera hookup, wire reverse cam, camera not assigned, which input reverse, toyota reverse wire, dual camera, extra camera, camerra",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "Send year, model trim, and whether the camera is factory, dealer, or aftermarket - plus connector photos.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20camera%20wiring",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "problem": "<ul><li>You are wiring reverse and extra cameras to the MK4 the first time.</li></ul>",
+            "symptoms": "<ul><li>Multiple camera inputs to assign and AHD vs CVBS to choose on first wiring.</li><li>Unsure how factory reverse integrates on your chassis year.</li></ul>",
+            "cause": "<ul><li>2023+ facelift LC76 factory reverse paths differ from older dealer-fitted cameras.</li><li>28-pin style integrations need a solid +12 V reverse sense - PWM tail taps often fail.</li></ul>",
+            "fix": "<ol><li>Assign reverse / front / aux inputs in headunit settings (if something still fails, use <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">camera troubleshooting</a>).</li><li>Set AHD or CVBS to match the camera hardware.</li><li>2023+ facelift LC76 factory reverse: use approved configuration.</li><li>Earlier dealer cameras may need adapter harnesses.</li><li>Route AutoChimp-style looms away from heat and steering.</li><li>Meter reverse trigger at the headunit end - avoid PWM tail taps; no switch in reverse? <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-no-display\">No reverse display</a>.</li></ol>",
+            "notes": "<ul><li>Fault finder: <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">Camera troubleshooting (overview)</a></li><li>Black picture: <a href=\"/pages/support-headunits-mk4-troubleshoot-reverse-black-screen\">Reverse black screen</a></li><li>Harness: <a href=\"/pages/support-headunits-mk4-install-harness\">Power / speakers</a></li><li>Fascia: <a href=\"/pages/support-headunits-mk4-install-fascia\">Install fascia</a></li><li>Broader camera help: <a href=\"/pages/support-cameras\">Cameras hub</a></li></ul>",
+            "quick_answer": "MK4 camera installs go wrong fastest when AHD/CVBS does not match the camera or reverse sense comes from a PWM tail tap - set format to the camera, meter trigger at the MK4 loom, and fully latch any 28-pin style adapter.",
+            "use_this_if": "<ul><li>You are <strong>wiring cameras to the MK4</strong> the first time (install guide - not symptom-led).</li><li>Something fails after install → <a href=\"/pages/support-headunits-mk4-troubleshoot-cameras\">MK4 camera troubleshooting</a>. Other headunits → <a href=\"/pages/support-cameras\">Cameras hub</a>.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Reverse camera won’t come on, or the picture is wrong",
+            "url": "/pages/support-headunits-mk4-troubleshoot-cameras"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "How do I remove the factory radio and fit the MK4 fascia?",
+            "url": "/pages/support-headunits-mk4-install-fascia"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}

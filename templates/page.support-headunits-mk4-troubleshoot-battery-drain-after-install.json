@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "kb_article": {
+      "type": "pvs-support-kb-article",
+      "settings": {
+        "title_override": "Vehicle battery drain after MK4 install",
+        "category_label": "Troubleshooting",
+        "bc_store_label": "Home",
+        "breadcrumb_support_url": "/pages/support",
+        "breadcrumb_support_label": "Support",
+        "breadcrumb_hub_url": "/pages/support-headunits",
+        "breadcrumb_hub_label": "Headunits",
+        "related_heading": "Related articles",
+        "tags_heading": "Search tags",
+        "search_tags": "MK4 battery drain, parasitic drain radio, ACC wiring LC70, 70 series flat battery, headunit constant power, overnight battery dead, battery drain after stereo install, car battery dead next morning landcruiser, radio wiring draining battery, acc constant wrong mk4, parasitic draw headunit, flat battery, car battery flat, battery goes flat overnight, battery dead in the morning, batery drain, baterry, 12V drain, drains when parked, head unit constant power, parasitic draw head unit",
+        "search_index_extra": "battery drain after stereo install, car battery dead next morning landcruiser, radio wiring draining battery, acc constant wrong mk4, parasitic draw headunit",
+        "cta_heading": "Still need help?",
+        "cta_reassurance": "Email us if you are still stuck after these steps.",
+        "cta_contact_page_url": "/pages/contact",
+        "cta_contact_page_label": "Contact support",
+        "cta_body": "If the battery is repeatedly flat, note resting voltage, age of battery, and any accessories tapped on the radio circuit - photos of harness taps help.",
+        "cta_url": "mailto:support@pvsautomotive.com.au?subject=MK4%20battery%20drain",
+        "cta_label": "Email PVS support"
+      },
+      "blocks": {
+        "scf1": {
+          "type": "symptom_cause_fix",
+          "settings": {
+            "use_this_if": "<ul><li>The <strong>vehicle’s 12 V starter battery</strong> is <strong>worse after the MK4 went in</strong>, overnight flattening or noticeably weaker engine cranking - not phone charge level or phone low-power modes.</li><li>Unit dead or rebooting from weak alternator load → <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Power / won’t turn on</a>.</li></ul>",
+            "problem": "<ul><li>After installing the MK4, the vehicle’s starter (12 V) battery loses charge faster than before under the same driving and parking pattern.</li></ul>",
+            "symptoms": "<ul><li>Engine cranks slowly or won’t start after the vehicle has been parked overnight (starter battery flat or weak).</li><li>Vehicle resting voltage stays low even after a long drive.</li><li>Dash or cluster warnings about the <strong>12 V / vehicle electrical system</strong> appear only since the radio work - this is not a phone “battery saver” or phone low-battery prompt.</li><li>Parasitic drain stops when the <strong>radio / headunit fuse</strong> is removed (vehicle circuit isolates to the MK4 path).</li></ul>",
+            "cause": "<ul><li><strong>Constant +12</strong> and <strong>ACC</strong> reversed or both tied to always-on - the MK4 or piggy-backed loads never fully sleep on the vehicle loom.</li><li>Vehicle accessories (dash cam, USB hub, powered antenna) tapped on the radio circuit without ignition control.</li><li>An already weak starter battery or high under-bonnet heat is now marginal with slightly higher standby draw from the install.</li><li>Door / trailer / auxiliary vehicle circuits back-feeding through integration harness mistakes.</li></ul>",
+            "fix": "<ol><li>With the <strong>engine off</strong> and vehicle asleep, compare parasitic draw (mA) before vs after removing the <strong>radio / MK4 fuse</strong>, use a clamp or ammeter per safe workshop practice (qualified auto electrician if unsure).</li><li>Re-verify <strong>constant</strong>, <strong>ACC</strong>, and <strong>earth</strong> on the <strong>vehicle harness</strong> against <a href=\"/pages/support-headunits-mk4-install-harness\">the PVS harness diagram</a> - no “always on” where ACC should be ignition-switched.</li><li>Unplug every USB add-on (hubs, recording dongles) from the <strong>MK4</strong> overnight; reintroduce one at a time.</li><li>Move high-draw vehicle accessories to fused ignition-controlled circuits or relayed feeds per workshop practice.</li><li>Load-test the <strong>vehicle starter battery</strong> separately - replace if it fails; hot-climate LC70s punish old packs.</li><li>If draw tracks only when the <strong>MK4’s own</strong> mobile data / Wi‑Fi is left on, turn those off on the <strong>headunit</strong> overnight once (not your phone’s aeroplane mode) to see if the unit’s network stack is holding the vehicle circuit awake.</li></ol>",
+            "notes": "<ul><li>Harness reference: <a href=\"/pages/support-headunits-mk4-install-harness\">MK4 harness</a></li><li>Power-up issues: <a href=\"/pages/support-headunits-mk4-troubleshoot-power\">Won’t turn on / restarts</a></li><li>Random reboots: <a href=\"/pages/support-headunits-mk4-troubleshoot-resets-or-freezes\">Resets or freezes</a></li><li>Strong smell/heat - stop and engage a licensed auto electrician.</li></ul><p><strong>No multimeter?</strong></p><ul><li><strong>Safe checks without a meter:</strong> Overnight test - unplug all USB accessories from the MK4; turn off headunit Wi‑Fi/mobile data once; remove the radio/MK4 fuse and see if the morning crank improves (if yes, draw is on that branch - re-check ACC/constant taps and piggy-backed accessories against <a href=\"/pages/support-headunits-mk4-install-harness\">the harness guide</a>).</li><li><strong>A multimeter or clamp meter</strong> is required to measure parasitic draw (mA) and prove whether the radio circuit is the culprit - guesswork can miss trailer/adapter back-feeds.</li><li><strong>If you can’t meter:</strong> Ask a workshop for a parasitic draw test, or email PVS noting whether pulling the radio fuse changed overnight behaviour and listing anything tapped into the radio feed.</li></ul>",
+            "quick_answer": "Extra drain on the vehicle’s 12 V starter battery after MK4 is most often ACC and constant swapped or accessories piggy-backed on the radio feed - meter parasitic draw at the vehicle, re-check the harness against the PVS diagram, and unplug USB gadgets from the headunit overnight to find the thief.",
+            "escalation": "<ul><li><strong>Vehicle:</strong> model, series, year, and starter-battery age if known.</li><li><strong>Photos:</strong> where constant and ACC land on your loom (tap points); any dashcams, USB hubs, or amps piggy-backed on the radio circuit; radio/MK4 fuse location.</li><li><strong>Overnight test result:</strong> did removing the radio/MK4 fuse or unplugging all USB from the headunit change morning cranking? State yes/no clearly.</li><li><strong>Voltage (if measured):</strong> resting vehicle voltage before a drive and next morning - type the numbers.</li><li><strong>List:</strong> everything permanently powered from zones you tapped with the stereo install.</li></ul>"
+          }
+        },
+        "r1": {
+          "type": "related",
+          "settings": {
+            "title": "Where do the MK4 power and speaker wires go?",
+            "url": "/pages/support-headunits-mk4-install-harness"
+          }
+        },
+        "r2": {
+          "type": "related",
+          "settings": {
+            "title": "My MK4 won’t turn on, or it keeps restarting",
+            "url": "/pages/support-headunits-mk4-troubleshoot-power"
+          }
+        },
+        "r3": {
+          "type": "related",
+          "settings": {
+            "title": "Unit resets or freezes",
+            "url": "/pages/support-headunits-mk4-troubleshoot-resets-or-freezes"
+          }
+        },
+        "r4": {
+          "type": "related",
+          "settings": {
+            "title": "Headunits - all guides and fixes",
+            "url": "/pages/support-headunits"
+          }
+        }
+      },
+      "block_order": [
+        "scf1",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  },
+  "order": [
+    "kb_article"
+  ]
+}
